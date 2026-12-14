@@ -14,9 +14,7 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Pie de página">
-          <h2 className="text-signal mb-3 font-mono text-xs font-normal tracking-label uppercase">
-            Sitio
-          </h2>
+          <h2 className="text-signal mb-3 text-sm font-semibold">Sitio</h2>
           <ul className="flex flex-col gap-1 text-sm">
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
@@ -31,9 +29,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <div>
-          <h2 className="text-signal mb-3 font-mono text-xs font-normal tracking-label uppercase">
-            Legal
-          </h2>
+          <h2 className="text-signal mb-3 text-sm font-semibold">Legal</h2>
           <ul className="flex flex-col gap-1 text-sm">
             <li>
               <Link
@@ -47,8 +43,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-line-night border-t">
-        <p className="px-gutter max-w-page text-on-night-muted mx-auto py-5 font-mono text-xs">
-          Prototipo RFC-002 · sin datos reales · las marcas citadas pertenecen a sus titulares.
+        <p className="px-gutter max-w-page text-on-night-muted mx-auto py-5 text-xs">
+          Prototipo de diseño, sin datos reales. Las marcas citadas pertenecen a sus titulares.
         </p>
       </div>
     </footer>

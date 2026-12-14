@@ -14,8 +14,8 @@ export function SimulationControls({
 }) {
   return (
     <fieldset className="border-ink-subtle flex flex-col gap-2 border-2 border-dashed p-4">
-      <legend className="text-ink-muted px-1 font-mono text-xs tracking-label uppercase">
-        Control del prototipo · resultado del envío simulado
+      <legend className="text-ink-muted px-1 text-sm font-semibold">
+        Control del prototipo: resultado del envío simulado
       </legend>
       <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {(

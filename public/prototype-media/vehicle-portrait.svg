@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="620 300 760 720" width="760" height="720" role="img" aria-label="Ilustración: frente de camioneta en carretera">
+  <rect width="1600" height="1000" fill="#2A2D30"/>
+  <rect width="1600" height="260" fill="#202325"/>
+  <circle cx="1248" cy="300" r="70" fill="#E8B04A" opacity="0.9"/>
+  <path d="M0 430 L140 360 L260 400 L420 300 L560 380 L700 320 L860 410 L1000 330 L1160 390 L1320 310 L1480 370 L1600 330 L1600 1000 L0 1000Z" fill="#33373A"/>
+  <path d="M0 520 L180 450 L330 500 L520 420 L700 490 L900 430 L1080 500 L1260 440 L1440 490 L1600 450 L1600 1000 L0 1000Z" fill="#3D4245"/>
+  <path d="M0 610 L220 560 L460 600 L700 550 L960 600 L1220 560 L1600 600 L1600 1000 L0 1000Z" fill="#4A4F52"/>
+  <path d="M0 790 L1600 790 L1600 1000 L0 1000Z" fill="#3A3836"/>
+  <rect x="60" y="890" width="200" height="12" fill="#FFC400"/><rect x="400" y="890" width="200" height="12" fill="#FFC400"/><rect x="740" y="890" width="200" height="12" fill="#FFC400"/><rect x="1080" y="890" width="200" height="12" fill="#FFC400"/><rect x="1420" y="890" width="200" height="12" fill="#FFC400"/>
+  <path d="M0 790 L1600 790 L1600 812 L0 812Z" fill="#4E4B47"/>
+  <g transform="translate(0 80) scale(1)" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M280 712 L280 560 L720 548 L780 420 Q790 405 810 404 L1010 400 Q1040 400 1060 430 L1130 540 L1320 560 Q1350 566 1352 600 L1352 712 Z" fill="#F2F1EE"/>
+    <path d="M280 640 L1352 640 L1352 712 L280 712Z" fill="#D9D7D1"/>
+    <path d="M800 432 L1000 428 L1060 532 L790 538 Z" fill="#9FB3BF"/>
+    <line x1="930" y1="430" x2="930" y2="536" stroke-width="5"/>
+    <line x1="720" y1="548" x2="720" y2="712" stroke-width="4"/>
+    <line x1="290" y1="600" x2="720" y2="592" stroke-width="4"/>
+    <rect x="1300" y="598" width="44" height="22" fill="#FFC400"/>
+    <rect x="284" y="604" width="20" height="30" fill="#B3261E"/>
+    <circle cx="480" cy="712" r="112" fill="#141414" stroke="none"/><circle cx="1160" cy="712" r="112" fill="#141414" stroke="none"/>
+    <circle cx="480" cy="712" r="92" fill="#2A2A28"/><circle cx="480" cy="712" r="44" fill="#8C9196"/>
+    <circle cx="1160" cy="712" r="92" fill="#2A2A28"/><circle cx="1160" cy="712" r="44" fill="#8C9196"/>
+  </g><g><rect x="636" y="967" width="315.72" height="37" fill="#141414" opacity="0.72"/><text x="648" y="992" font-family="'Archivo', 'Arial Narrow', Arial, sans-serif" font-size="17" font-weight="600" fill="#F2F1EE">Ilustración, no es una fotografía</text></g></svg>

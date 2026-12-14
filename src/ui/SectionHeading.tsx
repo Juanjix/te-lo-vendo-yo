@@ -31,7 +31,7 @@ export function SectionHeading({
       {kicker ? (
         <p
           className={cx(
-            'font-mono text-xs tracking-label uppercase',
+            'text-sm font-semibold',
             tone === 'night' ? 'text-signal' : 'text-ink-muted',
           )}
         >

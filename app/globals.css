@@ -14,13 +14,13 @@
   --breakpoint-*: initial;
 
   /* --- Colour: light surfaces (Dirección A, «ficha técnica») --- */
-  --color-paper: #f3f1ec;
-  --color-paper-raised: #fbfaf7;
-  --color-paper-sunken: #e7e3d9;
+  --color-paper: #f2f1ee; /* cal: neutral light, less beige than RFC-002 */
+  --color-paper-raised: #fbfbf9;
+  --color-paper-sunken: #e6e4df;
   --color-ink: #141414;
   --color-ink-muted: #5c5a55; /* small text on any paper surface (≥ 5.3:1) */
   --color-ink-subtle: #737373; /* large text, icons and decoration only (4.2:1 on paper) */
-  --color-line: #cfc9bd; /* decorative rules only (non-informative) */
+  --color-line: #d2cfc8; /* decorative rules only (non-informative) */
   --color-line-strong: #7d786e; /* control borders (≥ 3:1) */
 
   /* --- Colour: signal (safety yellow). Never as text on light surfaces; never with white text. --- */
@@ -30,10 +30,10 @@
 
   /* --- Colour: dark surfaces (Dirección B, «documental») --- */
   --color-night: #141414;
-  --color-night-raised: #22211f;
+  --color-night-raised: #24272a; /* asfalto: photographic dark surfaces */
   --color-on-night: #f3f1ec;
   --color-on-night-muted: #b5b0a6;
-  --color-line-night: #6e6a63;
+  --color-line-night: #6b7075;
 
   /* --- Colour: feedback --- */
   --color-success: #1f6b3a;
@@ -61,6 +61,8 @@
   --text-3xl--line-height: 1.02;
   --text-display: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);
   --text-display--line-height: 0.95;
+  --text-poster: clamp(3.25rem, 1rem + 9vw, 9.5rem);
+  --text-poster--line-height: 0.86;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -184,6 +186,11 @@
 }
 
 @layer utilities {
+  .font-poster {
+    font-stretch: 64%;
+    font-weight: var(--font-weight-black);
+    letter-spacing: -0.015em;
+  }
   .font-condensed {
     font-stretch: 78%;
   }
@@ -219,5 +226,64 @@
   }
   html:has([data-mobile-cta]) body {
     padding-bottom: var(--mobile-cta-height);
+  }
+}
+
+/*
+ * Motion (RFC-002.1). One orchestrated page-load moment (hero) plus motion that answers user actions.
+ * Content is never hidden without the animation: keyframes start visible under reduced motion,
+ * and nothing depends on JavaScript to become visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes plate-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .motion-rise {
+    animation: rise-in 520ms var(--ease-standard) both;
+  }
+  .motion-rise-delayed {
+    animation: rise-in 520ms 140ms var(--ease-standard) both;
+  }
+  .motion-plate {
+    animation: plate-in 560ms 260ms var(--ease-standard) both;
+  }
+  .motion-fade {
+    animation: fade-in var(--duration-slow) var(--ease-standard) both;
+  }
+  .motion-step {
+    animation: step-in var(--duration-slow) var(--ease-standard) both;
   }
 }

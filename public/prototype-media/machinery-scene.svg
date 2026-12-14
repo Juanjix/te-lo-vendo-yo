@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Ilustración de una excavadora trabajando frente a montañas">
+  <rect width="1600" height="1000" fill="#2A2D30"/>
+  <rect width="1600" height="260" fill="#202325"/>
+  <circle cx="1248" cy="300" r="70" fill="#E8B04A" opacity="0.9"/>
+  <path d="M0 430 L140 360 L260 400 L420 300 L560 380 L700 320 L860 410 L1000 330 L1160 390 L1320 310 L1480 370 L1600 330 L1600 1000 L0 1000Z" fill="#33373A"/>
+  <path d="M0 520 L180 450 L330 500 L520 420 L700 490 L900 430 L1080 500 L1260 440 L1440 490 L1600 450 L1600 1000 L0 1000Z" fill="#3D4245"/>
+  <path d="M0 610 L220 560 L460 600 L700 550 L960 600 L1220 560 L1600 600 L1600 1000 L0 1000Z" fill="#4A4F52"/>
+  <path d="M0 800 L1600 780 L1600 1000 L0 1000Z" fill="#5B5348"/>
+  <path d="M1180 820 Q1320 700 1480 800 L1600 810 L1600 900 L1150 900Z" fill="#6E6252"/>
+  <path d="M0 900 L1600 880 L1600 1000 L0 1000Z" fill="#463F36"/>
+  <g transform="translate(0 30) scale(1)" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="300" y="700" width="700" height="120" rx="60" fill="#141414"/>
+    <rect x="322" y="718" width="656" height="84" rx="42" fill="#2B2B29"/>
+    <circle cx="390" cy="760" r="22" fill="#8C9196"/><circle cx="470" cy="760" r="22" fill="#8C9196"/><circle cx="550" cy="760" r="22" fill="#8C9196"/><circle cx="630" cy="760" r="22" fill="#8C9196"/><circle cx="710" cy="760" r="22" fill="#8C9196"/><circle cx="790" cy="760" r="22" fill="#8C9196"/><circle cx="870" cy="760" r="22" fill="#8C9196"/>
+    <circle cx="360" cy="760" r="42" fill="#8C9196"/><circle cx="940" cy="760" r="42" fill="#8C9196"/>
+    <rect x="440" y="668" width="420" height="34" fill="#141414"/>
+    <path d="M296 668 L296 556 Q296 516 336 512 L800 498 L852 560 L852 668 Z" fill="#FFC400"/>
+    <path d="M296 620 L852 620 L852 668 L296 668Z" fill="#D9A300"/>
+    <line x1="350" y1="530" x2="350" y2="596" stroke-width="4"/><line x1="380" y1="530" x2="380" y2="596" stroke-width="4"/><line x1="410" y1="530" x2="410" y2="596" stroke-width="4"/><line x1="440" y1="530" x2="440" y2="596" stroke-width="4"/>
+    <rect x="700" y="350" width="140" height="212" fill="#FFC400"/>
+    <rect x="716" y="368" width="108" height="104" fill="#9FB3BF"/>
+    <line x1="770" y1="368" x2="770" y2="472" stroke-width="4"/>
+    <path d="M820 560 L1030 250 L1112 266 L880 602 Z" fill="#FFC400"/>
+    <line x1="884" y1="516" x2="1012" y2="330" stroke-width="16" stroke="#8C9196"/>
+    <path d="M1040 252 L1106 234 L1298 560 L1244 586 Z" fill="#FFC400"/>
+    <line x1="1088" y1="218" x2="1190" y2="332" stroke-width="12" stroke="#8C9196"/>
+    <path d="M1236 560 L1342 590 L1332 702 L1240 738 L1198 650 Z" fill="#141414"/>
+    <path d="M1246 734 l10 26 l12 -30" fill="#141414"/><path d="M1276 722 l10 26 l12 -30" fill="#141414"/><path d="M1306 710 l10 26 l12 -30" fill="#141414"/>
+    <circle cx="840" cy="560" r="15" fill="#F2F1EE"/><circle cx="1070" cy="258" r="13" fill="#F2F1EE"/><circle cx="1262" cy="574" r="13" fill="#F2F1EE"/>
+  </g><g><rect x="16" y="940" width="435.84000000000003" height="44" fill="#141414" opacity="0.72"/><text x="28" y="972" font-family="'Archivo', 'Arial Narrow', Arial, sans-serif" font-size="24" font-weight="600" fill="#F2F1EE">Ilustración, no es una fotografía</text></g></svg>
