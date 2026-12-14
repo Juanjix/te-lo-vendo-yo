@@ -1,0 +1,55 @@
+# AGENTS.md — instrucciones para agentes de código
+
+Fuente única de instrucciones para cualquier agente (Claude Code, Codex, Cursor, etc.). `CLAUDE.md` solo importa este archivo.
+
+## Proyecto
+
+TE LO VENDO YO: intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas **de terceros** en Colombia (COP). No es una tienda en línea: no hay carrito ni pagos. La plataforma genera, registra y hace avanzar oportunidades comerciales.
+
+Estado: **RFC-002 (fundaciones)**. Sin base de datos, sin autenticación, sin despliegues. Los prototipos usan datos sintéticos.
+
+## Idioma
+
+- Documentación, textos de interfaz y mensajes de error: **español**.
+- Código, identificadores, nombres de archivo técnicos y mensajes de commit: **inglés**.
+
+## Antes de escribir código
+
+- Next.js 16 tiene cambios incompatibles con versiones anteriores (por ejemplo, `middleware` ahora es `proxy`). Leé la guía correspondiente en `node_modules/next/dist/docs/` antes de usar una API de Next.js.
+- Leé el RFC vigente en `docs/rfcs/` y el registro de decisiones en `docs/discovery/stakeholder-questions.md §0`.
+
+## Comandos
+
+```bash
+pnpm install --frozen-lockfile   # instalar exactamente lo del lockfile
+pnpm dev                         # http://localhost:3000
+pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build
+pnpm e2e                         # requiere un navegador (ver README)
+```
+
+Una tarea no está terminada si alguno de esos comandos falla.
+
+## Reglas de arquitectura
+
+- `src/domain/` es TypeScript puro: **no importa** React, Next.js ni nada de `src/ui` o `src/features`. Las pruebas unitarias viven en `tests/unit/`.
+- Server Components por defecto. `'use client'` solo para interacción real (menú móvil, galería, formulario).
+- Sin estado global, sin librerías de componentes de terceros, sin dependencias de runtime nuevas sin justificarlas en `docs/architecture/dependency-decisions.md`.
+- Colores, espacios, tipografías, radios y duraciones salen de los tokens de `app/globals.css`. No usar valores sueltos de Tailwind (`[#…]`, `p-[13px]`) salvo justificación.
+- Rutas: `app/(site)` es público; `app/(lab)` (Design Lab y prototipos aislados) está deshabilitado en producción salvo bandera; `app/admin` es privado y hoy devuelve 404.
+
+## Reglas de negocio que no se pueden romper
+
+1. **No inventar datos**: ni inventario, ni testimonios, ni cifras de ventas, ni afirmaciones comerciales no confirmadas. Los datos de prototipo llevan la marca «Ejemplo» visible.
+2. **No implementar condiciones comerciales sin confirmar** (comisiones, honorarios, pagos). La lógica de V5 sobre el 4% vive solo en `src/domain/reference/` y no se usa en la interfaz.
+3. **Un clic en WhatsApp nunca es un *lead***. Los eventos `lead_received` y posteriores solo los emite el servidor.
+4. No mencionar drones, gafas inteligentes ni IA en textos públicos hasta que se cierre D-OPS-03.
+
+## Seguridad
+
+- CSP estricta: `script-src` **nunca** lleva `'unsafe-inline'` ni `'unsafe-eval'` en producción. Si algo no funciona con la CSP, se documenta; no se debilita la política.
+- Ningún secreto en el código, en `.env.example` ni en la documentación. Nunca usar el prefijo `NEXT_PUBLIC_` para secretos.
+- No copiar al repositorio material de la entrega V5 (código, ZIP, configuración con datos personales).
+
+## Prohibido sin autorización explícita
+
+Crear repositorios remotos o hacer *push*; crear sitios en Netlify o Vercel; crear proyectos en Supabase; desplegar; tocar DNS o el dominio; enviar mensajes (WhatsApp, correo); instalar Supabase, GSAP u otras dependencias no aprobadas.
