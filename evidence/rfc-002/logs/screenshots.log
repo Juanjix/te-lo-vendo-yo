@@ -1,0 +1,21 @@
+
+Running 16 tests using 2 workers
+
+  ✓   1 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 390-mobile vender (2.0s)
+  ✓   2 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 390-mobile home (2.8s)
+  ✓   3 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 390-mobile ficha-maquinaria (1.6s)
+  ✓   4 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 390-mobile ficha-vehiculo (1.6s)
+  ✓   5 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 390-mobile design-lab (2.4s)
+  ✓   6 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 768-tablet home (2.2s)
+  ✓   7 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 768-tablet vender (1.6s)
+  ✓   8 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 768-tablet ficha-maquinaria (1.8s)
+  ✓   9 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 768-tablet ficha-vehiculo (1.5s)
+  ✓  10 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 768-tablet design-lab (2.2s)
+  ✓  11 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 1440-desktop home (2.3s)
+  ✓  12 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 1440-desktop vender (1.8s)
+  ✓  13 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 1440-desktop ficha-maquinaria (1.7s)
+  ✓  14 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 1440-desktop ficha-vehiculo (1.6s)
+  ✓  16 [chromium] › tests/e2e/screenshots.spec.ts:41:3 › capturas de pantalla › 390-mobile estados del formulario y menú (1.1s)
+  ✓  15 [chromium] › tests/e2e/screenshots.spec.ts:25:7 › capturas de pantalla › 1440-desktop design-lab (2.5s)
+
+  16 passed (23.0s)

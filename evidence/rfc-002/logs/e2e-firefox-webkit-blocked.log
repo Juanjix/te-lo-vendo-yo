@@ -1,0 +1,294 @@
+
+Running 12 tests using 2 workers
+
+  ✘   1 [firefox] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo (2ms)
+  ✘   2 [firefox] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos (3ms)
+  ✘   3 [firefox] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar (2ms)
+  ✘   4 [firefox] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos (2ms)
+  ✘   5 [webkit] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos (14ms)
+  ✘   6 [webkit] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo (3ms)
+  ✘   7 [webkit] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar (4ms)
+  ✘   8 [webkit] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos (2ms)
+  ✘   9 [mobile-webkit] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos (2ms)
+  ✘  10 [mobile-webkit] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo (6ms)
+  ✘  11 [mobile-webkit] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar (6ms)
+  ✘  12 [mobile-webkit] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos (2ms)
+
+
+  1) [firefox] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1572/firefox/firefox
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [firefox] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1572/firefox/firefox
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [firefox] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1572/firefox/firefox
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [firefox] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1572/firefox/firefox
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [webkit] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [webkit] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [webkit] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [webkit] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [mobile-webkit] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-mobile-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-mobile-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-ff130-ta-y-ofrece-los-dos-caminos-mobile-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [mobile-webkit] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-mobile-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-mobile-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-10b89-rca-el-ejemplo-como-ejemplo-mobile-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [mobile-webkit] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-mobile-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-mobile-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-df2e7--afirmaciones-sin-confirmar-mobile-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [mobile-webkit] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2388/pw_run.sh
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-mobile-webkit/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-mobile-webkit/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/home-Prototipo-1-·-portada-17f7a-eva-a-la-sección-de-activos-mobile-webkit/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [firefox] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos 
+    [firefox] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo 
+    [firefox] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar 
+    [firefox] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos 
+    [webkit] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos 
+    [webkit] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo 
+    [webkit] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar 
+    [webkit] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos 
+    [mobile-webkit] › tests/e2e/home.spec.ts:5:3 › Prototipo 1 · portada › comunica la propuesta y ofrece los dos caminos 
+    [mobile-webkit] › tests/e2e/home.spec.ts:36:3 › Prototipo 1 · portada › muestra un estado vacío honesto y marca el ejemplo como ejemplo 
+    [mobile-webkit] › tests/e2e/home.spec.ts:46:3 › Prototipo 1 · portada › no publica condiciones comerciales ni afirmaciones sin confirmar 
+    [mobile-webkit] › tests/e2e/home.spec.ts:62:3 › Prototipo 1 · portada › "Quiero comprar" lleva a la sección de activos 

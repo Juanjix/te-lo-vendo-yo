@@ -1,0 +1,6 @@
+
+> telovendoyo@0.2.0 format:check /home/claude/telovendoyo
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!

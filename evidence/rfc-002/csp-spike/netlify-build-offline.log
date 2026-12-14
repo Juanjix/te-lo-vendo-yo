@@ -1,0 +1,135 @@
+​
+Netlify Build                                                 
+────────────────────────────────────────────────────────────────
+​
+> Version
+  @netlify/build 37.11.0
+​
+> Flags
+  dry: false
+  offline: true
+​
+> Current directory
+  /home/claude/rfc002-tools/netlify-build
+​
+> Config file
+  /home/claude/rfc002-tools/netlify-build/netlify.toml
+​
+> Context
+  deploy-preview
+​
+Warning: could not fetch latest plugins list. Plugins versions might not be the latest.
+fetch failed
+​
+> Using Next.js Runtime - v5.16.10
+​
+build.command from netlify.toml                               
+────────────────────────────────────────────────────────────────
+​
+$ pnpm build
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+
+> telovendoyo@0.2.0 build /home/claude/rfc002-tools/netlify-build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 44ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.1s
+  Running TypeScript ...
+  Finished TypeScript in 4.9s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/9) ...
+  Generating static pages using 1 worker (2/9) 
+  Generating static pages using 1 worker (4/9) 
+  Generating static pages using 1 worker (6/9) 
+✓ Generating static pages using 1 worker (9/9) in 209ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /design-lab
+├ ○ /icon.svg
+├ ƒ /preview/ficha-activo
+├ ƒ /privacidad
+├ ƒ /robots.txt
+└ ƒ /vender
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+​
+(build.command completed in 11.8s)
+​
+Functions bundling                                            
+────────────────────────────────────────────────────────────────
+​
+Packaging Functions from .netlify/functions-internal directory:
+ - ___netlify-server-handler/___netlify-server-handler.mjs
+​
+​
+(Functions bundling completed in 2.3s)
+​
+Edge Functions bundling                                       
+────────────────────────────────────────────────────────────────
+​
+Packaging Edge Functions from .netlify/edge-functions directory:
+ - ___netlify-edge-handler-node-middleware
+​
+Bundling of edge function failed                              
+────────────────────────────────────────────────────────────────
+​
+  Error message
+  fetch failed
+​
+  Error location
+  While bundling edge function
+​
+  Resolved config
+  build:
+    command: pnpm build
+    commandOrigin: config
+    environment:
+      - NODE_VERSION
+      - PNPM_VERSION
+      - PNPM_FLAGS
+      - NEXT_TELEMETRY_DISABLED
+      - TLV_INDEXING
+      - TLV_ENABLE_DESIGN_LAB
+      - TLV_ENABLE_PROTOTYPES
+    publish: /home/claude/rfc002-tools/netlify-build/.next
+    publishOrigin: config
+  headers:
+    - for: /_next/static/*
+      values:
+        Cache-Control: public, max-age=31536000, immutable
+  headersOrigin: inline
+  plugins:
+    - inputs: {}
+      origin: default
+      package: "@netlify/plugin-nextjs"
+  redirects:
+    - from: /_next/image
+      query:
+        q: :quality
+        url: :url
+        w: :width
+      status: 200
+      to: /.netlify/images?url=:url&w=:width&q=:quality
+    - from: /_ipx/*
+      query:
+        q: :quality
+        url: :url
+        w: :width
+      status: 200
+      to: /.netlify/images?url=:url&w=:width&q=:quality
+    - from: /_next/image
+      status: 200
+      to: /.netlify/images
+  redirectsOrigin: inline

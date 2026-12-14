@@ -33,3 +33,6 @@ site.config.json
 # sistema
 .DS_Store
 *.log
+
+# evidence logs are part of the verification record
+!evidence/**/*.log

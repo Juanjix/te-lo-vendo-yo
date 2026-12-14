@@ -1,0 +1,4 @@
+
+> telovendoyo@0.2.0 lint /home/claude/telovendoyo
+> eslint --max-warnings=0 .
+
