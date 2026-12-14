@@ -1,293 +1,333 @@
 import type { Metadata } from 'next'
-import { MACHINERY_CATEGORIES } from '@/domain/assets/catalog'
+import Link from 'next/link'
 import { AssetCard } from '@/features/assets/AssetCard'
-import { exampleMachinery } from '@/features/assets/fixtures'
+import { exampleMachinery, exampleVehicle } from '@/features/assets/fixtures'
 import { ButtonLink } from '@/ui/Button'
 import { Container } from '@/ui/Container'
-import { EmptyState } from '@/ui/EmptyState'
 import { Picture } from '@/ui/Picture'
-import { SectionHeading } from '@/ui/SectionHeading'
 import { TextLink } from '@/ui/TextLink'
 
 export const metadata: Metadata = {
-  title: { absolute: 'TE LO VENDO YO · Vendemos maquinaria y vehículos de terceros' },
+  title: { absolute: 'TE LO VENDO YO · Vendemos tu maquinaria, tu carro o tu camioneta' },
 }
 
-/** Content preserved from V5 (6-step process), without unverified claims (D-OPS-03). */
-const PROCESS = [
-  [
-    'Conocemos tu activo',
-    'Recopilamos modelo, año, horas o kilometraje, ubicación y documentación.',
-  ],
-  ['Acordamos por escrito', 'Antes de empezar, dejamos por escrito cómo vamos a trabajar.'],
-  [
-    'Producimos el material',
-    'Vamos hasta el activo y registramos su estado real en fotos y video.',
-  ],
-  ['Lo publicamos', 'Preparamos la ficha y la llevamos a los canales donde están los compradores.'],
-  [
-    'Filtramos compradores',
-    'Atendemos las consultas, separamos curiosos de interesados y coordinamos visitas.',
-  ],
-  [
-    'Negociamos y acompañamos el cierre',
-    'Defendemos el valor de tu activo hasta el final de la operación.',
-  ],
-] as const
+const M = '/prototype-media'
 
-const CHANNELS = [
-  ['Sitio web', 'La fuente de verdad: cada ficha completa, con su referencia.'],
-  ['Instagram', 'Fotos y videos del activo para compradores que siguen el sector.'],
-  ['TikTok', 'Video corto del activo funcionando y del detalle que importa.'],
-  ['Facebook Marketplace', 'Donde muchos compradores buscan primero.'],
-  ['WhatsApp', 'La conversación directa con cada interesado.'],
+/** Sequence preserved from V5 (now 5 steps); no unverified claims (D-OPS-03), no fees (D-COM-*). */
+const PROCESS = [
+  ['Nos contás qué tenés', 'Por la web, con la publicación guiada, o por WhatsApp.'],
+  ['Acordamos por escrito', 'Cómo vamos a trabajar, antes de empezar.'],
+  ['Lo presentamos bien', 'Fotos y video que muestran el estado real.'],
+  ['Lo llevamos a los compradores', 'Sitio, redes y Marketplace; filtramos a los curiosos.'],
+  ['Negociamos y cerramos', 'Defendemos el valor hasta el final de la operación.'],
 ] as const
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero — Dirección B: documental, cinematográfico */}
-      <section data-surface="night" aria-labelledby="hero-title" className="overflow-hidden">
-        <Container className="grid items-end gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24">
-          <div className="flex flex-col gap-7">
-            <p className="text-signal font-mono text-xs tracking-label uppercase">
-              Maquinaria pesada · Equipos de construcción · Carros y camionetas · Colombia
-            </p>
-            <h1 id="hero-title" className="text-display measure-heading">
-              Tu máquina no necesita otro aviso. Necesita quien la venda.
+      {/* Hero — the one orchestrated motion moment of the page */}
+      <section
+        data-surface="night"
+        aria-labelledby="hero-title"
+        className="relative overflow-hidden"
+      >
+        <Container className="grid gap-10 pt-12 pb-14 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pt-20 lg:pb-20">
+          <div className="flex flex-col gap-7 lg:col-span-6">
+            <h1 id="hero-title" className="font-poster text-poster">
+              <span className="motion-rise block">¿Lo querés vender?</span>
+              <span className="motion-plate mt-2 block">
+                <span className="bg-signal text-on-signal box-decoration-clone px-[0.12em]">
+                  Te lo vendo yo.
+                </span>
+              </span>
             </h1>
-            <p className="text-on-night-muted max-w-text text-lg">
-              Somos intermediarios comerciales: producimos el material de tu activo, lo llevamos a
-              compradores reales y negociamos por vos. No somos un sitio de clasificados.
+            <p className="motion-rise-delayed text-on-night-muted max-w-text text-lg">
+              Vendemos maquinaria pesada, carros y camionetas de terceros en toda Colombia.
+              Presentamos tu activo como se merece, buscamos al comprador y acompañamos la
+              negociación.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="motion-rise-delayed flex flex-wrap gap-3">
               <ButtonLink href="/vender" size="lg">
                 Quiero vender
               </ButtonLink>
-              <ButtonLink href="#activos" size="lg" variant="on-night">
-                Quiero comprar
+              <ButtonLink href="#comprar" size="lg" variant="on-night">
+                Busco comprar
               </ButtonLink>
             </div>
           </div>
-          <figure className="border-line-night border-2">
-            <Picture
-              src="/prototype-media/hero-frame.svg"
-              alt="Marcador de video: aquí iría un plano real de una máquina trabajando"
-              width={1600}
-              height={900}
-              priority
-            />
-            <figcaption className="text-on-night-muted border-line-night border-t-2 px-4 py-2 font-mono text-xs">
-              Marcador provisional · el video real depende del material audiovisual propio
-              (D-OPS-04)
-            </figcaption>
-          </figure>
-        </Container>
-      </section>
-
-      {/* Qué vendemos — Dirección A */}
-      <section aria-labelledby="que-vendemos" className="py-section">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading
-            id="que-vendemos"
-            kicker="01 · Qué comercializamos"
-            title="Activos de alto valor, de propietarios reales"
-            lead="Trabajamos con activos de terceros. Cada uno se presenta con su información técnica y su estado real."
-          />
-          <div className="grid gap-px bg-ink md:grid-cols-2">
-            <div className="bg-paper flex flex-col gap-5 p-6 sm:p-8">
-              <p className="text-ink-muted font-mono text-xs tracking-label uppercase">
-                División A
-              </p>
-              <h3 className="text-2xl">Maquinaria pesada y equipos de construcción</h3>
-              <ul className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-                {MACHINERY_CATEGORIES.map((category) => (
-                  <li key={category} className="border-line border-b py-1.5">
-                    {category}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-paper flex flex-col gap-5 p-6 sm:p-8">
-              <p className="text-ink-muted font-mono text-xs tracking-label uppercase">
-                División B
-              </p>
-              <h3 className="text-2xl">Carros y camionetas</h3>
-              <ul className="grid gap-y-2 text-sm">
-                <li className="border-line border-b py-1.5">Carros particulares</li>
-                <li className="border-line border-b py-1.5">
-                  Camionetas de trabajo y doble cabina
-                </li>
-              </ul>
-              <p className="text-ink-muted text-sm">
-                Mismo método: material propio, compradores filtrados y negociación acompañada.
-              </p>
-            </div>
+          <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+            <figure className="motion-fade">
+              <Picture
+                src={`${M}/machinery-portrait.svg`}
+                alt="Ilustración de una excavadora frente a montañas"
+                width={760}
+                height={900}
+                priority
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="w-full"
+              />
+              <figcaption className="text-on-night-muted pt-2 text-sm">
+                Maquinaria pesada
+              </figcaption>
+            </figure>
+            <figure className="motion-fade translate-y-0 lg:translate-y-10">
+              <Picture
+                src={`${M}/vehicle-portrait.svg`}
+                alt="Ilustración de una camioneta en una carretera de montaña"
+                width={760}
+                height={720}
+                priority
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="w-full"
+              />
+              <figcaption className="text-on-night-muted pt-2 text-sm">
+                Carros y camionetas
+              </figcaption>
+            </figure>
           </div>
         </Container>
+        <p className="px-gutter max-w-page text-on-night-muted mx-auto pb-4 text-xs">
+          Las imágenes son ilustraciones provisionales: no muestran inventario real.
+        </p>
       </section>
 
-      {/* Cómo trabajamos — tabla técnica */}
-      <section
-        id="como-trabajamos"
-        aria-labelledby="como-trabajamos-title"
-        className="bg-paper-sunken py-section"
-      >
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-            <SectionHeading
-              id="como-trabajamos-title"
-              kicker="02 · Método"
-              title="Seis etapas, de la primera llamada al cierre"
-              lead="Las condiciones de cada operación se acuerdan por escrito antes de empezar."
-            />
-            <div>
-              <ButtonLink href="/vender" variant="secondary">
-                Ver cómo vender con nosotros
-              </ButtonLink>
-            </div>
+      {/* Two categories — asymmetric, image-led */}
+      <section id="comprar" aria-labelledby="categorias-title" className="py-section">
+        <Container className="flex flex-col gap-10">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <h2 id="categorias-title" className="text-3xl measure-heading">
+              Lo que vendemos
+            </h2>
+            <p className="text-ink-muted max-w-text">
+              Activos de propietarios reales, cada uno con su información técnica y su estado tal
+              como es.
+            </p>
           </div>
-          <ol className="border-ink border-t-2">
-            {PROCESS.map(([title, description], index) => (
-              <li
-                key={title}
-                className="border-line grid grid-cols-[3.5rem_1fr] gap-4 border-b py-6"
-              >
-                <span className="tabular font-mono text-sm" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
+          <div className="grid gap-4 md:grid-cols-12 md:items-start">
+            <Link
+              href="/preview/ficha-activo"
+              className="group relative block overflow-hidden md:col-span-7"
+            >
+              <Picture
+                src={`${M}/machinery-scene.svg`}
+                alt=""
+                width={1600}
+                height={1000}
+                sizes="(min-width: 768px) 58vw, 100vw"
+                className="transition-standard group-hover:scale-[1.02]"
+              />
+              <span className="bg-paper-raised absolute bottom-0 left-0 flex flex-col gap-1 p-5 pr-8">
+                <span className="text-2xl font-black font-condensed">Maquinaria pesada</span>
+                <span className="text-ink-muted text-sm">
+                  Excavadoras, retroexcavadoras, cargadores, volquetas y más
                 </span>
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-xl">{title}</h3>
-                  <p className="text-ink-muted">{description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                <span className="pt-1 text-sm font-semibold underline underline-offset-4">
+                  Ver una ficha de ejemplo
+                </span>
+              </span>
+            </Link>
+            <Link
+              href="/preview/ficha-activo?tipo=vehiculo"
+              className="group relative block overflow-hidden md:col-span-5"
+            >
+              <Picture
+                src={`${M}/vehicle-portrait.svg`}
+                alt=""
+                width={760}
+                height={720}
+                sizes="(min-width: 768px) 42vw, 100vw"
+                className="transition-standard group-hover:scale-[1.02]"
+              />
+              <span className="bg-paper-raised absolute bottom-0 left-0 flex flex-col gap-1 p-5 pr-8">
+                <span className="text-2xl font-black font-condensed">Carros y camionetas</span>
+                <span className="text-ink-muted text-sm">Particulares y de trabajo</span>
+                <span className="pt-1 text-sm font-semibold underline underline-offset-4">
+                  Ver una ficha de ejemplo
+                </span>
+              </span>
+            </Link>
+          </div>
         </Container>
       </section>
 
-      {/* Presentación de un activo + estado vacío honesto */}
-      <section id="activos" aria-labelledby="activos-title" className="py-section">
-        <Container className="flex flex-col gap-12">
-          <SectionHeading
-            id="activos-title"
-            kicker="03 · Para compradores"
-            title="Fichas completas, con el estado real de cada activo"
-            lead="Así vas a ver cada máquina o vehículo: datos técnicos, fotos de lo que importa y una persona que responde."
-          />
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-            <div className="max-w-md">
-              <AssetCard asset={exampleMachinery} href="/preview/ficha-activo" />
+      {/* Owner proposition: the two modalities (Dirección C voice) */}
+      <section aria-labelledby="propietarios-title" className="bg-paper-sunken py-section">
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            <h2 id="propietarios-title" className="text-3xl measure-heading">
+              Vos tenés el producto. Nosotros encontramos al comprador.
+            </h2>
+            <p className="text-ink-muted max-w-text text-lg">
+              Elegí cómo querés empezar. En los dos casos, una persona del equipo revisa todo antes
+              de publicar.
+            </p>
+          </div>
+          <div className="grid gap-px bg-line-strong sm:grid-cols-2 lg:col-span-7">
+            <div className="bg-paper-raised flex flex-col gap-4 p-6 sm:p-8">
+              <h3 className="text-2xl">Lo preparás vos, con ayuda</h3>
+              <p className="text-ink-muted">
+                Cargás los datos y las fotos desde el celular, paso a paso. Te decimos qué foto
+                sacar y cómo.
+              </p>
+              <div className="mt-auto pt-2">
+                <ButtonLink href="/vender#guiada" variant="secondary">
+                  Conocer la publicación guiada
+                </ButtonLink>
+              </div>
             </div>
-            <div className="flex flex-col gap-6">
-              <EmptyState
-                title="Todavía no hay activos publicados"
-                description={
-                  <p>
-                    Publicamos solo activos reales con ficha completa. No mostramos inventario de
-                    ejemplo como si fuera real: la ficha de la izquierda es una demostración del
-                    formato.
-                  </p>
-                }
-                action={
-                  <TextLink href="/preview/ficha-activo?tipo=vehiculo">
-                    Ver también una ficha de vehículo de ejemplo
-                  </TextLink>
-                }
+            <div className="bg-paper-raised flex flex-col gap-4 p-6 sm:p-8">
+              <h3 className="text-2xl">Lo hacemos por vos</h3>
+              <p className="text-ink-muted">
+                Vamos a ver tu activo, preparamos la publicación, atendemos a los compradores y
+                negociamos.
+              </p>
+              <div className="mt-auto pt-2">
+                <ButtonLink href="/vender#asesoria" variant="secondary">
+                  Pedir asesoría
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Featured demo asset — editorial, one large card + one small */}
+      <section aria-labelledby="destacado-title" className="py-section">
+        <Container className="flex flex-col gap-10">
+          <div className="flex flex-col gap-3">
+            <h2 id="destacado-title" className="text-3xl measure-heading">
+              Así se ve un activo publicado
+            </h2>
+            <p className="text-ink-muted max-w-text">
+              Todavía no hay activos publicados. Estas dos fichas son ejemplos del formato: datos
+              claros, fotos que importan, defectos a la vista y una persona que responde.
+            </p>
+          </div>
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <AssetCard
+                asset={exampleMachinery}
+                href="/preview/ficha-activo"
+                sizes="(min-width: 768px) 58vw, 100vw"
+              />
+            </div>
+            <div className="md:col-span-5 md:pt-24">
+              <AssetCard
+                asset={exampleVehicle}
+                href="/preview/ficha-activo?tipo=vehiculo"
+                sizes="(min-width: 768px) 42vw, 100vw"
               />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Canales — Dirección B */}
+      {/* Process — a real sequence, so it is numbered */}
       <section
-        id="canales"
+        id="como-funciona"
         data-surface="night"
-        aria-labelledby="canales-title"
+        aria-labelledby="proceso-title"
         className="py-section"
       >
         <Container className="flex flex-col gap-12">
-          <SectionHeading
-            id="canales-title"
-            tone="night"
-            kicker="04 · Distribución"
-            title="Tu activo, donde están los compradores"
-            lead="Una sola ficha, adaptada a cada canal. El sitio es la referencia; las redes llevan a la gente hasta ella."
-          />
-          <ul className="border-line-night grid border-t-2 sm:grid-cols-2 lg:grid-cols-5">
-            {CHANNELS.map(([name, description], index) => (
-              <li
-                key={name}
-                className="border-line-night flex flex-col gap-3 border-b py-6 sm:pr-5 lg:border-r lg:border-b-0 lg:px-5 lg:first:pl-0 lg:last:border-r-0"
-              >
-                <span className="text-signal tabular font-mono text-xs">
-                  {String(index + 1).padStart(2, '0')}
+          <h2 id="proceso-title" className="text-3xl measure-heading">
+            Cómo funciona
+          </h2>
+          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {PROCESS.map(([title, text], index) => (
+              <li key={title} className="border-signal flex flex-col gap-2 border-t-4 pt-4">
+                <span
+                  className="text-signal tabular text-3xl font-black font-condensed"
+                  aria-hidden="true"
+                >
+                  {index + 1}
                 </span>
-                <h3 className="text-xl">{name}</h3>
-                <p className="text-on-night-muted text-sm">{description}</p>
+                <h3 className="text-xl">{title}</h3>
+                <p className="text-on-night-muted text-sm">{text}</p>
               </li>
             ))}
-          </ul>
+          </ol>
+          <p className="text-on-night-muted max-w-text">
+            Las condiciones de cada operación se acuerdan por escrito antes de empezar.
+          </p>
         </Container>
       </section>
 
-      {/* Confianza / fundador — Dirección B, con marcador documentado */}
-      <section id="confianza" aria-labelledby="confianza-title" className="py-section">
-        <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <figure className="border-ink max-w-sm border-2">
+      {/* Channels — one statement, not another grid */}
+      <section aria-labelledby="canales-title" className="py-section">
+        <Container width="narrow" className="flex flex-col gap-6">
+          <h2 id="canales-title" className="text-2xl">
+            Una ficha, todos los lugares donde están los compradores
+          </h2>
+          <p className="text-3xl leading-tight font-black font-condensed">
+            <span>Sitio web</span> <span className="text-ink-subtle">/</span> <span>Instagram</span>{' '}
+            <span className="text-ink-subtle">/</span> <span>TikTok</span>{' '}
+            <span className="text-ink-subtle">/</span> <span>Facebook Marketplace</span>{' '}
+            <span className="text-ink-subtle">/</span> <span>WhatsApp</span>
+          </p>
+          <p className="text-ink-muted max-w-text">
+            El sitio es la referencia: cada publicación en redes lleva a la ficha completa, con su
+            número de referencia.
+          </p>
+        </Container>
+      </section>
+
+      {/* Founder / trust — honest placeholder, no fake portrait */}
+      <section
+        id="nosotros"
+        aria-labelledby="nosotros-title"
+        className="bg-paper-sunken py-section"
+      >
+        <Container className="grid gap-10 md:grid-cols-12 md:items-center">
+          <figure className="md:col-span-5">
             <Picture
-              src="/prototype-media/founder-placeholder.svg"
+              src={`${M}/founder-placeholder.svg`}
               alt="Espacio reservado para el retrato del fundador"
               width={800}
               height={1000}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="aspect-[4/5] object-cover"
             />
-            <figcaption className="text-ink-muted border-ink border-t-2 px-4 py-2 font-mono text-xs">
-              Retrato pendiente de material autorizado (D-OPS-04)
+            <figcaption className="text-ink-muted pt-2 text-sm">
+              Se usará solo material autorizado.
             </figcaption>
           </figure>
-          <div className="flex flex-col gap-8">
-            <SectionHeading
-              id="confianza-title"
-              kicker="05 · Quiénes somos"
-              title="Una persona que se involucra en cada venta"
-              lead="Desde Medellín, trabajamos para que vender un activo de alto valor no dependa de un aviso y de la suerte."
-            />
-            <ul className="border-ink grid border-t-2 sm:grid-cols-3">
+          <div className="flex flex-col gap-6 md:col-span-7">
+            <h2 id="nosotros-title" className="text-3xl measure-heading">
+              Detrás de cada venta hay una persona que responde
+            </h2>
+            <p className="text-ink-muted max-w-text text-lg">
+              Trabajamos desde Medellín para toda Colombia. No inventamos activos, testimonios ni
+              cifras: lo que no está verificado, se dice.
+            </p>
+            <dl className="grid gap-6 sm:grid-cols-3">
               {[
                 ['Por escrito', 'Las condiciones se acuerdan antes de empezar.'],
-                ['Sin inventar', 'No publicamos activos, testimonios ni cifras que no existan.'],
-                ['Información verificable', 'Lo que no está verificado se marca como tal.'],
-              ].map(([title, text]) => (
-                <li
-                  key={title}
-                  className="border-line flex flex-col gap-2 border-b py-5 sm:border-r sm:border-b-0 sm:px-4 sm:first:pl-0 sm:last:border-r-0"
-                >
-                  <h3 className="text-lg">{title}</h3>
-                  <p className="text-ink-muted text-sm">{text}</p>
-                </li>
+                ['Sin inventar', 'Solo activos reales, con su estado real.'],
+                ['Con nombre', 'Hablás con una persona, no con un sistema.'],
+              ].map(([term, text]) => (
+                <div key={term} className="border-ink flex flex-col gap-1 border-t-2 pt-3">
+                  <dt className="font-bold">{term}</dt>
+                  <dd className="text-ink-muted text-sm">{text}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
         </Container>
       </section>
 
-      {/* CTA propietarios — amarillo con texto tinta (11,5:1) */}
+      {/* Seller CTA — yellow with ink text (11.5:1) */}
       <section aria-labelledby="cta-vender" className="bg-signal text-on-signal">
-        <Container className="flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-end">
-          <div className="flex flex-col gap-3">
-            <p className="font-mono text-xs tracking-label uppercase">Propietarios</p>
-            <h2 id="cta-vender" className="text-3xl measure-heading">
-              ¿Tenés una máquina o un vehículo para vender?
-            </h2>
-            <p className="max-w-text">
-              Contanos qué es y dónde está. Te explicamos cómo trabajaríamos antes de cualquier
-              compromiso.
-            </p>
+        <Container className="flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+          <h2 id="cta-vender" className="font-poster text-display measure-heading">
+            ¿Lo querés vender?
+          </h2>
+          <div className="flex flex-col items-start gap-3">
+            <ButtonLink href="/vender" size="lg" variant="secondary">
+              Empezar ahora
+            </ButtonLink>
+            <TextLink href="/vender#asesoria">Prefiero que me contacten</TextLink>
           </div>
-          <ButtonLink href="/vender" size="lg" variant="secondary" className="shrink-0">
-            Empezar ahora
-          </ButtonLink>
         </Container>
       </section>
     </>
