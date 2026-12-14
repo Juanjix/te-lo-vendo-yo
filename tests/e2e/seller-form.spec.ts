@@ -3,10 +3,8 @@ import { expect, test } from '@playwright/test'
 test.describe('Prototipo 3 · vender', () => {
   test('explica el servicio y se identifica como no operativo', async ({ page }) => {
     await page.goto('/vender')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      /Nosotros nos encargamos de venderlo/,
-    )
-    await expect(page.getByRole('heading', { name: 'El proceso comercial' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vender nunca fue tan simple.')
+    await expect(page.getByRole('heading', { name: 'Contanos qué querés vender' })).toBeVisible()
     await expect(page.getByText('no guarda ni envía ningún dato y no abre WhatsApp')).toBeVisible()
   })
 

@@ -25,7 +25,7 @@ test.describe('Navegación pública', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     const mobileNav = page.getByRole('navigation', { name: 'Principal (móvil)' })
     await expect(mobileNav).toBeVisible()
-    await expect(mobileNav.getByRole('link')).toHaveCount(6)
+    await expect(mobileNav.getByRole('link')).toHaveCount(5)
     await page.keyboard.press('Escape')
     await expect(mobileNav).toBeHidden()
     await expect(toggle).toBeFocused()
@@ -44,7 +44,14 @@ test.describe('Navegación pública', () => {
   })
 
   test('las rutas internas responden y /admin no expone nada', async ({ request }) => {
-    for (const path of ['/', '/vender', '/preview/ficha-activo', '/design-lab', '/privacidad']) {
+    for (const path of [
+      '/',
+      '/vender',
+      '/preview/ficha-activo',
+      '/preview/publicar',
+      '/design-lab',
+      '/privacidad',
+    ]) {
       expect((await request.get(path)).status(), path).toBe(200)
     }
     expect((await request.get('/admin')).status()).toBe(404)

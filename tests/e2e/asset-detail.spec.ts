@@ -8,10 +8,12 @@ test.describe('Prototipo 2 · ficha de activo', () => {
     await expect(page.getByTestId('asset-title')).toHaveText(
       'Excavadora sobre orugas de 20 toneladas',
     )
-    await expect(page.getByTestId('asset-brand')).toHaveText('Marca de ejemplo · EX-20 · 2016')
-    await expect(page.getByTestId('asset-price')).toHaveText('$ 385.000.000')
+    await expect(page.getByTestId('asset-brand')).toHaveText('Marca de ejemplo EX-20 · 2016')
+    await expect(page.getByTestId('asset-price')).toHaveText('$ 385.000.000 COP')
     await expect(page.getByText(/^●?Disponible$/).first()).toBeVisible()
-    await expect(page.getByText('Ejemplo · no es inventario real')).toBeVisible()
+    await expect(page.getByText('Ficha de ejemplo', { exact: true }).first()).toBeVisible()
+    await expect(page.getByTestId('asset-defects')).toContainText('Fisura reparada')
+    await expect(page.getByRole('heading', { name: 'Estado y mantenimiento' })).toBeVisible()
     await expect(page.getByText('8.450 h').filter({ visible: true }).first()).toBeVisible()
     await expect(
       page.getByText('Rionegro, Antioquia').filter({ visible: true }).first(),
@@ -36,22 +38,35 @@ test.describe('Prototipo 2 · ficha de activo', () => {
 
   test('galería: botones, miniaturas y flechas del teclado', async ({ page }) => {
     await page.goto('/preview/ficha-activo')
-    const counter = page.getByText(/Imagen \d de 4/)
-    await expect(counter).toHaveText('Imagen 1 de 4')
-    await page.getByRole('button', { name: 'Imagen siguiente' }).click()
-    await expect(counter).toHaveText('Imagen 2 de 4')
-    await page.getByRole('button', { name: 'Imagen anterior' }).click()
-    await page.getByRole('button', { name: 'Imagen anterior' }).click()
-    await expect(counter).toHaveText('Imagen 4 de 4')
-    await page.getByRole('button', { name: /Ver imagen 2 de 4/ }).click()
-    await expect(page.getByRole('button', { name: /Ver imagen 2 de 4/ })).toHaveAttribute(
+    const counter = page.getByText(/Foto \d de 4$/).first()
+    await expect(counter).toHaveText('Vista lateral · Foto 1 de 4')
+    await page.getByRole('button', { name: 'Foto siguiente' }).click()
+    await expect(counter).toHaveText('Cabina · Foto 2 de 4')
+    await page.getByRole('button', { name: 'Foto anterior' }).click()
+    await page.getByRole('button', { name: 'Foto anterior' }).click()
+    await expect(counter).toHaveText(/Foto 4 de 4/)
+    await page.getByRole('button', { name: /Ver foto 2 de 4/ }).click()
+    await expect(page.getByRole('button', { name: /Ver foto 2 de 4/ })).toHaveAttribute(
       'aria-current',
       'true',
     )
-    await page.getByRole('button', { name: 'Imagen siguiente' }).focus()
+    await page.getByRole('button', { name: 'Foto siguiente' }).focus()
     await page.keyboard.press('ArrowRight')
-    await expect(counter).toHaveText('Imagen 3 de 4')
-    await expect(page.locator('figure img').first()).toHaveAttribute('alt', /cabina/)
+    await expect(counter).toHaveText(/Foto 3 de 4/)
+  })
+
+  test('galería ampliada: se abre, navega con el teclado y devuelve el foco', async ({ page }) => {
+    await page.goto('/preview/ficha-activo')
+    const opener = page.getByRole('button', { name: 'Ver en grande' })
+    await opener.click()
+    const dialog = page.getByRole('dialog', { name: /vista ampliada/ })
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByText('Vista lateral · Foto 1 de 4')).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+    await expect(dialog.getByText('Cabina · Foto 2 de 4')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+    await expect(opener).toBeFocused()
   })
 
   test('móvil: la barra de contacto es visible y no tapa el foco del teclado', async ({

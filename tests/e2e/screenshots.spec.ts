@@ -3,13 +3,14 @@ import { scrollThrough } from './helpers'
 
 /**
  * Visual evidence for design review. Opt-in: CAPTURE_SCREENSHOTS=1 pnpm e2e --project=chromium screenshots
- * Output: evidence/rfc-002/screenshots/<viewport>/<route>.png (full page, lazy images loaded).
+ * Output: evidence/rfc-002.1/after/<viewport>/<route>.png (full page, lazy images loaded).
  */
 const ROUTES: Array<[string, string]> = [
   ['/', 'home'],
   ['/vender', 'vender'],
   ['/preview/ficha-activo', 'ficha-maquinaria'],
   ['/preview/ficha-activo?tipo=vehiculo', 'ficha-vehiculo'],
+  ['/preview/publicar', 'publicar-inicio'],
   ['/design-lab', 'design-lab'],
 ]
 const VIEWPORTS: Array<[number, number, string]> = [
@@ -29,11 +30,11 @@ test.describe('capturas de pantalla', () => {
         await scrollThrough(page)
         await page.waitForLoadState('networkidle')
         await page.screenshot({
-          path: `evidence/rfc-002/screenshots/${label}/${name}.png`,
+          path: `evidence/rfc-002.1/after/${label}/${name}.png`,
           fullPage: true,
         })
         await page.screenshot({
-          path: `evidence/rfc-002/screenshots/${label}/${name}-viewport.png`,
+          path: `evidence/rfc-002.1/after/${label}/${name}-viewport.png`,
         })
       })
     }
@@ -42,10 +43,11 @@ test.describe('capturas de pantalla', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/vender')
+    await page.locator('#formulario').scrollIntoViewIfNeeded()
     await page.getByRole('button', { name: 'Quiero que vendan mi activo' }).click()
-    await page.screenshot({ path: 'evidence/rfc-002/screenshots/390-mobile/vender-errores.png' })
+    await page.screenshot({ path: 'evidence/rfc-002.1/after/390-mobile/vender-errores.png' })
     await page.goto('/')
     await page.getByRole('button', { name: 'Menú' }).click()
-    await page.screenshot({ path: 'evidence/rfc-002/screenshots/390-mobile/menu-abierto.png' })
+    await page.screenshot({ path: 'evidence/rfc-002.1/after/390-mobile/menu-abierto.png' })
   })
 })

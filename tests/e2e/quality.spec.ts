@@ -7,6 +7,7 @@ const ROUTES = [
   '/vender',
   '/preview/ficha-activo',
   '/preview/ficha-activo?tipo=vehiculo',
+  '/preview/publicar',
   '/design-lab',
   '/privacidad',
 ]
@@ -38,7 +39,7 @@ test.describe('Accesibilidad automática (axe-core, WCAG 2.2 A/AA)', () => {
 })
 
 test.describe('Diseño adaptable', () => {
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 390, 430, 768, 1024, 1440, 1920]) {
     test(`sin desborde horizontal a ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       for (const route of ROUTES) {
