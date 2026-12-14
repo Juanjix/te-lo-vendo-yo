@@ -1,24 +1,42 @@
 'use client'
 
-import { useId, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Picture } from '@/ui/Picture'
 import { cx } from '@/ui/cx'
 import type { AssetMedia } from './types'
 
 /**
- * Accessible gallery: large main image, previous/next buttons, thumbnail buttons and
- * arrow-key navigation. The current position is announced politely.
- * Without JavaScript the first image and the thumbnails (as images) remain visible.
+ * Immersive gallery (RFC-002.1): large stage, previous/next, thumbnails, arrow keys and an expanded
+ * view built on the native <dialog> (focus is moved into it and returned on close; Escape closes).
+ * Without JavaScript the first image and the thumbnails remain visible.
  */
-export function ImageGallery({ media, title }: { media: readonly AssetMedia[]; title: string }) {
+export function ImageGallery({
+  media,
+  title,
+  tone = 'paper',
+}: {
+  media: readonly AssetMedia[]
+  title: string
+  tone?: 'paper' | 'night'
+}) {
   const [index, setIndex] = useState(0)
+  const [expanded, setExpanded] = useState(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const openerRef = useRef<HTMLButtonElement>(null)
   const labelId = useId()
   const count = media.length
   const current = media[index]
-  if (!current) return null
 
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (expanded && !dialog.open) dialog.showModal()
+    if (!expanded && dialog.open) dialog.close()
+  }, [expanded])
+
+  if (!current) return null
   const go = (next: number) => setIndex((next + count) % count)
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault()
       go(index + 1)
@@ -27,52 +45,66 @@ export function ImageGallery({ media, title }: { media: readonly AssetMedia[]; t
       go(index - 1)
     }
   }
+  const navButton =
+    'grid size-12 place-items-center bg-paper-raised/95 text-ink text-xl transition-standard hover:bg-signal'
 
   return (
     <section aria-labelledby={labelId} className="flex flex-col gap-3">
       <h2 id={labelId} className="sr-only">
-        Galería de imágenes de {title}
+        Fotos de {title}
       </h2>
-      <div className="border-ink bg-paper-sunken relative border-2" onKeyDown={onKeyDown}>
-        <figure>
-          <Picture
-            src={current.src}
-            alt={current.alt}
-            width={current.width}
-            height={current.height}
-            priority
-          />
-          <figcaption className="border-ink bg-paper-raised flex items-center justify-between gap-4 border-t-2 px-4 py-2 text-sm">
-            <span>{current.caption}</span>
-            <span
-              className="tabular text-ink-muted font-mono text-xs"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              Imagen {index + 1} de {count}
-            </span>
-          </figcaption>
+      <div className="bg-night-raised relative overflow-hidden" onKeyDown={onKeyDown}>
+        <figure key={current.src} className="motion-fade">
+          <div className="grid aspect-[16/10] place-items-center">
+            <Picture
+              src={current.src}
+              alt={current.alt}
+              width={current.width}
+              height={current.height}
+              priority={index === 0}
+              sizes="(min-width: 1024px) 62vw, 100vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <figcaption className="sr-only">{current.caption}</figcaption>
         </figure>
         {count > 1 ? (
-          <div className="absolute top-1/2 flex w-full -translate-y-1/2 justify-between px-2">
+          <>
             <button
               type="button"
               onClick={() => go(index - 1)}
-              aria-label="Imagen anterior"
-              className="border-ink bg-paper-raised text-ink transition-standard hover:bg-ink hover:text-paper grid size-11 place-items-center border-2 text-lg"
+              aria-label="Foto anterior"
+              className={cx(navButton, 'absolute top-1/2 left-3 -translate-y-1/2')}
             >
-              <span aria-hidden="true">←</span>
+              <span aria-hidden="true">‹</span>
             </button>
             <button
               type="button"
               onClick={() => go(index + 1)}
-              aria-label="Imagen siguiente"
-              className="border-ink bg-paper-raised text-ink transition-standard hover:bg-ink hover:text-paper grid size-11 place-items-center border-2 text-lg"
+              aria-label="Foto siguiente"
+              className={cx(navButton, 'absolute top-1/2 right-3 -translate-y-1/2')}
             >
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true">›</span>
             </button>
-          </div>
+          </>
         ) : null}
+        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-3">
+          <p
+            className="bg-ink/80 text-paper px-3 py-1.5 text-sm"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {current.caption} · Foto {index + 1} de {count}
+          </p>
+          <button
+            ref={openerRef}
+            type="button"
+            onClick={() => setExpanded(true)}
+            className="bg-paper-raised text-ink hover:bg-signal transition-standard min-h-11 px-4 text-sm font-semibold"
+          >
+            Ver en grande
+          </button>
+        </div>
       </div>
       {count > 1 ? (
         <ul className="grid grid-cols-4 gap-2" aria-label="Miniaturas">
@@ -82,18 +114,81 @@ export function ImageGallery({ media, title }: { media: readonly AssetMedia[]; t
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? 'true' : undefined}
-                aria-label={`Ver imagen ${i + 1} de ${count}: ${item.caption}`}
+                aria-label={`Ver foto ${i + 1} de ${count}: ${item.caption}`}
                 className={cx(
-                  'bg-paper-sunken block w-full border-2 transition-standard',
-                  i === index ? 'border-ink' : 'border-line hover:border-ink-subtle',
+                  'bg-night-raised block aspect-[16/10] w-full overflow-hidden transition-standard',
+                  i === index ? 'ring-signal ring-4 ring-inset' : 'opacity-70 hover:opacity-100',
+                  tone === 'night' && 'ring-offset-night',
                 )}
               >
-                <Picture src={item.src} alt="" width={item.width} height={item.height} />
+                <Picture
+                  src={item.src}
+                  alt=""
+                  width={item.width}
+                  height={item.height}
+                  sizes="25vw"
+                  className="h-full w-full object-cover"
+                />
               </button>
             </li>
           ))}
         </ul>
       ) : null}
+
+      <dialog
+        ref={dialogRef}
+        aria-label={`Fotos de ${title}, vista ampliada`}
+        onClose={() => {
+          setExpanded(false)
+          openerRef.current?.focus()
+        }}
+        onKeyDown={onKeyDown}
+        className="bg-night text-on-night m-0 h-dvh max-h-none w-screen max-w-none p-0 backdrop:bg-night/80"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <p aria-live="polite" className="text-sm">
+              {current.caption} · Foto {index + 1} de {count}
+            </p>
+            <button
+              type="button"
+              onClick={() => setExpanded(false)}
+              className="border-on-night hover:bg-on-night hover:text-night transition-standard min-h-11 border-2 px-4 text-sm font-semibold"
+            >
+              Cerrar
+            </button>
+          </div>
+          <div className="relative grid min-h-0 flex-1 place-items-center px-4 pb-4">
+            <Picture
+              src={current.src}
+              alt={current.alt}
+              width={current.width}
+              height={current.height}
+              className="max-h-full w-auto max-w-full object-contain"
+            />
+            {count > 1 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => go(index - 1)}
+                  aria-label="Foto anterior"
+                  className={cx(navButton, 'absolute top-1/2 left-4 -translate-y-1/2')}
+                >
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(index + 1)}
+                  aria-label="Foto siguiente"
+                  className={cx(navButton, 'absolute top-1/2 right-4 -translate-y-1/2')}
+                >
+                  <span aria-hidden="true">›</span>
+                </button>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </dialog>
     </section>
   )
 }

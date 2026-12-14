@@ -39,4 +39,12 @@ export interface AssetPreview {
   readonly specs: readonly AssetSpec[]
   readonly description: string
   readonly media: readonly AssetMedia[]
+  readonly condition: {
+    readonly general: string
+    readonly maintenance: string
+    /** Known defects are shown openly: they build trust (RFC-002.1). Empty = owner reports none. */
+    readonly knownDefects: readonly string[]
+  }
+  /** Short highlights shown under the title (max. 4). */
+  readonly highlights: readonly string[]
 }

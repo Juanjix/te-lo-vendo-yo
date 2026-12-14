@@ -4,39 +4,50 @@ import { AssetStatus } from './AssetStatus'
 import { formatPrice, formatUsage } from './format'
 import type { AssetPreview } from './types'
 
-export function AssetCard({ asset, href }: { asset: AssetPreview; href: string }) {
+/** Image-first card: the photograph carries the card; text is short and scannable. */
+export function AssetCard({
+  asset,
+  href,
+  sizes = '(min-width: 1024px) 33vw, 100vw',
+}: {
+  asset: AssetPreview
+  href: string
+  sizes?: string
+}) {
   const cover = asset.media[0]
   const usage = formatUsage(asset.usage)
   return (
-    <article className="group border-ink bg-paper-raised relative flex flex-col border-2">
-      {asset.isExample ? (
-        <p className="bg-ink text-paper absolute top-0 left-0 z-10 px-2 py-1 font-mono text-xs tracking-label uppercase">
-          Ejemplo · no es inventario real
-        </p>
-      ) : null}
-      {cover ? (
-        <Picture src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} />
-      ) : null}
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-ink-muted font-mono text-xs">{asset.referenceCode}</p>
+    <article className="group relative flex flex-col">
+      <div className="bg-night-raised relative aspect-[4/3] overflow-hidden">
+        {cover ? (
+          <Picture
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
+            sizes={sizes}
+            className="transition-standard h-full w-full object-cover group-hover:scale-[1.02]"
+          />
+        ) : null}
+        {asset.isExample ? (
+          <p className="bg-paper-raised text-ink absolute top-3 left-3 px-2.5 py-1 text-xs font-semibold">
+            Ficha de ejemplo
+          </p>
+        ) : null}
+        <div className="absolute top-3 right-3">
           <AssetStatus availability={asset.availability} kind={asset.kind} />
         </div>
+      </div>
+      <div className="flex flex-col gap-1.5 pt-4">
         <h3 className="text-xl">
-          <Link href={href} className="after:absolute after:inset-0 hover:underline">
+          <Link href={href} className="after:absolute after:inset-0 group-hover:underline">
             {asset.title}
           </Link>
         </h3>
         <p className="text-ink-muted text-sm">
-          {asset.brand} · {asset.model} · {asset.year}
+          {asset.year} · {usage.value} · {asset.location.city}
         </p>
-        <dl className="border-line mt-auto grid grid-cols-2 gap-x-4 gap-y-1 border-t pt-3 text-sm">
-          <dt className="text-ink-muted">{usage.label}</dt>
-          <dd className="tabular text-right font-semibold">{usage.value}</dd>
-          <dt className="text-ink-muted">Ubicación</dt>
-          <dd className="text-right font-semibold">{asset.location.city}</dd>
-        </dl>
-        <p className="tabular text-xl font-black">{formatPrice(asset.priceCop)}</p>
+        <p className="tabular pt-1 text-lg font-bold">{formatPrice(asset.priceCop)}</p>
       </div>
     </article>
   )

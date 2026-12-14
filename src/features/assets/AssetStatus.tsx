@@ -23,7 +23,7 @@ export function AssetStatus({
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1.5 rounded-sm border-2 px-2 py-0.5 font-mono text-xs tracking-label uppercase',
+        'inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-0.5 text-xs font-semibold',
         styles[availability],
       )}
     >

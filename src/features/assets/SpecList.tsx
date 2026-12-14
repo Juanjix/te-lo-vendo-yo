@@ -20,7 +20,7 @@ export function SpecList({
           <dd className="tabular text-sm font-semibold">
             {spec.value}
             {spec.pendingVerification ? (
-              <span className="text-signal-ink ml-2 font-mono text-xs font-normal tracking-label uppercase">
+              <span className="bg-paper-sunken text-signal-ink ml-2 inline-block px-1.5 text-xs font-semibold">
                 Por verificar
               </span>
             ) : null}

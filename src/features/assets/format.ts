@@ -2,7 +2,7 @@ import { formatCop } from '@/domain/validation'
 import type { Availability, AssetKind, AssetPreview } from './types'
 
 export function formatPrice(priceCop: number | null): string {
-  return priceCop == null ? 'Precio a consultar' : `$ ${formatCop(priceCop)}`
+  return priceCop == null ? 'Precio a consultar' : `$ ${formatCop(priceCop)} COP`
 }
 
 export function formatUsage(usage: AssetPreview['usage']): { label: string; value: string } {
