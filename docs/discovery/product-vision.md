@@ -119,3 +119,9 @@ No se proponen metas numéricas: no hay datos de referencia. Se fijarán tras 8�
 | Academia y vendedores asociados | Modelo de negocio y revisión legal (D-LEG-11). |
 | Contenido de importación | Estructura jurídica (D-LEG-12). |
 | Inspecciones como servicio con informe descargable | Definición comercial (D-COM-09). |
+
+## 11. Actualización — Addendum 001 (Smart Listing)
+
+Desde RFC-002, la visión incorpora una tercera experiencia: un **portal para que los propietarios preparen y envíen sus propias fichas**, guiados paso a paso y siempre sujetos a moderación y autorización comercial de TLV. El producto pasa a ser una plataforma curada de intermediación con tres experiencias: marketplace público, portal del propietario y administración.
+
+Esto **no cambia** la prioridad del MVP (captación de propietarios, *leads* persistidos, catálogo y administración), pero sí orienta el modelo de datos hacia un esquema **versionado** que sirva a las dos modalidades (gestionada y autogestionada). Detalle: [smart-listing-product-addendum](smart-listing-product-addendum.md).

@@ -58,3 +58,26 @@ Solo si Mariano necesita presencia pública antes del MVP (D-PRD-05). Se trabaja
 | Valoraciones con rangos | Historial de ventas propio suficiente |
 | Portal del propietario | Modelo de permisos y demanda |
 | Academia, vendedores asociados, importación | Modelo de negocio y revisión legal |
+
+## 5. Actualización — RFC-002 y Addendum 001
+
+- **RFC-002 (fundaciones)** completó lo previsto para el antiguo RFC-002: repositorio local, pila fijada, validadores portados, sistema de diseño, prototipos, CSP con nonce y Netlify preparado. Ver [RFC-002](../rfcs/RFC-002-engineering-design-foundations.md).
+- **Smart Listing** se agrega como pista propia, **después** de RFC-003, RFC-005 y RFC-006, con un descubrimiento de UX (RFC-SL-0) que puede adelantarse porque no requiere backend. Ver [propuesta](smart-listing-rfc-proposal.md).
+- **Ajuste a RFC-003 y RFC-005:** modelar activos con **revisiones versionadas y una proyección pública**, para que la carga por el equipo (modalidad A) y por el propietario (modalidad B) compartan el mismo camino. Evita una migración posterior.
+- **Ajuste a RFC-003:** prever dos tipos de identidad desde el inicio (personal con segundo factor; propietarios sin contraseña), aunque el portal llegue después.
+
+```mermaid
+flowchart LR
+  R2[RFC-002 ✔] --> R3[RFC-003 Datos + Auth<br/>revisiones versionadas]
+  R3 --> R4[RFC-004 Leads]
+  R3 --> R5[RFC-005 Catálogo + media]
+  R4 --> R6[RFC-006 Ciclo comercial]
+  R5 --> R6
+  R5 --> R7[RFC-007 Multicanal]
+  R6 --> R8[RFC-008 Lanzamiento]
+  R7 --> R8
+  R2 -.UX sin backend.-> SL0[RFC-SL-0 Descubrimiento]
+  SL0 --> SL1[RFC-SL-1 MVP Smart Listing]
+  R5 --> SL1
+  R6 --> SL1
+```

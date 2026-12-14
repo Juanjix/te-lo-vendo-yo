@@ -20,6 +20,7 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-PRD-01 | La captación de propietarios es la hipótesis inicial de producto. | 🟡 Aprobada como hipótesis | **Pendiente de confirmación del fundador.** |
 | D-PRD-02 | Academia, vendedores asociados, importación y calculadoras secundarias quedan fuera del MVP. | 🟡 Aprobada como hipótesis | **Pendiente de confirmación del fundador.** |
 | D-DIS-01 | Dirección A para prototipos, con mayor presencia de la dirección B en marca y marketing. | 🟡 Aprobada para prototipar | La aprobación definitiva queda sujeta a la revisión de los prototipos ([prototype-review](../design/prototype-review.md)). |
+| D-SL-00 | Smart Listing (alta guiada y autogestionada de activos con moderación). | 🟡 Aprobada estratégicamente | Para descubrimiento y desarrollo futuro. **Implementación no autorizada**; requiere un RFC dedicado ([propuesta](../roadmap/smart-listing-rfc-proposal.md)). |
 
 ### 0.2 Decisiones abiertas, reclasificadas por la fase que realmente bloquean
 
@@ -45,6 +46,16 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-MED-01, D-MED-02 | Nombres de eventos y proveedores de medición | Activación de analítica (posterior al MVP) | — |
 | D-DIS-02, D-DIS-03 | Logo definitivo; presencia del fundador en imagen | Aprobación visual final | Prototipos |
 | D-LEG-01 a D-LEG-14 | Todas las decisiones legales | Publicación de formularios reales, política de datos, textos comerciales y lanzamiento (RFC-004 en adelante, según el tema) | Trabajo local y prototipos no operativos |
+| D-SL-COM-01 | ¿Costo de la modalidad autogestionada para el propietario? | Apertura pública de Smart Listing | Prototipos y descubrimiento |
+| D-SL-COM-02 | ¿Comisión igual en ambas modalidades? | Ídem | Ídem |
+| D-SL-COM-03 | ¿Ofrecer pasar de autogestión a servicio gestionado? | Diseño final del flujo de moderación | Ídem |
+| D-SL-OPS-01 | Quién modera y con qué tiempo de respuesta | RFC-SL-1 | Ídem |
+| D-SL-OPS-02 | Categorías piloto para la autogestión | RFC-SL-0 (esquemas y tomas) | Ídem |
+| D-SL-LEG-01 | Declaración y verificación de titularidad del activo | RFC-SL-1 | Ídem |
+| D-SL-LEG-02 | Autorización comercial electrónica (mandato) | RFC-SL-1 | Ídem |
+| D-SL-LEG-03 | Derechos sobre fotos y videos subidos por el propietario | RFC-SL-1 | Ídem |
+| D-SL-LEG-04 | Retención y supresión de borradores abandonados y originales | RFC-SL-2 | Ídem |
+| D-SL-LEG-05 | Documentos de identificación y propiedad: base legal y acceso | RFC-SL-1 | Ídem |
 
 ## 1. Comerciales (Mariano)
 
