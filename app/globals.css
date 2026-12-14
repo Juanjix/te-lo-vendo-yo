@@ -1,1 +1,223 @@
 @import 'tailwindcss';
+
+/*
+ * TE LO VENDO YO — Design tokens (RFC-002).
+ * Single source of truth for colour, type, spacing, layout, radii, shadows, motion and focus.
+ * Default Tailwind palettes are removed on purpose: only semantic tokens exist.
+ * Contrast of every semantic pairing is verified by tests/unit/design-tokens.test.ts.
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  /* --- Colour: light surfaces (Dirección A, «ficha técnica») --- */
+  --color-paper: #f3f1ec;
+  --color-paper-raised: #fbfaf7;
+  --color-paper-sunken: #e7e3d9;
+  --color-ink: #141414;
+  --color-ink-muted: #5c5a55; /* small text on any paper surface (≥ 5.3:1) */
+  --color-ink-subtle: #737373; /* large text, icons and decoration only (4.2:1 on paper) */
+  --color-line: #cfc9bd; /* decorative rules only (non-informative) */
+  --color-line-strong: #7d786e; /* control borders (≥ 3:1) */
+
+  /* --- Colour: signal (safety yellow). Never as text on light surfaces; never with white text. --- */
+  --color-signal: #ffc400;
+  --color-signal-ink: #6b4e00; /* yellow-family text on light surfaces */
+  --color-on-signal: #141414;
+
+  /* --- Colour: dark surfaces (Dirección B, «documental») --- */
+  --color-night: #141414;
+  --color-night-raised: #22211f;
+  --color-on-night: #f3f1ec;
+  --color-on-night-muted: #b5b0a6;
+  --color-line-night: #6e6a63;
+
+  /* --- Colour: feedback --- */
+  --color-success: #1f6b3a;
+  --color-success-bg: #e3efe5;
+  --color-danger: #a3261b;
+  --color-danger-bg: #fbe9e6;
+
+  /* --- Typography --- */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --text-2xl--line-height: 1.08;
+  --text-3xl: clamp(2.25rem, 1.3rem + 4vw, 4.25rem);
+  --text-3xl--line-height: 1.02;
+  --text-display: clamp(2.75rem, 1.2rem + 6.4vw, 6.5rem);
+  --text-display--line-height: 0.95;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-label: 0.14em;
+
+  /* --- Breakpoints (mobile first) --- */
+  --breakpoint-sm: 40rem; /* 640 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 80rem; /* 1280 */
+
+  /* --- Layout widths --- */
+  --container-text: 40rem;
+  --container-narrow: 52rem;
+  --container-page: 84rem;
+
+  /* --- Radii: technical, almost square --- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 9999px;
+
+  /* --- Shadows: only for layers that float over content --- */
+  --shadow-overlay: 0 -6px 20px rgb(20 20 20 / 0.12);
+  --shadow-menu: 0 12px 32px rgb(20 20 20 / 0.18);
+
+  /* --- Motion --- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --animate-none: none;
+}
+
+:root {
+  /* Spacing rhythm for sections (outside @theme because it is not a utility scale) */
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --space-gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+
+  /* Motion durations */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Focus indicators */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --focus-color: var(--color-ink);
+
+  /* Sticky elements */
+  --header-height: 4rem;
+  --mobile-cta-height: 0px;
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-bottom: calc(var(--mobile-cta-height) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 78%;
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Dark (Dirección B) sections switch the focus colour to the signal yellow (≥ 11:1 on night). */
+  [data-surface='night'] {
+    --focus-color: var(--color-signal);
+    background: var(--color-night);
+    color: var(--color-on-night);
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-on-signal);
+  }
+}
+
+@layer utilities {
+  .font-condensed {
+    font-stretch: 78%;
+  }
+  .font-narrow {
+    font-stretch: 64%;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .transition-standard {
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+  }
+  .px-gutter {
+    padding-inline: var(--space-gutter);
+  }
+  .py-section {
+    padding-block: var(--space-section);
+  }
+}
+
+@layer utilities {
+  /* Typographic measure for headings (characters, not a layout width). */
+  .measure-heading {
+    max-width: 22ch;
+  }
+}
+
+/* Pages that render the mobile contact bar reserve its height so it never covers content or focus. */
+@media (width < 64rem) {
+  html:has([data-mobile-cta]) {
+    --mobile-cta-height: 5.25rem;
+  }
+  html:has([data-mobile-cta]) body {
+    padding-bottom: var(--mobile-cta-height);
+  }
+}

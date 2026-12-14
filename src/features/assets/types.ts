@@ -1,0 +1,42 @@
+/**
+ * Presentation model of an asset for the public prototypes.
+ * NOT the database schema (that arrives in RFC-003). Only fields that may be public appear here:
+ * no owner data, no exact address, no serial number, no plate (RFC-001 domain model §6).
+ */
+export type AssetKind = 'machinery' | 'vehicle'
+export type Availability = 'available' | 'reserved' | 'sold'
+
+export interface AssetMedia {
+  readonly src: string
+  readonly alt: string
+  readonly width: number
+  readonly height: number
+  readonly caption: string
+}
+
+export interface AssetSpec {
+  readonly label: string
+  readonly value: string
+  /** Marks specs that still need verification by the team. */
+  readonly pendingVerification?: boolean
+}
+
+export interface AssetPreview {
+  /** Synthetic data must be flagged and shown as "Ejemplo". */
+  readonly isExample: true
+  readonly kind: AssetKind
+  readonly referenceCode: string
+  readonly title: string
+  readonly brand: string
+  readonly model: string
+  readonly year: number
+  readonly priceCop: number | null
+  readonly availability: Availability
+  readonly location: { readonly city: string; readonly department: string }
+  readonly usage:
+    | { readonly kind: 'hours'; readonly value: number }
+    | { readonly kind: 'mileage'; readonly value: number }
+  readonly specs: readonly AssetSpec[]
+  readonly description: string
+  readonly media: readonly AssetMedia[]
+}

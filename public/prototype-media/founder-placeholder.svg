@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Espacio reservado para el retrato del fundador">
+  <rect width="800" height="1000" fill="#22211F"/>
+  <g stroke="#3A3834" stroke-width="3" fill="none">
+    <rect x="40" y="40" width="720" height="920"/>
+    <line x1="40" y1="40" x2="760" y2="960"/><line x1="760" y1="40" x2="40" y2="960"/>
+  </g>
+  <rect x="200" y="440" width="400" height="120" fill="#22211F"/>
+  <text x="232" y="492" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="28" letter-spacing="3" fill="#F3F1EC">RETRATO PENDIENTE</text>
+  <text x="232" y="532" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" letter-spacing="3" fill="#B5B0A6">MATERIAL AUTORIZADO · D-OPS-04</text>
+</svg>
