@@ -41,7 +41,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 
 1. **No inventar datos**: ni inventario, ni testimonios, ni cifras de ventas, ni afirmaciones comerciales no confirmadas. Los datos de prototipo llevan la marca «Ejemplo» visible.
 2. **No implementar condiciones comerciales sin confirmar** (comisiones, honorarios, pagos). La lógica de V5 sobre el 4% vive solo en `src/domain/reference/` y no se usa en la interfaz.
-3. **Un clic en WhatsApp nunca es un *lead***. Los eventos `lead_received` y posteriores solo los emite el servidor.
+3. **Un clic en WhatsApp nunca es un _lead_**. Los eventos `lead_received` y posteriores solo los emite el servidor.
 4. No mencionar drones, gafas inteligentes ni IA en textos públicos hasta que se cierre D-OPS-03.
 
 ## Seguridad
@@ -52,4 +52,22 @@ Una tarea no está terminada si alguno de esos comandos falla.
 
 ## Prohibido sin autorización explícita
 
-Crear repositorios remotos o hacer *push*; crear sitios en Netlify o Vercel; crear proyectos en Supabase; desplegar; tocar DNS o el dominio; enviar mensajes (WhatsApp, correo); instalar Supabase, GSAP u otras dependencias no aprobadas.
+Crear repositorios remotos o hacer _push_; crear sitios en Netlify o Vercel; crear proyectos en Supabase; desplegar; tocar DNS o el dominio; enviar mensajes (WhatsApp, correo); instalar Supabase, GSAP u otras dependencias no aprobadas.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

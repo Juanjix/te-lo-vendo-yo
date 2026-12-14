@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/ui/Button'
 import { Checkbox, Input, Textarea } from '@/ui/form-controls'
 import { FormField } from '@/ui/FormField'
@@ -19,6 +19,11 @@ export function BuyerInquiryForm({ referenceCode }: { referenceCode: string }) {
   const [outcome, setOutcome] = useState<SimulatedOutcome>('success')
   const summaryRef = useRef<HTMLDivElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
+
+  // Move focus to the outcome message once it is rendered (success replaces the form).
+  useEffect(() => {
+    if (status === 'success' || status === 'error') resultRef.current?.focus()
+  }, [status])
   const id = (field: string) => `consulta-${field}`
 
   const set = <K extends keyof BuyerInquiryValues>(field: K, value: BuyerInquiryValues[K]) => {
@@ -37,7 +42,6 @@ export function BuyerInquiryForm({ referenceCode }: { referenceCode: string }) {
     setStatus('submitting')
     window.setTimeout(() => {
       setStatus(outcome)
-      requestAnimationFrame(() => resultRef.current?.focus())
     }, 500)
   }
 

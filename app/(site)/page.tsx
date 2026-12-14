@@ -215,11 +215,11 @@ export default function HomePage() {
             title="Tu activo, donde están los compradores"
             lead="Una sola ficha, adaptada a cada canal. El sitio es la referencia; las redes llevan a la gente hasta ella."
           />
-          <ul className="border-line-night grid border-t-2 md:grid-cols-5">
+          <ul className="border-line-night grid border-t-2 sm:grid-cols-2 lg:grid-cols-5">
             {CHANNELS.map(([name, description], index) => (
               <li
                 key={name}
-                className="border-line-night flex flex-col gap-3 border-b py-6 md:border-r md:border-b-0 md:px-5 md:first:pl-0 md:last:border-r-0"
+                className="border-line-night flex flex-col gap-3 border-b py-6 sm:pr-5 lg:border-r lg:border-b-0 lg:px-5 lg:first:pl-0 lg:last:border-r-0"
               >
                 <span className="text-signal tabular font-mono text-xs">
                   {String(index + 1).padStart(2, '0')}

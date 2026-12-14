@@ -6,10 +6,9 @@ export function Logo({ tone = 'paper' }: { tone?: 'paper' | 'night' }) {
   return (
     <Link
       href="/"
-      aria-label="TE LO VENDO YO, inicio"
       className="font-condensed inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-xl leading-none font-black tracking-tight"
     >
-      <span>TE LO</span>
+      <span>TE LO</span>{' '}
       <span
         className={cx(
           'px-1.5 py-0.5',
@@ -17,8 +16,9 @@ export function Logo({ tone = 'paper' }: { tone?: 'paper' | 'night' }) {
         )}
       >
         VENDO
-      </span>
+      </span>{' '}
       <span>YO</span>
+      <span className="sr-only">, ir al inicio</span>
     </Link>
   )
 }

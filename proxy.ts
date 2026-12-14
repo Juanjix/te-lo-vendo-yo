@@ -8,7 +8,10 @@ import { buildContentSecurityPolicy, createNonce } from '@/security/csp'
  */
 export function proxy(request: NextRequest) {
   const nonce = createNonce()
-  const csp = buildContentSecurityPolicy({ nonce, isDevelopment: process.env.NODE_ENV === 'development' })
+  const csp = buildContentSecurityPolicy({
+    nonce,
+    isDevelopment: process.env.NODE_ENV === 'development',
+  })
 
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-nonce', nonce)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { MACHINERY_CATEGORIES, VEHICLE_TYPES } from '@/domain/assets/catalog'
 import { Button } from '@/ui/Button'
 import { Checkbox, Input, Select, Textarea } from '@/ui/form-controls'
@@ -34,6 +34,11 @@ export function SellerIntakeForm() {
   const summaryRef = useRef<HTMLDivElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
 
+  // Move focus to the outcome message once it is rendered (success replaces the form).
+  useEffect(() => {
+    if (status === 'success' || status === 'error') resultRef.current?.focus()
+  }, [status])
+
   const set = <K extends SellerIntakeField>(field: K, value: SellerIntakeValues[K]) => {
     setValues((previous) => ({ ...previous, [field]: value }))
     if (errors[field]) setErrors((previous) => ({ ...previous, [field]: undefined }))
@@ -52,7 +57,6 @@ export function SellerIntakeForm() {
     // Simulated latency. No network request is made.
     window.setTimeout(() => {
       setStatus(outcome)
-      requestAnimationFrame(() => resultRef.current?.focus())
     }, 600)
   }
 
@@ -267,7 +271,9 @@ export function SellerIntakeForm() {
       ) : null}
 
       <fieldset className="flex flex-col gap-5">
-        <legend className="mb-3 text-xl font-black font-condensed">3. ¿Cómo te contactamos?</legend>
+        <legend className="mb-3 text-xl font-black font-condensed">
+          {values.assetType ? 3 : 2}. ¿Cómo te contactamos?
+        </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <FormField id={fieldId('name')} label="Tu nombre" error={errors.name} required>
             <Input

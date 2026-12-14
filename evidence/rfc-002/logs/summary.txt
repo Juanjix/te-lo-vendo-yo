@@ -1,0 +1,7 @@
+$ pnpm typecheck  -> exit 0
+$ pnpm lint       -> exit 0
+$ pnpm format:check -> exit 0
+$ pnpm test       -> exit 0 (6 files, 125 tests)
+$ pnpm build      -> exit 0
+$ pnpm e2e --project=chromium --project=mobile-chromium -> exit 0 (75 passed, 37 skipped)
+$ pnpm e2e --project=firefox --project=webkit --project=mobile-webkit -> exit 1 (browsers not installable: cdn.playwright.dev 403)

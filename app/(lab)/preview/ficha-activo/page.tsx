@@ -9,7 +9,7 @@ import { getExampleAsset } from '@/features/assets/fixtures'
 import { formatPrice, formatUsage } from '@/features/assets/format'
 import { ImageGallery } from '@/features/assets/ImageGallery'
 import { SpecList } from '@/features/assets/SpecList'
-import { Button } from '@/ui/Button'
+import { Button, buttonClasses } from '@/ui/Button'
 import { Container } from '@/ui/Container'
 import { cx } from '@/ui/cx'
 
@@ -122,7 +122,10 @@ export default async function AssetDetailPrototype({ searchParams }: Props) {
             className="flex flex-col gap-6 lg:sticky lg:top-24"
           >
             <div className="border-ink bg-paper-raised flex flex-col gap-4 border-2 p-5">
-              <p className="tabular text-3xl font-black" data-testid="asset-price">
+              <p
+                className="tabular text-2xl font-black whitespace-nowrap"
+                data-testid="asset-price"
+              >
                 {formatPrice(asset.priceCop)}
               </p>
               <dl className="hidden gap-y-2 text-sm lg:grid lg:grid-cols-2">
@@ -133,6 +136,14 @@ export default async function AssetDetailPrototype({ searchParams }: Props) {
                   </div>
                 ))}
               </dl>
+              <a
+                href="#consultar"
+                className={cx(buttonClasses('primary', 'lg'), 'hidden lg:inline-flex')}
+              >
+                {asset.availability === 'reserved'
+                  ? 'Anotarme en espera'
+                  : 'Consultar por este activo'}
+              </a>
               <p className="text-ink-muted border-line border-t pt-3 text-xs">
                 Precio de ejemplo. En una ficha real, el precio publicado lo define el propietario.
               </p>

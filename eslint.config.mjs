@@ -31,8 +31,14 @@ export default defineConfig([
         'error',
         {
           patterns: [
-            { group: ['react', 'react-dom', 'next', 'next/*'], message: 'src/domain must not depend on React or Next.js.' },
-            { group: ['@/ui/*', '@/features/*', '@/config/*'], message: 'src/domain must not depend on presentation or app config.' },
+            {
+              group: ['react', 'react-dom', 'next', 'next/*'],
+              message: 'src/domain must not depend on React or Next.js.',
+            },
+            {
+              group: ['@/ui/*', '@/features/*', '@/config/*'],
+              message: 'src/domain must not depend on presentation or app config.',
+            },
           ],
         },
       ],
@@ -45,7 +51,8 @@ export default defineConfig([
       'no-restricted-syntax': [
         'error',
         {
-          selector: "MemberExpression[object.object.name='process'][property.name=/^NEXT_PUBLIC_.*(SECRET|SERVICE_ROLE|PRIVATE|TOKEN|PASSWORD)/]",
+          selector:
+            "MemberExpression[object.object.name='process'][property.name=/^NEXT_PUBLIC_.*(SECRET|SERVICE_ROLE|PRIVATE|TOKEN|PASSWORD)/]",
           message: 'Secrets must never use the NEXT_PUBLIC_ prefix.',
         },
       ],

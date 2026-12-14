@@ -99,7 +99,12 @@ export default function DesignLabPage() {
             </li>
           ))}
         </ul>
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Tabla de contraste (desplazable)"
+        >
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="text-ink-muted mb-2 text-left text-sm">
               Combinaciones semánticas verificadas por prueba automática.
