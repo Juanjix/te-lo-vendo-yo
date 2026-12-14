@@ -1,0 +1,35 @@
+# dependencias y builds
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# pruebas
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/coverage/
+
+# entorno y secretos (nunca se versionan)
+.env
+.env.*
+!.env.example
+
+# Netlify local
+.netlify/
+
+# material confidencial que NO debe entrar al repositorio
+*.zip
+**/TE-LO-VENDO-YO-ENTREGA-*/
+**/v5-original/
+**/1-PRODUCCION-LISTO-PARA-NETLIFY/
+**/2-CODIGO-FUENTE/
+**/3-DOCUMENTOS/
+site.config.json
+
+# sistema
+.DS_Store
+*.log
