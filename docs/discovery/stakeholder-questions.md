@@ -4,7 +4,47 @@
 
 Cada decisión tiene un identificador que se usa en el resto de la documentación. La columna **Supuesto de trabajo** indica cómo se avanza mientras no haya respuesta: ninguno de esos supuestos se publica como condición comercial.
 
-**Prioridad:** 🔴 bloquea RFC-002 o la publicación · 🟠 bloquea una fase del MVP · 🟢 puede esperar.
+**Prioridad (columna original de RFC-001):** 🔴 bloquea RFC-002 o la publicación · 🟠 bloquea una fase del MVP · 🟢 puede esperar. **Desde RFC-002, la fase que bloquea cada decisión la fija el §0**, que prevalece sobre esa columna.
+
+## 0. Registro de decisiones
+
+Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en RFC-002).
+
+### 0.1 Decisiones aprobadas
+
+| ID | Decisión | Estado | Alcance de la aprobación |
+|---|---|---|---|
+| D-TEC-01 | Estrategia 3: reconstruir la plataforma con Next.js y Supabase, preservando la lógica de negocio y el contenido validados de V5. | ✅ Aprobada | Habilita RFC-002 en local. |
+| D-TEC-05 | Repositorio privado. | ✅ Aprobada | Se autoriza **solo** el repositorio Git local. Crear un remoto y hacer *push* **no** está autorizado. |
+| D-TEC-07 | Elegir y fijar versiones compatibles según una verificación real. | ✅ Aprobada | Resultado en [dependency-decisions](../architecture/dependency-decisions.md). |
+| D-PRD-01 | La captación de propietarios es la hipótesis inicial de producto. | 🟡 Aprobada como hipótesis | **Pendiente de confirmación del fundador.** |
+| D-PRD-02 | Academia, vendedores asociados, importación y calculadoras secundarias quedan fuera del MVP. | 🟡 Aprobada como hipótesis | **Pendiente de confirmación del fundador.** |
+| D-DIS-01 | Dirección A para prototipos, con mayor presencia de la dirección B en marca y marketing. | 🟡 Aprobada para prototipar | La aprobación definitiva queda sujeta a la revisión de los prototipos ([prototype-review](../design/prototype-review.md)). |
+
+### 0.2 Decisiones abiertas, reclasificadas por la fase que realmente bloquean
+
+**Principio:** una incertidumbre comercial, operativa o legal **no bloquea** trabajo local y reversible de ingeniería y diseño. **Sí bloquea** la publicación o la implementación de cualquier regla comercial que dependa de ella.
+
+| ID | Tema | Bloquea | No bloquea |
+|---|---|---|---|
+| D-TEC-02 | Previsualización en Netlify | Cualquier despliegue y la verificación de cabeceras en infraestructura real | Configuración local de Netlify (RFC-002) |
+| D-TEC-03 | Titularidad de las cuentas externas | Creación de sitio Netlify, proyecto Supabase, repositorio remoto (desde RFC-003 en adelante) | Desarrollo local |
+| D-TEC-04 | Región de Supabase | Creación de cualquier proyecto Supabase (RFC-003) | Diseño del esquema en local |
+| D-TEC-06 | Monitoreo y antispam de terceros | Integración de esos servicios | Controles propios (*honeypot*, límites) |
+| D-PRD-03 | Volumen de inventario real | Planificación de capacidad del catálogo (RFC-005) | Prototipos con datos sintéticos |
+| D-PRD-04 | Usuarios y roles de administración | Políticas RLS definitivas y autenticación (RFC-003) | Modelo conceptual y pruebas con roles ficticios |
+| D-PRD-05 | Publicar V5 como provisional | Pista T0 | Todo lo demás |
+| D-PRD-06 | URL de V5 ya difundidas | Lanzamiento (redirecciones) | Diseño de rutas |
+| D-COM-01 | Base de la comisión de maquinaria | **Implementación del cálculo de comisión** (RFC-006), publicación de condiciones y de la calculadora del propietario | Modelo de datos configurable; referencia V5 aislada (RFC-002) |
+| D-COM-02 | Honorarios de vehículos | Publicación de honorarios y calculadora de vehículos | Prototipos sin cifras |
+| D-COM-03 a D-COM-10 | Pago, viáticos, redondeo, exclusividad, cancelación, propiedad de la media, inspecciones, pauta | Implementación de cargos y acuerdos (RFC-006); publicación de condiciones | Modelo de datos con campos opcionales |
+| D-OPS-01 | Número y cuenta de WhatsApp | Botones de WhatsApp operativos (RFC-004) | Prototipos sin navegación a WhatsApp |
+| D-OPS-02 | Publicar antes de firmar | Reglas de publicación (RFC-005) | — |
+| D-OPS-03 | Afirmaciones sobre drones, gafas inteligentes e IA | **Cualquier texto público que las mencione** | Prototipos (las omiten) |
+| D-OPS-04 | Material propio del fundador y del equipo | Sección del fundador con imagen real | Prototipos con marcador documentado |
+| D-MED-01, D-MED-02 | Nombres de eventos y proveedores de medición | Activación de analítica (posterior al MVP) | — |
+| D-DIS-02, D-DIS-03 | Logo definitivo; presencia del fundador en imagen | Aprobación visual final | Prototipos |
+| D-LEG-01 a D-LEG-14 | Todas las decisiones legales | Publicación de formularios reales, política de datos, textos comerciales y lanzamiento (RFC-004 en adelante, según el tema) | Trabajo local y prototipos no operativos |
 
 ## 1. Comerciales (Mariano)
 

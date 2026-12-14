@@ -4,10 +4,12 @@
 |---|---|
 | Proyecto | TE LO VENDO YO (TLV) · telovendoyo.com · Colombia · COP |
 | Fundador | Mariano Vita |
-| Estado | **Propuesto — pendiente de aprobación** |
+| Estado | **Aprobado con enmiendas** (2026-12-14) — ver el [registro de decisiones](../discovery/stakeholder-questions.md#0-registro-de-decisiones) |
 | Fecha | 2026-12-14 |
 | Insumo | Entrega V5 (`TE-LO-VENDO-YO-ENTREGA-JUANJO-V5`, generada el 2026-12-09) |
-| Siguiente paso | Revisión humana. **RFC-002 no comienza sin aprobación explícita.** |
+| Siguiente paso | [RFC-002](RFC-002-engineering-design-foundations.md), autorizado solo en local. |
+
+> **Enmiendas de la revisión.** Se aprobaron D-TEC-01, D-TEC-05 (solo Git local), D-TEC-07 y, como hipótesis pendientes de confirmación del fundador, D-PRD-01, D-PRD-02 y D-DIS-01. Las decisiones abiertas se reclasificaron según la fase que realmente bloquean: las incertidumbres comerciales, operativas y legales no bloquean el trabajo local reversible, pero sí la publicación o implementación de reglas comerciales que dependan de ellas. El §6 de este documento conserva la lista original; el registro vigente está en `stakeholder-questions.md §0`.
 
 ## 1. Resumen
 
