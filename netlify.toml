@@ -1,0 +1,36 @@
+# Netlify configuration — PREPARED LOCALLY, NOT CONNECTED TO ANY SITE (D-TEC-02, D-TEC-03 open).
+# Docs: docs/deployment/netlify-readiness.md
+#
+# Next.js runs on Netlify through the OpenNext adapter (@netlify/plugin-nextjs), which Netlify
+# installs automatically. Netlify recommends NOT pinning it; see netlify-readiness.md §Adaptador.
+
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22.23.5"
+  PNPM_VERSION = "10.28.0"
+  # Required by Netlify for Next.js + pnpm (public hoisting for the adapter's runtime resolution).
+  PNPM_FLAGS = "--shamefully-hoist"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Safe defaults for EVERY context. Production must opt in explicitly when approved.
+  TLV_INDEXING = "disallow"
+  TLV_ENABLE_DESIGN_LAB = "false"
+  TLV_ENABLE_PROTOTYPES = "false"
+
+# Production: still non-indexable until Mariano approves the launch (RFC-008).
+[context.production.environment]
+  TLV_INDEXING = "disallow"
+
+# Deploy Previews (one per PR) and branch deploys: design review environments.
+# noindex is NOT access control: enable Netlify password/visibility protection for previews.
+[context.deploy-preview.environment]
+  TLV_INDEXING = "disallow"
+  TLV_ENABLE_DESIGN_LAB = "true"
+  TLV_ENABLE_PROTOTYPES = "true"
+
+[context.branch-deploy.environment]
+  TLV_INDEXING = "disallow"
+  TLV_ENABLE_DESIGN_LAB = "true"
+  TLV_ENABLE_PROTOTYPES = "true"
