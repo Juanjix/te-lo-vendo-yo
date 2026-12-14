@@ -1,0 +1,25 @@
+import { test, chromium } from '@playwright/test'
+// Usage: BASE=http://localhost:PORT LABEL=x playwright test
+test('csp probe', async () => {
+  const base = process.env.BASE!
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' })
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } })
+  const out: Record<string, unknown> = {}
+  for (const u of ['/', '/preview/ficha-activo', '/vender']) {
+    const p = await ctx.newPage()
+    const violations: string[] = []
+    p.on('console', (m) => { if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text().slice(0, 160)) })
+    const t0 = Date.now()
+    const r = await p.goto(base + u, { waitUntil: 'networkidle' })
+    const ttfb = await p.evaluate(() => { const n = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming; return Math.round(n.responseStart - n.requestStart) })
+    let interactive = false
+    if (u === '/preview/ficha-activo') { await p.click('button[aria-label="Imagen siguiente"]').catch(() => {}); interactive = (await p.textContent('figcaption [aria-live]').catch(() => ''))?.includes('2 de') ?? false }
+    if (u === '/vender') { await p.click('button[type=submit]').catch(() => {}); interactive = await p.locator('[role=alert]').first().isVisible().catch(() => false) }
+    if (u === '/') { interactive = await p.evaluate(() => !!(window as unknown as { next?: unknown }).next) }
+    const inline = await p.evaluate(() => [...document.querySelectorAll('script:not([src])')].length)
+    out[u] = { status: r?.status(), cache: r?.headers()['cache-control'], csp: (r?.headers()['content-security-policy'] ?? '').slice(0, 90), ttfbMs: ttfb, inlineScripts: inline, interactive, violations: violations.length, sample: violations.slice(0, 2), ms: Date.now() - t0 }
+    await p.close()
+  }
+  console.log('RESULT ' + process.env.LABEL + ' ' + JSON.stringify(out))
+  await b.close()
+})

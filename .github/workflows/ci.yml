@@ -42,7 +42,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Install Playwright browser
-        run: pnpm exec playwright install --with-deps ${{ startsWith(matrix.project, 'mobile-') && (contains(matrix.project, 'webkit') && 'webkit' || 'chromium') || matrix.project }}
+        run: pnpm exec playwright install --with-deps "${PROJECT#mobile-}"
+        env:
+          PROJECT: ${{ matrix.project }}
       - run: pnpm exec playwright test --project=${{ matrix.project }}
         env:
           CI: 'true'

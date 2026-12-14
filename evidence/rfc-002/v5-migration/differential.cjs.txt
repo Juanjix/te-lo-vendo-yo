@@ -1,0 +1,43 @@
+// Differential test: V5 validadores.js (read-only original) vs new TS port. Lives OUTSIDE the repo.
+const path = require('path')
+require(path.resolve(process.argv[2]))
+const V = globalThis.TLVY_V
+const N = require(path.resolve(process.argv[3], 'validation/index.js'))
+let seed = 12345
+const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648)
+const pick = (a) => a[Math.floor(rnd() * a.length)]
+const alphabet = ['0','1','3','5','6','9',' ','.','-','+','(',')','$','e','a','/',',','57','0057','300','604','‮','１','<','>','@','media/','https://','cdn.ok.com','..','//','?','.jpg','.mp4','.svg','x']
+const gen = () => { let s=''; const n=Math.floor(rnd()*14); for(let i=0;i<n;i++) s+=pick(alphabet); return s }
+let checks = 0, diffs = []
+const eq = (name, a, b, input) => { checks++; if (JSON.stringify(a) !== JSON.stringify(b)) diffs.push({ name, input, a, b }) }
+for (let i = 0; i < 20000; i++) {
+  const s = gen()
+  const p1 = V.phone(s), p2 = N.parseColombianPhone(s)
+  eq('phone', p1 && { n: p1.n, fmt: p1.fmt, tipo: p1.tipo }, p2 && { n: p2.digits, fmt: p2.formatted, tipo: N.phoneKindLabel(p2.kind) }, s)
+  for (const [mn, mx] of [[10000000, 9999999999], [1000000, 99999999999], [0, 99999999999]]) {
+    const a = V.price(s, mn, mx), b = N.parseCopAmount(s, { min: mn, max: mx })
+    eq('price', { ok: a.ok, v: a.v, empty: !!a.empty, msg: a.msg || '' }, { ok: b.ok, v: b.ok ? b.value : undefined, empty: !b.ok && b.reason === 'empty', msg: b.ok ? '' : b.message }, s)
+  }
+  for (const k of ['image', 'video']) for (const h of [[], ['cdn.ok.com']]) eq('media', V.mediaUrl(s, k, h), N.normalizeMediaUrl(s, k, h), s)
+  eq('txt', V.txt(s, 8), N.sanitizeText(s, 8), s)
+  eq('domain', V.esDominio(s), N.isDomainName(s), s)
+  eq('mail', V.esCorreo(s), N.isEmailAddress(s), s)
+}
+// records: random mutations of a valid base
+const now = new Date('2026-12-14T12:00:00Z')
+const vals = ['', 'x', '-1', '1.5', '2018', 2040, 0, 200000, 200001, '5000000', '999999', 'Bulldozers', 'Grúas', 'Disponible', 'vendida', 'tlv-001', 'VEH-002', 'media/a.jpg', 'https://evil.com/a.jpg', null, undefined, '<b>']
+const mk = ['id','cat','marca','modelo','anio','horas','ubic','estado','precio','desc','img','video']
+const vk = ['id','tipo','marca','modelo','anio','km','transmision','combustible','ubic','estado','precio','docs','desc','img','video']
+const mapM = (r) => r.ok ? { ok: true, v: r.v } : r
+const mapMn = (r) => r.ok ? { ok: true, v: { id: r.value.id, cat: r.value.category, marca: r.value.brand, modelo: r.value.model, anio: r.value.year, horas: r.value.hours, ubic: r.value.location, estado: r.value.status, precio: r.value.priceCop, desc: r.value.description, img: r.value.image, video: r.value.video } } : r
+const mapVn = (r) => r.ok ? { ok: true, v: { id: r.value.id, tipo: r.value.type, marca: r.value.brand, modelo: r.value.model, anio: r.value.year, km: r.value.mileageKm, transmision: r.value.transmission, combustible: r.value.fuel, ubic: r.value.location, estado: r.value.status, precio: r.value.priceCop, docs: r.value.documents, desc: r.value.description, img: r.value.image, video: r.value.video } } : r
+for (let i = 0; i < 5000; i++) {
+  const m = { id: 'TLV-001', cat: 'Bulldozers', marca: 'A', modelo: 'B', anio: '2018', horas: '100', ubic: 'X', estado: 'disponible', precio: '' }
+  for (let j = 0; j < 3; j++) m[pick(mk)] = pick(vals)
+  eq('machine', mapM(V.machine(m, [], now)), mapMn(N.validateMachineRecord(m, [], now)), m)
+  const v = { id: 'VEH-001', tipo: 'Carro', marca: 'A', modelo: 'B', anio: '2020', km: '5', transmision: 'Manual', combustible: 'Gasolina', ubic: 'X', estado: 'disponible', precio: '' }
+  for (let j = 0; j < 3; j++) v[pick(vk)] = pick(vals)
+  eq('vehicle', mapM(V.vehicle(v, [], now)), mapVn(N.validateVehicleRecord(v, [], now)), v)
+}
+console.log(JSON.stringify({ checks, differences: diffs.length, sample: diffs.slice(0, 5) }, null, 1))
+process.exit(diffs.length ? 1 : 0)
