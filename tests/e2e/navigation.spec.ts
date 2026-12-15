@@ -49,6 +49,7 @@ test.describe('Navegación pública', () => {
       '/vender',
       '/preview/ficha-activo',
       '/preview/publicar',
+      '/preview/motion-lab',
       '/design-lab',
       '/privacidad',
     ]) {

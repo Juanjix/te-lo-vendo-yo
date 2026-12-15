@@ -8,6 +8,7 @@ const ROUTES = [
   '/preview/ficha-activo',
   '/preview/ficha-activo?tipo=vehiculo',
   '/preview/publicar',
+  '/preview/motion-lab',
   '/design-lab',
   '/privacidad',
 ]
