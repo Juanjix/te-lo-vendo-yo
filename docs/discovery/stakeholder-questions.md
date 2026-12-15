@@ -26,6 +26,8 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-TEC-02 (rev.) | Netlify como hosting propuesto. | 🟡 Propuesta | Sin despliegue ni cuentas. |
 | D-SL-01 (rev.) | Smart Listing: descubrimiento y prototipo; revisiones versionadas de publicaciones. | 🟡 Aprobado para prototipar; revisiones versionadas aceptadas conceptualmente | Prototipo no operativo en `/preview/publicar` (RFC-002.1). Sin esquemas ni migraciones. |
 | D-MOT-01 | GSAP, ScrollTrigger y `@gsap/react` para la exploración creativa (Addendum 002). | ✅ Autorizado para la exploración | Solo en `/preview/motion-lab`. Lenis evaluado y **no recomendado**. Three.js/R3F evaluados, **no instalados**. |
+| D-MOT-02 | three.js para la exploración 3D aislada (RFC-002.2); Blender/Cycles como herramienta local de render. | ✅ Autorizado para la exploración | Solo en `/preview/assembly-3d`, `/preview/assembly-sequence`, `/preview/cinematic-home`. La portada `/` no cambia sin aprobación. Sin compra de recursos. |
+| D-DIS-04 | Dirección creativa «TLV — Industrial Cinema» y recurso 3D de producción. | ⏳ Pendiente | Requiere aprobación creativa y decisión de licenciar o encargar un modelo profesional. |
 
 ### 0.1.1 Clasificación de RFC-002.1
 

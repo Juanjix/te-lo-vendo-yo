@@ -43,3 +43,7 @@ Se adaptó la estructura sugerida sin crear `hooks/` ni `ui/motion/` porque no h
 ## 5. Reglas para quien siga
 
 Importar GSAP solo desde `@/lib/motion/gsap`. Toda experiencia nueva declara variantes de `MOTION_QUERIES` y una versión estática. Respetar el presupuesto de [motion-performance-budget](motion-performance-budget.md) y el límite de 2 escenas fijadas en escritorio.
+
+## 6. Actualización RFC-002.2
+
+El patrón se extendió a `src/features/assembly-3d/` con `useCinemaTimeline` (escenario `sticky` por CSS en lugar del *pin* de ScrollTrigger, para CLS 0) y renderizadores intercambiables (WebGL y secuencia). Ver [assembly-3d-architecture](assembly-3d-architecture.md). Lenis sigue disponible solo en el Motion Lab como experimento.

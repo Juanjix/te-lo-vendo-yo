@@ -256,3 +256,84 @@ Capturas «antes» completas: `evidence/rfc-002.1/before/` (copia de RFC-002, et
 - Escritorio y tableta: `motion-0/25/50/75/100.png` (porcentaje del recorrido de la escena fijada).
 - Móvil: `motion-escena-1..5.png` (una por escena, sin fijar).
 - Movimiento reducido: `motion-reducido.png` (página completa, versión estática y cuadros fijos).
+
+## RFC-002.2 — Industrial Cinema
+
+Rutas locales (con `TLV_ENABLE_PROTOTYPES=true`): `/preview/assembly-3d`, `/preview/assembly-sequence`, `/preview/cinematic-home`, banco interno `/preview/assembly-3d/estudio?t=0`.
+
+- Comparación SVG vs 3D vs secuencia (100 %): `evidence/rfc-002.2/comparisons/svg-vs-3d-vs-secuencia-100.png`
+- WebGL vs Cycles (Presencia): `evidence/rfc-002.2/comparisons/webgl-vs-cycles-presencia.png`
+- Banco de estudio (máquina completa, despiece, look técnico, look potencia, perfil final): `evidence/rfc-002.2/screenshots/estudio-*.png`
+- Videos: `evidence/rfc-002.2/video/assembly-3d-1440.mp4`, `secuencia-1440.mp4`, `cinematic-home-1440.mp4`
+- Medición: `evidence/rfc-002.2/perf/assembly-performance.json`
+
+Nombres: `a3d-*` tiempo real, `secuencia-*` render, `cine-*` portada; `-0/25/50/75/100` = porcentaje del recorrido (escritorio y tableta); `-escena-1..5` = móvil; `*-reducido` = movimiento reducido; `a3d-sin-webgl` = fallo de WebGL.
+
+### 1440-desktop
+
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-0.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-100.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-25.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-50.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-75.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-inicio.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-reducido.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/a3d-sin-webgl.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-0.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-100.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-25.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-50.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-75.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-completa-reducido.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/cine-hero.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/secuencia-0.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/secuencia-100.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/secuencia-25.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/secuencia-50.png`
+- `evidence/rfc-002.2/screenshots/1440-desktop/secuencia-75.png`
+
+### 768-tablet
+
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-0.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-100.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-25.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-50.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-75.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-inicio.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-reducido.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/a3d-sin-webgl.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-0.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-100.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-25.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-50.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-75.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-completa-reducido.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/cine-hero.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/secuencia-0.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/secuencia-100.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/secuencia-25.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/secuencia-50.png`
+- `evidence/rfc-002.2/screenshots/768-tablet/secuencia-75.png`
+
+### 390-mobile
+
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-escena-1.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-escena-2.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-escena-3.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-escena-4.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-escena-5.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-inicio.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-reducido.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/a3d-sin-webgl.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-completa-reducido.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-escena-1.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-escena-2.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-escena-3.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-escena-4.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-escena-5.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/cine-hero.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-1.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-2.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-3.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-4.png`
+- `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-5.png`

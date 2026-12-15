@@ -61,3 +61,7 @@ Escala 1 (peor) a 5 (mejor). Lo medido está marcado ✓; el resto es estimació
 | Secuencia opcional | 90 + 48 cuadros WebP/AVIF exportados del mismo render |
 
 No se usó ningún recurso sin licencia. La máquina no representa inventario ni sugiere relación con fabricantes.
+
+## 5. Actualización RFC-002.2
+
+Las estrategias A (3D en tiempo real) y B (secuencia) se probaron de verdad con un modelo procedural propio: ver [3d-asset-feasibility](3d-asset-feasibility.md), [image-sequence-experiment](image-sequence-experiment.md) y [rfc-002.2-performance-report](rfc-002.2-performance-report.md). Las estimaciones de esta página para la secuencia resultaron pesimistas: los cuadros oscuros pesan ≈ 16 KB en WebP a 1280 × 720.
