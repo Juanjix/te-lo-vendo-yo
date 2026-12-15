@@ -6,11 +6,15 @@
  *
  * Usage: node scripts/generate-prototype-media.mjs
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const OUT = join(process.cwd(), 'public', 'prototype-media')
-rmSync(OUT, { recursive: true, force: true })
+// Regenerate only the SVG illustrations; keep rendered assets (assembly/, RFC-002.2).
+mkdirSync(OUT, { recursive: true })
+for (const entry of readdirSync(OUT)) {
+  if (entry !== 'assembly') rmSync(join(OUT, entry), { recursive: true, force: true })
+}
 mkdirSync(join(OUT, 'slots'), { recursive: true })
 
 const C = {
