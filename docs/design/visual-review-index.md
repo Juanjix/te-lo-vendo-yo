@@ -337,3 +337,54 @@ Nombres: `a3d-*` tiempo real, `secuencia-*` render, `cine-*` portada; `-0/25/50/
 - `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-3.png`
 - `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-4.png`
 - `evidence/rfc-002.2/screenshots/390-mobile/secuencia-escena-5.png`
+
+## RFC-002.3 — Portada candidata
+
+Arranque: `pnpm build && TLV_ENABLE_PROTOTYPES=true pnpm start --port 3000` → `http://localhost:3000/preview/home-final` (comparar con `/`, `/preview/cinematic-home`).
+
+- Héroes 002.1 / 002.2 / 002.3: `evidence/rfc-002.3/comparisons/hero-1440-desktop.png`, `hero-390-mobile.png`
+- Estados 0–100 %: `evidence/rfc-002.3/comparisons/estados-0-25-50-75-100-desktop.png`
+- Videos: `evidence/rfc-002.3/video/home-final-1440.mp4`, `home-final-390.mp4`
+- Rendimiento: `evidence/rfc-002.3/perf/home-final-performance.json`
+
+### 1440-desktop
+
+- `evidence/rfc-002.3/screenshots/1440-desktop/estado-0.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/estado-100.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/estado-25.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/estado-50.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/estado-75.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/hero-rfc-002-1.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/hero-rfc-002-2.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/hero-rfc-002-3.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/pagina-completa-reducido.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/vehiculos-y-maquinaria-a.png`
+- `evidence/rfc-002.3/screenshots/1440-desktop/vehiculos-y-maquinaria-b.png`
+
+### 390-mobile
+
+- `evidence/rfc-002.3/screenshots/390-mobile/escena-1.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/escena-2.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/escena-3.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/escena-4.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/escena-5.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/hero-rfc-002-1.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/hero-rfc-002-2.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/hero-rfc-002-3.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/pagina-completa-reducido.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/vehiculos-y-maquinaria-a.png`
+- `evidence/rfc-002.3/screenshots/390-mobile/vehiculos-y-maquinaria-b.png`
+
+### 768-tablet
+
+- `evidence/rfc-002.3/screenshots/768-tablet/estado-0.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/estado-100.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/estado-25.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/estado-50.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/estado-75.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/hero-rfc-002-1.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/hero-rfc-002-2.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/hero-rfc-002-3.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/pagina-completa-reducido.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/vehiculos-y-maquinaria-a.png`
+- `evidence/rfc-002.3/screenshots/768-tablet/vehiculos-y-maquinaria-b.png`

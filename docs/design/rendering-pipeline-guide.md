@@ -1,0 +1,74 @@
+# Guía del pipeline de render
+
+**RFC:** RFC-002.2 (creado), RFC-002.3 (configurable y reproducible) · **Scripts:** `scripts/render-sequence.py` (ensamblaje), `scripts/model-pickup.py` (camioneta) · **Motor:** Blender 5.3 como módulo de Python (`bpy`), Cycles en CPU + OpenImageDenoise
+
+## 1. Preparar el entorno (una vez)
+
+```bash
+python3 -m venv ~/bpy-venv
+~/bpy-venv/bin/pip install bpy==5.3.1      # ≈ 430 MB; requiere Python 3.13
+```
+
+Blender es GPL y se usa solo como herramienta local: no se distribuye con el sitio. Sus salidas (imágenes) no quedan alcanzadas por la GPL.
+
+## 2. Exportar la coreografía
+
+```bash
+pnpm build && TLV_ENABLE_PROTOTYPES=true pnpm start --port 3500
+# en el navegador o con Playwright, en /preview/assembly-3d/estudio:
+#   const r = await window.__tlvStudio.exportGlb(16)   // 97 cuadros (6 s × 16 fps + 1)
+#   r.base64 → assembly.glb ; r.look → look.json (fov, luz, blueprint, spread por cuadro)
+```
+
+El GLB lleva el modelo procedural, la cámara y las transformaciones animadas de los 13 grupos. `look.json` incluye `spread` (cuánto está desarmada la máquina), que el render usa para alejar la cámara y que ninguna pieza salga del cuadro.
+
+## 3. Renderizar
+
+```bash
+PY=~/bpy-venv/bin/python
+# 1) Validar primero: un cuadro por escena, pocas muestras
+$PY scripts/render-sequence.py --model assembly.glb --look look.json --variant desktop --keyframes --samples 16 --out check/desktop
+$PY scripts/render-sequence.py --model assembly.glb --look look.json --variant mobile  --keyframes --samples 16 --out check/mobile
+# 2) Recién después, las secuencias completas con pósters y manifiesto
+$PY scripts/render-sequence.py --model assembly.glb --look look.json --variant mobile  --samples 28 --posters --out v3/mobile
+$PY scripts/render-sequence.py --model assembly.glb --look look.json --variant desktop --samples 32 --posters --out v3/desktop
+# Modelo de producción (.blend) con la misma coreografía:
+$PY scripts/render-sequence.py --model maquina.blend --choreography assembly.glb --look look.json --variant desktop --keyframes --out check/prod
+```
+
+| Opción | Uso |
+|---|---|
+| `--model` | `.glb` animado (procedural) o `.blend` de producción (requiere `--choreography`) |
+| `--variant` | `desktop` 1280 × 720, 49 cuadros · `mobile` 720 × 900, 25 cuadros (con encuadre propio) |
+| `--lighting` | `studio` (predeterminado) o `dramatic` |
+| `--frames`, `--width`, `--height`, `--shift` | Sobrescriben el preset |
+| `--samples` | Muestras de Cycles (32 escritorio, 28 móvil) |
+| `--quality` | Calidad WebP (72 por defecto) |
+| `--keyframes` | Solo 5 cuadros (uno por escena) para validar |
+| `--posters` | Escribe `poster.webp` (primer cuadro) y `final.webp` (último) |
+
+Salida: `frame-NNNN.webp` (NNNN = cuadro fuente, el nombre que espera el reproductor), `manifest.json` con dimensiones, cuadros, bytes, hash y segundos de render.
+
+## 4. Publicar
+
+Copiar los WebP, los pósters y `manifest.json` a `public/prototype-media/home/{desktop,mobile}/` y `public/prototype-media/home/poster-*.webp`. Si cambia la cantidad de cuadros, actualizar `HOME_SEQUENCES` en `src/features/assembly-3d/config/sequence.ts` (las pruebas unitarias verifican el presupuesto de memoria). `scripts/generate-prototype-media.mjs` ya no borra estas carpetas.
+
+## 5. Hallazgos de RFC-002.2 resueltos
+
+| Hallazgo | Solución |
+|---|---|
+| Reflejos excesivos en el vidrio (paneles blancos) | Vidrio tintado sin transmisión, rugosidad 0,18 y especular 0,2; *softbox* principal más alto. Queda un panel claro en la escena «Estructura» cuando la cabina está separada y de canto (visible en el cuadro 52 móvil): aceptado para el candidato, a revisar con el modelo de producción. |
+| Recorte de piezas en móvil | Distancia de cámara = base + extra × `spread` por cuadro (móvil 1,3 + 0,42; escritorio 1,0 + 0,18) |
+| Encuadre en escenas desarmadas | Igual: la cámara se aleja solo cuando hace falta |
+| Diferencias escritorio/móvil | Mismos presets de luz y materiales; el desplazamiento lateral para la columna de texto lo hace el reproductor, no el render |
+
+## 6. Tiempos medidos en este entorno (2 núcleos, compartidos)
+
+| Trabajo | Tiempo |
+|---|---|
+| 5 cuadros clave escritorio, 16 muestras | 9–14 s por cuadro |
+| 25 cuadros móvil 720 × 900, 28 muestras | 391 s en total |
+| 49 cuadros escritorio 1280 × 720, 32 muestras | ver `manifest.json` (`renderSeconds`) |
+| Camioneta, 24 cuadros escritorio + 12 móvil | ver `public/prototype-media/vehicle/*/manifest.json` |
+
+Con una GPU, Cycles es entre 10 y 50 veces más rápido (estimado, no medido aquí).

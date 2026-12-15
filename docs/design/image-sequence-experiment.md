@@ -50,3 +50,7 @@ La red local no representa 4G: en producción el «todo descargado» será mayor
 - El encuadre móvil (4:5) recorta piezas cuando la máquina está desarmada: la cámara del render necesita una coreografía propia para vertical.
 - El paño de vidrio lateral sale blanco por el reflejo del *softbox*: ajuste de luces o de material pendiente.
 - Para producción conviene 90–120 cuadros en escritorio y 48 en móvil; con los tamaños medidos serían ≈ 1,5–2 MB y ≈ 0,7 MB.
+
+## 6. Actualización RFC-002.3
+
+El reproductor ahora decodifica con `createImageBitmap` o, si falta, con `HTMLImageElement` + `decode()`; libera todo lo decodificado; respeta `deviceMemory`; extiende los bordes del cuadro para que el estudio no muestre costuras cuando el cuadro no cubre la caja, y acepta `zoom` y anclaje vertical por variante. Ver [rfc-002.3-visual-performance-review](rfc-002.3-visual-performance-review.md) §5.

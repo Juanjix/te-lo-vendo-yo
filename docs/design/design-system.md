@@ -26,6 +26,7 @@
 | `signal-ink` | `#6B4E00` | Texto de la familia amarilla sobre papel |
 | `on-signal` | `#141414` | Texto sobre amarillo |
 | `night` / `night-raised` | `#141414` / `#24272A` «asfalto» | Superficies oscuras; asfalto para fondos fotográficos |
+| `studio` | `#0B0D10` | Estudio cinematográfico y header oscuro integrado (RFC-002.3); probado con `on-night`, `on-night-muted` y `signal` |
 | `on-night` / `on-night-muted` | `#F3F1EC` / `#B5B0A6` | Texto sobre oscuro |
 | `line-night` | `#6B7075` | Bordes en oscuro (≥ 3:1) |
 | `success` / `success-bg` | `#1F6B3A` / `#E3EFE5` | Éxito, «Disponible» |
@@ -95,3 +96,7 @@ Solo los que requieren los prototipos.
 - Ningún valor suelto de color, radio o sombra en componentes. Las pocas clases arbitrarias que quedan son de **retícula** (`grid-cols-[…]`) y se justifican por composición, no por estilo.
 - Un componente nuevo entra al sistema solo cuando lo necesita una pantalla aprobada.
 - Cualquier par de colores nuevo se agrega a `CONTRAST_PAIRINGS` antes de usarse.
+
+## 5. Header oscuro integrado (RFC-002.3)
+
+Las páginas con `data-dark-hero` muestran el header sobre `studio` con texto `on-night` y foco `signal` (CSS sin JavaScript). `HeaderToneController` lo pasa a claro cuando una sección `data-header-zone="light"` llega al header; la transición de color (320 ms) se desactiva con movimiento reducido.
