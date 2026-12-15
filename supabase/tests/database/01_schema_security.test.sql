@@ -1,0 +1,101 @@
+-- Structural security checks: RLS everywhere, explicit grants, safe functions.
+begin;
+select plan(12);
+
+select is(
+  (select array_agg(c.relname order by c.relname)::text
+   from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity),
+  null,
+  'every table in public has RLS enabled'
+);
+
+select is(
+  (select array_agg(table_name::text order by table_name)::text
+   from information_schema.role_table_grants
+   where grantee = 'anon' and table_schema = 'public'
+     and table_name not in ('asset_categories', 'photo_slots', 'public_listings', 'public_listing_media')),
+  null,
+  'anon holds no privileges on private base tables (only catalogues and public views)'
+);
+
+select is(
+  (select array_agg(distinct privilege_type::text)::text
+   from information_schema.role_table_grants
+   where grantee = 'anon' and table_schema = 'public'),
+  '{SELECT}',
+  'anon can only SELECT (never write)'
+);
+
+select is(
+  (select array_agg(table_name::text order by table_name)::text
+   from information_schema.role_column_grants
+   where grantee = 'anon' and table_schema = 'public'
+     and table_name not in ('asset_categories', 'photo_slots', 'public_listings', 'public_listing_media')),
+  null,
+  'anon holds no column privileges on private base tables'
+);
+
+select is(
+  (select array_agg(p.proname::text order by p.proname)::text
+   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname in ('public', 'private') and p.prosecdef
+     and not exists (select 1 from unnest(p.proconfig) cfg where cfg like 'search_path=%')),
+  null,
+  'every SECURITY DEFINER function pins its search_path'
+);
+
+select is(
+  (select array_agg(p.proname::text order by p.proname)::text
+   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE')),
+  null,
+  'anon cannot execute any public function (RPC)'
+);
+
+select ok(
+  not has_function_privilege('authenticated', 'private.grant_staff(uuid, text)', 'EXECUTE')
+  and not has_function_privilege('service_role', 'private.grant_staff(uuid, text)', 'EXECUTE')
+  and not has_function_privilege('anon', 'private.grant_staff(uuid, text)', 'EXECUTE'),
+  'private.grant_staff is not executable by any API role'
+);
+
+select ok(
+  not has_table_privilege('service_role', 'public.staff_members', 'INSERT')
+  and not has_table_privilege('service_role', 'public.staff_members', 'UPDATE'),
+  'even the server service role cannot write staff membership'
+);
+
+select ok(
+  not has_column_privilege('authenticated', 'public.asset_revisions', 'status', 'UPDATE')
+  and not has_column_privilege('authenticated', 'public.asset_revisions', 'decided_by', 'UPDATE')
+  and not has_column_privilege('authenticated', 'public.asset_revisions', 'status', 'INSERT'),
+  'authenticated users cannot write moderation fields directly'
+);
+
+select ok(
+  not has_table_privilege('authenticated', 'public.listings', 'INSERT')
+  and not has_table_privilege('authenticated', 'public.listings', 'UPDATE')
+  and not has_table_privilege('authenticated', 'public.commercial_authorizations', 'INSERT')
+  and not has_table_privilege('authenticated', 'public.commercial_authorizations', 'UPDATE')
+  and not has_column_privilege('authenticated', 'public.assets', 'availability', 'UPDATE'),
+  'publication, authorization and availability are not directly writable'
+);
+
+select ok(
+  not has_table_privilege('authenticated', 'public.audit_events', 'INSERT')
+  and not has_table_privilege('authenticated', 'public.audit_events', 'UPDATE')
+  and not has_table_privilege('authenticated', 'public.audit_events', 'DELETE'),
+  'audit events are read-only for authenticated users'
+);
+
+select is(
+  (select array_agg(c.relname::text order by c.relname)::text
+   from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind = 'v'),
+  '{public_listing_media,public_listings}',
+  'only the two reviewed public projection views exist'
+);
+
+select * from finish();
+rollback;
