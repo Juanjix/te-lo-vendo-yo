@@ -29,7 +29,8 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-MOT-02 | three.js para la exploración 3D aislada (RFC-002.2); Blender/Cycles como herramienta local de render. | ✅ Autorizado para la exploración | Solo en `/preview/assembly-3d`, `/preview/assembly-sequence`, `/preview/cinematic-home`. La portada `/` no cambia sin aprobación. Sin compra de recursos. |
 | D-DIS-04 | Dirección creativa «TLV — Industrial Cinema». | 🟡 Aprobada para refinar (revisión RFC-002.2) | Candidata en `/preview/home-final`; recurso 3D de producción pendiente ([brief](../design/production-3d-asset-brief.md)). |
 | D-TEC-09 | Secuencia pre-renderizada como enfoque de producción de la portada; three.js fuera de la portada. | ✅ Aprobada (revisión RFC-002.2) | Aplicada en RFC-002.3. |
-| D-DIS-05 | Reemplazar `/` por la portada candidata. | ⏳ Pendiente | Requiere aprobación explícita, modelo de producción (o aceptación del temporal) y medición en dispositivos reales. |
+| D-DIS-05 | Reemplazar `/` por la portada candidata. | ✅ Aprobada (RFC-003 §1–3) | Integrada en `/`; los modelos procedurales se aceptan como temporales. La medición en dispositivos reales sigue pendiente. |
+| D-TEC-10 | Supabase como persistencia, autenticación y storage; Netlify como hosting propuesto; revisiones versionadas. | ✅ Aprobada (RFC-003 §2) | Implementada en local. No hay proyecto remoto (sigue D-TEC-03/04). |
 
 ### 0.1.1 Clasificación de RFC-002.1
 
@@ -75,6 +76,22 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-SL-LEG-03 | Derechos sobre fotos y videos subidos por el propietario | RFC-SL-1 | Ídem |
 | D-SL-LEG-04 | Retención y supresión de borradores abandonados y originales | RFC-SL-2 | Ídem |
 | D-SL-LEG-05 | Documentos de identificación y propiedad: base legal y acceso | RFC-SL-1 | Ídem |
+
+### 0.3 Decisiones abiertas registradas en RFC-003 (no bloquean el trabajo local)
+
+El esquema las deja **configurables o ausentes**; ninguna tiene un valor por defecto inventado.
+
+| ID | Pendiente | Cómo quedó en el código |
+|---|---|---|
+| D-COM-01, D-COM-02 | Comisión de vehículos y base de la comisión de maquinaria | No existe ningún campo de porcentaje ni de cálculo; se modela en el RFC de comisiones |
+| D-SL-COM-01 | Cargos de la modalidad autogestionada | Sin cargos en el esquema |
+| D-COM-03 a D-COM-10 | Producción audiovisual, exclusividad, cancelación, propiedad de la media | `commercial_authorizations` guarda solo una **referencia** al acuerdo firmado, no sus condiciones |
+| D-PRD-04 | Estructura del equipo y jerarquía de roles | Un solo nivel `staff`; se amplía con una migración cuando se decida |
+| D-SL-LEG-01, D-SL-LEG-05 | Verificación de titularidad y documentos | *Bucket* privado `asset-documents` listo; sin flujo de verificación |
+| D-SL-LEG-02, D-LEG-* | Acuerdos legales definitivos y mandato electrónico | Sin textos legales en la app |
+| D-SL-LEG-04 | Retención de datos y borradores | Rutas que permiten limpiar por prefijo; sin borrado automático |
+| D-AUTH-01 *(nueva)* | Exigir MFA (TOTP, `aal2`) al staff antes del primer entorno remoto | Recomendado; TOTP habilitado en la configuración, todavía no exigido |
+| D-AUTH-02 *(nueva)* | Método de ingreso de los propietarios: OTP por correo (recomendado) o *magic link* | Identidad preparada; *onboarding* sin implementar |
 
 ## 1. Comerciales (Mariano)
 

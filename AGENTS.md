@@ -6,7 +6,7 @@ Fuente única de instrucciones para cualquier agente (Claude Code, Codex, Cursor
 
 TE LO VENDO YO: intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas **de terceros** en Colombia (COP). No es una tienda en línea: no hay carrito ni pagos. La plataforma genera, registra y hace avanzar oportunidades comerciales.
 
-Estado: **RFC-002 (fundaciones)**. Sin base de datos, sin autenticación, sin despliegues. Los prototipos usan datos sintéticos.
+Estado: **RFC-003 (backend local)**. Supabase local con migraciones, RLS, storage y auditoría; ingreso del equipo interno. Sin despliegues ni proyectos remotos. Todos los datos son sintéticos.
 
 ## Idioma
 
@@ -35,7 +35,16 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - Server Components por defecto. `'use client'` solo para interacción real (menú móvil, galería, formulario).
 - Sin estado global, sin librerías de componentes de terceros, sin dependencias de runtime nuevas sin justificarlas en `docs/architecture/dependency-decisions.md`.
 - Colores, espacios, tipografías, radios y duraciones salen de los tokens de `app/globals.css`. No usar valores sueltos de Tailwind (`[#…]`, `p-[13px]`) salvo justificación.
-- Rutas: `app/(site)` es público; `app/(lab)` (Design Lab y prototipos aislados) está deshabilitado en producción salvo bandera; `app/admin` es privado y hoy devuelve 404.
+- Rutas: `app/(site)` es público; `app/(lab)` (Design Lab y prototipos aislados) está deshabilitado en producción salvo bandera; `app/admin` es el área del equipo, protegida en el servidor y por RLS.
+
+## Reglas de base de datos (RFC-003)
+
+- El esquema solo cambia con **migraciones nuevas** en `supabase/migrations/` (nunca editar una ya aplicada). Después: `pnpm db:types` y `pnpm db:test`.
+- Toda tabla expuesta lleva RLS y _grants_ explícitos; toda función `SECURITY DEFINER` fija `search_path = ''`. Las pruebas `01_schema_security` lo verifican.
+- La autorización nunca lee metadatos editables por el usuario. La membresía de staff solo la otorga `private.grant_staff()` (DBA).
+- Cada regla nueva lleva una prueba pgTAP **negativa** además de la positiva.
+- No usar claves `secret`/`service_role` en la app sin documentar la operación en `docs/architecture/authentication-and-authorization.md` §6. No hay cliente de Supabase en el navegador.
+- El seed es sintético (`@tlv.test`, títulos `[Sintético]`): nunca datos reales.
 
 ## Reglas de negocio que no se pueden romper
 
@@ -52,7 +61,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 
 ## Prohibido sin autorización explícita
 
-Crear repositorios remotos o hacer _push_; crear sitios en Netlify o Vercel; crear proyectos en Supabase; desplegar; tocar DNS o el dominio; enviar mensajes (WhatsApp, correo); instalar Supabase, GSAP u otras dependencias no aprobadas.
+Crear repositorios remotos o hacer _push_; crear sitios en Netlify o Vercel; crear proyectos remotos en Supabase; desplegar; tocar DNS o el dominio; enviar mensajes (WhatsApp, correo); instalar dependencias no aprobadas.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

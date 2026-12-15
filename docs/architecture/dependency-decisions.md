@@ -21,6 +21,9 @@ Todas las versiones están **fijadas exactamente** en `package.json` (`save-exac
 | `@gsap/react` | **2.1.2** | `useEffect` manual | Limpieza automática de contextos (`useGSAP`, `scope`). Pares `gsap ^3.12.5`, `react >=17`. |
 | `lenis` | **1.3.30** | — | **Solo experimento** (`?suavizado=lenis`, import dinámico). MIT. Recomendación: no adoptarlo ([motion-architecture §3](../design/motion-architecture.md)). |
 | `three` | **0.187.0** (RFC-002.2) | React Three Fiber; Babylon.js | MIT. Solo en las rutas experimentales `/preview/assembly-3d` y `/preview/cinematic-home`, importado con `import()` diferido; nunca en rutas operativas (prueba E2E). 155 KB transferidos con la escena. `@types/three` 0.187.0 como dependencia de desarrollo. |
+| `@supabase/supabase-js` | **2.120.1** (RFC-003) | Cliente HTTP propio sobre PostgREST | SDK oficial; solo en el servidor (`src/lib/supabase/server.ts`, `server-only`). `pnpm check:bundle` verifica que no llegue al navegador. |
+| `@supabase/ssr` | **0.12.7** (RFC-003) | `auth-helpers-nextjs` (obsoleto) | Enfoque SSR soportado por Supabase para Next.js (sesión en cookies, renovación en `proxy.ts`). |
+| `server-only` | **0.0.1** (RFC-003) | Convención sin verificación | Hace fallar el build si un módulo de servidor se importa desde un componente de cliente. |
 
 No hay más dependencias de ejecución. **Zod no se instaló**: la validación de RFC-002 son funciones puras portadas de V5 y no hay fronteras de servidor todavía. Se evaluará en RFC-004, cuando existan Server Actions con datos externos.
 
@@ -36,6 +39,7 @@ No hay más dependencias de ejecución. **Zod no se instaló**: la validación d
 | `vitest` | **5.1.2** | Entorno `node`; solo pruebas de dominio, modelos y tokens. Sin `jsdom`. |
 | `@playwright/test` | **1.65.2** | Se eligió en lugar de 1.66.0 (publicada hace 4 días) por estabilidad. Ventaja adicional: su Chromium es la rama 158/159 y el Chrome for Testing 158 instalado en el entorno sirve como sustituto local (`PLAYWRIGHT_CHROMIUM_EXECUTABLE`). |
 | `@axe-core/playwright` | **4.14.1** | Auditoría WCAG automatizada en E2E. |
+| `supabase` (CLI) | **3.6.0** (RFC-003) | CLI oficial para el stack local, migraciones, `test db` y generación de tipos. Desde la 3.x, `supabase init` escribe `supabase/config.jsonc` en lugar de `config.toml`: se adoptó el formato actual del CLI (equivalente). |
 | `@types/node` | **22.20.8** | Coincide con la línea de Node 22 (no la 26). |
 | `@types/react`, `@types/react-dom` | **19.3.4**, **19.3.0** | Alineados con React 19.3. |
 
@@ -43,7 +47,7 @@ No hay más dependencias de ejecución. **Zod no se instaló**: la validación d
 
 | Paquete | Motivo |
 |---|---|
-| Supabase (`@supabase/supabase-js`, `@supabase/ssr`) | Ningún criterio de RFC-002 lo requiere. Llega en RFC-003. |
+| Supabase (`@supabase/supabase-js`, `@supabase/ssr`) | *(Superado en RFC-003: instalado; ver §2.)* |
 | GSAP | *(Superado en RFC-002.1: instalado para la exploración del Addendum 002; ver §2.)* El movimiento de los prototipos operativos sigue siendo CSS. |
 | `@react-three/fiber` | Evaluado (RFC-002.1/002.2) y **no instalado**: three.js directo alcanza con un estado de un solo número ([assembly-3d-architecture](../design/assembly-3d-architecture.md)). `three` sí se instaló en RFC-002.2 (ver §2). |
 | Zod | Ver §2. |
