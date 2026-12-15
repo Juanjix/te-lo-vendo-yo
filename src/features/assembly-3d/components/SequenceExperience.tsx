@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { SEQUENCES } from '../config/sequence'
+import { SEQUENCES, type SequenceVariant } from '../config/sequence'
 import type { SequencePlayer } from '../engine/SequencePlayer'
-import { CinemaMarkup, type PosterImage } from './CinemaMarkup'
+import { CinemaMarkup, type PosterImage, type SceneCopy } from './CinemaMarkup'
 import { useCinemaTimeline } from './useCinemaTimeline'
 
 type Status = 'poster' | 'loading' | 'live' | 'fallback'
@@ -20,6 +20,10 @@ export function SequenceExperience({
   hero,
   backdrop,
   scope,
+  sequences = SEQUENCES,
+  scenes,
+  short = false,
+  label = 'Ensamblaje de una retroexcavadora conceptual, secuencia de imágenes',
 }: {
   id?: string
   poster: PosterImage
@@ -27,6 +31,13 @@ export function SequenceExperience({
   hero?: ReactNode
   backdrop?: ReactNode
   scope?: string
+  /** Frame sets (defaults to the RFC-002.2 renders). */
+  sequences?: { desktop: SequenceVariant; mobile: SequenceVariant }
+  /** Per-scene copy overrides (same scene ids and timing). */
+  scenes?: readonly SceneCopy[]
+  /** Shorter desktop travel (2 screens instead of 4). */
+  short?: boolean
+  label?: string
 }) {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -42,8 +53,11 @@ export function SequenceExperience({
     void import('../engine/SequencePlayer')
       .then(({ SequencePlayer }) => {
         if (!canvas.current) return
-        const set = variant === 'stepped' ? SEQUENCES.mobile : SEQUENCES.desktop
-        player.current = new SequencePlayer(canvas.current, set, () => setStatus('live'))
+        const set = variant === 'stepped' ? sequences.mobile : sequences.desktop
+        player.current = new SequencePlayer(canvas.current, set, {
+          onFirstFrame: () => setStatus('live'),
+          onError: () => setStatus('fallback'),
+        })
         player.current.setTime(time.current)
         Object.assign(window, { __tlvSequence: player.current })
       })
@@ -88,7 +102,9 @@ export function SequenceExperience({
       mobilePoster={mobilePoster}
       hero={hero}
       backdrop={backdrop}
-      label="Ensamblaje de una retroexcavadora conceptual, secuencia de imágenes"
+      label={label}
+      scenes={scenes}
+      short={short}
     />
   )
 }

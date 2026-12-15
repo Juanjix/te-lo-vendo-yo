@@ -45,6 +45,7 @@ export function Wordmark({
   }
   return (
     <span
+      data-wordmark
       className={cx(
         'font-poster inline-flex items-center gap-[0.18em] whitespace-nowrap leading-none',
         ink,

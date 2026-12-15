@@ -3,6 +3,13 @@ import { ButtonLink } from '@/ui/Button'
 import { cx } from '@/ui/cx'
 import { CINEMA_SCENES } from '../config/timeline'
 
+/** Copy for one scene; timing and ids always come from CINEMA_SCENES. */
+export interface SceneCopy {
+  label: string
+  title: string
+  text: string
+}
+
 export interface PosterImage {
   src: string
   width: number
@@ -27,6 +34,8 @@ export function CinemaMarkup({
   lastAction,
   label,
   backdrop,
+  scenes,
+  short = false,
 }: {
   rootRef: RefObject<HTMLElement | null>
   canvasRef: RefObject<HTMLCanvasElement | null>
@@ -40,6 +49,8 @@ export function CinemaMarkup({
   label: string
   /** Oversized typography layered BEHIND the machine (transparent renderers only). */
   backdrop?: ReactNode
+  scenes?: readonly SceneCopy[]
+  short?: boolean
 }) {
   return (
     <section
@@ -50,7 +61,7 @@ export function CinemaMarkup({
       data-motion="static"
       data-renderer={renderer}
       data-status={status}
-      className={cx('cinema', hero ? 'cinema--home' : null)}
+      className={cx('cinema', hero ? 'cinema--home' : null, short ? 'cinema--short' : null)}
     >
       <div className="cinema-track">
         <div className="cinema-pin">
@@ -87,54 +98,57 @@ export function CinemaMarkup({
             <ol className="cinema-markers" aria-hidden="true">
               {CINEMA_SCENES.map((scene, i) => (
                 <li key={scene.id} data-marker={scene.id} data-active={i === 0}>
-                  {scene.label}
+                  {scenes?.[i]?.label ?? scene.label}
                 </li>
               ))}
             </ol>
           </div>
           <div className="cinema-panels">
-            {CINEMA_SCENES.map((scene, i) => (
-              <article
-                key={scene.id}
-                className="cinema-panel"
-                data-scene={scene.id}
-                data-active={i === 0}
-                aria-labelledby={i === 0 && hero ? undefined : `${id}-${scene.id}`}
-              >
-                {i === 0 && hero ? (
-                  hero
-                ) : (
-                  <>
-                    <p className="text-signal text-sm font-semibold">{scene.label}</p>
-                    {i === CINEMA_SCENES.length - 1 ? (
-                      <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
-                        <span className="block">¿Lo querés vender?</span>
-                        <span className="bg-signal text-on-signal box-decoration-clone px-[0.1em]">
-                          Te lo vendo yo.
-                        </span>
-                      </h2>
-                    ) : (
-                      <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
-                        {scene.title}
-                      </h2>
-                    )}
-                    <p className="text-on-night-muted max-w-[34ch] text-lg">{scene.text}</p>
-                    {i === CINEMA_SCENES.length - 1
-                      ? (lastAction ?? (
-                          <div className="flex flex-wrap gap-3 pt-2">
-                            <ButtonLink href="/vender" size="lg">
-                              Quiero vender
-                            </ButtonLink>
-                            <ButtonLink href="/preview/ficha-activo" size="lg" variant="on-night">
-                              Ver una ficha de ejemplo
-                            </ButtonLink>
-                          </div>
-                        ))
-                      : null}
-                  </>
-                )}
-              </article>
-            ))}
+            {CINEMA_SCENES.map((timing, i) => {
+              const scene = { ...timing, ...(scenes?.[i] ?? {}) }
+              return (
+                <article
+                  key={scene.id}
+                  className="cinema-panel"
+                  data-scene={scene.id}
+                  data-active={i === 0}
+                  aria-labelledby={i === 0 && hero ? undefined : `${id}-${scene.id}`}
+                >
+                  {i === 0 && hero ? (
+                    hero
+                  ) : (
+                    <>
+                      <p className="text-signal text-sm font-semibold">{scene.label}</p>
+                      {i === CINEMA_SCENES.length - 1 && !scenes ? (
+                        <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
+                          <span className="block">¿Lo querés vender?</span>
+                          <span className="bg-signal text-on-signal box-decoration-clone px-[0.1em]">
+                            Te lo vendo yo.
+                          </span>
+                        </h2>
+                      ) : (
+                        <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
+                          {scene.title}
+                        </h2>
+                      )}
+                      <p className="text-on-night-muted max-w-[34ch] text-lg">{scene.text}</p>
+                      {i === CINEMA_SCENES.length - 1
+                        ? (lastAction ?? (
+                            <div className="flex flex-wrap gap-3 pt-2">
+                              <ButtonLink href="/vender" size="lg">
+                                Quiero vender
+                              </ButtonLink>
+                              <ButtonLink href="/preview/ficha-activo" size="lg" variant="on-night">
+                                Ver una ficha de ejemplo
+                              </ButtonLink>
+                            </div>
+                          ))
+                        : null}
+                    </>
+                  )}
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>

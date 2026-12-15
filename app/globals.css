@@ -31,6 +31,7 @@
   /* --- Colour: dark surfaces (Dirección B, «documental») --- */
   --color-night: #141414;
   --color-night-raised: #24272a; /* asfalto: photographic dark surfaces */
+  --color-studio: #0b0d10; /* estudio: cinematic renders and dark hero (RFC-002.3) */
   --color-on-night: #f3f1ec;
   --color-on-night-muted: #b5b0a6;
   --color-line-night: #6b7075;
@@ -612,5 +613,72 @@
   }
   .cinema--home .cinema-stage::after {
     z-index: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * RFC-002.3 · Integrated dark header for cinematic pages. Unlayered on purpose so it wins over
+ * utility classes. Dark by default whenever the page declares a dark hero (works without JS);
+ * HeaderToneController switches to the light header (`data-header-tone="light"`) once a light
+ * section reaches the header. Contrast: on-night on #0b0d10 ≥ 16:1; focus ring uses signal.
+ * ------------------------------------------------------------------------------------------- */
+html:has([data-dark-hero]):not([data-header-tone='light']) [data-site-header] {
+  --focus-color: var(--color-signal);
+  background-color: #0b0d10;
+  color: var(--color-on-night);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+html:has([data-dark-hero]):not([data-header-tone='light']) [data-site-header] [data-wordmark] {
+  color: var(--color-on-night);
+}
+html:has([data-dark-hero]):not([data-header-tone='light']) [data-site-header] [data-menu-toggle] {
+  color: var(--color-on-night);
+  border-color: var(--color-on-night);
+}
+html:has([data-dark-hero]):not([data-header-tone='light'])
+  [data-site-header]
+  nav[aria-label='Principal']
+  a:hover {
+  text-decoration-color: var(--color-signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-site-header] {
+    transition:
+      background-color 320ms var(--ease-standard),
+      color 320ms var(--ease-standard),
+      border-color 320ms var(--ease-standard);
+  }
+}
+
+@layer components {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .cinema--short .cinema-track {
+      height: calc((100svh - var(--header-height) - 2px) * 3);
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+    .cinema--short .cinema-track {
+      height: calc((100svh - var(--header-height) - 2px) * 2.5);
+    }
+  }
+  /* Mobile homepage candidate: short stage so headline and seller CTA fit in 390 × 844. */
+  @media (max-width: 767.98px) {
+    .cinema--short.cinema--home .cinema-stage {
+      max-height: 31svh;
+    }
+    .cinema--short.cinema--home .cinema-poster img {
+      object-position: 50% 78%;
+    }
+    .cinema--short.cinema--home .cinema-panel:first-child {
+      min-height: auto;
+      padding-top: 1.25rem;
+      gap: 0.75rem;
+    }
+    .cinema--short.cinema--home .cinema-panels {
+      padding-top: 0;
+    }
+  }
+  .image-reveal {
+    overflow: hidden;
   }
 }

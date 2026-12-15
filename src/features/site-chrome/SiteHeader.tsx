@@ -6,7 +6,7 @@ import { PRIMARY_NAV } from './navigation'
 
 export function SiteHeader() {
   return (
-    <header className="border-ink bg-paper sticky top-0 z-40 border-b-2">
+    <header data-site-header className="border-ink bg-paper sticky top-0 z-40 border-b-2">
       <div className="px-gutter max-w-page relative mx-auto flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Principal" className="hidden lg:block">

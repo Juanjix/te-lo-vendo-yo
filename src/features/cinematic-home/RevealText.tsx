@@ -88,3 +88,32 @@ export function ParallaxFrame({
     </div>
   )
 }
+
+/** Image reveal mask: the frame opens upwards once when it enters the viewport (motion allowed). */
+export function RevealImage({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          ref.current,
+          { clipPath: 'inset(18% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.1,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
+          },
+        )
+      })
+      return () => mm.revert()
+    },
+    { scope: ref },
+  )
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  )
+}

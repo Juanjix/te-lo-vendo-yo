@@ -21,6 +21,7 @@ export const metadata: Metadata = { title: 'Design Lab', robots: { index: false,
 /* Static class maps: Tailwind only generates classes it can see literally in source. */
 const SWATCH: Record<ColorToken, string> = {
   paper: 'bg-paper',
+  studio: 'bg-studio',
   'paper-raised': 'bg-paper-raised',
   'paper-sunken': 'bg-paper-sunken',
   ink: 'bg-ink',

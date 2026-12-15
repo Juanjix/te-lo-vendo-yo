@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { PARTS_3D } from '@/features/assembly-3d/config/parts'
 import {
+  HOME_SEQUENCES,
   SEQUENCES,
+  VEHICLE_SEQUENCES,
   frameIndexAt,
+  frameIndexAtProgress,
   frameUrl,
   loadOrder,
 } from '@/features/assembly-3d/config/sequence'
@@ -83,5 +86,17 @@ describe('RFC-002.2 image sequence', () => {
     expect(new Set(order).size).toBe(49)
     expect(order.slice(0, 7)).toEqual([0, 48, 8, 16, 24, 32, 40])
     expect(loadOrder(SEQUENCES.mobile)).toHaveLength(25)
+  })
+  it('keeps the RFC-002.3 homepage and vehicle sequences inside their memory budgets', () => {
+    const mb = (v: { width: number; height: number; cacheSize: number }) =>
+      (v.width * v.height * 4 * v.cacheSize) / 1e6
+    expect(mb(HOME_SEQUENCES.desktop)).toBeLessThanOrEqual(100)
+    expect(mb(HOME_SEQUENCES.mobile)).toBeLessThanOrEqual(25)
+    expect(mb(VEHICLE_SEQUENCES.mobile)).toBeLessThanOrEqual(25)
+    expect(frameUrl(VEHICLE_SEQUENCES.desktop, 5)).toBe(
+      '/prototype-media/vehicle/desktop/frame-0005.webp',
+    )
+    expect(frameIndexAtProgress(VEHICLE_SEQUENCES.desktop, 1)).toBe(23)
+    expect(frameUrl(HOME_SEQUENCES.mobile, 24)).toBe('/prototype-media/home/mobile/frame-0096.webp')
   })
 })

@@ -34,6 +34,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
+        data-menu-toggle
         className="border-ink text-ink hover:bg-ink hover:text-paper transition-standard inline-flex min-h-11 items-center gap-2 border-2 px-3 text-sm font-semibold"
       >
         <span aria-hidden="true" className="font-mono">
