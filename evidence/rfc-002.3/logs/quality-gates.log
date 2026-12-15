@@ -1,0 +1,89 @@
+
+> telovendoyo@0.2.0 format:check /home/claude/telovendoyo
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> telovendoyo@0.2.0 lint /home/claude/telovendoyo
+> eslint --max-warnings=0 .
+
+
+> telovendoyo@0.2.0 typecheck /home/claude/telovendoyo
+> tsc --noEmit
+
+
+> telovendoyo@0.2.0 test /home/claude/telovendoyo
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /home/claude/telovendoyo
+
+ ✓ tests/unit/eslint-rules-operational.test.ts (2 tests) 1063ms
+   ✓ ESLint rules remain operational (2)
+     ✓ React, hooks, Next.js and accessibility rules fire on a probe component 1024ms
+ ✓ tests/unit/assembly-3d.test.ts (10 tests) 20ms
+ ✓ tests/unit/v5-validators.test.ts (65 tests) 13ms
+ ✓ tests/unit/validators-boundaries.test.ts (18 tests) 12ms
+ ✓ tests/unit/smart-listing-draft.test.ts (8 tests) 8ms
+ ✓ tests/unit/security.test.ts (9 tests) 6ms
+ ✓ tests/unit/design-tokens.test.ts (30 tests) 5ms
+ ✓ tests/unit/motion-assembly.test.ts (8 tests) 5ms
+ ✓ tests/unit/smart-listing-config.test.ts (5 tests) 5ms
+ ✓ tests/unit/intake-models.test.ts (6 tests) 4ms
+ ✓ tests/unit/v5-reference-estimate.test.ts (2 tests) 3ms
+
+ Test Files  11 passed (11)
+      Tests  163 passed (163)
+   Start at  01:31:48
+   Duration  2.42s (tests 79%, import 12%, transform 7%, worker 2%)
+
+    Isolate  11 workers spawned · ~79ms startup each (spawn + environment, per file)
+             at least ~793ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> telovendoyo@0.2.0 build /home/claude/telovendoyo
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 70ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 595ms
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/16) ...
+  Generating static pages using 1 worker (4/16) 
+  Generating static pages using 1 worker (8/16) 
+  Generating static pages using 1 worker (12/16) 
+✓ Generating static pages using 1 worker (16/16) in 213ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /design-lab
+├ ○ /icon.svg
+├ ƒ /preview/assembly-3d
+├ ƒ /preview/assembly-3d/estudio
+├ ƒ /preview/assembly-sequence
+├ ƒ /preview/cinematic-home
+├ ƒ /preview/ficha-activo
+├ ƒ /preview/home-final
+├ ƒ /preview/motion-lab
+├ ƒ /preview/publicar
+├ ƒ /privacidad
+├ ƒ /robots.txt
+└ ƒ /vender
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
