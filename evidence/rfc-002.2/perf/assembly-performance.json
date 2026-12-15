@@ -1,0 +1,547 @@
+{
+  "measuredAt": "2026-12-15T02:45:14.490Z",
+  "base": "http://localhost:3500",
+  "note": "headless Chromium, software WebGL (llvmpipe), local server",
+  "runs": [
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "section": null,
+      "transferKB": {
+        "jsKB": 143.3,
+        "lazyJsKB": 0,
+        "imagesKB": 6.4,
+        "sequenceFramesKB": 0,
+        "totalKB": 218.4
+      },
+      "load": {
+        "loadEventMs": 409,
+        "lcpMs": 368,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 481,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 4.3,
+      "webgl": null,
+      "sequence": null
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "section": null,
+      "transferKB": {
+        "jsKB": 194,
+        "lazyJsKB": 0,
+        "imagesKB": 1.2,
+        "sequenceFramesKB": 0,
+        "totalKB": 265.2
+      },
+      "load": {
+        "loadEventMs": 254,
+        "lcpMs": 240,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 481,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 6.5,
+      "webgl": null,
+      "sequence": null
+    },
+    {
+      "path": "/preview/assembly-3d",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 518,
+        "end": 3854
+      },
+      "transferKB": {
+        "jsKB": 193.4,
+        "lazyJsKB": 155.3,
+        "imagesKB": 36.2,
+        "sequenceFramesKB": 0,
+        "totalKB": 518.1
+      },
+      "load": {
+        "loadEventMs": 156,
+        "lcpMs": 148,
+        "longTasks": 2,
+        "longTaskMs": 1816,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 440,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 200,
+        "over50msPct": 0.9,
+        "longTasks": 10,
+        "longTaskMs": 1570
+      },
+      "clsTotal": 0,
+      "heapMB": 26.4,
+      "webgl": {
+        "triangles": 52852,
+        "meshes": 196,
+        "geometries": 270,
+        "textures": 7,
+        "drawCalls": 395,
+        "pixelRatio": 1,
+        "buildMs": 285
+      },
+      "sequence": null
+    },
+    {
+      "path": "/preview/assembly-sequence",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 617,
+        "end": 3953
+      },
+      "transferKB": {
+        "jsKB": 193.7,
+        "lazyJsKB": 2.2,
+        "imagesKB": 841.2,
+        "sequenceFramesKB": 820.4,
+        "totalKB": 1143.9
+      },
+      "load": {
+        "loadEventMs": 216,
+        "lcpMs": 176,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 4.8,
+      "webgl": null,
+      "sequence": {
+        "variant": "desktop",
+        "loaded": 49,
+        "total": 49,
+        "failed": 0,
+        "bytes": 810262,
+        "decoded": 24,
+        "decodedMB": 88.5,
+        "firstFrameMs": 59,
+        "allLoadedMs": 305,
+        "keyframesOnly": false
+      }
+    },
+    {
+      "path": "/preview/cinematic-home",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 30,
+        "end": 3366
+      },
+      "transferKB": {
+        "jsKB": 194.3,
+        "lazyJsKB": 155.3,
+        "imagesKB": 108.2,
+        "sequenceFramesKB": 0,
+        "totalKB": 541.9
+      },
+      "load": {
+        "loadEventMs": 258,
+        "lcpMs": 224,
+        "longTasks": 2,
+        "longTaskMs": 1685,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 437,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 216.6,
+        "over50msPct": 0.9,
+        "longTasks": 10,
+        "longTaskMs": 1712
+      },
+      "clsTotal": 0,
+      "heapMB": 26.7,
+      "webgl": {
+        "triangles": 52852,
+        "meshes": 196,
+        "geometries": 270,
+        "textures": 7,
+        "drawCalls": 395,
+        "pixelRatio": 1,
+        "buildMs": 291
+      },
+      "sequence": null
+    },
+    {
+      "path": "/preview/assembly-3d",
+      "cpuThrottle": 4,
+      "viewport": "1440x900",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 518,
+        "end": 3854
+      },
+      "transferKB": {
+        "jsKB": 193.4,
+        "lazyJsKB": 155.3,
+        "imagesKB": 36.2,
+        "sequenceFramesKB": 0,
+        "totalKB": 518
+      },
+      "load": {
+        "loadEventMs": 493,
+        "lcpMs": 308,
+        "longTasks": 6,
+        "longTaskMs": 3180,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 429,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 316.6,
+        "over50msPct": 0.7,
+        "longTasks": 8,
+        "longTaskMs": 1964
+      },
+      "clsTotal": 0,
+      "heapMB": 20.4,
+      "webgl": {
+        "triangles": 52852,
+        "meshes": 196,
+        "geometries": 270,
+        "textures": 7,
+        "drawCalls": 395,
+        "pixelRatio": 1,
+        "buildMs": 1038
+      },
+      "sequence": null
+    },
+    {
+      "path": "/preview/assembly-sequence",
+      "cpuThrottle": 4,
+      "viewport": "1440x900",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 617,
+        "end": 3953
+      },
+      "transferKB": {
+        "jsKB": 193.7,
+        "lazyJsKB": 2.2,
+        "imagesKB": 841.2,
+        "sequenceFramesKB": 820.4,
+        "totalKB": 1143.9
+      },
+      "load": {
+        "loadEventMs": 435,
+        "lcpMs": 280,
+        "longTasks": 3,
+        "longTaskMs": 332,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 1,
+        "longTaskMs": 56
+      },
+      "clsTotal": 0,
+      "heapMB": 4.8,
+      "webgl": null,
+      "sequence": {
+        "variant": "desktop",
+        "loaded": 49,
+        "total": 49,
+        "failed": 0,
+        "bytes": 810262,
+        "decoded": 24,
+        "decodedMB": 88.5,
+        "firstFrameMs": 191,
+        "allLoadedMs": 771,
+        "keyframesOnly": false
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "viewport": "390x844",
+      "section": null,
+      "transferKB": {
+        "jsKB": 143.3,
+        "lazyJsKB": 0,
+        "imagesKB": 6.4,
+        "sequenceFramesKB": 0,
+        "totalKB": 232.4
+      },
+      "load": {
+        "loadEventMs": 191,
+        "lcpMs": 168,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 481,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 4.7,
+      "webgl": null,
+      "sequence": null
+    },
+    {
+      "path": "/preview/assembly-3d",
+      "cpuThrottle": 1,
+      "viewport": "390x844",
+      "section": {
+        "motion": "stepped",
+        "status": "live",
+        "start": 0,
+        "end": 5401
+      },
+      "transferKB": {
+        "jsKB": 193.4,
+        "lazyJsKB": 155.3,
+        "imagesKB": 15.9,
+        "sequenceFramesKB": 0,
+        "totalKB": 513.4
+      },
+      "load": {
+        "loadEventMs": 194,
+        "lcpMs": 160,
+        "longTasks": 1,
+        "longTaskMs": 1397,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 432,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 66.7,
+        "over50msPct": 1.9,
+        "longTasks": 21,
+        "longTaskMs": 1198
+      },
+      "clsTotal": 0,
+      "heapMB": 21.4,
+      "webgl": {
+        "triangles": 52852,
+        "meshes": 196,
+        "geometries": 270,
+        "textures": 7,
+        "drawCalls": 395,
+        "pixelRatio": 1,
+        "buildMs": 244
+      },
+      "sequence": null
+    },
+    {
+      "path": "/preview/assembly-sequence",
+      "cpuThrottle": 1,
+      "viewport": "390x844",
+      "section": {
+        "motion": "stepped",
+        "status": "live",
+        "start": 0,
+        "end": 5741
+      },
+      "transferKB": {
+        "jsKB": 193.7,
+        "lazyJsKB": 2.2,
+        "imagesKB": 362.7,
+        "sequenceFramesKB": 344.8,
+        "totalKB": 682.8
+      },
+      "load": {
+        "loadEventMs": 185,
+        "lcpMs": 188,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 6.1,
+      "webgl": null,
+      "sequence": {
+        "variant": "mobile",
+        "loaded": 25,
+        "total": 25,
+        "failed": 0,
+        "bytes": 337872,
+        "decoded": 5,
+        "decodedMB": 13,
+        "firstFrameMs": 39,
+        "allLoadedMs": 91,
+        "keyframesOnly": false
+      }
+    },
+    {
+      "path": "/preview/cinematic-home",
+      "cpuThrottle": 1,
+      "viewport": "390x844",
+      "section": {
+        "motion": "stepped",
+        "status": "live",
+        "start": 0,
+        "end": 7761
+      },
+      "transferKB": {
+        "jsKB": 194.3,
+        "lazyJsKB": 2.2,
+        "imagesKB": 453,
+        "sequenceFramesKB": 344.8,
+        "totalKB": 758.4
+      },
+      "load": {
+        "loadEventMs": 192,
+        "lcpMs": 168,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5.5,
+      "webgl": null,
+      "sequence": {
+        "variant": "mobile",
+        "loaded": 25,
+        "total": 25,
+        "failed": 0,
+        "bytes": 337872,
+        "decoded": 10,
+        "decodedMB": 25.9,
+        "firstFrameMs": 35,
+        "allLoadedMs": 86,
+        "keyframesOnly": false
+      }
+    },
+    {
+      "path": "/preview/cinematic-home",
+      "cpuThrottle": 4,
+      "viewport": "390x844",
+      "section": {
+        "motion": "stepped",
+        "status": "live",
+        "start": 0,
+        "end": 7761
+      },
+      "transferKB": {
+        "jsKB": 194.3,
+        "lazyJsKB": 2.2,
+        "imagesKB": 453,
+        "sequenceFramesKB": 344.8,
+        "totalKB": 756
+      },
+      "load": {
+        "loadEventMs": 471,
+        "lcpMs": 236,
+        "longTasks": 3,
+        "longTaskMs": 259,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 6.2,
+      "webgl": null,
+      "sequence": {
+        "variant": "mobile",
+        "loaded": 25,
+        "total": 25,
+        "failed": 0,
+        "bytes": 337872,
+        "decoded": 1,
+        "decodedMB": 2.6,
+        "firstFrameMs": 78,
+        "allLoadedMs": 320,
+        "keyframesOnly": false
+      }
+    }
+  ]
+}
