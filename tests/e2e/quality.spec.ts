@@ -9,6 +9,9 @@ const ROUTES = [
   '/preview/ficha-activo?tipo=vehiculo',
   '/preview/publicar',
   '/preview/motion-lab',
+  '/preview/assembly-3d',
+  '/preview/assembly-sequence',
+  '/preview/cinematic-home',
   '/design-lab',
   '/privacidad',
 ]

@@ -18,6 +18,10 @@ export interface SequenceVariant {
   readonly keyframeEvery: number
   /** Decoded bitmaps kept in memory (LRU). */
   readonly cacheSize: number
+  /** Horizontal shift (fraction of width) applied when drawing, to leave room for the text column. */
+  readonly offsetX: number
+  /** Vertical anchor of the crop when the box is wider than the frame (0 top, 1 bottom). */
+  readonly anchorY: number
 }
 
 export const SEQUENCES: Record<SequenceVariant['id'], SequenceVariant> = {
@@ -29,6 +33,8 @@ export const SEQUENCES: Record<SequenceVariant['id'], SequenceVariant> = {
     height: 720,
     keyframeEvery: 8,
     cacheSize: 24,
+    offsetX: 0.16,
+    anchorY: 0.5,
   },
   mobile: {
     id: 'mobile',
@@ -38,6 +44,8 @@ export const SEQUENCES: Record<SequenceVariant['id'], SequenceVariant> = {
     height: 900,
     keyframeEvery: 4,
     cacheSize: 12,
+    offsetX: 0,
+    anchorY: 0.72,
   },
 }
 

@@ -23,7 +23,7 @@ export interface CinemaTimelineOptions {
  * A single linear proxy (`time`) is scrubbed by ScrollTrigger; renderers derive everything else
  * from `stateAt(time)`, so fast or reverse scrolling can never queue or conflict animations.
  *
- *  - ≥ 768 px, motion allowed → one pinned scene (desktop 4 screens, tablet 2.5).
+ *  - ≥ 768 px, motion allowed → one sticky (CSS) stage; desktop 4 screens of travel, tablet 2.5.
  *  - < 768 px, motion allowed → native scroll; the stage is sticky (CSS) and the time eases to
  *    each scene as its text arrives.
  *  - reduced motion → nothing runs; the static layout and poster remain.
@@ -93,16 +93,17 @@ export function useCinemaTimeline(
                 next.at - 0.28,
               )
           })
-          const pin = el.querySelector<HTMLElement>('.cinema-pin')!
+          // The stage is held by CSS `position: sticky` inside a tall track (see globals.css), not by
+          // a JavaScript pin: the browser keeps it in place, so pinning never causes layout shift.
+          void desktop
+          const track = el.querySelector<HTMLElement>('.cinema-track')!
           const trigger = ScrollTrigger.create({
-            trigger: pin,
-            pin: true,
+            trigger: track,
             start: () => `top ${headerOffset()}`,
-            end: () => `+=${Math.round(window.innerHeight * (desktop ? 4 : 2.5))}`,
+            end: 'bottom bottom',
             scrub: SCRUB_SMOOTHING,
             animation: tl,
             invalidateOnRefresh: true,
-            anticipatePin: 1,
             onRefresh: (self) => {
               el.dataset.stStart = String(Math.round(self.start))
               el.dataset.stEnd = String(Math.round(self.end))

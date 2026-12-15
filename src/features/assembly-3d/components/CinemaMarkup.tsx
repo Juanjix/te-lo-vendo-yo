@@ -52,88 +52,90 @@ export function CinemaMarkup({
       data-status={status}
       className={cx('cinema', hero ? 'cinema--home' : null)}
     >
-      <div className="cinema-pin">
-        <div className="cinema-stage">
-          {backdrop ? (
-            <p className="cinema-backdrop" aria-hidden="true">
-              {backdrop}
-            </p>
-          ) : null}
-          <picture className="cinema-poster">
-            {mobilePoster ? (
-              <source
-                media="(max-width: 767.98px)"
-                srcSet={mobilePoster.src}
-                width={mobilePoster.width}
-                height={mobilePoster.height}
-              />
+      <div className="cinema-track">
+        <div className="cinema-pin">
+          <div className="cinema-stage">
+            {backdrop ? (
+              <p className="cinema-backdrop" aria-hidden="true">
+                {backdrop}
+              </p>
             ) : null}
-            <img
-              src={poster.src}
-              width={poster.width}
-              height={poster.height}
-              alt={poster.alt}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <canvas ref={canvasRef} className="cinema-canvas" aria-hidden="true" />
-          {status === 'fallback' ? (
-            <p className="cinema-note">
-              Vista estática: este navegador no puede mostrar la escena 3D.
-            </p>
-          ) : null}
-          <ol className="cinema-markers" aria-hidden="true">
+            <picture className="cinema-poster">
+              {mobilePoster ? (
+                <source
+                  media="(max-width: 767.98px)"
+                  srcSet={mobilePoster.src}
+                  width={mobilePoster.width}
+                  height={mobilePoster.height}
+                />
+              ) : null}
+              <img
+                src={poster.src}
+                width={poster.width}
+                height={poster.height}
+                alt={poster.alt}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+            <canvas ref={canvasRef} className="cinema-canvas" aria-hidden="true" />
+            {status === 'fallback' ? (
+              <p className="cinema-note">
+                Vista estática: este navegador no puede mostrar la escena 3D.
+              </p>
+            ) : null}
+            <ol className="cinema-markers" aria-hidden="true">
+              {CINEMA_SCENES.map((scene, i) => (
+                <li key={scene.id} data-marker={scene.id} data-active={i === 0}>
+                  {scene.label}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="cinema-panels">
             {CINEMA_SCENES.map((scene, i) => (
-              <li key={scene.id} data-marker={scene.id} data-active={i === 0}>
-                {scene.label}
-              </li>
+              <article
+                key={scene.id}
+                className="cinema-panel"
+                data-scene={scene.id}
+                data-active={i === 0}
+                aria-labelledby={i === 0 && hero ? undefined : `${id}-${scene.id}`}
+              >
+                {i === 0 && hero ? (
+                  hero
+                ) : (
+                  <>
+                    <p className="text-signal text-sm font-semibold">{scene.label}</p>
+                    {i === CINEMA_SCENES.length - 1 ? (
+                      <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
+                        <span className="block">¿Lo querés vender?</span>
+                        <span className="bg-signal text-on-signal box-decoration-clone px-[0.1em]">
+                          Te lo vendo yo.
+                        </span>
+                      </h2>
+                    ) : (
+                      <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
+                        {scene.title}
+                      </h2>
+                    )}
+                    <p className="text-on-night-muted max-w-[34ch] text-lg">{scene.text}</p>
+                    {i === CINEMA_SCENES.length - 1
+                      ? (lastAction ?? (
+                          <div className="flex flex-wrap gap-3 pt-2">
+                            <ButtonLink href="/vender" size="lg">
+                              Quiero vender
+                            </ButtonLink>
+                            <ButtonLink href="/preview/ficha-activo" size="lg" variant="on-night">
+                              Ver una ficha de ejemplo
+                            </ButtonLink>
+                          </div>
+                        ))
+                      : null}
+                  </>
+                )}
+              </article>
             ))}
-          </ol>
-        </div>
-        <div className="cinema-panels">
-          {CINEMA_SCENES.map((scene, i) => (
-            <article
-              key={scene.id}
-              className="cinema-panel"
-              data-scene={scene.id}
-              data-active={i === 0}
-              aria-labelledby={i === 0 && hero ? undefined : `${id}-${scene.id}`}
-            >
-              {i === 0 && hero ? (
-                hero
-              ) : (
-                <>
-                  <p className="text-signal text-sm font-semibold">{scene.label}</p>
-                  {i === CINEMA_SCENES.length - 1 ? (
-                    <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
-                      <span className="block">¿Lo querés vender?</span>
-                      <span className="bg-signal text-on-signal box-decoration-clone px-[0.1em]">
-                        Te lo vendo yo.
-                      </span>
-                    </h2>
-                  ) : (
-                    <h2 id={`${id}-${scene.id}`} className="font-poster cinema-title">
-                      {scene.title}
-                    </h2>
-                  )}
-                  <p className="text-on-night-muted max-w-[34ch] text-lg">{scene.text}</p>
-                  {i === CINEMA_SCENES.length - 1
-                    ? (lastAction ?? (
-                        <div className="flex flex-wrap gap-3 pt-2">
-                          <ButtonLink href="/vender" size="lg">
-                            Quiero vender
-                          </ButtonLink>
-                          <ButtonLink href="/preview/ficha-activo" size="lg" variant="on-night">
-                            Ver una ficha de ejemplo
-                          </ButtonLink>
-                        </div>
-                      ))
-                    : null}
-                </>
-              )}
-            </article>
-          ))}
+          </div>
         </div>
       </div>
     </section>

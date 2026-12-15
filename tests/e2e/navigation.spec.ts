@@ -50,6 +50,9 @@ test.describe('Navegación pública', () => {
       '/preview/ficha-activo',
       '/preview/publicar',
       '/preview/motion-lab',
+      '/preview/assembly-3d',
+      '/preview/assembly-sequence',
+      '/preview/cinematic-home',
       '/design-lab',
       '/privacidad',
     ]) {

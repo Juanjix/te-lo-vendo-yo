@@ -164,7 +164,11 @@ export class SequencePlayer {
     const scale = Math.max(w / bitmap.width, h / bitmap.height)
     const dw = bitmap.width * scale
     const dh = bitmap.height * scale
-    ctx.drawImage(bitmap, (w - dw) / 2, (h - dh) / 2, dw, dh)
+    const landscape = w / h >= 1.2
+    const shift = landscape ? this.variant.offsetX * w : 0
+    ctx.fillStyle = '#0b0d10'
+    ctx.fillRect(0, 0, w, h)
+    ctx.drawImage(bitmap, (w - dw) / 2 + shift, (h - dh) * this.variant.anchorY, dw, dh)
     this.shown = index
     this.canvas.dataset.frame = String(index)
     if (this.firstFrameMs === null) {

@@ -467,8 +467,13 @@
 
   /* ≥ 768 px with motion: one pinned stage; text panels stacked over the left third. */
   @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .cinema-track {
+      /* 1 screen of stage + 2.5 screens of travel (tablet); desktop below. */
+      height: calc((100svh - var(--header-height) - 2px) * 3.5);
+    }
     .cinema-pin {
-      position: relative;
+      position: sticky;
+      top: calc(var(--header-height) + 2px);
       height: calc(100svh - var(--header-height) - 2px);
       min-height: 32rem;
       overflow: hidden;
@@ -527,6 +532,12 @@
     }
   }
 
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .cinema-track {
+      height: calc((100svh - var(--header-height) - 2px) * 5);
+    }
+  }
+
   /* < 768 px with motion: native scroll, sticky stage, text scrolls below it. */
   @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
     .cinema-stage {
@@ -540,6 +551,17 @@
     .cinema-panel {
       min-height: 62svh;
       justify-content: center;
+    }
+    /* Experimental homepage: a shorter stage keeps the headline and both actions on the first screen. */
+    .cinema--home .cinema-stage {
+      max-height: 40svh;
+    }
+    .cinema--home .cinema-poster img {
+      object-position: 50% 72%;
+    }
+    .cinema--home .cinema-panel:first-child {
+      min-height: auto;
+      padding-top: 1rem;
     }
   }
 
