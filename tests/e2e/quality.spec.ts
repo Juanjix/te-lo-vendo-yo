@@ -12,7 +12,7 @@ const ROUTES = [
   '/preview/assembly-3d',
   '/preview/assembly-sequence',
   '/preview/cinematic-home',
-  '/preview/home-final',
+  '/preview/portada-anterior',
   '/design-lab',
   '/privacidad',
 ]

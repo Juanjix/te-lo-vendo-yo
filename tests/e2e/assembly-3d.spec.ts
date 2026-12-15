@@ -249,11 +249,15 @@ test.describe('RFC-002.2 · portada cinematográfica', () => {
     }
   })
 
-  test('la portada de producción no cambió', async ({ page }) => {
+  test('la portada de producción usa la secuencia aprobada, nunca three.js (RFC-003)', async ({
+    page,
+  }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       '¿Lo querés vender?Te lo vendo yo.',
     )
-    expect(await page.locator('.cinema, canvas').count()).toBe(0)
+    await expect(page.locator('.cinema')).toHaveCount(1)
+    await page.waitForLoadState('networkidle')
+    expect(await scriptsContaining(page, THREE_SIGNATURE)).toBe(0)
   })
 })

@@ -60,7 +60,10 @@ export function Wordmark({
 /** Header/footer link to home. Visible text = "TE LO VENDO YO" (WCAG 2.5.3 label-in-name). */
 export function Logo({ tone = 'paper' }: { tone?: 'paper' | 'night' }) {
   return (
-    <Link href="/" className="inline-flex min-h-11 items-center text-[1.6rem]">
+    <Link
+      href="/"
+      className="inline-flex min-h-11 items-center text-[1.6rem] max-[359px]:text-[1.3rem]"
+    >
       <Wordmark tone={tone} />
       <span className="sr-only">, ir al inicio</span>
     </Link>

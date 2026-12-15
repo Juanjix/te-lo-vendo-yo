@@ -9,7 +9,11 @@ const archivo = localFont({
   variable: '--font-archivo',
   weight: '400 800',
   style: 'normal',
-  display: 'swap',
+  // 'optional' (RFC-003 §3): the preloaded font is used when it arrives within the
+  // browser's short block period; otherwise the fallback stays for that page view and
+  // there is no late swap. The condensed poster widths cannot be matched by any
+  // fallback metrics, so 'swap' caused a layout shift on slow networks (CLS 0.023).
+  display: 'optional',
   declarations: [{ prop: 'font-stretch', value: '62% 100%' }],
 })
 

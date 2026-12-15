@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { isMobile, watchConsole } from './helpers'
 
-const ROUTE = '/preview/home-final'
+const ROUTE = '/'
 const cinema = (page: Page) => page.locator('#inicio-secuencia')
 
 async function scrollToRatio(page: Page, ratio: number) {
@@ -30,7 +30,7 @@ async function scriptsContaining(page: Page, needle: string) {
 const headerBg = (page: Page) =>
   page.locator('[data-site-header]').evaluate((e) => getComputedStyle(e).backgroundColor)
 
-test.describe('RFC-002.3 · portada candidata', () => {
+test.describe('Portada integrada (candidata RFC-002.3, en `/` desde RFC-003)', () => {
   test('titular, acciones comerciales y navegación funcionan sin el motor de animación', async ({
     browser,
   }) => {
@@ -207,5 +207,16 @@ test.describe('RFC-002.3 · portada candidata', () => {
     ).toBeUndefined()
     expect(await page.locator('canvas').count()).toBe(0)
     expect(problems).toEqual([])
+  })
+
+  test('la ruta de la candidata redirige a la portada y la anterior queda como referencia', async ({
+    page,
+  }) => {
+    await page.goto('/preview/home-final')
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.locator('#inicio-secuencia')).toHaveCount(1)
+    const previous = await page.goto('/preview/portada-anterior')
+    expect(previous?.status()).toBe(200)
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   })
 })

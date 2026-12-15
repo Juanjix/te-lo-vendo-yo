@@ -172,7 +172,14 @@ async function measure(path, { cpu = 1, width = 1440, height = 900, net = null }
 
 const runs = []
 const mode = process.argv[3] ?? 'rfc-002.2'
-if (mode === 'rfc-002.3') {
+if (mode === 'rfc-003') {
+  // `/` is the integrated homepage. Slow 4G runs are repeated to show variance.
+  runs.push(await measure('/'))
+  runs.push(await measure('/', { width: 390, height: 844 }))
+  for (let i = 0; i < 3; i++)
+    runs.push(await measure('/', { width: 390, height: 844, cpu: 4, net: 'slow-4g' }))
+  runs.push(await measure('/', { width: 1440, height: 900, cpu: 4, net: 'fast-4g' }))
+} else if (mode === 'rfc-002.3') {
   for (const path of ['/', '/preview/cinematic-home', '/preview/home-final'])
     runs.push(await measure(path))
   runs.push(await measure('/preview/home-final', { cpu: 4 }))

@@ -3,7 +3,7 @@ import { scrollThrough } from './helpers'
 
 /** RFC-002.3 visual package. Opt-in: CAPTURE_SCREENSHOTS=1 pnpm e2e --project=chromium evidence-rfc-002-3 */
 const OUT = 'evidence/rfc-002.3/screenshots'
-const ROUTE = '/preview/home-final'
+const ROUTE = '/'
 
 async function states(page: Page, dir: string) {
   const s = page.locator('#inicio-secuencia')
@@ -44,7 +44,7 @@ test.describe('evidencia RFC-002.3', () => {
       const dir = `${OUT}/${label}`
       await page.setViewportSize({ width: w, height: h })
       for (const [route, name] of [
-        ['/', 'hero-rfc-002-1'],
+        ['/preview/portada-anterior', 'hero-rfc-002-1'],
         ['/preview/cinematic-home', 'hero-rfc-002-2'],
         [ROUTE, 'hero-rfc-002-3'],
       ] as const) {
