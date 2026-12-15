@@ -64,7 +64,8 @@ export async function exportAssemblyGlb(
     camera.lookAt(new Vector3(...s.camera.target))
     camPos.push(camera.position.x, camera.position.y, camera.position.z)
     camRot.push(camera.quaternion.x, camera.quaternion.y, camera.quaternion.z, camera.quaternion.w)
-    look.push({ frame: f, fov: s.camera.fov, ...s.look })
+    const spread = Math.max(...PARTS_3D.map((part) => s.parts[part.id].separation))
+    look.push({ frame: f, fov: s.camera.fov, spread: Math.round(spread * 1000) / 1000, ...s.look })
   }
   for (const part of PARTS_3D) {
     tracks.push(new VectorKeyframeTrack(`${part.id}.position`, times, partPos[part.id]!))
