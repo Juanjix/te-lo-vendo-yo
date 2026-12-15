@@ -9,13 +9,30 @@ import { chromium } from '@playwright/test'
 const base = process.argv[2] ?? 'http://localhost:3500'
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined })
 
-async function measure(path, { cpu = 1, width = 1440, height = 900 } = {}) {
+const NETWORKS = {
+  // Lighthouse-style simulated mobile network (reproducible, not a real carrier)
+  'slow-4g': {
+    offline: false,
+    latency: 150,
+    downloadThroughput: (1.6 * 1024 * 1024) / 8,
+    uploadThroughput: (750 * 1024) / 8,
+  },
+  'fast-4g': {
+    offline: false,
+    latency: 60,
+    downloadThroughput: (9 * 1024 * 1024) / 8,
+    uploadThroughput: (1.5 * 1024 * 1024) / 8,
+  },
+}
+
+async function measure(path, { cpu = 1, width = 1440, height = 900, net = null } = {}) {
   const context = await browser.newContext({ viewport: { width, height } })
   const page = await context.newPage()
   const cdp = await context.newCDPSession(page)
   await cdp.send('Network.enable')
   await cdp.send('Performance.enable')
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
+  if (net) await cdp.send('Network.emulateNetworkConditions', NETWORKS[net])
   const requests = new Map()
   const finished = []
   cdp.on('Network.responseReceived', (e) =>
@@ -49,7 +66,7 @@ async function measure(path, { cpu = 1, width = 1440, height = 900 } = {}) {
   const t0 = Date.now()
   await page.goto(base + path, { waitUntil: 'load' })
   const loadAt = Date.now()
-  await page.waitForTimeout(6000 * Math.max(1, cpu / 2))
+  await page.waitForTimeout((net === 'slow-4g' ? 14000 : 6000) * Math.max(1, cpu / 2))
   const sum = (list) => Math.round(list.reduce((a, r) => a + r.bytes, 0) / 102.4) / 10
   const js = finished.filter((r) => r.type === 'Script')
   const initial = {
@@ -120,6 +137,7 @@ async function measure(path, { cpu = 1, width = 1440, height = 900 } = {}) {
   return {
     path,
     cpuThrottle: cpu,
+    network: net ?? 'none',
     viewport: `${width}x${height}`,
     section,
     transferKB: {
@@ -153,24 +171,38 @@ async function measure(path, { cpu = 1, width = 1440, height = 900 } = {}) {
 }
 
 const runs = []
-for (const path of [
-  '/',
-  '/preview/motion-lab',
-  '/preview/assembly-3d',
-  '/preview/assembly-sequence',
-  '/preview/cinematic-home',
-])
-  runs.push(await measure(path))
-for (const path of ['/preview/assembly-3d', '/preview/assembly-sequence'])
-  runs.push(await measure(path, { cpu: 4 }))
-for (const path of [
-  '/',
-  '/preview/assembly-3d',
-  '/preview/assembly-sequence',
-  '/preview/cinematic-home',
-])
-  runs.push(await measure(path, { width: 390, height: 844 }))
-runs.push(await measure('/preview/cinematic-home', { width: 390, height: 844, cpu: 4 }))
+const mode = process.argv[3] ?? 'rfc-002.2'
+if (mode === 'rfc-002.3') {
+  for (const path of ['/', '/preview/cinematic-home', '/preview/home-final'])
+    runs.push(await measure(path))
+  runs.push(await measure('/preview/home-final', { cpu: 4 }))
+  for (const path of ['/', '/preview/home-final'])
+    runs.push(await measure(path, { width: 390, height: 844 }))
+  for (const path of ['/', '/preview/home-final'])
+    runs.push(await measure(path, { width: 390, height: 844, cpu: 4, net: 'slow-4g' }))
+  runs.push(
+    await measure('/preview/home-final', { width: 1440, height: 900, cpu: 4, net: 'fast-4g' }),
+  )
+} else {
+  for (const path of [
+    '/',
+    '/preview/motion-lab',
+    '/preview/assembly-3d',
+    '/preview/assembly-sequence',
+    '/preview/cinematic-home',
+  ])
+    runs.push(await measure(path))
+  for (const path of ['/preview/assembly-3d', '/preview/assembly-sequence'])
+    runs.push(await measure(path, { cpu: 4 }))
+  for (const path of [
+    '/',
+    '/preview/assembly-3d',
+    '/preview/assembly-sequence',
+    '/preview/cinematic-home',
+  ])
+    runs.push(await measure(path, { width: 390, height: 844 }))
+  runs.push(await measure('/preview/cinematic-home', { width: 390, height: 844, cpu: 4 }))
+}
 await browser.close()
 console.log(
   JSON.stringify(
