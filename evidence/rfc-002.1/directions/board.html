@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:Archivo;src:url(../../../app/fonts/archivo-variable-latin.woff2) format('woff2');font-weight:400 800;font-stretch:62% 100%}
+*{box-sizing:border-box;margin:0}body{font-family:Archivo;background:#d9d6cf;padding:32px;width:1800px;color:#141414}
+h1{font-size:28px;font-stretch:70%;font-weight:800;margin-bottom:6px}.sub{font-size:15px;margin-bottom:24px;color:#444}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.col{display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:700;font-size:17px}.note{font-size:14px;color:#333;line-height:1.4}
+.frame{height:560px;overflow:hidden;position:relative;border:2px solid #141414}
+/* A */.a{background:#141414;color:#f3f1ec;padding:34px}.a h2{font-size:70px;position:relative;z-index:1;line-height:.86;font-stretch:64%;font-weight:800}
+.a .plate{background:#ffc400;color:#141414;padding:0 10px;display:inline-block;margin-top:8px}.a p{color:#b5b0a6;font-size:16px;margin:18px 0;max-width:30ch}
+.a img{position:absolute;right:20px;bottom:24px;width:210px}.a .data{position:absolute;left:34px;bottom:28px;font-size:13px;color:#b5b0a6;border-top:1px solid #6b7075;padding-top:8px;width:240px}
+.btn{display:inline-block;padding:10px 16px;font-weight:700;font-size:14px}
+/* B */.b{background:#f2f1ee;padding:0}.b img{width:100%;display:block}.b .t{padding:22px 28px}.b h2{font-size:44px;font-stretch:78%;font-weight:700;line-height:1}
+.b p{font-size:15px;color:#5c5a55;margin-top:10px;max-width:40ch}.b .cap{font-size:12px;color:#5c5a55;padding:6px 28px 0}
+/* C */.c{background:#fbfbf9;padding:30px}.c h2{font-size:40px;font-stretch:88%;font-weight:700;line-height:1.05}.c p{font-size:16px;margin:12px 0 18px;color:#5c5a55}
+.c .steps{display:grid;gap:10px;margin-top:16px}.c .s{display:flex;gap:12px;align-items:center;background:#e6e4df;border-radius:14px;padding:12px 14px;font-size:15px}
+.c .n{width:30px;height:30px;border-radius:50%;background:#ffc400;display:grid;place-items:center;font-weight:800}
+.c .card{display:flex;gap:14px;margin-top:16px}.c .card div{flex:1;border:2px solid #141414;border-radius:14px;padding:12px;font-size:14px}
+.rec{margin-top:28px;display:grid;grid-template-columns:2fr 1fr;gap:24px;font-size:15px;line-height:1.45}.rec div{background:#fbfbf9;border-left:6px solid #ffc400;padding:16px}
+</style></head><body>
+<h1>RFC-002.1 · Exploración de direcciones creativas (comparación lado a lado)</h1>
+<div class="sub">Bocetos de composición, no diseños finales. Ilustraciones provisionales; ninguna muestra inventario real.</div>
+<div class="row">
+<div class="col"><div class="lab">A · Industrial Premium</div><div class="frame a">
+<h2>¿Lo querés vender?<br><span class="plate">Te lo vendo yo.</span></h2>
+<p>Maquinaria pesada, carros y camionetas en toda Colombia.</p>
+<span class="btn" style="background:#ffc400;color:#141414">Quiero vender</span> <span class="btn" style="border:2px solid #f3f1ec">Busco comprar</span>
+<img src="../../../public/prototype-media/machinery-portrait.svg">
+<div class="data">Asfalto, amarillo de seguridad, tipografía de cartel.</div></div>
+<div class="note"><b>Fuerza:</b> memorable, robusta, la placa amarilla es un signo propio. <b>Riesgo:</b> si se abusa, se vuelve oscura y masculina; poco espacio para lo humano.</div></div>
+<div class="col"><div class="lab">B · Automotive Editorial</div><div class="frame b">
+<img src="../../../public/prototype-media/vehicle-scene.svg"><div class="cap">Camioneta doble cabina 4x4 · ficha de ejemplo</div>
+<div class="t"><h2>Cada activo, presentado como una portada.</h2><p>La fotografía manda: grande, sin recortes torpes, con el dato justo al lado.</p></div></div>
+<div class="note"><b>Fuerza:</b> la foto es protagonista, sofisticada, transmite valor. <b>Riesgo:</b> depende de material fotográfico real de calidad que todavía no existe.</div></div>
+<div class="col"><div class="lab">C · Human Commercial Platform</div><div class="frame c">
+<h2>Vos tenés el producto. Nosotros encontramos al comprador.</h2><p>Elegí cómo empezar. Te acompañamos en cada paso.</p>
+<div class="card"><div><b>Lo preparás vos</b><br>Publicación guiada desde el celular</div><div><b>Lo hacemos por vos</b><br>Servicio comercial completo</div></div>
+<div class="steps"><div class="s"><span class="n">1</span>Contanos qué tenés</div><div class="s"><span class="n">2</span>Sacá las fotos con nuestra guía</div><div class="s"><span class="n">3</span>Revisamos y publicamos</div></div></div>
+<div class="note"><b>Fuerza:</b> cercana, clara para propietarios mayores o con poca experiencia digital. <b>Riesgo:</b> sola, se parece a cualquier plataforma; diluye la marca.</div></div>
+</div>
+<div class="rec"><div><b>Recomendación implementada:</b> A + B para el marketplace público (portada, categorías, fichas): asfalto y placa amarilla como signo de marca, fotografía grande como protagonista. C para la captación de propietarios y Smart Listing (/vender, /preview/publicar): lenguaje simple, tarjetas de elección, pasos visibles, superficies claras.</div>
+<div><b>Pendiente de aprobación visual:</b> esta combinación es una recomendación del equipo; la decide Mariano con Juanjo (D-DIS-01 revisada).</div></div>
+</body></html>

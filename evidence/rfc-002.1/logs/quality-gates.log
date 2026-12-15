@@ -22,41 +22,44 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
 
  RUN  v5.1.2 /home/claude/telovendoyo
 
- ✓ tests/unit/smart-listing-draft.test.ts (8 tests) 8ms
- ✓ tests/unit/v5-validators.test.ts (65 tests) 12ms
- ✓ tests/unit/validators-boundaries.test.ts (18 tests) 14ms
- ✓ tests/unit/security.test.ts (9 tests) 7ms
- ✓ tests/unit/design-tokens.test.ts (27 tests) 8ms
- ✓ tests/unit/smart-listing-config.test.ts (5 tests) 5ms
- ✓ tests/unit/motion-assembly.test.ts (8 tests) 10ms
- ✓ tests/unit/intake-models.test.ts (6 tests) 5ms
- ✓ tests/unit/v5-reference-estimate.test.ts (2 tests) 4ms
+ ✓ tests/unit/eslint-rules-operational.test.ts (2 tests) 945ms
+   ✓ ESLint rules remain operational (2)
+     ✓ React, hooks, Next.js and accessibility rules fire on a probe component 922ms
+ ✓ tests/unit/v5-validators.test.ts (65 tests) 9ms
+ ✓ tests/unit/validators-boundaries.test.ts (18 tests) 8ms
+ ✓ tests/unit/smart-listing-draft.test.ts (8 tests) 6ms
+ ✓ tests/unit/security.test.ts (9 tests) 5ms
+ ✓ tests/unit/motion-assembly.test.ts (8 tests) 5ms
+ ✓ tests/unit/design-tokens.test.ts (27 tests) 6ms
+ ✓ tests/unit/smart-listing-config.test.ts (5 tests) 4ms
+ ✓ tests/unit/intake-models.test.ts (6 tests) 4ms
+ ✓ tests/unit/v5-reference-estimate.test.ts (2 tests) 3ms
 
- Test Files  9 passed (9)
-      Tests  148 passed (148)
-   Start at  17:26:21
-   Duration  1.23s (import 41%, tests 25%, transform 23%, worker 10%)
+ Test Files  10 passed (10)
+      Tests  150 passed (150)
+   Start at  21:45:40
+   Duration  1.95s (tests 82%, import 12%, transform 3%, worker 2%)
 
-    Isolate  9 workers spawned · ~93ms startup each (spawn + environment, per file)
-             at least ~744ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  10 workers spawned · ~67ms startup each (spawn + environment, per file)
+             at least ~606ms faster with isolate: false — reuses workers across files instead of one per file
 
 
 > telovendoyo@0.2.0 build /home/claude/telovendoyo
 > next build
 
 ▲ Next.js 16.5.1 (Turbopack)
-✓ Running next.config.ts took 113ms
+✓ Running next.config.ts took 39ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 739ms
+✓ Compiled successfully in 492ms
   Running TypeScript ...
-  Finished TypeScript in 2.9s ...
+  Finished TypeScript in 1923ms ...
   Collecting page data using 1 worker ...
   Generating static pages using 1 worker (0/11) ...
   Generating static pages using 1 worker (2/11) 
   Generating static pages using 1 worker (5/11) 
   Generating static pages using 1 worker (8/11) 
-✓ Generating static pages using 1 worker (11/11) in 186ms
+✓ Generating static pages using 1 worker (11/11) in 139ms
   Finalizing page optimization ...
 
 Route (app)

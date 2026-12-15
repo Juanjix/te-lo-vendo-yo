@@ -17,6 +17,9 @@ Todas las versiones están **fijadas exactamente** en `package.json` (`save-exac
 |---|---|---|---|
 | `next` | **16.5.1** | 16.4.x (anterior); 16.6 canary (prelanzamiento) | Último parche estable de la 16.5 (publicado 2026-12-07). Build, `start` y E2E correctos. |
 | `react`, `react-dom` | **19.3.1** | — | Dentro del rango de pares de Next 16.5.1 (`^19.0.0`). |
+| `gsap` | **3.15.1** (RFC-002.1, Addendum 002) | Animación CSS pura (insuficiente para *scroll* con escenas fijadas y reversibles); Motion One | Autorizado por el Addendum 002. Licencia «Standard No Charge» de Webflow (uso comercial sin costo; no es código abierto). Importado solo desde `src/lib/motion/gsap.ts` y solo en `/preview/motion-lab`. 28 KB + ScrollTrigger 18 KB gzip. |
+| `@gsap/react` | **2.1.2** | `useEffect` manual | Limpieza automática de contextos (`useGSAP`, `scope`). Pares `gsap ^3.12.5`, `react >=17`. |
+| `lenis` | **1.3.30** | — | **Solo experimento** (`?suavizado=lenis`, import dinámico). MIT. Recomendación: no adoptarlo ([motion-architecture §3](../design/motion-architecture.md)). |
 
 No hay más dependencias de ejecución. **Zod no se instaló**: la validación de RFC-002 son funciones puras portadas de V5 y no hay fronteras de servidor todavía. Se evaluará en RFC-004, cuando existan Server Actions con datos externos.
 
@@ -40,11 +43,12 @@ No hay más dependencias de ejecución. **Zod no se instaló**: la validación d
 | Paquete | Motivo |
 |---|---|
 | Supabase (`@supabase/supabase-js`, `@supabase/ssr`) | Ningún criterio de RFC-002 lo requiere. Llega en RFC-003. |
-| GSAP | Ningún prototipo demostró una necesidad de movimiento que CSS no cubra (transiciones de estado ≤ 320 ms). Se reevaluará con material audiovisual real para la Dirección B. |
+| GSAP | *(Superado en RFC-002.1: instalado para la exploración del Addendum 002; ver §2.)* El movimiento de los prototipos operativos sigue siendo CSS. |
+| `three`, `@react-three/fiber` | Evaluados en un entorno aparte (158 KB y 263 KB gzip) y **no instalados**: no hay un modelo 3D segmentado con licencia ([assembly-technical-feasibility](../design/assembly-technical-feasibility.md)). |
 | Zod | Ver §2. |
 | Librerías de componentes, iconos o clases (`clsx`, etc.) | Innecesarias: `cx()` de 3 líneas, sin iconos. |
 | `@netlify/plugin-nextjs` | **Netlify recomienda no fijarlo** y lo instala automáticamente en cada build. El build local *offline* usó la versión 5.16.10. Ver [netlify-readiness](../deployment/netlify-readiness.md). |
-| `next/image` | No es una dependencia aparte, pero se evita a propósito en los prototipos: añade un atributo `style` en línea que la CSP estricta bloquearía (ver [csp-technical-spike](csp-technical-spike.md)). |
+| `next/image` | No es una dependencia aparte, pero se evita a propósito en los prototipos: añade un atributo `style` en línea que la CSP estricta bloquearía (ver [csp-technical-spike](csp-technical-spike.md)). RFC-002.1 comprobó que `style-src-attr 'unsafe-hashes'` con dos hashes exactos lo vuelve compatible (0 violaciones); queda como ruta recomendada para RFC-005, sin aplicar ([homepage-redesign §4](../design/homepage-redesign.md)). |
 
 ## 5. Fuentes tipográficas
 

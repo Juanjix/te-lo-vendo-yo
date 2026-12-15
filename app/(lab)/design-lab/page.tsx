@@ -6,6 +6,7 @@ import { AssetStatus } from '@/features/assets/AssetStatus'
 import { exampleMachinery, exampleVehicle } from '@/features/assets/fixtures'
 import { ImageGallery } from '@/features/assets/ImageGallery'
 import { SpecList } from '@/features/assets/SpecList'
+import { Wordmark } from '@/features/site-chrome/Logo'
 import { Button, ButtonLink } from '@/ui/Button'
 import { Container } from '@/ui/Container'
 import { EmptyState } from '@/ui/EmptyState'
@@ -83,8 +84,41 @@ export default function DesignLabPage() {
         level={1}
         kicker="Uso interno · excluido de producción salvo aprobación"
         title="Design Lab"
-        lead="Tokens, componentes y estados del sistema de diseño de RFC-002. Dirección A (ficha técnica) con acentos de la Dirección B (documental)."
+        lead="Tokens, marca, componentes y estados del sistema de diseño (RFC-002, refinado en RFC-002.1)."
       />
+
+      <LabSection id="lab-marca" title="Logotipo provisional y variantes (RFC-002.1)">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="wordmark-variants">
+          {(
+            [
+              ['Horizontal sobre claro', 'horizontal', 'paper'],
+              ['Horizontal sobre asfalto', 'horizontal', 'night'],
+              ['Apilado', 'stacked', 'paper'],
+              ['Monocromo (una tinta)', 'mono', 'paper'],
+              ['Monocromo invertido', 'mono', 'night'],
+              ['Insignia compacta', 'badge', 'paper'],
+            ] as const
+          ).map(([label, variant, tone]) => (
+            <li
+              key={label}
+              className={`flex min-h-40 flex-col justify-between gap-4 p-5 ${tone === 'night' ? 'bg-night' : 'bg-paper-raised'}`}
+            >
+              <span className="text-[2rem]">
+                <Wordmark variant={variant} tone={tone} />
+              </span>
+              <span
+                className={`text-sm ${tone === 'night' ? 'text-on-night-muted' : 'text-ink-muted'}`}
+              >
+                {label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="text-ink-muted max-w-text text-sm">
+          La placa amarilla con «VENDO» es el signo de marca. Tamaño mínimo del horizontal: 120 px
+          de ancho; por debajo, usar la insignia. Logotipo definitivo pendiente (D-DIS-02).
+        </p>
+      </LabSection>
 
       <LabSection id="lab-color" title="Color y contraste (WCAG 2.2 AA)">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">

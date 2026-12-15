@@ -21,6 +21,21 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-PRD-02 | Academia, vendedores asociados, importación y calculadoras secundarias quedan fuera del MVP. | 🟡 Aprobada como hipótesis | **Pendiente de confirmación del fundador.** |
 | D-DIS-01 | Dirección A para prototipos, con mayor presencia de la dirección B en marca y marketing. | 🟡 Aprobada para prototipar | La aprobación definitiva queda sujeta a la revisión de los prototipos ([prototype-review](../design/prototype-review.md)). |
 | D-SL-00 | Smart Listing (alta guiada y autogestionada de activos con moderación). | 🟡 Aprobada estratégicamente | Para descubrimiento y desarrollo futuro. **Implementación no autorizada**; requiere un RFC dedicado ([propuesta](../roadmap/smart-listing-rfc-proposal.md)). |
+| D-TEC-03 (rev.) | CSP con *nonce* por solicitud y `'strict-dynamic'`. | 🟡 Aceptada provisionalmente (revisión RFC-002) | Mantener las políticas estrictas de scripts. Implicancias de rendimiento del renderizado dinámico y de la caché de HTML para un catálogo grande, y arquitectura de imágenes: documentadas en [homepage-redesign §4](../design/homepage-redesign.md). |
+| D-TEC-08 | ESLint 10.17.0 con `eslint-config-next` 16.5.1. | 🟡 Aceptada provisionalmente | Tres complementos no declaran ESLint 10 como par soportado; `tests/unit/eslint-rules-operational.test.ts` prueba que las reglas siguen activas. Sin actualizaciones ajenas al RFC. |
+| D-TEC-02 (rev.) | Netlify como hosting propuesto. | 🟡 Propuesta | Sin despliegue ni cuentas. |
+| D-SL-01 (rev.) | Smart Listing: descubrimiento y prototipo; revisiones versionadas de publicaciones. | 🟡 Aprobado para prototipar; revisiones versionadas aceptadas conceptualmente | Prototipo no operativo en `/preview/publicar` (RFC-002.1). Sin esquemas ni migraciones. |
+| D-MOT-01 | GSAP, ScrollTrigger y `@gsap/react` para la exploración creativa (Addendum 002). | ✅ Autorizado para la exploración | Solo en `/preview/motion-lab`. Lenis evaluado y **no recomendado**. Three.js/R3F evaluados, **no instalados**. |
+
+### 0.1.1 Clasificación de RFC-002.1
+
+| Tipo | Elementos |
+|---|---|
+| Experimentos implementados | Portada, ficha, `/vender` con dos modalidades, Smart Listing `/preview/publicar`, Motion Lab `/preview/motion-lab`, variantes del logotipo, paleta «cal/asfalto», movimiento CSS |
+| Dirección recomendada | A + B en el marketplace público, C en captación y Smart Listing ([creative-direction-exploration](../design/creative-direction-exploration.md)); producción de «El ensamblaje» con secuencia prerenderizada desde un modelo licenciado ([factibilidad](../design/assembly-technical-feasibility.md)) |
+| Decisiones de ingeniería aprobadas | CSP estricta sin cambios; `Picture` con contrato de imágenes adaptables; GSAP solo desde `@/lib/motion/gsap`; máximo 2 escenas fijadas en escritorio |
+| Pendientes de aprobación visual | Combinación de direcciones (D-DIS-01 revisada), titulares, placa amarilla como signo, integración de «El ensamblaje» en la portada |
+| Pendientes del fundador | Logotipo definitivo (D-DIS-02), presencia en imagen (D-DIS-03), condiciones comerciales de cada modalidad (D-COM-01/02), fotos reales (D-OPS-04), tomas obligatorias por categoría |
 
 ### 0.2 Decisiones abiertas, reclasificadas por la fase que realmente bloquean
 

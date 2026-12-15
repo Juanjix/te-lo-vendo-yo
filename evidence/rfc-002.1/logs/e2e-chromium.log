@@ -59,27 +59,27 @@ Running 178 tests using 2 workers
 [52/178] [chromium] › tests/e2e/quality.spec.ts:130:3 › Movimiento reducido › sin preferencia, las duraciones se mantienen
 [53/178] [chromium] › tests/e2e/quality.spec.ts:141:3 › Seguridad (verificación local, no Netlify) › CSP estricta con nonce distinto por solicitud y cabeceras base
 [54/178] [chromium] › tests/e2e/quality.spec.ts:160:3 › Seguridad (verificación local, no Netlify) › robots.txt bloquea todo mientras no se apruebe la indexación
-[55/178] [chromium] › tests/e2e/quality.spec.ts:164:3 › Seguridad (verificación local, no Netlify) › ninguna página produce violaciones de CSP ni errores de consola
-[56/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile home
-[57/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile vender
-[58/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-maquinaria
-[59/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-vehiculo
-[60/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile publicar-inicio
-[61/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile design-lab
-[62/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet home
-[63/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet vender
-[64/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-maquinaria
-[65/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-vehiculo
-[66/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet publicar-inicio
-[67/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet design-lab
-[68/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop home
-[69/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop vender
-[70/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-maquinaria
-[71/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-vehiculo
-[72/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop publicar-inicio
-[73/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop design-lab
-[74/178] [chromium] › tests/e2e/screenshots.spec.ts:42:3 › capturas de pantalla › 390-mobile estados del formulario y menú
-[75/178] [chromium] › tests/e2e/seller-form.spec.ts:4:3 › Prototipo 3 · vender › explica el servicio y se identifica como no operativo
+[55/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile home
+[56/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile vender
+[57/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-maquinaria
+[58/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-vehiculo
+[59/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile publicar-inicio
+[60/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile design-lab
+[61/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet home
+[62/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet vender
+[63/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-maquinaria
+[64/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-vehiculo
+[65/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet publicar-inicio
+[66/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet design-lab
+[67/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop home
+[68/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop vender
+[69/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-maquinaria
+[70/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-vehiculo
+[71/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop publicar-inicio
+[72/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop design-lab
+[73/178] [chromium] › tests/e2e/screenshots.spec.ts:42:3 › capturas de pantalla › 390-mobile estados del formulario y menú
+[74/178] [chromium] › tests/e2e/seller-form.spec.ts:4:3 › Prototipo 3 · vender › explica el servicio y se identifica como no operativo
+[75/178] [chromium] › tests/e2e/quality.spec.ts:164:3 › Seguridad (verificación local, no Netlify) › ninguna página produce violaciones de CSP ni errores de consola
 [76/178] [chromium] › tests/e2e/seller-form.spec.ts:11:3 › Prototipo 3 · vender › envío vacío: resumen de errores con foco y enlaces a cada campo
 [77/178] [chromium] › tests/e2e/seller-form.spec.ts:27:3 › Prototipo 3 · vender › el tipo de activo adapta las preguntas
 [78/178] [chromium] › tests/e2e/seller-form.spec.ts:51:3 › Prototipo 3 · vender › valida teléfono con la regla portada de V5
@@ -96,8 +96,8 @@ Running 178 tests using 2 workers
 [89/178] [chromium] › tests/e2e/smart-listing.spec.ts:185:3 › Smart Listing (prototipo no operativo) › teclado: el foco va al título de cada paso y el resumen de errores enlaza a los campos
 [90/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:5:3 › Prototipo 2 · ficha de activo › maquinaria: muestra todos los datos requeridos
 [91/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:27:3 › Prototipo 2 · ficha de activo › vehículo: kilometraje, estado reservado y acción acorde
-[92/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:39:3 › Prototipo 2 · ficha de activo › galería: botones, miniaturas y flechas del teclado
-[93/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:58:3 › Prototipo 2 · ficha de activo › galería ampliada: se abre, navega con el teclado y devuelve el foco
+[92/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:58:3 › Prototipo 2 · ficha de activo › galería ampliada: se abre, navega con el teclado y devuelve el foco
+[93/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:39:3 › Prototipo 2 · ficha de activo › galería: botones, miniaturas y flechas del teclado
 [94/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:72:3 › Prototipo 2 · ficha de activo › móvil: la barra de contacto es visible y no tapa el foco del teclado
 [95/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:106:3 › Prototipo 2 · ficha de activo › escritorio: sin barra fija; la acción de consulta está a la vista
 [96/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:118:3 › Prototipo 2 · ficha de activo › escapa el texto: nada se ejecuta ni se inyecta, sin doble escape
@@ -184,4 +184,4 @@ Running 178 tests using 2 workers
 [177/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:169:3 › Smart Listing (prototipo no operativo) › no pide la cámara ni abre selectores de archivos
 [178/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:185:3 › Smart Listing (prototipo no operativo) › teclado: el foco va al título de cada paso y el resumen de errores enlaza a los campos
   62 skipped
-  116 passed (2.7m)
+  116 passed (2.3m)
