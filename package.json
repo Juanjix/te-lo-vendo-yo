@@ -1,8 +1,8 @@
 {
   "name": "telovendoyo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "TE LO VENDO YO — plataforma de intermediación comercial (RFC-002: fundaciones).",
+  "description": "TE LO VENDO YO — plataforma de intermediación comercial (RFC-003: backend local, autenticación y seguridad).",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.12.0 <23",
@@ -19,15 +19,28 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm check:bundle",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "db:migrate": "supabase migration up",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts && prettier --write src/lib/supabase/database.types.ts",
+    "db:reproducible": "DB_RUNNER=supabase scripts/db/check-reset-reproducible.sh",
+    "db:local": "scripts/db/local-postgres.sh",
+    "check:bundle": "node scripts/check-client-bundle.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
     "gsap": "3.15.1",
     "lenis": "1.3.30",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "0.0.1",
     "three": "0.187.0"
   },
   "devDependencies": {
@@ -41,6 +54,7 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
     "prettier": "3.10.3",
+    "supabase": "3.6.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

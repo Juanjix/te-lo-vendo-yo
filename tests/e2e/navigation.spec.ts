@@ -43,7 +43,7 @@ test.describe('Navegación pública', () => {
     await expect(page.getByRole('navigation', { name: 'Principal (móvil)' })).toBeHidden()
   })
 
-  test('las rutas internas responden y /admin no expone nada', async ({ request }) => {
+  test('las rutas internas responden y /admin solo ofrece el ingreso', async ({ request }) => {
     for (const path of [
       '/',
       '/vender',
@@ -53,13 +53,17 @@ test.describe('Navegación pública', () => {
       '/preview/assembly-3d',
       '/preview/assembly-sequence',
       '/preview/cinematic-home',
-      '/preview/home-final',
+      '/preview/portada-anterior',
       '/design-lab',
       '/privacidad',
     ]) {
       expect((await request.get(path)).status(), path).toBe(200)
     }
-    expect((await request.get('/admin')).status()).toBe(404)
+    // RFC-003: /admin is the staff area; without a session it only offers the sign-in page.
+    const admin = await request.get('/admin', { maxRedirects: 0 })
+    expect([303, 307]).toContain(admin.status())
+    expect(admin.headers()['location']).toContain('/admin/ingresar')
+    expect((await request.get('/admin/ingresar')).status()).toBe(200)
     const notFound = await request.get('/no-existe')
     expect(notFound.status()).toBe(404)
     expect(await notFound.text()).toContain('No encontramos esta página')

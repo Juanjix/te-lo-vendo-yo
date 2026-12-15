@@ -1,0 +1,42 @@
+/**
+ * Maps database error codes raised by the workflow functions and integrity triggers
+ * (supabase/migrations/20261215120200_workflow_functions.sql) to Spanish messages.
+ * Framework-independent; the UI never shows raw database messages.
+ */
+export type WorkflowErrorKind =
+  | 'not-authorized'
+  | 'integrity'
+  | 'invalid-transition'
+  | 'incomplete'
+  | 'publication-preconditions'
+  | 'not-found'
+  | 'conflict'
+  | 'unknown'
+
+const BY_CODE: Record<string, WorkflowErrorKind> = {
+  '42501': 'not-authorized',
+  TLV01: 'integrity',
+  TLV02: 'invalid-transition',
+  TLV03: 'incomplete',
+  TLV04: 'publication-preconditions',
+  P0002: 'not-found',
+  '23505': 'conflict',
+  '23503': 'integrity',
+}
+
+export const WORKFLOW_ERROR_MESSAGES: Record<WorkflowErrorKind, string> = {
+  'not-authorized': 'Tu cuenta no tiene permiso para hacer esto.',
+  integrity: 'La operación no respeta las reglas del registro y no se aplicó.',
+  'invalid-transition': 'El activo ya no está en el estado esperado. Actualizá la página.',
+  incomplete: 'Faltan datos obligatorios para continuar.',
+  'publication-preconditions':
+    'Todavía no se puede publicar: falta una autorización comercial vigente o el activo no está disponible.',
+  'not-found': 'No encontramos ese registro.',
+  conflict: 'Ya hay una versión abierta para este activo.',
+  unknown: 'No pudimos completar la operación. Probá de nuevo en unos minutos.',
+}
+
+export function classifyWorkflowError(error: { code?: string | null } | null | undefined) {
+  const kind: WorkflowErrorKind = (error?.code && BY_CODE[error.code]) || 'unknown'
+  return { kind, message: WORKFLOW_ERROR_MESSAGES[kind] }
+}

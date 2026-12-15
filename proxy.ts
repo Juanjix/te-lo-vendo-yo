@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { refreshSupabaseSession } from '@/lib/supabase/proxy-session'
 import { buildContentSecurityPolicy, createNonce } from '@/security/csp'
 
 /**
@@ -6,7 +7,12 @@ import { buildContentSecurityPolicy, createNonce } from '@/security/csp'
  * Next.js reads the nonce from the request CSP header and applies it to its own scripts.
  * Static security headers (nosniff, HSTS, etc.) are set in next.config.ts for every route.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  // Staff area only (RFC-003): refresh the Supabase session before rendering.
+  const isStaffArea =
+    request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')
+  const sessionCookies = isStaffArea ? await refreshSupabaseSession(request) : []
+
   const nonce = createNonce()
   const csp = buildContentSecurityPolicy({
     nonce,
@@ -19,6 +25,11 @@ export function proxy(request: NextRequest) {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })
   response.headers.set('Content-Security-Policy', csp)
+  if (isStaffArea) {
+    for (const { name, value, options } of sessionCookies)
+      response.cookies.set(name, value, options)
+    response.headers.set('Cache-Control', 'private, no-store')
+  }
   return response
 }
 

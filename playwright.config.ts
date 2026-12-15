@@ -6,6 +6,7 @@ import { defineConfig, devices } from '@playwright/test'
  * to an installed Chrome/Chromium (see README). Firefox and WebKit have no such fallback.
  */
 const PORT = Number(process.env.E2E_PORT ?? 3400)
+const STUB_PORT = Number(process.env.E2E_AUTH_STUB_PORT ?? 54399)
 const chromiumExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
 const chromiumLaunch = chromiumExecutable
   ? { launchOptions: { executablePath: chromiumExecutable } }
@@ -48,11 +49,35 @@ export default defineConfig({
       use: { ...devices['iPhone 14'], viewport: { width: 390, height: 844 } },
     },
   ],
-  webServer: {
-    command: `pnpm build && pnpm start --port ${PORT}`,
-    url: `http://localhost:${PORT}/vender`,
-    timeout: 240_000,
-    reuseExistingServer: !process.env.CI,
-    env: { TLV_ENABLE_DESIGN_LAB: 'true', TLV_ENABLE_PROTOTYPES: 'true', TLV_INDEXING: 'disallow' },
-  },
+  webServer: [
+    {
+      // Rejection-only stand-in for Supabase Auth (see tests/e2e/support/supabase-auth-stub.mjs).
+      command: `node tests/e2e/support/supabase-auth-stub.mjs`,
+      url: `http://127.0.0.1:${STUB_PORT}/health`,
+      reuseExistingServer: !process.env.CI,
+      env: { STUB_PORT: String(STUB_PORT) },
+    },
+    {
+      command: `pnpm build && pnpm start --port ${PORT}`,
+      url: `http://localhost:${PORT}/vender`,
+      timeout: 240_000,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        TLV_ENABLE_DESIGN_LAB: 'true',
+        TLV_ENABLE_PROTOTYPES: 'true',
+        TLV_INDEXING: 'disallow',
+        // TLV_E2E_SUPABASE=1 runs against the real local stack (`pnpm db:start`).
+        ...(process.env.TLV_E2E_SUPABASE === '1'
+          ? {
+              SUPABASE_URL: process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321',
+              SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_PUBLISHABLE_KEY ?? '',
+            }
+          : {
+              SUPABASE_URL: `http://127.0.0.1:${STUB_PORT}`,
+              SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_e2e_negative_stub',
+            }),
+        TLV_ALLOW_LOCAL_SUPABASE: 'true',
+      },
+    },
+  ],
 })

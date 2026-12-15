@@ -36,3 +36,10 @@ site.config.json
 
 # evidence logs are part of the verification record
 !evidence/**/*.log
+
+# Supabase CLI: estado local y secretos
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+supabase/functions/.env
+supabase/signing_keys.json
