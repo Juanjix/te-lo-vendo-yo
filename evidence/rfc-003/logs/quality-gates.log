@@ -1,0 +1,105 @@
+$ pnpm format:check
+
+> telovendoyo@0.3.0 format:check /home/claude/telovendoyo
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+$ pnpm lint
+
+> telovendoyo@0.3.0 lint /home/claude/telovendoyo
+> eslint --max-warnings=0 .
+
+$ pnpm typecheck
+
+> telovendoyo@0.3.0 typecheck /home/claude/telovendoyo
+> tsc --noEmit
+
+$ pnpm test
+
+> telovendoyo@0.3.0 test /home/claude/telovendoyo
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /home/claude/telovendoyo
+
+ ✓ tests/unit/eslint-rules-operational.test.ts (2 tests) 1101ms
+   ✓ ESLint rules remain operational (2)
+     ✓ React, hooks, Next.js and accessibility rules fire on a probe component 1075ms
+ ✓ tests/unit/assembly-3d.test.ts (10 tests) 26ms
+ ✓ tests/unit/backend-foundations.test.ts (26 tests) 19ms
+ ✓ tests/unit/v5-validators.test.ts (65 tests) 21ms
+ ✓ tests/unit/validators-boundaries.test.ts (18 tests) 13ms
+ ✓ tests/unit/smart-listing-draft.test.ts (8 tests) 10ms
+ ✓ tests/unit/security.test.ts (9 tests) 10ms
+ ✓ tests/unit/design-tokens.test.ts (30 tests) 10ms
+ ✓ tests/unit/motion-assembly.test.ts (8 tests) 9ms
+ ✓ tests/unit/smart-listing-config.test.ts (5 tests) 7ms
+ ✓ tests/unit/intake-models.test.ts (6 tests) 6ms
+ ✓ tests/unit/v5-reference-estimate.test.ts (2 tests) 5ms
+
+ Test Files  12 passed (12)
+      Tests  189 passed (189)
+   Start at  10:43:50
+   Duration  3.36s (tests 64%, transform 19%, import 14%, worker 3%)
+
+    Isolate  12 workers spawned · ~108ms startup each (spawn + environment, per file)
+             at least ~1.19s faster with isolate: false — reuses workers across files instead of one per file
+
+$ pnpm build
+
+> telovendoyo@0.3.0 build /home/claude/telovendoyo
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 89ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 839ms
+  Running TypeScript ...
+  Finished TypeScript in 2.9s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/19) ...
+  Generating static pages using 1 worker (4/19) 
+  Generating static pages using 1 worker (9/19) 
+  Generating static pages using 1 worker (14/19) 
+✓ Generating static pages using 1 worker (19/19) in 262ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /admin/ingresar
+├ ƒ /design-lab
+├ ○ /icon.svg
+├ ƒ /preview/assembly-3d
+├ ƒ /preview/assembly-3d/estudio
+├ ƒ /preview/assembly-sequence
+├ ƒ /preview/cinematic-home
+├ ƒ /preview/ficha-activo
+├ ƒ /preview/home-final
+├ ƒ /preview/motion-lab
+├ ƒ /preview/portada-anterior
+├ ƒ /preview/publicaciones
+├ ƒ /preview/publicar
+├ ƒ /privacidad
+├ ƒ /robots.txt
+└ ƒ /vender
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ SUPABASE_PUBLISHABLE_KEY=sb_publishable_e2e_negative_stub pnpm check:bundle
+
+> telovendoyo@0.3.0 check:bundle /home/claude/telovendoyo
+> node scripts/check-client-bundle.mjs
+
+scanned 30 client files
+client bundles: no Supabase client code, keys or server env names

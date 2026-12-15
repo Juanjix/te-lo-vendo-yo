@@ -1,0 +1,8 @@
+$ scripts/db/negative-controls.sh
+detected: anon can read assets → 01_schema_security.test.sql (2 failed),02_anonymous_access.test.sql (1 failed)
+detected: any authenticated user reads every revision → 03_owner_isolation.test.sql (4 failed),05_staff_privileges.test.sql (1 failed)
+detected: is_staff trusts JWT app_metadata → 05_staff_privileges.test.sql (4 failed)
+detected: publication without commercial authorization → 04_revision_lifecycle.test.sql (2 failed)
+detected: owner can delete other owners' draft media → 06_storage.test.sql (1 failed)
+detected: audit events become editable by owners → 01_schema_security.test.sql (1 failed),07_audit.test.sql (3 failed)
+exit=0

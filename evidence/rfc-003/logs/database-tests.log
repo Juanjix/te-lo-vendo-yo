@@ -1,0 +1,107 @@
+# Runner de respaldo: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) + pgTAP 1.3.2 + scripts/db/supabase-shim.sql
+$ scripts/db/local-postgres.sh reset
+migration: 20261215120000_foundations.sql
+migration: 20261215120100_assets_and_revisions.sql
+migration: 20261215120200_workflow_functions.sql
+migration: 20261215120300_audit.sql
+migration: 20261215120400_storage.sql
+migration: 20261215120500_public_projection.sql
+migration: 20261215120600_reference_data.sql
+seed: supabase/seed.sql
+ grant_staff 
+-------------
+ 
+(1 row)
+
+ act_as 
+--------
+ 
+(1 row)
+
+ submit_revision 
+-----------------
+ submitted
+(1 row)
+
+ submit_revision 
+-----------------
+ submitted
+(1 row)
+
+ act_as 
+--------
+ 
+(1 row)
+
+ submit_revision 
+-----------------
+ submitted
+(1 row)
+
+ submit_revision 
+-----------------
+ submitted
+(1 row)
+
+ act_as 
+--------
+ 
+(1 row)
+
+ approve_revision 
+------------------
+ approved
+(1 row)
+
+ approve_revision 
+------------------
+ approved
+(1 row)
+
+ request_revision_changes 
+--------------------------
+ changes_requested
+(1 row)
+
+   record_commercial_authorization    
+--------------------------------------
+ 1b041598-e01c-4b77-a57f-cdf59eef4cd7
+(1 row)
+
+ publish_revision 
+------------------
+ tlv-0001
+(1 row)
+
+ act_as 
+--------
+ 
+(1 row)
+
+     create_revision_from_latest      
+--------------------------------------
+ 4fbcf466-2947-4f3a-873b-3521750ef819
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+$ scripts/db/local-postgres.sh test
+/home/claude/telovendoyo/supabase/tests/database/000_setup.test.sql ................ ok
+/home/claude/telovendoyo/supabase/tests/database/01_schema_security.test.sql ....... ok
+/home/claude/telovendoyo/supabase/tests/database/02_anonymous_access.test.sql ...... ok
+/home/claude/telovendoyo/supabase/tests/database/03_owner_isolation.test.sql ....... ok
+/home/claude/telovendoyo/supabase/tests/database/04_revision_lifecycle.test.sql .... ok
+/home/claude/telovendoyo/supabase/tests/database/05_staff_privileges.test.sql ...... ok
+/home/claude/telovendoyo/supabase/tests/database/06_storage.test.sql ............... ok
+/home/claude/telovendoyo/supabase/tests/database/07_audit.test.sql ................. ok
+/home/claude/telovendoyo/supabase/tests/database/08_seed_reproducibility.test.sql .. ok
+All tests successful.
+Files=9, Tests=131,  1 wallclock secs ( 0.03 usr  0.01 sys +  0.17 cusr  0.05 csys =  0.26 CPU)
+Result: PASS
+$ scripts/db/check-reset-reproducible.sh
+fingerprint 1: d5cef8fd181fa7fa53a0b7977f98f3f5
+fingerprint 2: d5cef8fd181fa7fa53a0b7977f98f3f5
+reset reproducible: OK
