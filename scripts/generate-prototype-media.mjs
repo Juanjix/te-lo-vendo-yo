@@ -106,15 +106,40 @@ const machineryScene = `${mountains()}${groundMachinery}${excavator(0, 30)}`
 const vehicleScene = `${mountains()}${groundRoad}${pickup(0, 80)}`
 
 // Scenes (hero, categories, gallery covers)
-svg('machinery-scene', '0 0 1600 1000', machineryScene, 'Ilustración de una excavadora trabajando frente a montañas')
-svg('vehicle-scene', '0 0 1600 1000', vehicleScene, 'Ilustración de una camioneta doble cabina en una carretera de montaña')
+svg(
+  'machinery-scene',
+  '0 0 1600 1000',
+  machineryScene,
+  'Ilustración de una excavadora trabajando frente a montañas',
+)
+svg(
+  'vehicle-scene',
+  '0 0 1600 1000',
+  vehicleScene,
+  'Ilustración de una camioneta doble cabina en una carretera de montaña',
+)
 // Portrait crops for mobile and category panels
-svg('machinery-portrait', '760 120 760 900', machineryScene, 'Ilustración: brazo de excavadora en primer plano')
-svg('vehicle-portrait', '620 300 760 720', vehicleScene, 'Ilustración: frente de camioneta en carretera')
+svg(
+  'machinery-portrait',
+  '760 120 760 900',
+  machineryScene,
+  'Ilustración: brazo de excavadora en primer plano',
+)
+svg(
+  'vehicle-portrait',
+  '620 300 760 720',
+  vehicleScene,
+  'Ilustración: frente de camioneta en carretera',
+)
 
 // Gallery framings (like a photo session of the same subject)
 svg('machinery-01-side', '0 0 1600 1000', machineryScene, 'Ilustración: excavadora, vista lateral')
-svg('machinery-02-undercarriage', '240 640 880 550', machineryScene, 'Ilustración: tren de rodaje de la excavadora')
+svg(
+  'machinery-02-undercarriage',
+  '240 640 880 550',
+  machineryScene,
+  'Ilustración: tren de rodaje de la excavadora',
+)
 svg('machinery-03-cab', '600 280 560 350', machineryScene, 'Ilustración: cabina del operador')
 svg('machinery-04-bucket', '980 180 560 350', machineryScene, 'Ilustración: brazo y balde')
 svg('vehicle-01-side', '0 0 1600 1000', vehicleScene, 'Ilustración: camioneta, vista lateral')
@@ -148,7 +173,16 @@ const detail = (id, text, title, glyph) =>
     join(OUT, 'slots', `${id}.svg`),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Guía de encuadre: ${title}"><rect width="1000" height="1000" fill="#F2F1EE"/>${glyph}<text x="500" y="900" text-anchor="middle" font-family="${FONT}" font-size="44" font-weight="700" fill="${C.ink}">${text}</text></svg>`,
   )
-const gauge = `<circle cx="500" cy="440" r="260" fill="${C.ink}"/><circle cx="500" cy="440" r="220" fill="#2B2B29"/>${[...Array(9)].map((_, i) => { const a = (-210 + i * 30) * Math.PI / 180; return `<line x1="${500 + Math.cos(a) * 180}" y1="${440 + Math.sin(a) * 180}" x2="${500 + Math.cos(a) * 210}" y2="${440 + Math.sin(a) * 210}" stroke="${C.light}" stroke-width="8"/>` }).join('')}<line x1="500" y1="440" x2="640" y2="330" stroke="${C.signal}" stroke-width="14" stroke-linecap="round"/><rect x="400" y="520" width="200" height="60" fill="${C.light}"/><text x="500" y="566" text-anchor="middle" font-family="${FONT}" font-size="40" font-weight="700" fill="${C.ink}">08450</text>`
+const gauge = `<circle cx="500" cy="440" r="260" fill="${C.ink}"/><circle cx="500" cy="440" r="220" fill="#2B2B29"/>${[
+  ...Array(9),
+]
+  .map((_, i) => {
+    const a = ((-210 + i * 30) * Math.PI) / 180
+    return `<line x1="${500 + Math.cos(a) * 180}" y1="${440 + Math.sin(a) * 180}" x2="${500 + Math.cos(a) * 210}" y2="${440 + Math.sin(a) * 210}" stroke="${C.light}" stroke-width="8"/>`
+  })
+  .join(
+    '',
+  )}<line x1="500" y1="440" x2="640" y2="330" stroke="${C.signal}" stroke-width="14" stroke-linecap="round"/><rect x="400" y="520" width="200" height="60" fill="${C.light}"/><text x="500" y="566" text-anchor="middle" font-family="${FONT}" font-size="40" font-weight="700" fill="${C.ink}">08450</text>`
 const seat = `<rect x="330" y="300" width="340" height="260" rx="40" fill="${C.steel}" stroke="${C.ink}" stroke-width="8"/><rect x="300" y="540" width="400" height="140" rx="30" fill="${C.steel}" stroke="${C.ink}" stroke-width="8"/><circle cx="500" cy="230" r="70" fill="none" stroke="${C.ink}" stroke-width="16"/>`
 const tire = `<circle cx="500" cy="440" r="280" fill="${C.ink}"/><circle cx="500" cy="440" r="150" fill="${C.steel}"/>${[...Array(12)].map((_, i) => `<rect x="490" y="150" width="20" height="60" fill="#2B2B29" transform="rotate(${i * 30} 500 440)"/>`).join('')}`
 const engine = `<rect x="240" y="260" width="520" height="360" rx="20" fill="${C.steel}" stroke="${C.ink}" stroke-width="8"/><rect x="300" y="320" width="160" height="100" fill="${C.ink}"/><rect x="520" y="320" width="180" height="60" rx="30" fill="${C.signal}" stroke="${C.ink}" stroke-width="6"/><path d="M300 500 Q500 430 700 520" fill="none" stroke="${C.ink}" stroke-width="16"/>`
@@ -186,8 +220,12 @@ const simulated = (name, scene, viewBox, variant) => {
     variant === 'dark'
       ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" opacity="0.62"/>`
       : ''
-  const filter = variant === 'blur' ? `<defs><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs>` : ''
-  const body = variant === 'blur' ? `${filter}<g filter="url(#b)">${scene}</g>` : `${scene}${overlay}`
+  const filter =
+    variant === 'blur'
+      ? `<defs><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs>`
+      : ''
+  const body =
+    variant === 'blur' ? `${filter}<g filter="url(#b)">${scene}</g>` : `${scene}${overlay}`
   writeFileSync(
     join(OUT, `${name}.svg`),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${w}" height="${h}" role="img" aria-label="Foto simulada">${body}${stamp(x + 24, y + h - 24, 'Foto simulada', C.light, Math.round(h * 0.06))}</svg>`,

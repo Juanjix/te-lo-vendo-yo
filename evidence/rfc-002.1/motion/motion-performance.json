@@ -1,0 +1,240 @@
+{
+  "measuredAt": "2026-12-14T20:19:21.856Z",
+  "base": "http://localhost:3500",
+  "runs": [
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 143.3,
+        "total": 216
+      },
+      "load": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "domContentLoaded": 165
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.7,
+        "maxMs": 16.8,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 193.9,
+        "total": 264.2
+      },
+      "load": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "domContentLoaded": 89
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.7,
+        "maxMs": 16.8,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 4,
+      "viewport": "1440x900",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 143.3,
+        "total": 216
+      },
+      "load": {
+        "longTasks": 1,
+        "longTaskTotalMs": 185,
+        "domContentLoaded": 323
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.7,
+        "maxMs": 33.3,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 1,
+      "viewport": "1440x900",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 193.9,
+        "total": 264.2
+      },
+      "load": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "domContentLoaded": 214
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.7,
+        "maxMs": 16.8,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 1,
+      "viewport": "390x844",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 193.9,
+        "total": 274.2
+      },
+      "load": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "domContentLoaded": 93
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "maxMs": 16.8,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 4,
+      "viewport": "1440x900",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 193.9,
+        "total": 261.7
+      },
+      "load": {
+        "longTasks": 4,
+        "longTaskTotalMs": 359,
+        "domContentLoaded": 324
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.7,
+        "maxMs": 16.8,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 4,
+      "viewport": "390x844",
+      "scrollDriver": "scrollTo per frame",
+      "transferKB": {
+        "js": 193.9,
+        "total": 274.2
+      },
+      "load": {
+        "longTasks": 3,
+        "longTaskTotalMs": 300,
+        "domContentLoaded": 178
+      },
+      "frames": {
+        "count": 360,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "maxMs": 16.8,
+        "over33msPct": 0
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab",
+      "cpuThrottle": 4,
+      "viewport": "1440x900",
+      "scrollDriver": "mouse wheel",
+      "transferKB": {
+        "js": 193.9,
+        "total": 266.6
+      },
+      "load": {
+        "longTasks": 4,
+        "longTaskTotalMs": 410,
+        "domContentLoaded": 338
+      },
+      "frames": {
+        "count": 352,
+        "p50ms": 16.7,
+        "p95ms": 16.8,
+        "maxMs": 33.4,
+        "over33msPct": 0.9
+      },
+      "scroll": {
+        "longTasks": 0,
+        "longTaskTotalMs": 0
+      }
+    },
+    {
+      "path": "/preview/motion-lab?suavizado=lenis",
+      "cpuThrottle": 4,
+      "viewport": "1440x900",
+      "scrollDriver": "mouse wheel",
+      "transferKB": {
+        "js": 200.7,
+        "total": 273.5
+      },
+      "load": {
+        "longTasks": 5,
+        "longTaskTotalMs": 383,
+        "domContentLoaded": 136
+      },
+      "frames": {
+        "count": 355,
+        "p50ms": 16.7,
+        "p95ms": 16.7,
+        "maxMs": 50.1,
+        "over33msPct": 0.6
+      },
+      "scroll": {
+        "longTasks": 1,
+        "longTaskTotalMs": 54
+      }
+    }
+  ]
+}

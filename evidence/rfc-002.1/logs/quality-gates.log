@@ -1,0 +1,80 @@
+
+> telovendoyo@0.2.0 format:check /home/claude/telovendoyo
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> telovendoyo@0.2.0 lint /home/claude/telovendoyo
+> eslint --max-warnings=0 .
+
+
+> telovendoyo@0.2.0 typecheck /home/claude/telovendoyo
+> tsc --noEmit
+
+
+> telovendoyo@0.2.0 test /home/claude/telovendoyo
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /home/claude/telovendoyo
+
+ ✓ tests/unit/smart-listing-draft.test.ts (8 tests) 8ms
+ ✓ tests/unit/v5-validators.test.ts (65 tests) 12ms
+ ✓ tests/unit/validators-boundaries.test.ts (18 tests) 14ms
+ ✓ tests/unit/security.test.ts (9 tests) 7ms
+ ✓ tests/unit/design-tokens.test.ts (27 tests) 8ms
+ ✓ tests/unit/smart-listing-config.test.ts (5 tests) 5ms
+ ✓ tests/unit/motion-assembly.test.ts (8 tests) 10ms
+ ✓ tests/unit/intake-models.test.ts (6 tests) 5ms
+ ✓ tests/unit/v5-reference-estimate.test.ts (2 tests) 4ms
+
+ Test Files  9 passed (9)
+      Tests  148 passed (148)
+   Start at  17:26:21
+   Duration  1.23s (import 41%, tests 25%, transform 23%, worker 10%)
+
+    Isolate  9 workers spawned · ~93ms startup each (spawn + environment, per file)
+             at least ~744ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> telovendoyo@0.2.0 build /home/claude/telovendoyo
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 113ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 739ms
+  Running TypeScript ...
+  Finished TypeScript in 2.9s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/11) ...
+  Generating static pages using 1 worker (2/11) 
+  Generating static pages using 1 worker (5/11) 
+  Generating static pages using 1 worker (8/11) 
+✓ Generating static pages using 1 worker (11/11) in 186ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /design-lab
+├ ○ /icon.svg
+├ ƒ /preview/ficha-activo
+├ ƒ /preview/motion-lab
+├ ƒ /preview/publicar
+├ ƒ /privacidad
+├ ƒ /robots.txt
+└ ƒ /vender
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

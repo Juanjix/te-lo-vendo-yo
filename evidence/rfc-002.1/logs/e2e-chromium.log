@@ -1,0 +1,187 @@
+
+> telovendoyo@0.2.0 e2e /home/claude/telovendoyo
+> playwright test --project=chromium --project=mobile-chromium --reporter=line
+
+
+Running 178 tests using 2 workers
+
+[1/178] [chromium] › tests/e2e/asset-detail.spec.ts:27:3 › Prototipo 2 · ficha de activo › vehículo: kilometraje, estado reservado y acción acorde
+[2/178] [chromium] › tests/e2e/asset-detail.spec.ts:5:3 › Prototipo 2 · ficha de activo › maquinaria: muestra todos los datos requeridos
+[3/178] [chromium] › tests/e2e/asset-detail.spec.ts:39:3 › Prototipo 2 · ficha de activo › galería: botones, miniaturas y flechas del teclado
+[4/178] [chromium] › tests/e2e/asset-detail.spec.ts:58:3 › Prototipo 2 · ficha de activo › galería ampliada: se abre, navega con el teclado y devuelve el foco
+[5/178] [chromium] › tests/e2e/asset-detail.spec.ts:72:3 › Prototipo 2 · ficha de activo › móvil: la barra de contacto es visible y no tapa el foco del teclado
+[6/178] [chromium] › tests/e2e/asset-detail.spec.ts:106:3 › Prototipo 2 · ficha de activo › escritorio: sin barra fija; la acción de consulta está a la vista
+[7/178] [chromium] › tests/e2e/asset-detail.spec.ts:118:3 › Prototipo 2 · ficha de activo › escapa el texto: nada se ejecuta ni se inyecta, sin doble escape
+[8/178] [chromium] › tests/e2e/asset-detail.spec.ts:140:3 › Prototipo 2 · ficha de activo › WhatsApp está desactivado en el prototipo
+[9/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:106:5 › evidencia RFC-002.1 › 390-mobile Smart Listing
+[10/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:112:5 › evidencia RFC-002.1 › 390-mobile Motion Lab
+[11/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:106:5 › evidencia RFC-002.1 › 768-tablet Smart Listing
+[12/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:112:5 › evidencia RFC-002.1 › 768-tablet Motion Lab
+[13/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:106:5 › evidencia RFC-002.1 › 1440-desktop Smart Listing
+[14/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:112:5 › evidencia RFC-002.1 › 1440-desktop Motion Lab
+[15/178] [chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:147:3 › evidencia RFC-002.1 › video: recorrido de Smart Listing y Motion Lab (cuadros)
+[16/178] [chromium] › tests/e2e/home.spec.ts:5:3 › Portada (RFC-002.1) › comunica la propuesta y ofrece los caminos de compra y venta
+[17/178] [chromium] › tests/e2e/home.spec.ts:35:3 › Portada (RFC-002.1) › presenta las dos categorías y lleva a una ficha de ejemplo de cada una
+[18/178] [chromium] › tests/e2e/home.spec.ts:50:3 › Portada (RFC-002.1) › ofrece las dos modalidades a los propietarios
+[19/178] [chromium] › tests/e2e/home.spec.ts:62:3 › Portada (RFC-002.1) › marca los ejemplos y no muestra un retrato inventado
+[20/178] [chromium] › tests/e2e/home.spec.ts:73:3 › Portada (RFC-002.1) › no publica condiciones comerciales ni afirmaciones sin confirmar
+[21/178] [chromium] › tests/e2e/home.spec.ts:95:3 › Portada (RFC-002.1) › "Busco comprar" lleva a las categorías
+[22/178] [chromium] › tests/e2e/motion-lab.spec.ts:17:3 › Motion Lab: el ensamblaje › escritorio: escena fijada, avanza y retrocede con el scroll
+[23/178] [chromium] › tests/e2e/motion-lab.spec.ts:48:3 › Motion Lab: el ensamblaje › móvil: sin fijar, la máquina avanza con cada texto
+[24/178] [chromium] › tests/e2e/motion-lab.spec.ts:58:3 › Motion Lab: el ensamblaje › movimiento reducido: versión estática completa y cuadros fijos
+[25/178] [chromium] › tests/e2e/motion-lab.spec.ts:69:3 › Motion Lab: el ensamblaje › las acciones se pueden usar sin terminar la animación
+[26/178] [chromium] › tests/e2e/motion-lab.spec.ts:86:3 › Motion Lab: el ensamblaje › al navegar y volver no quedan escenas fijadas duplicadas
+[27/178] [chromium] › tests/e2e/motion-lab.spec.ts:101:3 › Motion Lab: el ensamblaje › el experimento con Lenis funciona sin errores ni violaciones de CSP
+[28/178] [chromium] › tests/e2e/motion-lab.spec.ts:115:3 › Motion Lab: el ensamblaje › no está enlazado desde el sitio público
+[29/178] [chromium] › tests/e2e/navigation.spec.ts:5:3 › Navegación pública › escritorio: menú principal visible y funcional
+[30/178] [chromium] › tests/e2e/navigation.spec.ts:16:3 › Navegación pública › móvil: el menú se abre, se cierra con Escape y devuelve el foco
+[31/178] [chromium] › tests/e2e/navigation.spec.ts:34:3 › Navegación pública › móvil: elegir un enlace navega y cierra el menú
+[32/178] [chromium] › tests/e2e/navigation.spec.ts:46:3 › Navegación pública › las rutas internas responden y /admin no expone nada
+[33/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /
+[34/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /vender
+[35/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/ficha-activo
+[36/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/ficha-activo?tipo=vehiculo
+[37/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/publicar
+[38/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/motion-lab
+[39/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /design-lab
+[40/178] [chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /privacidad
+[41/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 320px
+[42/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 390px
+[43/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 430px
+[44/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 768px
+[45/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 1024px
+[46/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 1440px
+[47/178] [chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 1920px
+[48/178] [chromium] › tests/e2e/quality.spec.ts:58:3 › Teclado y foco › el primer Tab muestra "Saltar al contenido" y lleva al contenido
+[49/178] [chromium] › tests/e2e/quality.spec.ts:68:3 › Teclado y foco › el foco es visible en todos los elementos de la portada
+[50/178] [chromium] › tests/e2e/quality.spec.ts:89:3 › Teclado y foco › todos los controles tienen nombre accesible
+[51/178] [chromium] › tests/e2e/quality.spec.ts:117:3 › Movimiento reducido › las duraciones pasan a 0 y el desplazamiento no es suave
+[52/178] [chromium] › tests/e2e/quality.spec.ts:130:3 › Movimiento reducido › sin preferencia, las duraciones se mantienen
+[53/178] [chromium] › tests/e2e/quality.spec.ts:141:3 › Seguridad (verificación local, no Netlify) › CSP estricta con nonce distinto por solicitud y cabeceras base
+[54/178] [chromium] › tests/e2e/quality.spec.ts:160:3 › Seguridad (verificación local, no Netlify) › robots.txt bloquea todo mientras no se apruebe la indexación
+[55/178] [chromium] › tests/e2e/quality.spec.ts:164:3 › Seguridad (verificación local, no Netlify) › ninguna página produce violaciones de CSP ni errores de consola
+[56/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile home
+[57/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile vender
+[58/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-maquinaria
+[59/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-vehiculo
+[60/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile publicar-inicio
+[61/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile design-lab
+[62/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet home
+[63/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet vender
+[64/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-maquinaria
+[65/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-vehiculo
+[66/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet publicar-inicio
+[67/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet design-lab
+[68/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop home
+[69/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop vender
+[70/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-maquinaria
+[71/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-vehiculo
+[72/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop publicar-inicio
+[73/178] [chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop design-lab
+[74/178] [chromium] › tests/e2e/screenshots.spec.ts:42:3 › capturas de pantalla › 390-mobile estados del formulario y menú
+[75/178] [chromium] › tests/e2e/seller-form.spec.ts:4:3 › Prototipo 3 · vender › explica el servicio y se identifica como no operativo
+[76/178] [chromium] › tests/e2e/seller-form.spec.ts:11:3 › Prototipo 3 · vender › envío vacío: resumen de errores con foco y enlaces a cada campo
+[77/178] [chromium] › tests/e2e/seller-form.spec.ts:27:3 › Prototipo 3 · vender › el tipo de activo adapta las preguntas
+[78/178] [chromium] › tests/e2e/seller-form.spec.ts:51:3 › Prototipo 3 · vender › valida teléfono con la regla portada de V5
+[79/178] [chromium] › tests/e2e/seller-form.spec.ts:59:3 › Prototipo 3 · vender › éxito simulado: sin red, sin WhatsApp, sin datos persistidos
+[80/178] [chromium] › tests/e2e/seller-form.spec.ts:79:3 › Prototipo 3 · vender › error simulado: alerta visible y los datos se conservan
+[81/178] [chromium] › tests/e2e/seller-modalities.spec.ts:4:3 › Vender: dos modalidades › presenta la publicación guiada y el servicio completo con su acción
+[82/178] [chromium] › tests/e2e/seller-modalities.spec.ts:21:3 › Vender: dos modalidades › la publicación guiada abre el prototipo
+[83/178] [chromium] › tests/e2e/seller-modalities.spec.ts:30:3 › Vender: dos modalidades › el servicio completo conserva el formulario simulado
+[84/178] [chromium] › tests/e2e/smart-listing.spec.ts:49:3 › Smart Listing (prototipo no operativo) › flujo completo de vehículo: validación, fotos, vista previa y confirmación
+[85/178] [chromium] › tests/e2e/smart-listing.spec.ts:118:3 › Smart Listing (prototipo no operativo) › los pasos se adaptan a la categoría
+[86/178] [chromium] › tests/e2e/smart-listing.spec.ts:131:3 › Smart Listing (prototipo no operativo) › estados simulados de foto: poca luz, movida, inválida, interrumpida y reintento
+[87/178] [chromium] › tests/e2e/smart-listing.spec.ts:158:3 › Smart Listing (prototipo no operativo) › recupera un borrador simulado y permite volver a pasos completos
+[88/178] [chromium] › tests/e2e/smart-listing.spec.ts:169:3 › Smart Listing (prototipo no operativo) › no pide la cámara ni abre selectores de archivos
+[89/178] [chromium] › tests/e2e/smart-listing.spec.ts:185:3 › Smart Listing (prototipo no operativo) › teclado: el foco va al título de cada paso y el resumen de errores enlaza a los campos
+[90/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:5:3 › Prototipo 2 · ficha de activo › maquinaria: muestra todos los datos requeridos
+[91/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:27:3 › Prototipo 2 · ficha de activo › vehículo: kilometraje, estado reservado y acción acorde
+[92/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:39:3 › Prototipo 2 · ficha de activo › galería: botones, miniaturas y flechas del teclado
+[93/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:58:3 › Prototipo 2 · ficha de activo › galería ampliada: se abre, navega con el teclado y devuelve el foco
+[94/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:72:3 › Prototipo 2 · ficha de activo › móvil: la barra de contacto es visible y no tapa el foco del teclado
+[95/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:106:3 › Prototipo 2 · ficha de activo › escritorio: sin barra fija; la acción de consulta está a la vista
+[96/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:118:3 › Prototipo 2 · ficha de activo › escapa el texto: nada se ejecuta ni se inyecta, sin doble escape
+[97/178] [mobile-chromium] › tests/e2e/asset-detail.spec.ts:140:3 › Prototipo 2 · ficha de activo › WhatsApp está desactivado en el prototipo
+[98/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:106:5 › evidencia RFC-002.1 › 390-mobile Smart Listing
+[99/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:112:5 › evidencia RFC-002.1 › 390-mobile Motion Lab
+[100/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:106:5 › evidencia RFC-002.1 › 768-tablet Smart Listing
+[101/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:112:5 › evidencia RFC-002.1 › 768-tablet Motion Lab
+[102/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:106:5 › evidencia RFC-002.1 › 1440-desktop Smart Listing
+[103/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:112:5 › evidencia RFC-002.1 › 1440-desktop Motion Lab
+[104/178] [mobile-chromium] › tests/e2e/evidence-rfc-002-1.spec.ts:147:3 › evidencia RFC-002.1 › video: recorrido de Smart Listing y Motion Lab (cuadros)
+[105/178] [mobile-chromium] › tests/e2e/home.spec.ts:5:3 › Portada (RFC-002.1) › comunica la propuesta y ofrece los caminos de compra y venta
+[106/178] [mobile-chromium] › tests/e2e/home.spec.ts:35:3 › Portada (RFC-002.1) › presenta las dos categorías y lleva a una ficha de ejemplo de cada una
+[107/178] [mobile-chromium] › tests/e2e/home.spec.ts:50:3 › Portada (RFC-002.1) › ofrece las dos modalidades a los propietarios
+[108/178] [mobile-chromium] › tests/e2e/home.spec.ts:62:3 › Portada (RFC-002.1) › marca los ejemplos y no muestra un retrato inventado
+[109/178] [mobile-chromium] › tests/e2e/home.spec.ts:73:3 › Portada (RFC-002.1) › no publica condiciones comerciales ni afirmaciones sin confirmar
+[110/178] [mobile-chromium] › tests/e2e/home.spec.ts:95:3 › Portada (RFC-002.1) › "Busco comprar" lleva a las categorías
+[111/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:17:3 › Motion Lab: el ensamblaje › escritorio: escena fijada, avanza y retrocede con el scroll
+[112/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:48:3 › Motion Lab: el ensamblaje › móvil: sin fijar, la máquina avanza con cada texto
+[113/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:58:3 › Motion Lab: el ensamblaje › movimiento reducido: versión estática completa y cuadros fijos
+[114/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:69:3 › Motion Lab: el ensamblaje › las acciones se pueden usar sin terminar la animación
+[115/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:86:3 › Motion Lab: el ensamblaje › al navegar y volver no quedan escenas fijadas duplicadas
+[116/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:101:3 › Motion Lab: el ensamblaje › el experimento con Lenis funciona sin errores ni violaciones de CSP
+[117/178] [mobile-chromium] › tests/e2e/motion-lab.spec.ts:115:3 › Motion Lab: el ensamblaje › no está enlazado desde el sitio público
+[118/178] [mobile-chromium] › tests/e2e/navigation.spec.ts:5:3 › Navegación pública › escritorio: menú principal visible y funcional
+[119/178] [mobile-chromium] › tests/e2e/navigation.spec.ts:16:3 › Navegación pública › móvil: el menú se abre, se cierra con Escape y devuelve el foco
+[120/178] [mobile-chromium] › tests/e2e/navigation.spec.ts:34:3 › Navegación pública › móvil: elegir un enlace navega y cierra el menú
+[121/178] [mobile-chromium] › tests/e2e/navigation.spec.ts:46:3 › Navegación pública › las rutas internas responden y /admin no expone nada
+[122/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /
+[123/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /vender
+[124/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/ficha-activo
+[125/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/ficha-activo?tipo=vehiculo
+[126/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/publicar
+[127/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /preview/motion-lab
+[128/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /design-lab
+[129/178] [mobile-chromium] › tests/e2e/quality.spec.ts:18:5 › Accesibilidad automática (axe-core, WCAG 2.2 A/AA) › sin violaciones graves en /privacidad
+[130/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 320px
+[131/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 390px
+[132/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 430px
+[133/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 768px
+[134/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 1024px
+[135/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 1440px
+[136/178] [mobile-chromium] › tests/e2e/quality.spec.ts:44:5 › Diseño adaptable › sin desborde horizontal a 1920px
+[137/178] [mobile-chromium] › tests/e2e/quality.spec.ts:58:3 › Teclado y foco › el primer Tab muestra "Saltar al contenido" y lleva al contenido
+[138/178] [mobile-chromium] › tests/e2e/quality.spec.ts:68:3 › Teclado y foco › el foco es visible en todos los elementos de la portada
+[139/178] [mobile-chromium] › tests/e2e/quality.spec.ts:89:3 › Teclado y foco › todos los controles tienen nombre accesible
+[140/178] [mobile-chromium] › tests/e2e/quality.spec.ts:117:3 › Movimiento reducido › las duraciones pasan a 0 y el desplazamiento no es suave
+[141/178] [mobile-chromium] › tests/e2e/quality.spec.ts:130:3 › Movimiento reducido › sin preferencia, las duraciones se mantienen
+[142/178] [mobile-chromium] › tests/e2e/quality.spec.ts:141:3 › Seguridad (verificación local, no Netlify) › CSP estricta con nonce distinto por solicitud y cabeceras base
+[143/178] [mobile-chromium] › tests/e2e/quality.spec.ts:160:3 › Seguridad (verificación local, no Netlify) › robots.txt bloquea todo mientras no se apruebe la indexación
+[144/178] [mobile-chromium] › tests/e2e/quality.spec.ts:164:3 › Seguridad (verificación local, no Netlify) › ninguna página produce violaciones de CSP ni errores de consola
+[145/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile home
+[146/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile vender
+[147/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-maquinaria
+[148/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile ficha-vehiculo
+[149/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile publicar-inicio
+[150/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 390-mobile design-lab
+[151/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet home
+[152/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet vender
+[153/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-maquinaria
+[154/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet ficha-vehiculo
+[155/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet publicar-inicio
+[156/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 768-tablet design-lab
+[157/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop home
+[158/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop vender
+[159/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-maquinaria
+[160/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop ficha-vehiculo
+[161/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop publicar-inicio
+[162/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:26:7 › capturas de pantalla › 1440-desktop design-lab
+[163/178] [mobile-chromium] › tests/e2e/screenshots.spec.ts:42:3 › capturas de pantalla › 390-mobile estados del formulario y menú
+[164/178] [mobile-chromium] › tests/e2e/seller-form.spec.ts:4:3 › Prototipo 3 · vender › explica el servicio y se identifica como no operativo
+[165/178] [mobile-chromium] › tests/e2e/seller-form.spec.ts:11:3 › Prototipo 3 · vender › envío vacío: resumen de errores con foco y enlaces a cada campo
+[166/178] [mobile-chromium] › tests/e2e/seller-form.spec.ts:27:3 › Prototipo 3 · vender › el tipo de activo adapta las preguntas
+[167/178] [mobile-chromium] › tests/e2e/seller-form.spec.ts:51:3 › Prototipo 3 · vender › valida teléfono con la regla portada de V5
+[168/178] [mobile-chromium] › tests/e2e/seller-form.spec.ts:59:3 › Prototipo 3 · vender › éxito simulado: sin red, sin WhatsApp, sin datos persistidos
+[169/178] [mobile-chromium] › tests/e2e/seller-form.spec.ts:79:3 › Prototipo 3 · vender › error simulado: alerta visible y los datos se conservan
+[170/178] [mobile-chromium] › tests/e2e/seller-modalities.spec.ts:4:3 › Vender: dos modalidades › presenta la publicación guiada y el servicio completo con su acción
+[171/178] [mobile-chromium] › tests/e2e/seller-modalities.spec.ts:21:3 › Vender: dos modalidades › la publicación guiada abre el prototipo
+[172/178] [mobile-chromium] › tests/e2e/seller-modalities.spec.ts:30:3 › Vender: dos modalidades › el servicio completo conserva el formulario simulado
+[173/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:49:3 › Smart Listing (prototipo no operativo) › flujo completo de vehículo: validación, fotos, vista previa y confirmación
+[174/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:118:3 › Smart Listing (prototipo no operativo) › los pasos se adaptan a la categoría
+[175/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:131:3 › Smart Listing (prototipo no operativo) › estados simulados de foto: poca luz, movida, inválida, interrumpida y reintento
+[176/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:158:3 › Smart Listing (prototipo no operativo) › recupera un borrador simulado y permite volver a pasos completos
+[177/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:169:3 › Smart Listing (prototipo no operativo) › no pide la cámara ni abre selectores de archivos
+[178/178] [mobile-chromium] › tests/e2e/smart-listing.spec.ts:185:3 › Smart Listing (prototipo no operativo) › teclado: el foco va al título de cada paso y el resumen de errores enlaza a los campos
+  62 skipped
+  116 passed (2.7m)
