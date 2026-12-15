@@ -1,0 +1,80 @@
+{
+ "subject": "generic double-cab pickup (original, procedural)",
+ "width": 640,
+ "height": 400,
+ "frames": [
+  {
+   "file": "frame-0000.webp",
+   "yaw": -40.0,
+   "bytes": 5418,
+   "sha256": "edc16e12229c854a"
+  },
+  {
+   "file": "frame-0001.webp",
+   "yaw": -32.73,
+   "bytes": 5588,
+   "sha256": "da38dbcbf7e3df02"
+  },
+  {
+   "file": "frame-0002.webp",
+   "yaw": -25.45,
+   "bytes": 5658,
+   "sha256": "274bcaa8fddb15cb"
+  },
+  {
+   "file": "frame-0003.webp",
+   "yaw": -18.18,
+   "bytes": 5620,
+   "sha256": "cd480d636fe4dd64"
+  },
+  {
+   "file": "frame-0004.webp",
+   "yaw": -10.91,
+   "bytes": 5412,
+   "sha256": "8c13bb12e142b588"
+  },
+  {
+   "file": "frame-0005.webp",
+   "yaw": -3.64,
+   "bytes": 5340,
+   "sha256": "712d6d24e8b42abd"
+  },
+  {
+   "file": "frame-0006.webp",
+   "yaw": 3.64,
+   "bytes": 5434,
+   "sha256": "b16d2829733283c2"
+  },
+  {
+   "file": "frame-0007.webp",
+   "yaw": 10.91,
+   "bytes": 5520,
+   "sha256": "7c60c8d52ccb819a"
+  },
+  {
+   "file": "frame-0008.webp",
+   "yaw": 18.18,
+   "bytes": 5692,
+   "sha256": "9af1f5c65f71a4b2"
+  },
+  {
+   "file": "frame-0009.webp",
+   "yaw": 25.45,
+   "bytes": 5726,
+   "sha256": "21fb02c4d89eee2a"
+  },
+  {
+   "file": "frame-0010.webp",
+   "yaw": 32.73,
+   "bytes": 5606,
+   "sha256": "e9b0747b61905dfe"
+  },
+  {
+   "file": "frame-0011.webp",
+   "yaw": 40.0,
+   "bytes": 5350,
+   "sha256": "1936ec7b5788f3fa"
+  }
+ ],
+ "totalBytes": 66364
+}

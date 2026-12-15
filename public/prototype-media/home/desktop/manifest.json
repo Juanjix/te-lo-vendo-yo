@@ -1,0 +1,307 @@
+{
+ "variant": "desktop",
+ "lighting": "studio",
+ "samples": 32,
+ "quality": 72,
+ "width": 1280,
+ "height": 720,
+ "sourceFrames": 97,
+ "frames": [
+  {
+   "file": "frame-0000.webp",
+   "sourceFrame": 0,
+   "bytes": 17058,
+   "sha256": "5553199caed5b876"
+  },
+  {
+   "file": "frame-0002.webp",
+   "sourceFrame": 2,
+   "bytes": 17264,
+   "sha256": "28d9f8ab835d5a4b"
+  },
+  {
+   "file": "frame-0004.webp",
+   "sourceFrame": 4,
+   "bytes": 17482,
+   "sha256": "f725b95c8eac43c2"
+  },
+  {
+   "file": "frame-0006.webp",
+   "sourceFrame": 6,
+   "bytes": 17428,
+   "sha256": "ee40488ee6aea813"
+  },
+  {
+   "file": "frame-0008.webp",
+   "sourceFrame": 8,
+   "bytes": 17534,
+   "sha256": "e806b4ceea7a781b"
+  },
+  {
+   "file": "frame-0010.webp",
+   "sourceFrame": 10,
+   "bytes": 17676,
+   "sha256": "749f792b0a95ff20"
+  },
+  {
+   "file": "frame-0012.webp",
+   "sourceFrame": 12,
+   "bytes": 17838,
+   "sha256": "2a02896a8bc79846"
+  },
+  {
+   "file": "frame-0014.webp",
+   "sourceFrame": 14,
+   "bytes": 17874,
+   "sha256": "c6602e868d404755"
+  },
+  {
+   "file": "frame-0016.webp",
+   "sourceFrame": 16,
+   "bytes": 17652,
+   "sha256": "e50ed33f91bf5d3e"
+  },
+  {
+   "file": "frame-0018.webp",
+   "sourceFrame": 18,
+   "bytes": 17018,
+   "sha256": "69c30f40f0afb5f5"
+  },
+  {
+   "file": "frame-0020.webp",
+   "sourceFrame": 20,
+   "bytes": 16230,
+   "sha256": "be7a0e8450d08e27"
+  },
+  {
+   "file": "frame-0022.webp",
+   "sourceFrame": 22,
+   "bytes": 15984,
+   "sha256": "631bf0b5b32c5e16"
+  },
+  {
+   "file": "frame-0024.webp",
+   "sourceFrame": 24,
+   "bytes": 14188,
+   "sha256": "7c07af7be5e935a7"
+  },
+  {
+   "file": "frame-0026.webp",
+   "sourceFrame": 26,
+   "bytes": 12368,
+   "sha256": "87479872e5e255d0"
+  },
+  {
+   "file": "frame-0028.webp",
+   "sourceFrame": 28,
+   "bytes": 11290,
+   "sha256": "c5cda36edd2040bd"
+  },
+  {
+   "file": "frame-0030.webp",
+   "sourceFrame": 30,
+   "bytes": 10400,
+   "sha256": "228750d3fa24d5b9"
+  },
+  {
+   "file": "frame-0032.webp",
+   "sourceFrame": 32,
+   "bytes": 10038,
+   "sha256": "5e41b666cd5826b6"
+  },
+  {
+   "file": "frame-0034.webp",
+   "sourceFrame": 34,
+   "bytes": 9966,
+   "sha256": "78d90de7c14b78d9"
+  },
+  {
+   "file": "frame-0036.webp",
+   "sourceFrame": 36,
+   "bytes": 10022,
+   "sha256": "58048d69b8a8e424"
+  },
+  {
+   "file": "frame-0038.webp",
+   "sourceFrame": 38,
+   "bytes": 10176,
+   "sha256": "1357a43a4889bc1a"
+  },
+  {
+   "file": "frame-0040.webp",
+   "sourceFrame": 40,
+   "bytes": 10552,
+   "sha256": "6c0150ae3a2391e2"
+  },
+  {
+   "file": "frame-0042.webp",
+   "sourceFrame": 42,
+   "bytes": 11002,
+   "sha256": "8da7891957c647a7"
+  },
+  {
+   "file": "frame-0044.webp",
+   "sourceFrame": 44,
+   "bytes": 11772,
+   "sha256": "06293101116eb425"
+  },
+  {
+   "file": "frame-0046.webp",
+   "sourceFrame": 46,
+   "bytes": 12538,
+   "sha256": "51b047b6694ab0aa"
+  },
+  {
+   "file": "frame-0048.webp",
+   "sourceFrame": 48,
+   "bytes": 12710,
+   "sha256": "b828a2d0f1d6d7d6"
+  },
+  {
+   "file": "frame-0050.webp",
+   "sourceFrame": 50,
+   "bytes": 13020,
+   "sha256": "24b27feb0ae31d10"
+  },
+  {
+   "file": "frame-0052.webp",
+   "sourceFrame": 52,
+   "bytes": 13012,
+   "sha256": "86d8eab2f0b13095"
+  },
+  {
+   "file": "frame-0054.webp",
+   "sourceFrame": 54,
+   "bytes": 12930,
+   "sha256": "ab8a1bcca38910c2"
+  },
+  {
+   "file": "frame-0056.webp",
+   "sourceFrame": 56,
+   "bytes": 13030,
+   "sha256": "b4e994685535cbb0"
+  },
+  {
+   "file": "frame-0058.webp",
+   "sourceFrame": 58,
+   "bytes": 12884,
+   "sha256": "faeaa2661356655e"
+  },
+  {
+   "file": "frame-0060.webp",
+   "sourceFrame": 60,
+   "bytes": 12692,
+   "sha256": "c10af731c6cae995"
+  },
+  {
+   "file": "frame-0062.webp",
+   "sourceFrame": 62,
+   "bytes": 11980,
+   "sha256": "a4d4d335587a3888"
+  },
+  {
+   "file": "frame-0064.webp",
+   "sourceFrame": 64,
+   "bytes": 11300,
+   "sha256": "d480a1baa67224d6"
+  },
+  {
+   "file": "frame-0066.webp",
+   "sourceFrame": 66,
+   "bytes": 10724,
+   "sha256": "a8edbdd5013447e2"
+  },
+  {
+   "file": "frame-0068.webp",
+   "sourceFrame": 68,
+   "bytes": 10586,
+   "sha256": "9dd69e3e208a5b22"
+  },
+  {
+   "file": "frame-0070.webp",
+   "sourceFrame": 70,
+   "bytes": 11154,
+   "sha256": "5be1811bdf741773"
+  },
+  {
+   "file": "frame-0072.webp",
+   "sourceFrame": 72,
+   "bytes": 12366,
+   "sha256": "38a19b25856d191c"
+  },
+  {
+   "file": "frame-0074.webp",
+   "sourceFrame": 74,
+   "bytes": 13566,
+   "sha256": "3141b14f14131e35"
+  },
+  {
+   "file": "frame-0076.webp",
+   "sourceFrame": 76,
+   "bytes": 14806,
+   "sha256": "b2022ec9a8e87eaf"
+  },
+  {
+   "file": "frame-0078.webp",
+   "sourceFrame": 78,
+   "bytes": 15364,
+   "sha256": "e61aeb8239b791bf"
+  },
+  {
+   "file": "frame-0080.webp",
+   "sourceFrame": 80,
+   "bytes": 15258,
+   "sha256": "32ebc07fe8cebbf3"
+  },
+  {
+   "file": "frame-0082.webp",
+   "sourceFrame": 82,
+   "bytes": 15238,
+   "sha256": "d09ec800f915449f"
+  },
+  {
+   "file": "frame-0084.webp",
+   "sourceFrame": 84,
+   "bytes": 15082,
+   "sha256": "446084f1c370d882"
+  },
+  {
+   "file": "frame-0086.webp",
+   "sourceFrame": 86,
+   "bytes": 14910,
+   "sha256": "26f132227b2965e8"
+  },
+  {
+   "file": "frame-0088.webp",
+   "sourceFrame": 88,
+   "bytes": 14516,
+   "sha256": "1660114cce450318"
+  },
+  {
+   "file": "frame-0090.webp",
+   "sourceFrame": 90,
+   "bytes": 14502,
+   "sha256": "7529d6110d4d5a78"
+  },
+  {
+   "file": "frame-0092.webp",
+   "sourceFrame": 92,
+   "bytes": 14462,
+   "sha256": "368710450a2dfa56"
+  },
+  {
+   "file": "frame-0094.webp",
+   "sourceFrame": 94,
+   "bytes": 14408,
+   "sha256": "2c6eb9608657f2dc"
+  },
+  {
+   "file": "frame-0096.webp",
+   "sourceFrame": 96,
+   "bytes": 14604,
+   "sha256": "85931b18230a2c5a"
+  }
+ ],
+ "totalBytes": 676454,
+ "renderSeconds": 1002
+}
