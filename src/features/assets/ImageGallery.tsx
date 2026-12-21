@@ -27,7 +27,7 @@ export function ImageGallery({
   const labelId = useId()
   const count = media.length
   const current = media[index]
-  const counter = `Foto ${index + 1} de ${count}`
+  const counter = `Foto\u00a0${index + 1}\u00a0de\u00a0${count}` // never split in two lines
   // Unclassified photos are already called «Foto N»: do not say it twice.
   const position =
     !current || current.caption === `Foto ${index + 1}`

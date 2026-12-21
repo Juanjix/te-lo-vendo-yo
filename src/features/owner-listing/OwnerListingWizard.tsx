@@ -399,6 +399,7 @@ export function OwnerListingWizard({ listing }: { listing: EditableListing }) {
           {step === 'revision' ? (
             <Button
               size="lg"
+              className="shrink-0 whitespace-nowrap"
               disabled={submitting || !declared || missing.length > 0 || !listing.hasPhone}
               onClick={submit}
             >
