@@ -22,6 +22,8 @@
 | Seguridad RFC-005 e ingreso del equipo | ✅ 13/13 (ver §3) | ✅ 13/13 |
 | Inventario del equipo | ✅ 6/6 | ✅ 6/6 |
 
+Después del último cambio de código (vaciar el campo de notas de una consulta) se repitieron vehículo en móvil, inventario en móvil y seguridad en escritorio. Las demás filas son de la versión inmediatamente anterior.
+
 ### E2E sin backend
 
 Portada, navegación, catálogo, ficha, `/vender`, prototipos, CSP, accesibilidad y animaciones: pasan en ambos tamaños. Las capturas de RFC anteriores se omiten porque son opcionales.
