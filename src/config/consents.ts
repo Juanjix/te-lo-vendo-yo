@@ -14,6 +14,11 @@ export const LISTING_DECLARATION = {
   text: 'Soy el propietario o tengo permiso para ofrecer este activo, y los datos y las fotos muestran su estado real.',
 } as const
 
+export const SELLER_REQUEST_CONSENT = {
+  version: 'asesoria-borrador-2026-12',
+  text: 'Autorizo que TE LO VENDO YO me contacte a este número para hablar sobre la venta.',
+} as const
+
 export const INQUIRY_CONSENT = {
   version: 'consulta-borrador-2026-12',
   text: 'Autorizo que TE LO VENDO YO me contacte a este número por esta consulta.',

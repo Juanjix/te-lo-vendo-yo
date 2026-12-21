@@ -187,14 +187,16 @@ export const LEADS_PAGE_SIZE = 20
 
 export async function leadInbox(db: TypedSupabaseClient, f: LeadFilters) {
   let query = db.from('lead_inbox').select('*', { count: 'exact' })
-  if (f.estado) query = query.eq('status', f.estado)
+  if (f.estado === 'managed') query = query.not('opportunity_id', 'is', null)
+  else if (f.estado) query = query.eq('status', f.estado).is('opportunity_id', null)
+  for (const term of searchTerms(f.q)) query = query.like('search_text', `%${term}%`)
   if (f.activo) query = query.eq('asset_reference', f.activo)
   // Whole days in Colombia (UTC−5, no daylight saving).
   if (f.desde) query = query.gte('created_at', `${f.desde}T00:00:00-05:00`)
   if (f.hasta) query = query.lte('created_at', `${f.hasta}T23:59:59.999-05:00`)
   const from = (f.pagina - 1) * LEADS_PAGE_SIZE
   const { data, count, error } = await query
-    .order('created_at', { ascending: false })
+    .order('created_at', { ascending: f.orden === 'antiguas' })
     .order('id')
     .range(from, from + LEADS_PAGE_SIZE - 1)
   if (error && error.code !== 'PGRST103') return null
@@ -212,7 +214,7 @@ export async function loadLead(db: TypedSupabaseClient, id: string) {
   return { kind: 'ok', lead: lead.data, notes: notes.data } as const
 }
 
-/** Work waiting for the team: owner submissions, approved but unpublished, and new inquiries. */
+/** Listings waiting for the team: owner submissions, and approved but unpublished. */
 export async function pendingWork(db: TypedSupabaseClient) {
   const results = await Promise.all([
     db
@@ -224,9 +226,8 @@ export async function pendingWork(db: TypedSupabaseClient) {
       .select('asset_id', { count: 'exact', head: true })
       .eq('revision_status', 'approved')
       .eq('latest_is_published', false),
-    db.from('lead_inbox').select('id', { count: 'exact', head: true }).eq('status', 'new'),
   ])
   if (results.some((r) => r.error)) return null
-  const [review = 0, publish = 0, leads = 0] = results.map((r) => r.count ?? 0)
-  return { review, publish, leads }
+  const [review = 0, publish = 0] = results.map((r) => r.count ?? 0)
+  return { review, publish }
 }

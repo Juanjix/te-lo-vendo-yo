@@ -1,7 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
-import { areInquiriesEnabled, isOwnerPortalEnabled } from '@/config/flags'
-import { createAnonymousClient } from '@/lib/supabase/server'
+import { areInquiriesEnabled, areSellerRequestsEnabled, isOwnerPortalEnabled } from '@/config/flags'
+import { createAnonymousClient, type TypedSupabaseClient } from '@/lib/supabase/server'
 
 /**
  * Two locks (RFC-005.1): the variable of the deployment shows or hides screens; the switch in the
@@ -23,4 +23,17 @@ export async function isOwnerPortalOpen(): Promise<boolean> {
 
 export async function areInquiriesOpen(): Promise<boolean> {
   return areInquiriesEnabled() && ((await openFeatures())?.includes('buyer_inquiries') ?? true)
+}
+
+export async function areSellerRequestsOpen(): Promise<boolean> {
+  return areSellerRequestsEnabled() && ((await openFeatures())?.includes('seller_requests') ?? true)
+}
+
+/** Switches that only the team sees: commissions and contacts written down by hand. */
+export async function teamFeatures(db: TypedSupabaseClient) {
+  const { data } = await db.rpc('open_features')
+  return {
+    commissions: data?.includes('commissions') ?? false,
+    manualContacts: data?.includes('manual_contacts') ?? false,
+  }
 }

@@ -13,6 +13,7 @@ export type WorkflowErrorKind =
   | 'stale'
   | 'limit'
   | 'closed'
+  | 'commercial-conflict'
   | 'not-found'
   | 'conflict'
   | 'unknown'
@@ -27,6 +28,7 @@ const BY_CODE: Record<string, WorkflowErrorKind> = {
   TLV06: 'stale',
   TLV07: 'limit',
   TLV08: 'closed',
+  TLV09: 'commercial-conflict',
   P0002: 'not-found',
   '23505': 'conflict',
   '23503': 'integrity',
@@ -46,6 +48,7 @@ export const WORKFLOW_ERROR_MESSAGES: Record<WorkflowErrorKind, string> = {
   stale: 'Alguien cambió este activo mientras lo editabas. Actualizá la página antes de guardar.',
   limit: 'Llegaste al límite permitido por ahora. Probá más tarde.',
   closed: 'Esta función está cerrada por ahora. Lo que ya guardaste no se pierde.',
+  'commercial-conflict': 'La operación choca con otra que ya existe. Actualizá la página.',
   'not-found': 'No encontramos ese registro.',
   conflict: 'Ya hay una versión abierta para este activo.',
   unknown: 'No pudimos completar la operación. Probá de nuevo en unos minutos.',

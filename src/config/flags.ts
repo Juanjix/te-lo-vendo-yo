@@ -30,6 +30,11 @@ export function areInquiriesEnabled(env: Env = process.env): boolean {
   return enabledOutsideDevelopment(env, 'TLV_ENABLE_INQUIRIES')
 }
 
+/** Requests for help to sell (RFC-006). Same conditions as the inquiries. */
+export function areSellerRequestsEnabled(env: Env = process.env): boolean {
+  return enabledOutsideDevelopment(env, 'TLV_ENABLE_SELLER_REQUESTS')
+}
+
 /** Indexing is allowed only when explicitly set to "allow" (approved production). */
 export function isIndexingAllowed(env: Env = process.env): boolean {
   return env.TLV_INDEXING === 'allow'

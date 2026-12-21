@@ -45,22 +45,32 @@ export function parseInquiry(
 // ---------------------------------------------------------------------------
 // Staff inbox filters (from the query string)
 // ---------------------------------------------------------------------------
+/** «managed»: somebody opened an opportunity from it, and the conversation continues there. */
+export type LeadState = LeadStatus | 'managed'
+export const LEAD_STATE_LABELS = { ...LEAD_STATUS_LABELS, managed: 'En gestión' } as const
+export const leadState = (status: LeadStatus, opportunityId: string | null): LeadState =>
+  opportunityId ? 'managed' : status
+
 export interface LeadFilters {
-  readonly estado: LeadStatus | ''
+  readonly estado: LeadState | ''
+  readonly q: string
+  readonly orden: 'recientes' | 'antiguas'
   readonly activo: string
   readonly desde: string
   readonly hasta: string
   readonly pagina: number
 }
 type Params = Readonly<Record<string, string | string[] | undefined>>
-const STATUS_PARAM: Readonly<Record<string, LeadStatus>> = {
+const STATUS_PARAM: Readonly<Record<string, LeadState>> = {
   nuevas: 'new',
   contactadas: 'contacted',
+  'en-gestion': 'managed',
   archivadas: 'archived',
 }
 export const LEAD_STATUS_PARAM = {
   new: 'nuevas',
   contacted: 'contactadas',
+  managed: 'en-gestion',
   archived: 'archivadas',
 } as const
 
@@ -70,6 +80,8 @@ export function parseLeadFilters(params: Params): LeadFilters {
   const page = Number(one('pagina'))
   return {
     estado: STATUS_PARAM[one('estado')] ?? '',
+    q: one('q').slice(0, 80),
+    orden: one('orden') === 'antiguas' ? 'antiguas' : 'recientes',
     activo: /^(TLV|VEH)-\d{4,8}$/i.test(one('activo')) ? one('activo').toUpperCase() : '',
     desde: date('desde'),
     hasta: date('hasta'),

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { AdminNav } from '@/features/inventory/AdminNav'
 import { createSessionClient } from '@/lib/supabase/server'
 import { getStaffAccess } from '@/server/auth/staff'
+import { unreadNotices } from '@/server/commerce/queries'
 import { Button } from '@/ui/Button'
 import { signOutStaff } from '../actions'
 import { BackendUnavailable } from '../BackendUnavailable'
@@ -39,16 +40,28 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   if (access.kind !== 'staff') return children
 
   const db = await createSessionClient()
-  const profile = await db
-    ?.from('profiles')
-    .select('display_name')
-    .eq('id', access.userId)
-    .maybeSingle()
+  const [profile, notices] = await Promise.all([
+    db?.from('profiles').select('display_name').eq('id', access.userId).maybeSingle(),
+    db ? unreadNotices(db) : 0,
+  ])
   return (
     <div className="flex flex-col gap-10" data-testid="staff-area">
       <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b">
         <AdminNav />
-        <div className="flex items-center">
+        <div className="flex flex-wrap items-center gap-x-4">
+          <Link
+            href="/admin/notificaciones"
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-4"
+            data-testid="notices-link"
+          >
+            Avisos
+            {notices ? (
+              <span className="bg-signal text-on-signal tabular px-1.5 font-black no-underline">
+                {notices > 99 ? '99+' : notices}
+                <span className="sr-only"> sin ver</span>
+              </span>
+            ) : null}
+          </Link>
           <Link
             href="/admin/seguridad"
             className="text-ink-muted inline-flex min-h-11 items-center text-sm underline underline-offset-4"
