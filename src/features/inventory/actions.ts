@@ -8,9 +8,10 @@ import { parseCorrections } from '@/domain/listing/corrections'
 import { sanitizeText } from '@/domain/validation/text'
 import { commerceError } from '@/domain/commerce/labels'
 import { classifyWorkflowError } from '@/domain/workflow/errors'
+import { isRejection, UNCONFIRMED } from '@/domain/workflow/outcome'
 import type { Json } from '@/lib/supabase/database.types'
 import type { TypedSupabaseClient } from '@/lib/supabase/server'
-import { getStaffSession } from '@/server/auth/staff'
+import { getStaffSession, staffDenial } from '@/server/auth/staff'
 import { removeStalePublicPhotos } from '@/server/media/promotion'
 import { publishRevision } from '@/server/media/publication'
 
@@ -24,16 +25,22 @@ export interface ActionState {
   readonly errors?: Readonly<Record<string, string>>
   /** updated_at of the draft after saving (optimistic concurrency). */
   readonly version?: string
+  /** Nobody answered: it may or may not be saved. */
+  readonly unconfirmed?: boolean
+  /** The key of the form belongs to an earlier attempt that was saved: the next one needs another. */
+  readonly spentKey?: boolean
 }
 
-const DENIED: ActionState = { ok: false, message: 'Tu sesión terminó. Volvé a ingresar.' }
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 
 type DbError = { code?: string | null; details?: string | null }
-const failure = (error: DbError): ActionState => ({
-  ok: false,
-  message: commerceError(error)?.message ?? classifyWorkflowError(error).message,
-})
+const failure = (error: DbError): ActionState =>
+  isRejection(error)
+    ? {
+        ok: false,
+        message: commerceError(error)?.message ?? classifyWorkflowError(error).message,
+      }
+    : { ok: false, message: UNCONFIRMED, unconfirmed: true }
 const value = (form: FormData, key: string) => {
   const entry = form.get(key)
   return typeof entry === 'string' ? entry : ''
@@ -44,7 +51,7 @@ const refresh = (assetId: string) => {
 
 export async function createAsset(_prev: ActionState, form: FormData): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
+  if (!session) return { ok: false, message: await staffDenial() }
   const title = sanitizeText(value(form, 'title'), 121)
   const category = value(form, 'category')
   const errors: Record<string, string> = {}
@@ -71,7 +78,7 @@ export async function createAsset(_prev: ActionState, form: FormData): Promise<A
 /** Saves the draft; with intent=submit it also sends it to review. */
 export async function saveDraft(_prev: ActionState, form: FormData): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
+  if (!session) return { ok: false, message: await staffDenial() }
   const revisionId = value(form, 'revision_id')
   const assetId = value(form, 'asset_id')
   const version = value(form, 'version')
@@ -137,7 +144,7 @@ async function publish(
 /** Every workflow button. `do` names the transition; the database decides if it is allowed. */
 export async function runWorkflow(_prev: ActionState, form: FormData): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
+  if (!session) return { ok: false, message: await staffDenial() }
   const { db } = session
   const assetId = value(form, 'asset_id')
   const revisionId = value(form, 'revision_id')
@@ -241,7 +248,7 @@ export async function runWorkflow(_prev: ActionState, form: FormData): Promise<A
       break
     }
     default:
-      return failure({})
+      return failure({ code: '22P02' })
   }
   refresh(assetId)
   return result
@@ -250,7 +257,7 @@ export async function runWorkflow(_prev: ActionState, form: FormData): Promise<A
 /** Corrections point at a field or a photo, so the owner can go straight to each one. */
 export async function requestCorrections(_prev: ActionState, form: FormData): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
+  if (!session) return { ok: false, message: await staffDenial() }
   const assetId = value(form, 'asset_id')
   const revisionId = value(form, 'revision_id')
   if (!UUID.test(assetId) || !UUID.test(revisionId)) return failure({ code: 'P0002' })
@@ -276,8 +283,8 @@ export async function arrangePhotos(
   photos: readonly { id: string; slotId: string }[],
 ): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
-  if (!Array.isArray(photos) || photos.length > 100) return failure({})
+  if (!session) return { ok: false, message: await staffDenial() }
+  if (!Array.isArray(photos) || photos.length > 100) return failure({ code: '22P02' })
   const { error } = await session.db.rpc('arrange_managed_media', {
     p_revision_id: revisionId,
     p_media_ids: photos.map((p) => String(p.id)),
@@ -294,7 +301,7 @@ export async function removePhoto(
   mediaId: string,
 ): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
+  if (!session) return { ok: false, message: await staffDenial() }
   const { data: media } = await session.db
     .from('asset_media')
     .select('object_path')

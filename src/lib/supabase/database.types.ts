@@ -2525,7 +2525,10 @@ export type Database = {
       }
     }
     Functions: {
-      add_lead_note: { Args: { p_lead_id: string; p_note: string }; Returns: number }
+      add_lead_note: {
+        Args: { p_idempotency_key?: string; p_lead_id: string; p_note: string }
+        Returns: number
+      }
       annul_sale: { Args: { p_reason: string; p_sale_id: string }; Returns: undefined }
       approve_revision: {
         Args: { p_internal_note?: string; p_revision_id: string }
@@ -2678,6 +2681,7 @@ export type Database = {
       record_activity: {
         Args: {
           p_body: string
+          p_idempotency_key?: string
           p_kind: Database['public']['Enums']['activity_kind']
           p_occurred_at?: string
           p_opportunity_id: string
@@ -2694,6 +2698,7 @@ export type Database = {
           p_amount: number
           p_base_amount: number
           p_currency: string
+          p_idempotency_key?: string
           p_method: Database['public']['Enums']['commission_method']
           p_note: string
           p_rate_bp: number

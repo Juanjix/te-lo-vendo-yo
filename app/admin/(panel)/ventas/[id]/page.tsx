@@ -8,7 +8,7 @@ import {
   SOURCE_LABELS,
 } from '@/domain/commerce/labels'
 import { amountInput, formatMoney, formatRate } from '@/domain/commerce/money'
-import { Choice, CommerceForm, CommerceNotice, Field, Panel } from '@/features/commerce/forms'
+import { Choice, CommerceForm, Field, Panel } from '@/features/commerce/forms'
 import { BackLink, Facts, MoneyFields } from '@/features/commerce/parts'
 import { dateTime, LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
@@ -68,7 +68,7 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
           </p>
         ) : null}
       </header>
-      <CommerceNotice>
+      <>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="flex min-w-0 flex-col gap-10 lg:col-span-7">
             <section
@@ -483,7 +483,7 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
             ) : null}
           </aside>
         </div>
-      </CommerceNotice>
+      </>
     </div>
   )
 }

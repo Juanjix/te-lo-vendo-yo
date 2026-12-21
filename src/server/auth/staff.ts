@@ -2,6 +2,7 @@ import 'server-only'
 import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import { decideStaffAccess, type StaffAccess } from '@/domain/auth/staff-access'
+import { DENIED_MESSAGE, UNAVAILABLE_MESSAGE } from '@/domain/workflow/outcome'
 import { createSessionClient, type TypedSupabaseClient } from '@/lib/supabase/server'
 import { readSession } from './session'
 
@@ -44,6 +45,12 @@ export async function getStaffSession(): Promise<StaffSession | null> {
   if (access.kind !== 'staff') return null
   const db = await createSessionClient()
   return db ? { db, userId: access.userId } : null
+}
+
+/** Why an action cannot go on: a lost session, or a check that nobody answered. */
+export async function staffDenial(): Promise<string> {
+  const access = await getStaffAccess()
+  return access.kind === 'backend-unavailable' ? UNAVAILABLE_MESSAGE : DENIED_MESSAGE
 }
 
 /** Pages: anonymous visitors go to sign-in; the panel layout explains the other cases. */

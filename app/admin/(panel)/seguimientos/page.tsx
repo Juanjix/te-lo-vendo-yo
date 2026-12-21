@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { today } from '@/domain/commerce/dates'
 import { splitAgenda, UUID } from '@/domain/commerce/queries'
-import { CommerceNotice } from '@/features/commerce/forms'
 import { AgendaList } from '@/features/commerce/parts'
 import { LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
@@ -58,7 +57,7 @@ export default async function AgendaPage({
           </Button>
         </form>
       ) : null}
-      <CommerceNotice>
+      <>
         {rows.length ? (
           <div className="flex max-w-3xl flex-col gap-10">
             {groups.map(([id, title, items]) => (
@@ -86,7 +85,7 @@ export default async function AgendaPage({
             }
           />
         )}
-      </CommerceNotice>
+      </>
     </div>
   )
 }

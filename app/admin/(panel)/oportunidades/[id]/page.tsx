@@ -19,7 +19,7 @@ import {
 } from '@/domain/commerce/labels'
 import { amountInput, formatMoney } from '@/domain/commerce/money'
 import { INTEREST_LABELS } from '@/domain/leads/inquiry'
-import { CommerceForm, CommerceNotice, Field, Panel } from '@/features/commerce/forms'
+import { CommerceForm, Field, Panel } from '@/features/commerce/forms'
 import {
   ActivityForm,
   BackLink,
@@ -84,7 +84,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
           </TextLink>
         </p>
       </header>
-      <CommerceNotice>
+      <>
         <div className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start">
           <div className="flex min-w-0 flex-col gap-10 lg:col-span-7">
             <section aria-labelledby="contactar" className="flex flex-col gap-1">
@@ -667,7 +667,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
             </section>
           </div>
         </div>
-      </CommerceNotice>
+      </>
     </div>
   )
 }

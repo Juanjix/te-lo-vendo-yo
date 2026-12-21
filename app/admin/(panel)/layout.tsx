@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { OperationFeedback, OperationNotice } from '@/features/commerce/feedback'
 import { AdminNav } from '@/features/inventory/AdminNav'
 import { createSessionClient } from '@/lib/supabase/server'
 import { getStaffAccess } from '@/server/auth/staff'
@@ -24,8 +25,19 @@ function SignOut() {
  * handler checks the session itself, and RLS checks it again (RFC-003).
  */
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  // Always the outermost element: the result of an operation survives any answer of the refresh.
+  return <OperationFeedback>{await panel(children)}</OperationFeedback>
+}
+
+async function panel(children: React.ReactNode) {
   const access = await getStaffAccess()
-  if (access.kind === 'backend-unavailable') return <BackendUnavailable />
+  if (access.kind === 'backend-unavailable')
+    return (
+      <div>
+        <OperationNotice />
+        <BackendUnavailable />
+      </div>
+    )
   if (access.kind === 'not-staff') {
     return (
       <div className="flex flex-col items-start gap-6">
@@ -76,7 +88,10 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <SignOut />
         </div>
       </div>
-      {children}
+      <div>
+        <OperationNotice />
+        {children}
+      </div>
     </div>
   )
 }

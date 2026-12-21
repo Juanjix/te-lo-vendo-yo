@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NOTICE_LABELS, noticePath } from '@/domain/commerce/labels'
 import { longDate } from '@/domain/commerce/dates'
-import { CommerceForm, CommerceNotice } from '@/features/commerce/forms'
+import { CommerceForm } from '@/features/commerce/forms'
 import { dateTime, LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
 import { listNotices } from '@/server/commerce/queries'
@@ -26,7 +26,7 @@ export default async function NoticesPage() {
           no lo resuelve. Solo se ven acá: no se envían por correo ni por WhatsApp.
         </p>
       </div>
-      <CommerceNotice>
+      <>
         {unread.length ? (
           <div className="pb-6">
             <CommerceForm action="read-notices" submit="Marcar todos como vistos">
@@ -80,7 +80,7 @@ export default async function NoticesPage() {
             description="Cuando llegue una consulta, venza un seguimiento o haya algo para revisar, aparece acá."
           />
         )}
-      </CommerceNotice>
+      </>
     </div>
   )
 }

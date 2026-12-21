@@ -1,3 +1,4 @@
+import { RefreshButton } from './RefreshButton'
 import {
   AVAILABILITY_LABELS,
   LISTING_STATUS_LABELS,
@@ -47,9 +48,12 @@ export function AvailabilityText({ value }: { value: AvailabilityCode }) {
 
 export function LoadError() {
   return (
-    <p role="alert" className="border-danger bg-danger-bg border-l-4 px-4 py-3 font-semibold">
-      No pudimos leer los datos. Actualizá la página en unos minutos.
-    </p>
+    <div className="border-danger bg-danger-bg flex flex-col items-start gap-3 border-l-4 px-4 py-3">
+      <p role="alert" className="font-semibold">
+        No pudimos leer los datos. Lo que ya estaba guardado no cambia.
+      </p>
+      <RefreshButton />
+    </div>
   )
 }
 

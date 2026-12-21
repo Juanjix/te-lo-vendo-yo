@@ -1,61 +1,24 @@
 'use client'
 
-import {
-  createContext,
-  use,
-  useId,
-  useRef,
-  useState,
-  useTransition,
-  type FormEvent,
-  type ReactNode,
-} from 'react'
+import { createContext, use, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { ActionState } from '@/features/inventory/actions'
 import { FormMessage } from '@/features/inventory/FormMessage'
 import { Button, type ButtonVariant } from '@/ui/Button'
 import { cx } from '@/ui/cx'
 import { FormField } from '@/ui/FormField'
 import { Input, Select, Textarea } from '@/ui/form-controls'
-import { runCommerce } from './actions'
+import { useOperations } from './feedback'
 
 /**
  * Small form kit of the commercial screens. Server pages describe the fields; this sends them,
- * shows errors next to each one and, when it worked, says so at the top of the page, closes the panel
- * and leaves the form empty.
+ * shows errors next to each one and, when it worked, closes the panel and leaves the form empty. What
+ * happened is announced above the page (feedback.tsx).
  */
-const Notify = createContext<(message: string) => void>(() => {})
 const ClosePanel = createContext<() => void>(() => {})
 const FormState = createContext<{ readonly errors: Readonly<Record<string, string>>; id: string }>({
   errors: {},
   id: '',
 })
-
-/** Where the result of any form of the page is announced (its form may no longer exist). */
-export function CommerceNotice({ children }: { children: ReactNode }) {
-  const [message, setMessage] = useState('')
-  const box = useRef<HTMLParagraphElement>(null)
-  const notify = (text: string) => {
-    setMessage(text)
-    requestAnimationFrame(() => box.current?.focus())
-  }
-  return (
-    <Notify value={notify}>
-      <p
-        ref={box}
-        role="status"
-        tabIndex={-1}
-        data-testid="commerce-notice"
-        className={cx(
-          'scroll-mt-24 text-sm font-semibold',
-          message && 'border-success bg-success-bg mb-6 border-l-4 px-4 py-3',
-        )}
-      >
-        {message}
-      </p>
-      {children}
-    </Notify>
-  )
-}
 
 /** One secondary task, closed until somebody needs it. */
 export function Panel({
@@ -153,16 +116,22 @@ export function CommerceForm({
   children?: ReactNode
   className?: string
 }) {
-  const notify = use(Notify)
+  const operations = useOperations()
   const close = use(ClosePanel)
   const fieldId = useId()
-  const [pending, startTransition] = useTransition()
   const [state, setState] = useState<ActionState>({ ok: true, message: '' })
   const [asking, setAsking] = useState(false)
   const [round, setRound] = useState(0)
-  // One key per operation: a double tap or a retry without signal cannot record it twice.
+  // One key per operation: a double tap or a retry after a lost answer cannot record it twice.
   const key = useRef('')
   const element = useRef<HTMLFormElement>(null)
+  const pending = operations.busy
+  const progress =
+    pending && operations.active === fieldId
+      ? operations.notice
+        ? 'Actualizando…'
+        : 'Guardando…'
+      : null
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -175,26 +144,18 @@ export function CommerceForm({
     const form = new FormData(event.currentTarget)
     form.set('do', action)
     form.set('key', key.current)
-    startTransition(async () => {
-      let result: ActionState
-      try {
-        result = await runCommerce(form)
-      } catch (error) {
-        // A redirect to the new record travels as an exception that the router handles.
-        if (error && typeof error === 'object' && 'digest' in error) throw error
-        result = { ok: false, message: 'No hay conexión. No se guardó nada: probá de nuevo.' }
-      }
-      if (!result) return
+    operations.send(fieldId, form, (result) => {
       setAsking(false)
+      if (result.ok || result.spentKey) key.current = ''
       if (result.ok) {
-        key.current = ''
         setState({ ok: true, message: '' })
         setRound((n) => n + 1)
         close()
-        notify(result.message)
         return
       }
-      setState(result)
+      // Without an answer, what was typed and its key stay: sending it again records it once.
+      setState(result.unconfirmed ? { ok: true, message: '' } : result)
+      if (result.unconfirmed) return
       requestAnimationFrame(() =>
         (
           element.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
@@ -213,6 +174,16 @@ export function CommerceForm({
       {state.ok ? null : (
         <div tabIndex={-1} data-error="">
           <FormMessage state={state} />
+          {state.errors ? null : (
+            <Button
+              variant="ghost"
+              className="-ml-5"
+              disabled={pending}
+              onClick={operations.update}
+            >
+              Ver los datos actuales
+            </Button>
+          )}
         </div>
       )}
       <FormState value={{ errors: state.errors ?? {}, id: fieldId }}>{children}</FormState>
@@ -225,7 +196,7 @@ export function CommerceForm({
           <p className="text-sm font-semibold">{confirm}</p>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" variant={variant} disabled={pending} autoFocus>
-              {pending ? 'Guardando…' : `Sí, ${submit.charAt(0).toLowerCase()}${submit.slice(1)}`}
+              {progress ?? `Sí, ${submit.charAt(0).toLowerCase()}${submit.slice(1)}`}
             </Button>
             <Button variant="ghost" disabled={pending} onClick={() => setAsking(false)}>
               Volver
@@ -235,7 +206,7 @@ export function CommerceForm({
       ) : (
         <div>
           <Button type="submit" variant={variant} disabled={pending}>
-            {pending ? 'Guardando…' : submit}
+            {progress ?? submit}
           </Button>
         </div>
       )}

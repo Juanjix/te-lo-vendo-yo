@@ -219,6 +219,8 @@ const CONFLICTS: Readonly<Record<string, string>> = {
   commission_not_confirmed: 'Antes de registrar un cobro, confirmá que la comisión ya corresponde.',
   commission_standing: 'Hay una comisión vigente. Anulala primero, con su motivo.',
   follow_up_finished: 'Ese seguimiento ya estaba terminado.',
+  key_reused:
+    'Un intento anterior con otros datos ya se guardó. Mirá los datos actuales antes de repetirlo.',
   lead_has_opportunity: 'Esta consulta se sigue desde su oportunidad.',
   no_authorization: 'Falta una autorización comercial vigente del propietario para esa fecha.',
   not_contacted: 'Primero registrá que hablaste con la persona.',

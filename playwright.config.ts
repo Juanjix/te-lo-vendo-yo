@@ -8,6 +8,9 @@ import { defineConfig, devices } from '@playwright/test'
 const PORT = Number(process.env.E2E_PORT ?? 3400)
 const STUB_PORT = Number(process.env.E2E_AUTH_STUB_PORT ?? 54399)
 const TLS_PORT = Number(process.env.E2E_TLS_PORT ?? 3443)
+// The app reaches the local Supabase through a proxy that can lose or delay one answer on demand.
+const FAULT_PORT = Number(process.env.E2E_FAULT_PORT ?? 54398)
+const REAL = process.env.TLV_E2E_SUPABASE === '1'
 const chromiumExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
 const chromiumLaunch = chromiumExecutable
   ? { launchOptions: { executablePath: chromiumExecutable } }
@@ -64,6 +67,19 @@ export default defineConfig({
     },
   ],
   webServer: [
+    ...(REAL
+      ? [
+          {
+            command: `node tests/e2e/support/fault-proxy.mjs`,
+            url: `http://127.0.0.1:${FAULT_PORT}/__health`,
+            reuseExistingServer: !process.env.CI,
+            env: {
+              FAULT_PORT: String(FAULT_PORT),
+              UPSTREAM: process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321',
+            },
+          },
+        ]
+      : []),
     {
       // Rejection-only stand-in for Supabase Auth (see tests/e2e/support/supabase-auth-stub.mjs).
       command: `node tests/e2e/support/supabase-auth-stub.mjs`,
@@ -88,7 +104,7 @@ export default defineConfig({
         // TLV_E2E_SUPABASE=1 runs against the real local stack (`pnpm db:start`).
         ...(process.env.TLV_E2E_SUPABASE === '1'
           ? {
-              SUPABASE_URL: process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321',
+              SUPABASE_URL: `http://127.0.0.1:${FAULT_PORT}`,
               SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_PUBLISHABLE_KEY ?? '',
             }
           : {

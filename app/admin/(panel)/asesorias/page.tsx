@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { CommerceForm, CommerceNotice, Field, Panel } from '@/features/commerce/forms'
+import { CommerceForm, Field, Panel } from '@/features/commerce/forms'
 import { dateTime, LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
 import { listSellerRequests } from '@/server/commerce/queries'
@@ -30,7 +30,7 @@ export default async function SellerRequestsPage({
           {archived ? 'Ver los pedidos activos' : 'Ver los archivados'}
         </TextLink>
       </div>
-      <CommerceNotice>
+      <>
         {rows.length ? (
           <ul className="border-ink flex flex-col border-t-2" data-testid="seller-requests">
             {rows.map((row) => (
@@ -102,7 +102,7 @@ export default async function SellerRequestsPage({
             description="Cuando alguien pida ayuda para vender desde el sitio, aparece acá."
           />
         )}
-      </CommerceNotice>
+      </>
     </div>
   )
 }

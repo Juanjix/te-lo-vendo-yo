@@ -1,7 +1,7 @@
 'use server'
 
 import { headers } from 'next/headers'
-import { revalidatePath } from 'next/cache'
+import { refresh } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { SELLER_REQUEST_CONSENT } from '@/config/consents'
 import { areSellerRequestsEnabled } from '@/config/flags'
@@ -21,10 +21,11 @@ import { sanitizeParagraphs } from '@/domain/inventory/draft-form'
 import { parseColombianPhone } from '@/domain/validation/phone'
 import { sanitizeText } from '@/domain/validation/text'
 import { classifyWorkflowError } from '@/domain/workflow/errors'
+import { isRejection, UNCONFIRMED_SAFE } from '@/domain/workflow/outcome'
 import type { ActionState } from '@/features/inventory/actions'
 import type { InquiryState } from '@/features/leads/actions'
 import { createAnonymousClient } from '@/lib/supabase/server'
-import { getStaffSession } from '@/server/auth/staff'
+import { getStaffSession, staffDenial } from '@/server/auth/staff'
 
 /**
  * Commercial operations (RFC-006). These actions read the form and translate the answer. Every rule
@@ -32,16 +33,29 @@ import { getStaffSession } from '@/server/auth/staff'
  * functions, which check it again whatever the browser sends.
  */
 type Errors = Record<string, string>
-const DENIED: ActionState = { ok: false, message: 'Tu sesión terminó. Volvé a ingresar.' }
 const invalid = (errors: Errors): ActionState => ({
   ok: false,
   message: 'Revisá los datos marcados.',
   errors,
 })
 
+type DbError = { code?: string | null; details?: string | null }
+/** No answer from the database is not a no: the page is read again, so the person can see. */
+function failed(error: DbError): ActionState {
+  if (isRejection(error))
+    return {
+      ok: false,
+      message: classifyWorkflowError(error).message,
+      ...commerceError(error),
+      ...(error.details === 'key_reused' ? { spentKey: true } : {}),
+    }
+  refresh()
+  return { ok: false, message: UNCONFIRMED_SAFE, unconfirmed: true }
+}
+
 export async function runCommerce(form: FormData): Promise<ActionState> {
   const session = await getStaffSession()
-  if (!session) return DENIED
+  if (!session) return { ok: false, message: await staffDenial() }
   const { db } = session
   const text = (name: string) => {
     const value = form.get(name)
@@ -82,14 +96,14 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
     return value
   }
 
-  type Result = { error: { code?: string | null; details?: string | null } | null }
+  type Result = { error: DbError | null }
   /** Runs the operation only when the form is complete, and answers in Spanish. */
   const run = async (operation: () => PromiseLike<Result>, done: string): Promise<ActionState> => {
     if (Object.keys(errors).length) return invalid(errors)
     const { error } = await operation()
-    if (error)
-      return { ok: false, message: classifyWorkflowError(error).message, ...commerceError(error) }
-    revalidatePath('/admin', 'layout')
+    if (error) return failed(error)
+    // Nothing of the staff area is cached on the server: re-reading the open page is enough.
+    refresh()
     return { ok: true, message: done }
   }
 
@@ -97,9 +111,8 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
     // ------------------------------------------------------------ opportunities
     case 'open-opportunity': {
       const { data, error } = await db.rpc('open_opportunity', { p_lead_id: id })
-      if (error)
-        return { ok: false, message: classifyWorkflowError(error).message, ...commerceError(error) }
-      revalidatePath('/admin', 'layout')
+      if (error) return failed(error)
+      refresh()
       redirect(`/admin/oportunidades/${data}`)
       break
     }
@@ -123,9 +136,8 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
         p_phone: `+57${phone.digits}`,
         p_basis: basis,
       })
-      if (error)
-        return { ok: false, message: classifyWorkflowError(error).message, ...commerceError(error) }
-      revalidatePath('/admin', 'layout')
+      if (error) return failed(error)
+      refresh()
       redirect(`/admin/oportunidades/${data}`)
       break
     }
@@ -156,6 +168,7 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
             p_kind: kind as 'note',
             p_body: body,
             p_reached: reached,
+            ...(key ? { p_idempotency_key: key } : {}),
           }),
         kind === 'note'
           ? 'Nota guardada.'
@@ -411,6 +424,7 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
             p_currency: money,
             p_terms_source: terms,
             p_note: long('note'),
+            ...(key ? { p_idempotency_key: key } : {}),
           }),
         'Comisión registrada.',
       )

@@ -6,7 +6,7 @@ import { STAGE_LABELS } from '@/domain/commerce/labels'
 import { REVISION_STATUS_LABELS } from '@/domain/inventory/labels'
 import { correctionLabel, missingLabels } from '@/domain/listing/corrections'
 import { QUALITY_LABELS, toQualityFlags } from '@/domain/media/quality'
-import { CommerceForm, CommerceNotice, Field, Panel } from '@/features/commerce/forms'
+import { CommerceForm, Field, Panel } from '@/features/commerce/forms'
 import { MoneyFields } from '@/features/commerce/parts'
 import { AssetForm } from '@/features/inventory/AssetForm'
 import { ActivityList, dateOnly, dateTime, LoadError } from '@/features/inventory/parts'
@@ -281,7 +281,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
               </ul>
             </section>
           ) : null}
-          <CommerceNotice>
+          <>
             <WorkflowPanel
               view={{
                 assetId: id,
@@ -328,7 +328,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
                 </CommerceForm>
               </Panel>
             ) : null}
-          </CommerceNotice>
+          </>
           <section aria-labelledby="versiones" className="flex flex-col gap-3">
             <h2 id="versiones" className="text-xl">
               Versiones
