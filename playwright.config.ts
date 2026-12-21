@@ -12,6 +12,13 @@ const chromiumLaunch = chromiumExecutable
   ? { launchOptions: { executablePath: chromiumExecutable } }
   : {}
 
+// The suite signs in with synthetic accounts and publishes synthetic listings: localhost only.
+if (process.env.TLV_E2E_SUPABASE === '1') {
+  const target = new URL(process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321')
+  if (!['127.0.0.1', 'localhost'].includes(target.hostname))
+    throw new Error(`Las pruebas E2E solo corren contra un Supabase local, no ${target.hostname}.`)
+}
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,

@@ -328,5 +328,20 @@ check(
   denied(await call(`/storage/v1/object/authenticated/asset-drafts/${path}`, { token: a })),
 )
 
+// Public sign-up stays closed until RFC-005.
+{
+  const response = await fetch(new URL('/auth/v1/signup', url), {
+    method: 'POST',
+    headers: { apikey: key, 'content-type': 'application/json' },
+    body: JSON.stringify({ email: `intruso-${randomUUID()}@tlv.test`, password: randomUUID() }),
+  })
+  const body = await response.json()
+  check(
+    'auth: public sign-up is closed',
+    response.status === 422 && body.error_code === 'signup_disabled',
+    body,
+  )
+}
+
 console.log(`\n${total - failures}/${total} ok`)
 process.exit(failures ? 1 : 0)

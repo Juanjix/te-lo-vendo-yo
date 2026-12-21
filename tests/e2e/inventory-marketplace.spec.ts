@@ -388,7 +388,7 @@ test('seguridad: sin sesión o sin rol no hay lectura ni escritura', async ({ pa
     ['create_managed_asset', { p_kind: 'vehicle', p_category_code: 'carros', p_title: 'Intruso' }],
     ['set_asset_availability', { p_asset_id: id, p_availability: 'available' }],
     ['withdraw_listing', { p_asset_id: id }],
-    ['stale_public_media', { p_asset_id: id }],
+    ['stale_public_files', { p_asset_id: id }],
   ] as const) {
     expect((await owner(`rpc/${fn}`, body)).data.code, fn).toBe('42501')
   }
