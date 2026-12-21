@@ -6,7 +6,7 @@ Fuente única de instrucciones para cualquier agente (Claude Code, Codex, Cursor
 
 TE LO VENDO YO: intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas **de terceros** en Colombia (COP). No es una tienda en línea: no hay carrito ni pagos. La plataforma genera, registra y hace avanzar oportunidades comerciales.
 
-Estado: **RFC-004 (inventario y catálogo)**. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
+Estado: **RFC-005 (Smart Listing, portal de propietarios y consultas)**, sin desplegar. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
 
 ## Idioma
 
@@ -35,7 +35,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - Server Components por defecto. `'use client'` solo para interacción real (menú móvil, galería, formulario).
 - Sin estado global, sin librerías de componentes de terceros, sin dependencias de runtime nuevas sin justificarlas en `docs/architecture/dependency-decisions.md`.
 - Colores, espacios, tipografías, radios y duraciones salen de los tokens de `app/globals.css`. No usar valores sueltos de Tailwind (`[#…]`, `p-[13px]`) salvo justificación.
-- Rutas: `app/(site)` es público; `app/(lab)` (Design Lab y prototipos aislados) está deshabilitado en producción salvo bandera; `app/admin` es el área del equipo, protegida en el servidor y por RLS.
+- Rutas: `app/(site)` es público; `app/(lab)` (Design Lab y prototipos aislados) está deshabilitado en producción salvo bandera; `app/(site)/cuenta` es el portal de propietarios; `app/admin` es el área del equipo. Ambas están protegidas en el servidor y por RLS.
 
 ## Reglas de base de datos (RFC-003)
 
@@ -44,6 +44,10 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - La autorización nunca lee metadatos editables por el usuario. La membresía de staff solo la otorga `private.grant_staff()` (DBA).
 - Cada regla nueva lleva una prueba pgTAP **negativa** además de la positiva.
 - No usar claves `secret`/`service_role` en la app sin documentar la operación en `docs/architecture/authentication-and-authorization.md` §6. No hay cliente de Supabase en el navegador.
+- **Segundo factor:** `private.is_staff()` exige `aal2` reciente. Toda regla del equipo pasa por esa función; no uses `is_staff_member()` para autorizar.
+- El contenido de un propietario lo edita solo su dueño, mediante las funciones `*_owner_*`. El equipo pide correcciones; no reescribe.
+- `leads` y `lead_notes` son datos personales: ni `anon` ni propietarios los leen, y no se proyectan en vistas públicas.
+- `pnpm db:test` necesita el seed limpio: corré `pnpm db:reset` si antes corriste las E2E.
 - El seed es sintético (`@tlv.test`, títulos `[Sintético]`): nunca datos reales.
 
 ## Reglas de negocio que no se pueden romper
@@ -51,7 +55,8 @@ Una tarea no está terminada si alguno de esos comandos falla.
 1. **No inventar datos**: ni inventario, ni testimonios, ni cifras de ventas, ni afirmaciones comerciales no confirmadas. Los datos de prototipo llevan la marca «Ejemplo» visible.
 2. **No implementar condiciones comerciales sin confirmar** (comisiones, honorarios, pagos). La lógica de V5 sobre el 4% vive solo en `src/domain/reference/` y no se usa en la interfaz.
 3. **Un clic en WhatsApp nunca es un _lead_**. Los eventos `lead_received` y posteriores solo los emite el servidor.
-4. No mencionar drones, gafas inteligentes ni IA en textos públicos hasta que se cierre D-OPS-03.
+4. **Portal y consultas apagados en producción** (`TLV_ENABLE_OWNER_PORTAL`, `TLV_ENABLE_INQUIRIES`) hasta aprobar los textos legales. Cambiar un texto de `src/config/consents.ts` exige cambiar su versión.
+5. No mencionar drones, gafas inteligentes ni IA en textos públicos hasta que se cierre D-OPS-03.
 
 ## Seguridad
 

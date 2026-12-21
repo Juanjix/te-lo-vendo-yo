@@ -26,6 +26,9 @@ erDiagram
   ASSET_REVISIONS ||--o{ MODERATION_EVENTS : "decisiones"
   MODERATION_EVENTS ||--o| MODERATION_NOTES : "nota interna"
   ASSETS ||--o{ AUDIT_EVENTS : "trazabilidad"
+  ASSET_REVISIONS ||--o{ REVISION_CORRECTIONS : "pedidos"
+  ASSETS ||--o{ LEADS : "consultas"
+  LEADS ||--o{ LEAD_NOTES : "notas internas"
 ```
 
 ## 2. Tablas
@@ -43,6 +46,10 @@ erDiagram
 | `listings` | Publicación: una fila por activo que apunta a **una** revisión aprobada. | Solo `publish_revision()` / `withdraw_listing()`. |
 | `commercial_authorizations` | Autorización comercial: una referencia al acuerdo firmado, sin condiciones. | Solo funciones del staff. |
 | `moderation_events`, `moderation_notes` | Historial de decisiones; mensaje al propietario y nota interna separada. | Solo funciones. |
+| `revision_corrections` | Correcciones pedidas por campo o foto (RFC-005). | Solo funciones; se resuelven al corregir. |
+| `leads`, `lead_notes` | Consultas de compradores y notas internas (RFC-005). Ver [lead-management](lead-management.md). | Solo funciones. |
+| `product_events` | Embudo propio, sin datos personales (RFC-005). | *Triggers* y dos señales web. |
+| `private.rate_salts`, `private.rate_hits` | Límite de envíos sin guardar IP (RFC-005). | Solo funciones. |
 | `audit_events` | Bitácora de transiciones sensibles, solo de inserción. | Solo *triggers*. |
 
 ## 3. Campos específicos por categoría: tipado frente a JSONB

@@ -8,7 +8,7 @@ Cada decisión tiene un identificador que se usa en el resto de la documentació
 
 ## 0. Registro de decisiones
 
-Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en RFC-002).
+Actualizado el 2026-12-21 (RFC-005); antes, el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en RFC-002).
 
 ### 0.1 Decisiones aprobadas
 
@@ -31,6 +31,9 @@ Actualizado el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en
 | D-TEC-09 | Secuencia pre-renderizada como enfoque de producción de la portada; three.js fuera de la portada. | ✅ Aprobada (revisión RFC-002.2) | Aplicada en RFC-002.3. |
 | D-DIS-05 | Reemplazar `/` por la portada candidata. | ✅ Aprobada (RFC-003 §1–3) | Integrada en `/`; los modelos procedurales se aceptan como temporales. La medición en dispositivos reales sigue pendiente. |
 | D-TEC-10 | Supabase como persistencia, autenticación y storage; Netlify como hosting propuesto; revisiones versionadas. | ✅ Aprobada (RFC-003 §2) | Implementada en local. No hay proyecto remoto (sigue D-TEC-03/04). |
+
+| D-AUTH-01 | Segundo factor (TOTP) obligatorio para el equipo, con nuevo código cada 12 horas. | ✅ Pedida en RFC-005 §11 | Implementada en local. El plazo de 12 horas es un supuesto técnico, ajustable con una migración. |
+| D-SL-02 | Implementar Smart Listing, portal de propietarios y registro de consultas. | ✅ Autorizada en RFC-005 | Reemplaza la restricción de D-SL-00, **solo en local**. La apertura pública sigue bloqueada por D-LEG-02/03, D-SL-LEG-01/02 y D-SL-COM-01/02. |
 
 ### 0.1.1 Clasificación de RFC-002.1
 

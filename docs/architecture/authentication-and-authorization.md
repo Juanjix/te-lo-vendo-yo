@@ -1,5 +1,7 @@
 # Autenticación y autorización (RFC-003)
 
+> **RFC-005** hizo obligatorio el segundo factor del equipo y abrió las cuentas de propietarios. Lo vigente sobre ambos está en [owner-portal](owner-portal.md) y reemplaza las §4 y §5. Las consultas de compradores: [lead-management](lead-management.md).
+
 ## 1. Modelo de acceso inicial
 
 | Actor | Cómo se identifica | Qué decide su acceso |
@@ -37,12 +39,15 @@ Principios:
 | `moderation_events` | ✗ | propio (incluye el mensaje para el propietario) | ✓ |
 | `moderation_notes` (internas) | ✗ | ✗ | ✓ |
 | `commercial_authorizations` | ✗ | propio (lectura) | ✓ lectura |
+| `revision_corrections` | ✗ | propio; marcar como resuelta | ✓ crear por función |
+| `leads`, `lead_notes` | ✗ (solo enviar, por función) | ✗ | ✓ lectura; cambios por función |
+| `product_events` | ✗ | ✗ | ✓ lectura |
 | `audit_events` | ✗ | ✗ | ✓ lectura; nadie modifica ni borra |
 | `profiles` | ✗ | el propio | ✓ lectura |
 | `staff_members` | ✗ | su propia fila (lectura) | ✓ lectura; escritura solo por el DBA |
 | Storage: ver `storage-and-media-lifecycle.md` | | | |
 
-Cada celda ✗ tiene al menos una prueba negativa en `supabase/tests/database/0{1..7}_*.test.sql`.
+Cada celda ✗ tiene al menos una prueba negativa en `supabase/tests/database/`. En la columna «Staff», ✓ supone el segundo factor vigente.
 
 ## 3. Integración con Next.js
 
@@ -85,13 +90,13 @@ Cada celda ✗ tiene al menos una prueba negativa en `supabase/tests/database/0{
 
 - **RFC-004 tampoco usa ninguna clave privilegiada.** La carga, la aprobación, la promoción de fotos y la publicación corren con la sesión del staff que ingresó; las limitan RLS, las políticas de Storage y las RPC. El staff solo edita activos **sin propietario con cuenta** (`owner_id is null`); los de un propietario los puede revisar, no reescribir. Detalle en [inventory-media-lifecycle](inventory-media-lifecycle.md).
 - **`service_role` solo lee, sin excepciones.** `20261220120000` le había dejado escritura en `profiles`, heredada de RFC-003. Nada la usaba (el perfil lo crea un *trigger* y lo edita su dueño) y permitía borrar un perfil y, en cascada, la membresía de staff. `20261221120000` la quitó.
-- **Eso no vuelve inofensiva a una clave secreta filtrada.** La plataforma le da acceso a Storage y a la API de administración de Auth, desde donde se puede cambiar la contraseña de una cuenta del equipo. Por eso la app no la usa, no se guarda en Vercel y, si se filtrara, hay que rotarla en el acto. MFA es la mitigación pendiente.
-- **Registro público cerrado hasta RFC-005.** `supabase/config.jsonc` lo cierra en local y una prueba lo comprueba. El proyecto alojado se configura a mano: [runbook, paso 7](../operations/rfc-004-deployment-runbook.md#7-confirmar). Una cuenta nueva nunca fue staff, pero sí `authenticated`, y podría crear activos propios.
+- **Eso no vuelve inofensiva a una clave secreta filtrada.** La plataforma le da acceso a Storage y a la API de administración de Auth, desde donde se puede cambiar la contraseña de una cuenta del equipo. Por eso la app no la usa, no se guarda en Vercel y, si se filtrara, hay que rotarla en el acto. El segundo factor (RFC-005) limita ese riesgo, pero una clave así también puede borrar factores.
+- **Registro público:** abierto en local desde RFC-005. En el proyecto alojado debe seguir cerrado hasta cumplir el [runbook, paso 7](../operations/rfc-005-deployment-runbook.md#7-registro-de-propietarios). Una cuenta nueva nunca fue staff, pero sí `authenticated`, y podría crear activos propios.
 - **No hay ninguna en RFC-003.** El servidor nunca usa la clave secreta ni la de `service_role`. Si en el futuro una tarea las necesita (por ejemplo, promover medios al bucket público), irá:
   - en un módulo `server-only` propio;
   - con su verificación de autorización documentada aquí;
   - sin prefijo `NEXT_PUBLIC_`.
-- **Inventario de funciones `SECURITY DEFINER`:** todas fijan `search_path = ''` y tienen `EXECUTE` explícito. La prueba `01` falla si alguna no lo fija, o si `anon` puede ejecutar cualquier RPC.
+- **Inventario de funciones `SECURITY DEFINER`:** todas fijan `search_path = ''` y tienen `EXECUTE` explícito. La prueba `01` falla si alguna no lo fija, o si `anon` puede ejecutar una función fuera de las dos previstas: `submit_listing_inquiry` y `record_public_signal`.
 
 ## 7. Auditoría
 

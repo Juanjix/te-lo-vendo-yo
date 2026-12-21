@@ -1,5 +1,7 @@
 # Ciclo de vida del inventario y de las fotos (RFC-004)
 
+> RFC-005 agregó la carga del propietario por `/cuenta/publicaciones/[id]/fotos`, con el mismo procesamiento y las rutas privadas de su cuenta. La promoción a público no cambió. Ver [smart-listing](smart-listing.md).
+
 ## 1. De la carga a la ficha pública
 
 ```text

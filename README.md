@@ -2,7 +2,7 @@
 
 Plataforma de intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas de terceros en Colombia.
 
-**Estado:** RFC-004. El equipo carga, revisa y publica activos reales en `/admin`; `/maquinaria` y `/vehiculos` muestran solo lo aprobado. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
+**Estado:** RFC-005. Los propietarios cargan sus activos en `/cuenta`, el equipo los revisa y publica en `/admin` con segundo factor, y los compradores dejan consultas desde la ficha. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
 
 ## Requisitos
 
@@ -33,8 +33,9 @@ Sin Supabase, la portada funciona, los catálogos muestran un aviso con reintent
 | `http://localhost:3000/`                         | Portada (secuencia cinematográfica, sin three.js)             |
 | `http://localhost:3000/maquinaria`, `/vehiculos` | Catálogos públicos; cada ficha en `/maquinaria/tlv-0001`      |
 | `http://localhost:3000/vender`                   | Captación de propietarios (prototipo, envío simulado)         |
-| `http://localhost:3000/admin/ingresar`           | Ingreso del equipo interno                                    |
-| `http://localhost:3000/admin`                    | Panel, inventario, editor, fotos y publicaciones              |
+| `http://localhost:3000/cuenta`                   | Portal de propietarios y carga guiada                         |
+| `http://localhost:3000/admin/ingresar`           | Ingreso del equipo interno, con segundo factor                |
+| `http://localhost:3000/admin`                    | Panel, inventario, moderación, consultas y publicaciones      |
 | `http://localhost:3000/preview/publicaciones`    | Verificación: proyección pública leída como visitante anónimo |
 | `http://localhost:3000/preview/portada-anterior` | Portada anterior (RFC-002.1), referencia interna              |
 | `http://localhost:3000/preview/*`, `/design-lab` | Prototipos y laboratorio (apagados en producción por defecto) |
@@ -61,12 +62,15 @@ Sin Docker existe un _runner_ de respaldo sobre PostgreSQL 16 + pgTAP (con los m
 
 Las crea `supabase/seed.sql`. Contraseña de todas: `TlvLocal-2026-Demo`. **Nunca deben existir fuera de la base local.**
 
-| Correo                   | Rol                                                                                           |
-| ------------------------ | --------------------------------------------------------------------------------------------- |
-| `personal.demo@tlv.test` | Staff (entra a `/admin`)                                                                      |
-| `propietaria.a@tlv.test` | Propietaria: TLV-0001 (publicado, con borrador nuevo) y TLV-0002 (aprobado, sin autorización) |
-| `propietario.b@tlv.test` | Propietario: VEH-0001 (en revisión) y VEH-0002 (con cambios pedidos)                          |
-| `sin.permisos@tlv.test`  | Cuenta sin activos ni acceso al equipo                                                        |
+| Correo                    | Rol                                                                                           |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `personal.demo@tlv.test`  | Staff (entra a `/admin`)                                                                      |
+| `propietaria.a@tlv.test`  | Propietaria: TLV-0001 (publicado, con borrador nuevo) y TLV-0002 (aprobado, sin autorización) |
+| `propietario.b@tlv.test`  | Propietario: VEH-0001 (en revisión) y VEH-0002 (con cambios pedidos)                          |
+| `personal.nuevo@tlv.test` | Staff sin segundo factor: sirve para probar la activación                                     |
+| `sin.permisos@tlv.test`   | Cuenta sin activos ni acceso al equipo                                                        |
+
+El código de `personal.demo@tlv.test` sale de la clave TOTP sintética de `supabase/seed.sql`; cargala en una app de autenticación. Los correos de registro llegan a Mailpit.
 
 Para dar acceso de staff a otra cuenta local: `select private.grant_staff('<uuid>', 'motivo');` en el editor SQL de Studio. No existe otro camino, a propósito.
 
@@ -95,8 +99,9 @@ Playwright levanta el build en `:3400` y un _stub_ que solo rechaza, como el ser
 ```bash
 TLV_E2E_SUPABASE=1 SUPABASE_PUBLISHABLE_KEY=<publishable> \
   pnpm e2e tests/e2e/staff-auth-supabase.spec.ts tests/e2e/inventory-marketplace.spec.ts \
+  tests/e2e/owner-listing-leads.spec.ts tests/e2e/rfc-005-security.spec.ts \
   --project=chromium --project=mobile-chromium --workers=1
-pnpm db:reset   # esa prueba publica activos sintéticos: solo corre contra localhost
+pnpm db:reset   # esas pruebas dejan datos sintéticos, y pnpm db:test espera el seed limpio
 ```
 
 Si no se pueden descargar los navegadores: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome` (solo proyectos Chromium). WebKit no equivale a Safari en un iPhone.
@@ -105,7 +110,7 @@ Si no se pueden descargar los navegadores: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/
 
 ```text
 app/                 rutas: (site) público · (lab) interno · admin (equipo, protegido)
-proxy.ts             CSP con nonce + renovación de sesión en /admin
+proxy.ts             CSP con nonce + renovación de sesión en /admin y /cuenta
 supabase/            config.jsonc · migrations/ · seed.sql · tests/database (pgTAP)
 src/domain/          lógica pura (validadores, acceso del staff, errores del flujo)
 src/lib/supabase/    clientes de servidor tipados + tipos generados
@@ -118,6 +123,9 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Documentación
 
+- [RFC-005 — Smart Listing, portal y consultas](docs/rfcs/RFC-005-smart-listing-lead-management.md)
+- Arquitectura: [portal y segundo factor](docs/architecture/owner-portal.md), [Smart Listing](docs/architecture/smart-listing.md), [consultas](docs/architecture/lead-management.md)
+- [Verificación](docs/quality/rfc-005-verification.md) y [runbook](docs/operations/rfc-005-deployment-runbook.md) de RFC-005
 - [RFC-004 — Inventario y catálogo](docs/rfcs/RFC-004-inventory-marketplace.md): alcance, rutas, migraciones remotas
 - [Ciclo de vida del inventario y las fotos](docs/architecture/inventory-media-lifecycle.md)
 - [Verificación de RFC-004](docs/quality/rfc-004-verification.md) y [aceptación](docs/quality/rfc-004-acceptance.md)
@@ -132,11 +140,12 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Limitaciones conocidas
 
-- Hay cuatro migraciones **sin aplicar** en el proyecto alojado. El código de esta rama las necesita antes de desplegarse: seguí el [runbook](docs/operations/rfc-004-deployment-runbook.md).
-- El ingreso con contraseña no es la configuración de producción: falta exigir MFA al staff.
-- Sin número de WhatsApp confirmado, las fichas no ofrecen un canal de contacto.
-- Las consultas no se registran. No hay cuentas de propietarios, CRM ni comisiones.
+- Las cuatro migraciones de RFC-005 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar enseguida el segundo factor del equipo: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
+- El portal y las consultas están apagados en producción hasta aprobar los textos legales.
+- No hay avisos por correo: las correcciones y las consultas se ven solo dentro de la plataforma.
+- El formulario de asesoría de `/vender` sigue siendo una demostración.
+- Sin número de WhatsApp confirmado, no aparece ese botón. No hay CRM, pagos ni comisiones.
 
 ## Despliegue y material excluido
 
-Hay un despliegue en Vercel (<https://te-lo-vendo-yo.vercel.app/>) sin las variables de Supabase. `netlify.toml` quedó preparado, sin uso. La entrega V5 original **no** forma parte de este repositorio. `noindex` y `robots.txt` no son control de acceso.
+Hay un despliegue en Vercel (<https://te-lo-vendo-yo.vercel.app/>); su configuración actual no se verificó desde este repositorio. `netlify.toml` quedó preparado, sin uso. La entrega V5 original **no** forma parte de este repositorio. `noindex` y `robots.txt` no son control de acceso.

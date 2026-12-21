@@ -1,5 +1,7 @@
 # Hoja de ruta de implementación
 
+> **Numeración real (diciembre de 2026):** RFC-004 entregó inventario y catálogo. RFC-005 entregó Smart Listing, portal de propietarios y consultas, es decir, lo que abajo figura como «Leads» y «RFC-SL-1». La propuesta vigente para RFC-006 está en [RFC-005 §8](../rfcs/RFC-005-smart-listing-lead-management.md#8-propuesta-para-rfc-006-sin-empezar-requiere-aprobación).
+
 **RFC:** RFC-001 · **Forma de trabajo:** un RFC por incremento; cada uno termina con una demostración en previsualización y **aprobación explícita** antes de empezar el siguiente. Ningún RFC arranca automáticamente.
 
 ## 1. Secuencia

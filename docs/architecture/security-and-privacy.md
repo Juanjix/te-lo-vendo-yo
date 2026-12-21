@@ -2,6 +2,8 @@
 
 **RFC:** RFC-001 · **Aviso:** este documento identifica riesgos técnicos y puntos que requieren revisión legal. **No afirma cumplimiento** de la Ley 1581 de 2012 ni de ninguna otra norma. Todo lo marcado ⚖️ necesita un abogado colombiano.
 
+> **Estado tras RFC-005** (en local): S6 y S8 mitigados con límites de envío y segundo factor obligatorio; S13 guarda versión del texto y hora en el servidor, con textos **provisionales**. Siguen abiertos S17 (el repositorio figura público), S21 (retención) y S22 (derechos del titular). Las consultas se guardan en `leads`; las notas y eventos se describen en [lead-management](lead-management.md).
+
 ## 1. Datos tratados y su clasificación
 
 | Dato | Titular | Clasificación | Dónde vive hoy (V5) | Dónde viviría |
