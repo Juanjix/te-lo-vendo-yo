@@ -9,7 +9,8 @@ Necesitás Docker abierto, `pnpm install` hecho y **2 GB libres** en disco.
 ```bash
 pnpm db:start                 # la primera vez descarga imágenes
 pnpm demo:reset               # borra la base LOCAL y crea las dos cuentas
-cp .env.example .env.local    # y completá SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY con lo que muestra pnpm db:status
+[ -e .env.local ] && mv -n .env.local .env.local.antes-de-la-demo   # guarda tu configuración
+cp -n .env.example .env.local   # y completá SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY con lo que muestra pnpm db:status
 ```
 
 En `.env.local` poné `TLV_ENABLE_OWNER_PORTAL=true` y `TLV_ENABLE_INQUIRIES=true`. Después:
@@ -18,6 +19,8 @@ En `.env.local` poné `TLV_ENABLE_OWNER_PORTAL=true` y `TLV_ENABLE_INQUIRIES=tru
 pnpm build && pnpm start      # http://localhost:3000
 pnpm demo prepare             # en otra terminal: publica la camioneta
 ```
+
+Al terminar, recuperá tu configuración: `mv .env.local.antes-de-la-demo .env.local`.
 
 `demo:reset` deja siempre el mismo punto de partida: repetilo antes de cada presentación.
 
