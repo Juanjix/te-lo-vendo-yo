@@ -1,6 +1,6 @@
 -- Structural security checks: RLS everywhere, explicit grants, safe functions.
 begin;
-select plan(14);
+select plan(15);
 
 select is(
   (select array_agg(c.relname order by c.relname)::text
@@ -93,8 +93,8 @@ select is(
   (select array_agg(c.relname::text order by c.relname)::text
    from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname = 'public' and c.relkind = 'v'),
-  '{public_listing_media,public_listings}',
-  'only the two reviewed public projection views exist'
+  '{public_listing_media,public_listings,staff_inventory}',
+  'only the reviewed views exist'
 );
 
 -- Hosted projects grant ALL to service_role by default (found 2026-12-20): writes stay limited to
@@ -115,6 +115,12 @@ select ok(
   and not has_function_privilege('anon', 'private.revision_is_editable_by_owner(uuid)', 'EXECUTE')
   and has_function_privilege('authenticated', 'private.owns_asset(uuid)', 'EXECUTE'),
   'ownership helpers are for signed-in callers only'
+);
+
+select ok(
+  (select c.reloptions::text like '%security_invoker=true%' from pg_class c where c.oid = 'public.staff_inventory'::regclass)
+  and not has_table_privilege('anon', 'public.staff_inventory', 'SELECT'),
+  'staff_inventory runs under the RLS of its caller and is closed to anon'
 );
 
 select * from finish();

@@ -1,11 +1,6 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: '17.1'
-  }
   public: {
     Tables: {
       asset_categories: {
@@ -86,6 +81,13 @@ export type Database = {
             referencedColumns: ['id']
           },
           {
+            foreignKeyName: 'asset_media_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+          {
             foreignKeyName: 'asset_media_uploaded_by_fkey'
             columns: ['uploaded_by']
             isOneToOne: false
@@ -125,6 +127,13 @@ export type Database = {
             referencedRelation: 'assets'
             referencedColumns: ['id']
           },
+          {
+            foreignKeyName: 'asset_private_details_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: true
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
         ]
       }
       asset_revisions: {
@@ -142,6 +151,7 @@ export type Database = {
           description: string
           id: string
           kind: Database['public']['Enums']['asset_kind']
+          known_defects: string
           location_city: string | null
           location_department: string | null
           model: string
@@ -168,6 +178,7 @@ export type Database = {
           description?: string
           id?: string
           kind: Database['public']['Enums']['asset_kind']
+          known_defects?: string
           location_city?: string | null
           location_department?: string | null
           model?: string
@@ -193,6 +204,7 @@ export type Database = {
           description?: string
           id?: string
           kind?: Database['public']['Enums']['asset_kind']
+          known_defects?: string
           location_city?: string | null
           location_department?: string | null
           model?: string
@@ -211,6 +223,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'assets'
             referencedColumns: ['id', 'kind']
+          },
+          {
+            foreignKeyName: 'asset_revisions_asset_id_kind_fkey'
+            columns: ['asset_id', 'kind']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id', 'kind']
           },
           {
             foreignKeyName: 'asset_revisions_based_on_revision_id_asset_id_fkey'
@@ -381,6 +400,13 @@ export type Database = {
             referencedColumns: ['id']
           },
           {
+            foreignKeyName: 'commercial_authorizations_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+          {
             foreignKeyName: 'commercial_authorizations_recorded_by_fkey'
             columns: ['recorded_by']
             isOneToOne: false
@@ -437,6 +463,13 @@ export type Database = {
             referencedColumns: ['id']
           },
           {
+            foreignKeyName: 'listings_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: true
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+          {
             foreignKeyName: 'listings_published_by_fkey'
             columns: ['published_by']
             isOneToOne: false
@@ -454,6 +487,7 @@ export type Database = {
       }
       machinery_specs: {
         Row: {
+          attachments: string
           hours_used: number | null
           kind: Database['public']['Enums']['asset_kind']
           operating_weight_kg: number | null
@@ -461,12 +495,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attachments?: string
           hours_used?: number | null
           kind?: Database['public']['Enums']['asset_kind']
           operating_weight_kg?: number | null
           revision_id: string
         }
         Update: {
+          attachments?: string
           hours_used?: number | null
           kind?: Database['public']['Enums']['asset_kind']
           operating_weight_kg?: number | null
@@ -729,11 +765,12 @@ export type Database = {
       public_listing_media: {
         Row: {
           height: number | null
-          mime_type: string | null
-          position: number | null
+          mime_type: string
+          position: number
           public_object_path: string | null
           slot_id: string | null
-          slug: string | null
+          slot_title: string | null
+          slug: string
           width: number | null
         }
         ComputedFields: never
@@ -749,29 +786,68 @@ export type Database = {
       }
       public_listings: {
         Row: {
-          availability: Database['public']['Enums']['asset_availability'] | null
-          brand: string | null
-          category_code: string | null
-          category_label: string | null
+          attachments: string | null
+          availability: Database['public']['Enums']['asset_availability']
+          brand: string
+          category_code: string
+          category_label: string
           condition: Database['public']['Enums']['asset_condition'] | null
-          currency: string | null
-          description: string | null
-          first_published_at: string | null
+          currency: string
+          description: string
+          first_published_at: string
           fuel: Database['public']['Enums']['fuel'] | null
           hours_used: number | null
-          kind: Database['public']['Enums']['asset_kind'] | null
-          last_published_at: string | null
+          kind: Database['public']['Enums']['asset_kind']
+          known_defects: string
+          last_published_at: string
           location_city: string | null
           location_department: string | null
           mileage_km: number | null
-          model: string | null
+          model: string
           operating_weight_kg: number | null
           price_cop: number | null
-          price_visibility: Database['public']['Enums']['price_visibility'] | null
-          reference_code: string | null
-          slug: string | null
-          title: string | null
+          price_visibility: Database['public']['Enums']['price_visibility']
+          reference_code: string
+          search_text: string | null
+          slug: string
+          title: string
           transmission: Database['public']['Enums']['transmission'] | null
+          year: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: 'assets_category_code_kind_fkey'
+            columns: ['category_code', 'kind']
+            isOneToOne: false
+            referencedRelation: 'asset_categories'
+            referencedColumns: ['code', 'kind']
+          },
+        ]
+      }
+      staff_inventory: {
+        Row: {
+          asking_price_cop: number | null
+          asset_id: string
+          availability: Database['public']['Enums']['asset_availability']
+          brand: string
+          category_code: string
+          category_label: string
+          created_at: string
+          kind: Database['public']['Enums']['asset_kind']
+          last_published_at: string | null
+          latest_revision_id: string
+          listing_status: Database['public']['Enums']['listing_status'] | null
+          managed_by_staff: boolean | null
+          model: string
+          published_revision_id: string | null
+          reference_code: string
+          revision_number: number
+          revision_status: Database['public']['Enums']['revision_status']
+          search_text: string | null
+          slug: string | null
+          title: string
+          updated_at: string | null
           year: number | null
         }
         ComputedFields: never
@@ -791,38 +867,54 @@ export type Database = {
         Args: { p_internal_note?: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
-      create_revision_from_latest: {
-        Args: { p_asset_id: string }
+      arrange_managed_media: {
+        Args: { p_media_ids: string[]; p_revision_id: string; p_slot_ids: string[] }
+        Returns: undefined
+      }
+      attach_managed_media: {
+        Args: {
+          p_byte_size: number
+          p_height: number
+          p_object_path: string
+          p_replace_media_id?: string
+          p_revision_id: string
+          p_slot_id?: string
+          p_width: number
+        }
         Returns: string
       }
+      clear_media_promotion: { Args: { p_media_id: string }; Returns: undefined }
+      create_managed_asset: {
+        Args: {
+          p_category_code: string
+          p_kind: Database['public']['Enums']['asset_kind']
+          p_title: string
+        }
+        Returns: string
+      }
+      create_revision_from_latest: { Args: { p_asset_id: string }; Returns: string }
+      detach_managed_media: {
+        Args: { p_media_id: string; p_revision_id: string }
+        Returns: undefined
+      }
+      mark_media_promoted: { Args: { p_media_id: string }; Returns: undefined }
       publish_revision: { Args: { p_revision_id: string }; Returns: string }
       record_commercial_authorization: {
-        Args: {
-          p_agreement_reference: string
-          p_asset_id: string
-          p_valid_until?: string
-        }
+        Args: { p_agreement_reference: string; p_asset_id: string; p_valid_until?: string }
         Returns: string
       }
       reject_revision: {
-        Args: {
-          p_internal_note?: string
-          p_message_to_owner: string
-          p_revision_id: string
-        }
+        Args: { p_internal_note?: string; p_message_to_owner: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
       request_revision_changes: {
-        Args: {
-          p_internal_note?: string
-          p_message_to_owner: string
-          p_revision_id: string
-        }
+        Args: { p_internal_note?: string; p_message_to_owner: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
-      revoke_commercial_authorization: {
-        Args: { p_asset_id: string }
-        Returns: undefined
+      revoke_commercial_authorization: { Args: { p_asset_id: string }; Returns: undefined }
+      save_managed_draft: {
+        Args: { p_content: Json; p_expected_version: string; p_revision_id: string }
+        Returns: string
       }
       set_asset_availability: {
         Args: {
@@ -830,6 +922,12 @@ export type Database = {
           p_availability: Database['public']['Enums']['asset_availability']
         }
         Returns: undefined
+      }
+      stale_public_media: {
+        Args: { p_asset_id: string }
+        Returns: {
+          media_id: string
+        }[]
       }
       submit_revision: {
         Args: { p_revision_id: string }
@@ -871,9 +969,7 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R
@@ -896,9 +992,7 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I
     }
@@ -920,9 +1014,7 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U
     }
@@ -944,9 +1036,7 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -960,9 +1050,7 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
