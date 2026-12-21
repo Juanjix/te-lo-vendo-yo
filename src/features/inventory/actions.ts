@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { parseAssetDraft } from '@/domain/inventory/draft-form'
 import { missingFieldErrors } from '@/domain/inventory/labels'
+import { parseCorrections } from '@/domain/listing/corrections'
 import { sanitizeText } from '@/domain/validation/text'
 import { classifyWorkflowError } from '@/domain/workflow/errors'
 import type { Json } from '@/lib/supabase/database.types'
@@ -244,6 +245,29 @@ export async function runWorkflow(_prev: ActionState, form: FormData): Promise<A
   }
   refresh(assetId)
   return result
+}
+
+/** Corrections point at a field or a photo, so the owner can go straight to each one. */
+export async function requestCorrections(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const session = await getStaffSession()
+  if (!session) return DENIED
+  const assetId = value(form, 'asset_id')
+  const revisionId = value(form, 'revision_id')
+  if (!UUID.test(assetId) || !UUID.test(revisionId)) return failure({ code: 'P0002' })
+  const parsed = parseCorrections(
+    form.getAll('target').map(String),
+    form.getAll('correction').map(String),
+  )
+  if (!parsed.ok) return { ok: false, message: parsed.message }
+  const { error } = await session.db.rpc('request_listing_corrections', {
+    p_revision_id: revisionId,
+    p_items: parsed.items as unknown as Json,
+    p_message: value(form, 'message').trim().slice(0, 2000),
+    p_internal_note: value(form, 'internal_note').trim().slice(0, 2000),
+  })
+  if (error) return failure(error)
+  refresh(assetId)
+  return { ok: true, message: 'Enviamos las correcciones al propietario.' }
 }
 
 export async function arrangePhotos(

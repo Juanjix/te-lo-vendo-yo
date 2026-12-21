@@ -6,6 +6,8 @@ import { cx } from '@/ui/cx'
 
 const ITEMS = [
   { href: '/admin', label: 'Panel' },
+  { href: '/admin/moderacion', label: 'Revisión' },
+  { href: '/admin/consultas', label: 'Consultas' },
   { href: '/admin/inventario', label: 'Inventario' },
   { href: '/admin/publicaciones', label: 'Publicaciones' },
 ] as const
@@ -14,7 +16,7 @@ export function AdminNav() {
   const path = usePathname()
   return (
     <nav aria-label="Equipo interno">
-      <ul className="flex gap-1">
+      <ul className="flex flex-wrap gap-x-1">
         {ITEMS.map(({ href, label }) => {
           const current = href === '/admin' ? path === href : path.startsWith(href)
           return (

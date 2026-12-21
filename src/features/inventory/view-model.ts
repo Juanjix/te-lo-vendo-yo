@@ -1,5 +1,11 @@
 import type { LoadedAsset } from '@/server/inventory/queries'
-import { CONDITION_LABELS, FUEL_LABELS, TRANSMISSION_LABELS } from '@/domain/inventory/labels'
+import {
+  CONDITION_LABELS,
+  FUEL_LABELS,
+  MAINTENANCE_LABELS,
+  OPERATING_STATE_LABELS,
+  TRANSMISSION_LABELS,
+} from '@/domain/inventory/labels'
 import { formatCop } from '@/domain/validation/money'
 import type { AssetFormValues } from './AssetForm'
 
@@ -37,17 +43,28 @@ export function formValues({ latest: r, privateDetails: p }: LoadedAsset): Asset
 export function summaryRows(r: Revision): [string, string][] {
   const m = r.machinery_specs
   const v = r.vehicle_specs
+  const unknown = (specs: unknown) => (specs && r.usage_unknown ? 'No lo sabe' : null)
   const rows: [string, string | null | undefined][] = [
     ['Marca y modelo', `${r.brand} ${r.model}`.trim()],
     ['Año', r.year ? String(r.year) : ''],
-    ['Horas de trabajo', m?.hours_used != null ? `${num(m.hours_used)} h` : null],
+    ['Horas de trabajo', m?.hours_used != null ? `${num(m.hours_used)} h` : unknown(m)],
     ['Peso operativo', m?.operating_weight_kg != null ? `${num(m.operating_weight_kg)} kg` : null],
     ['Implementos', m?.attachments],
-    ['Kilometraje', v?.mileage_km != null ? `${num(v.mileage_km)} km` : null],
+    ['Kilometraje', v?.mileage_km != null ? `${num(v.mileage_km)} km` : unknown(v)],
     ['Transmisión', v?.transmission && TRANSMISSION_LABELS[v.transmission]],
     ['Combustible', v?.fuel && FUEL_LABELS[v.fuel]],
+    [
+      'Papeles al día',
+      v?.documents_up_to_date == null ? null : v.documents_up_to_date ? 'Sí' : 'No',
+    ],
+    ['Funcionamiento', r.operating_state && OPERATING_STATE_LABELS[r.operating_state]],
+    ['Mantenimiento', r.maintenance && MAINTENANCE_LABELS[r.maintenance]],
     ['Estado general', r.condition && CONDITION_LABELS[r.condition]],
-    ['Defectos conocidos', r.known_defects || 'Ninguno informado'],
+    [
+      'Defectos conocidos',
+      r.known_defects ||
+        (r.no_known_defects ? 'Declara que no conoce ninguno' : 'Ninguno informado'),
+    ],
     ['Ubicación', [r.location_city, r.location_department].filter(Boolean).join(', ')],
     [
       'Precio pedido',

@@ -4,7 +4,12 @@ import { ActivityList, LoadError } from '@/features/inventory/parts'
 import { InventoryTable } from '@/features/inventory/InventoryTable'
 import { parseInventoryFilters } from '@/domain/inventory/inventory-query'
 import { requireStaffSession } from '@/server/auth/staff'
-import { inventorySummary, listInventory, recentActivity } from '@/server/inventory/queries'
+import {
+  inventorySummary,
+  listInventory,
+  pendingWork,
+  recentActivity,
+} from '@/server/inventory/queries'
 import { removeStalePublicPhotos } from '@/server/media/promotion'
 import { ButtonLink } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
@@ -14,14 +19,15 @@ export const metadata: Metadata = { title: 'Panel' }
 export default async function DashboardPage() {
   const session = await requireStaffSession('/admin')
   if (!session) return null
-  const [summary, pending, activity, photosClean] = await Promise.all([
+  const [summary, pending, activity, photosClean, work] = await Promise.all([
     inventorySummary(session.db),
     listInventory(session.db, parseInventoryFilters({ version: 'en-revision' })),
     recentActivity(session.db),
     // Recovery: public copies left by an interrupted publication or an expired authorization.
     removeStalePublicPhotos(session.db),
+    pendingWork(session.db),
   ])
-  if (!summary || !pending || !activity) return <LoadError />
+  if (!summary || !pending || !activity || !work) return <LoadError />
   const figures = [
     ['Activos', summary.total, ''],
     ['Borradores', summary.drafts, '?version=borrador'],
@@ -43,6 +49,29 @@ export default async function DashboardPage() {
           reintentar; si sigue, avisá a quien administra el sistema.
         </p>
       )}
+      <ul className="grid gap-3 sm:grid-cols-3" aria-label="Para hacer" data-testid="pending-work">
+        {(
+          [
+            ['/admin/moderacion', work.review, 'Publicaciones de propietarios por revisar'],
+            [
+              '/admin/moderacion?estado=por-publicar',
+              work.publish,
+              'Aprobadas que faltan publicar',
+            ],
+            ['/admin/consultas?estado=nuevas', work.leads, 'Consultas nuevas de compradores'],
+          ] as const
+        ).map(([href, count, label]) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className={`hover:border-ink flex h-full items-baseline gap-3 border-l-4 p-4 ${count ? 'border-signal bg-paper-raised' : 'border-line'}`}
+            >
+              <span className="tabular text-3xl font-black">{count}</span>
+              <span className="text-sm font-semibold">{label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
       {summary.total === 0 ? (
         <EmptyState
           headingLevel={2}

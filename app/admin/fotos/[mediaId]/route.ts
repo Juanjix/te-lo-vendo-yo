@@ -4,7 +4,7 @@ import { thumbnail } from '@/server/media/process-photo'
 
 /** Private preview for the admin area: drafts never get a public or signed URL. */
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ mediaId: string }> },
 ) {
   const empty = (status: number) =>
@@ -22,7 +22,8 @@ export async function GET(
   const file = await session.db.storage.from(media.bucket_id).download(media.object_path)
   if (file.error) return empty(404)
   try {
-    const image = await thumbnail(Buffer.from(await file.data.arrayBuffer()))
+    const large = request.nextUrl.searchParams.get('t') === 'g'
+    const image = await thumbnail(Buffer.from(await file.data.arrayBuffer()), large ? 1200 : 480)
     return new Response(new Uint8Array(image), {
       headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'private, max-age=600' },
     })

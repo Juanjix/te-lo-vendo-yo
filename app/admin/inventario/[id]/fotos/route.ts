@@ -3,29 +3,9 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { classifyWorkflowError } from '@/domain/workflow/errors'
 import { getStaffSession } from '@/server/auth/staff'
 import { MAX_UPLOAD_BYTES, processPhoto } from '@/server/media/process-photo'
+import { isSameOrigin, readBody, reject, UUID } from '@/server/media/upload-request'
 
 export const maxDuration = 60
-
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
-const reject = (status: number, message: string) => NextResponse.json({ message }, { status })
-
-/** Reads at most `limit` bytes, whatever Content-Length says. */
-async function readBody(request: NextRequest, limit: number): Promise<Buffer | null> {
-  const reader = request.body?.getReader()
-  if (!reader) return Buffer.alloc(0)
-  const chunks: Uint8Array[] = []
-  let size = 0
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) return Buffer.concat(chunks)
-    size += value.byteLength
-    if (size > limit) {
-      await reader.cancel()
-      return null
-    }
-    chunks.push(value)
-  }
-}
 
 /**
  * Photo upload of an open draft (raw image bytes). Order: session → same origin → size → decode and
@@ -34,9 +14,7 @@ async function readBody(request: NextRequest, limit: number): Promise<Buffer | n
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getStaffSession()
   if (!session) return reject(401, 'Tu sesión terminó. Volvé a ingresar.')
-  const origin = request.headers.get('origin')
-  if (!origin || URL.parse(origin)?.host !== request.headers.get('host'))
-    return reject(403, 'Pedido no permitido.')
+  if (!isSameOrigin(request)) return reject(403, 'Pedido no permitido.')
 
   const { id: assetId } = await params
   const query = request.nextUrl.searchParams

@@ -117,13 +117,26 @@ export function WorkflowPanel({ view }: { view: WorkflowView }) {
               <FormField
                 id="message"
                 label="Motivo"
-                optionalLabel="obligatorio para devolver o rechazar"
+                optionalLabel={
+                  view.managedByStaff
+                    ? 'obligatorio para devolver o rechazar'
+                    : 'obligatorio para rechazar; lo lee el propietario'
+                }
                 error={state.errors?.message}
               >
                 <Textarea name="message" maxLength={2000} className="min-h-20" />
               </FormField>
+              {view.managedByStaff ? null : (
+                <p className="text-sm">
+                  Para pedir cambios usá{' '}
+                  <a href="#correcciones" className="font-semibold underline underline-offset-4">
+                    Pedir correcciones
+                  </a>
+                  : le muestran qué dato o foto arreglar.
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
-                {action('request-changes', 'Pedir correcciones')}
+                {view.managedByStaff ? action('request-changes', 'Pedir correcciones') : null}
                 {action('reject', 'Rechazar')}
               </div>
             </>

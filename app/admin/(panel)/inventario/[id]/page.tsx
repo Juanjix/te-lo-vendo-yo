@@ -2,13 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { REVISION_STATUS_LABELS } from '@/domain/inventory/labels'
+import { correctionLabel, missingLabels } from '@/domain/listing/corrections'
+import { QUALITY_LABELS, toQualityFlags } from '@/domain/media/quality'
 import { AssetForm } from '@/features/inventory/AssetForm'
 import { ActivityList, dateOnly, dateTime, LoadError } from '@/features/inventory/parts'
 import { PhotoSection } from '@/features/inventory/PhotoSection'
+import { CorrectionsForm } from '@/features/inventory/OwnerSide'
 import { formValues, summaryRows } from '@/features/inventory/view-model'
 import { WorkflowPanel } from '@/features/inventory/WorkflowPanel'
 import { requireStaffSession } from '@/server/auth/staff'
-import { loadAsset, recentActivity } from '@/server/inventory/queries'
+import { loadAsset, loadOwnerSide, recentActivity } from '@/server/inventory/queries'
 import { Picture } from '@/ui/Picture'
 
 export const metadata: Metadata = { title: 'Activo' }
@@ -25,14 +28,16 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
   const { asset, latest, listing, authorization, slots } = loaded
 
   const mediaIds = latest.revision_media.map((m) => m.media_id)
-  const [media, stale, activity] = await Promise.all([
+  const managed = asset.owner_id === null
+  const [media, stale, activity, owner] = await Promise.all([
     mediaIds.length
-      ? session.db.from('asset_media').select('id, width, height').in('id', mediaIds)
+      ? session.db.from('asset_media').select('id, width, height, quality_flags').in('id', mediaIds)
       : { data: [], error: null },
     session.db.rpc('stale_public_files', { p_asset_id: id }),
     recentActivity(session.db, id, 12),
+    managed ? null : loadOwnerSide(session.db, id, latest.id),
   ])
-  if (media.error || !activity) return <LoadError />
+  if (media.error || !activity || (!managed && !owner)) return <LoadError />
   const sizes = new Map(media.data.map((m) => [m.id, m]))
   const photos = [...latest.revision_media]
     .sort((a, b) => a.position - b.position)
@@ -42,8 +47,9 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
       slotId: m.slot_id ?? '',
       width: sizes.get(m.media_id)?.width ?? 4,
       height: sizes.get(m.media_id)?.height ?? 3,
+      flags: toQualityFlags(sizes.get(m.media_id)?.quality_flags),
+      slot: slots.find((s) => s.id === m.slot_id),
     }))
-  const managed = asset.owner_id === null
   const open = latest.status === 'draft' || latest.status === 'changes_requested'
   const editable = managed && open && ['available', 'reserved'].includes(asset.availability)
   const published = listing?.status === 'published'
@@ -111,14 +117,33 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
             ) : photos.length ? (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {photos.map((photo, index) => (
-                  <li key={photo.id} className="bg-paper-sunken aspect-[4/3] overflow-hidden">
-                    <Picture
-                      src={photo.previewUrl}
-                      alt={`Foto ${index + 1}`}
-                      width={photo.width}
-                      height={photo.height}
-                      className="h-full w-full object-cover"
-                    />
+                  <li key={photo.id} className="flex flex-col gap-1 text-sm">
+                    <a
+                      href={`${photo.previewUrl}?t=g`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bg-paper-sunken aspect-[4/3] overflow-hidden"
+                    >
+                      <Picture
+                        src={photo.previewUrl}
+                        alt={photo.slot?.title ?? `Foto ${index + 1}`}
+                        width={photo.width}
+                        height={photo.height}
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="sr-only"> (abrir más grande en otra pestaña)</span>
+                    </a>
+                    <span className="font-semibold">{photo.slot?.title ?? 'Sin clasificar'}</span>
+                    {photo.slot && photo.slot.visibility !== 'public' ? (
+                      <span className="bg-signal text-on-signal self-start px-1.5 text-xs font-semibold">
+                        Privada: no se publica
+                      </span>
+                    ) : null}
+                    {photo.flags.length ? (
+                      <span className="text-ink-muted text-xs">
+                        Aviso automático: {photo.flags.map((f) => QUALITY_LABELS[f]).join(', ')}
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -153,8 +178,78 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
               </dl>
             </section>
           )}
+          {owner ? (
+            <section
+              id="correcciones"
+              aria-labelledby="correcciones-titulo"
+              className="flex scroll-mt-24 flex-col gap-4"
+            >
+              <h2 id="correcciones-titulo" className="text-2xl">
+                {latest.status === 'submitted' ? 'Pedir correcciones' : 'Correcciones'}
+              </h2>
+              {owner.missing.length && latest.status !== 'approved' ? (
+                <p className="border-signal border-l-4 pl-4 text-sm" data-testid="staff-missing">
+                  <strong>Falta completar:</strong> {missingLabels(owner.missing, slots).join(', ')}
+                  .
+                </p>
+              ) : null}
+              {owner.corrections.length ? (
+                <ul className="border-line divide-line flex flex-col divide-y border-y text-sm">
+                  {owner.corrections.map((c) => (
+                    <li key={c.id} className="py-3">
+                      <p className="font-semibold">
+                        {correctionLabel(c.target_kind, c.target, slots)}:{' '}
+                        {c.resolved_at ? 'resuelta' : 'pendiente'}
+                      </p>
+                      <p className="whitespace-pre-line">{c.message}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {latest.status === 'submitted' ? (
+                <CorrectionsForm
+                  assetId={id}
+                  revisionId={latest.id}
+                  kind={asset.kind}
+                  slots={slots.map((s) => ({ id: s.id, title: s.title }))}
+                />
+              ) : owner.corrections.length ? null : (
+                <p className="text-ink-muted">Esta versión no tiene correcciones pedidas.</p>
+              )}
+            </section>
+          ) : null}
         </div>
         <aside aria-label="Estado del activo" className="flex flex-col gap-10 lg:col-span-4">
+          {owner ? (
+            <section aria-labelledby="propietario" className="flex flex-col gap-2 text-sm">
+              <h2 id="propietario" className="text-xl">
+                Propietario
+              </h2>
+              {owner.contact ? (
+                <>
+                  <p className="font-semibold">
+                    {[owner.contact.display_name, owner.contact.surname].filter(Boolean).join(' ')}
+                  </p>
+                  {owner.contact.phone_e164 ? (
+                    <a href={`tel:${owner.contact.phone_e164}`} className="py-1 underline">
+                      {owner.contact.phone_e164}
+                    </a>
+                  ) : (
+                    <p>No cargó un celular.</p>
+                  )}
+                  <a href={`mailto:${owner.contact.email}`} className="py-1 break-all underline">
+                    {owner.contact.email}
+                  </a>
+                </>
+              ) : null}
+              {latest.owner_note ? (
+                <p className="border-line mt-2 border-l-4 pl-3 whitespace-pre-line">
+                  <span className="text-ink-muted block">Nota para el equipo (privada)</span>
+                  {latest.owner_note}
+                </p>
+              ) : null}
+            </section>
+          ) : null}
           <WorkflowPanel
             view={{
               assetId: id,

@@ -1,6 +1,8 @@
 import 'server-only'
 import { searchTerms } from '@/domain/inventory/catalog-query'
 import type { InventoryFilters } from '@/domain/inventory/inventory-query'
+import type { LeadFilters } from '@/domain/leads/inquiry'
+import type { ModerationFilters } from '@/domain/listing/moderation-query'
 import type { TypedSupabaseClient } from '@/lib/supabase/server'
 
 /** Admin reads. Always with the staff session: RLS decides what comes back. */
@@ -138,3 +140,93 @@ export async function loadAsset(db: TypedSupabaseClient, id: string) {
   } as const
 }
 export type LoadedAsset = Extract<Awaited<ReturnType<typeof loadAsset>>, { kind: 'ok' }>
+
+/** What only owner submissions have: contact, itemised corrections and what is still missing. */
+export async function loadOwnerSide(db: TypedSupabaseClient, assetId: string, revisionId: string) {
+  const [contact, corrections, missing] = await Promise.all([
+    db.rpc('owner_contact', { p_asset_id: assetId }),
+    db
+      .from('revision_corrections')
+      .select('id, target_kind, target, message, resolved_at')
+      .eq('revision_id', revisionId)
+      .order('created_at')
+      .order('id'),
+    db.rpc('owner_listing_missing', { p_revision_id: revisionId }),
+  ])
+  if (contact.error || corrections.error || missing.error) return null
+  return {
+    contact: contact.data[0] ?? null,
+    corrections: corrections.data,
+    missing: missing.data,
+  }
+}
+
+export const MODERATION_PAGE_SIZE = 20
+
+export async function moderationQueue(db: TypedSupabaseClient, f: ModerationFilters) {
+  let query = db.from('moderation_queue').select('*', { count: 'exact' })
+  if (f.estado === 'por-revisar') query = query.eq('revision_status', 'submitted')
+  if (f.estado === 'con-correcciones') query = query.eq('revision_status', 'changes_requested')
+  if (f.estado === 'borradores') query = query.eq('revision_status', 'draft')
+  if (f.estado === 'por-publicar')
+    query = query.eq('revision_status', 'approved').eq('latest_is_published', false)
+  if (f.tipo) query = query.eq('kind', f.tipo === 'maquinaria' ? 'machinery' : 'vehicle')
+  const from = (f.pagina - 1) * MODERATION_PAGE_SIZE
+  const { data, count, error } = await query
+    .order(f.estado === 'por-revisar' ? 'submitted_at' : 'updated_at', {
+      ascending: f.orden === 'antiguas',
+      nullsFirst: false,
+    })
+    .order('asset_id')
+    .range(from, from + MODERATION_PAGE_SIZE - 1)
+  if (error && error.code !== 'PGRST103') return null
+  return { rows: data ?? [], total: count ?? 0 }
+}
+
+export const LEADS_PAGE_SIZE = 20
+
+export async function leadInbox(db: TypedSupabaseClient, f: LeadFilters) {
+  let query = db.from('lead_inbox').select('*', { count: 'exact' })
+  if (f.estado) query = query.eq('status', f.estado)
+  if (f.activo) query = query.eq('asset_reference', f.activo)
+  // Whole days in Colombia (UTC−5, no daylight saving).
+  if (f.desde) query = query.gte('created_at', `${f.desde}T00:00:00-05:00`)
+  if (f.hasta) query = query.lte('created_at', `${f.hasta}T23:59:59.999-05:00`)
+  const from = (f.pagina - 1) * LEADS_PAGE_SIZE
+  const { data, count, error } = await query
+    .order('created_at', { ascending: false })
+    .order('id')
+    .range(from, from + LEADS_PAGE_SIZE - 1)
+  if (error && error.code !== 'PGRST103') return null
+  return { rows: data ?? [], total: count ?? 0 }
+}
+
+export async function loadLead(db: TypedSupabaseClient, id: string) {
+  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) return { kind: 'missing' } as const
+  const [lead, notes] = await Promise.all([
+    db.from('lead_inbox').select('*').eq('id', id).maybeSingle(),
+    db.from('lead_notes').select('id, note, created_at').eq('lead_id', id).order('created_at'),
+  ])
+  if (lead.error || notes.error) return { kind: 'error' } as const
+  if (!lead.data) return { kind: 'missing' } as const
+  return { kind: 'ok', lead: lead.data, notes: notes.data } as const
+}
+
+/** Work waiting for the team: owner submissions, approved but unpublished, and new inquiries. */
+export async function pendingWork(db: TypedSupabaseClient) {
+  const results = await Promise.all([
+    db
+      .from('moderation_queue')
+      .select('asset_id', { count: 'exact', head: true })
+      .eq('revision_status', 'submitted'),
+    db
+      .from('moderation_queue')
+      .select('asset_id', { count: 'exact', head: true })
+      .eq('revision_status', 'approved')
+      .eq('latest_is_published', false),
+    db.from('lead_inbox').select('id', { count: 'exact', head: true }).eq('status', 'new'),
+  ])
+  if (results.some((r) => r.error)) return null
+  const [review = 0, publish = 0, leads = 0] = results.map((r) => r.count ?? 0)
+  return { review, publish, leads }
+}
