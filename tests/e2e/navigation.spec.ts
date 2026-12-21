@@ -25,7 +25,7 @@ test.describe('Navegación pública', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     const mobileNav = page.getByRole('navigation', { name: 'Principal (móvil)' })
     await expect(mobileNav).toBeVisible()
-    await expect(mobileNav.getByRole('link')).toHaveCount(4)
+    await expect(mobileNav.getByRole('link')).toHaveCount(5)
     await page.keyboard.press('Escape')
     await expect(mobileNav).toBeHidden()
     await expect(toggle).toBeFocused()

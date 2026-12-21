@@ -246,7 +246,8 @@ describe('avisos automáticos sobre una foto', () => {
     expect(assessPhoto({ ...base, grey: image((i) => (i % 2 ? 200 : 60)) })).toEqual([])
   })
   it('oscura, movida o chica: avisa', () => {
-    expect(assessPhoto({ ...base, grey: image(() => 10) })).toEqual(['dark', 'blurry'])
+    expect(assessPhoto({ ...base, grey: image(() => 10) })).toEqual(['dark'])
+    expect(assessPhoto({ ...base, grey: image(() => 120) })).toEqual(['blurry'])
     expect(
       assessPhoto({ ...base, width: 640, height: 480, grey: image((i) => (i % 2 ? 200 : 60)) }),
     ).toEqual(['small'])

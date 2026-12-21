@@ -23,10 +23,16 @@ export async function enterCode(page: Page, secret?: string) {
   await page.getByLabel(/Código de 6 números/).fill(totp(secret))
   await page.getByRole('button', { name: 'Verificar' }).click()
 }
+/**
+ * Entering the code closes the other sessions of that account that only have the password (Supabase
+ * Auth does it). With suites in parallel on one synthetic account that can hit us: start again.
+ */
 export async function staffSignIn(page: Page) {
-  await staffPassword(page)
-  await enterCode(page)
-  await expect(page.getByTestId('staff-area')).toBeVisible()
+  await expect(async () => {
+    await staffPassword(page)
+    await enterCode(page)
+    await expect(page.getByTestId('staff-area')).toBeVisible()
+  }).toPass({ timeout: 25_000 })
 }
 export async function ownerSignIn(page: Page, email: string, password = PASSWORD) {
   await page.goto('/cuenta/ingresar')
@@ -126,12 +132,15 @@ export async function capture(page: Page, name: string) {
     [1440, 900],
   ] as const) {
     await page.setViewportSize({ width, height })
-    await page.evaluate(async () => {
+    // The window grows to the page instead of stitching: fixed and sticky parts stay in place.
+    const full = await page.evaluate(async () => {
       for (const img of document.images) img.loading = 'eager'
       await Promise.all([...document.images].map((i) => i.decode().catch(() => null)))
       window.scrollTo(0, 0)
+      return document.documentElement.scrollHeight
     })
-    await page.screenshot({ path: `${folder}/${name}-${width}.png`, fullPage: true })
+    await page.setViewportSize({ width, height: Math.max(height, Math.min(full, 6000)) })
+    await page.screenshot({ path: `${folder}/${name}-${width}.png` })
   }
   if (before) await page.setViewportSize(before)
 }

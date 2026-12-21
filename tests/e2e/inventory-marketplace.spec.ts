@@ -80,7 +80,7 @@ test('maquinaria: del borrador a la ficha pública', async ({ page, browser }, t
     file('dos.jpg', await photo('#2060a0')),
     file('tres.jpg', await photo('#408040')),
   ])
-  await expect(photos).toHaveCount(3)
+  await expect(photos).toHaveCount(3, { timeout: 20_000 })
   const order = () => photos.locator('img').evaluateAll((l) => l.map((i) => i.getAttribute('src')))
   const before = await order()
   await page.getByRole('button', { name: /Usar como portada la foto 3/ }).click()

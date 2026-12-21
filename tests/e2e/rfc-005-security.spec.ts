@@ -36,12 +36,15 @@ async function draftOfA() {
 }
 
 test('el equipo sin segundo factor no ve ni hace nada, ni por la API', async ({ page }) => {
-  await staffPassword(page)
-  await expect(page).toHaveURL(/\/admin\/verificacion/)
-  for (const path of ['/admin', '/admin/moderacion', '/admin/consultas', '/admin/inventario']) {
-    await page.goto(path)
-    await expect(page, path).toHaveURL(/\/admin\/verificacion/)
-  }
+  // Repeated if another suite signs in with this account meanwhile (see staffSignIn).
+  await expect(async () => {
+    await staffPassword(page)
+    await expect(page).toHaveURL(/\/admin\/verificacion/)
+    for (const path of ['/admin', '/admin/moderacion', '/admin/consultas', '/admin/inventario']) {
+      await page.goto(path)
+      await expect(page, path).toHaveURL(/\/admin\/verificacion/)
+    }
+  }).toPass({ timeout: 25_000 })
   await page.getByLabel(/Código de 6 números/).fill('000000')
   await page.getByRole('button', { name: 'Verificar' }).click()
   await expect(page.locator('main').getByRole('alert')).toBeVisible()

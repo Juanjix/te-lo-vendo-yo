@@ -100,6 +100,7 @@ for (const [name, scenario] of Object.entries(SCENARIOS)) {
       await page.getByRole('button', { name: 'Crear mi cuenta' }).click()
       await expect(page.locator('main').getByRole('alert').first()).toBeVisible()
       await healthy(page, 'registro')
+      await page.reload()
       await page.getByLabel(/^Nombre/).fill('Persona')
       await page.getByLabel(/^Apellido/).fill('De Prueba')
       await page.getByLabel(/^Correo/).fill(email)
@@ -385,6 +386,7 @@ for (const [name, scenario] of Object.entries(SCENARIOS)) {
       await expect(page.locator('#inquiry-consent-error')).toBeVisible()
       await healthy(page, 'ficha con consulta')
       await expect(panel.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0) // stored first
+      await page.reload()
       await panel.getByLabel(/Qué necesitás/).selectOption('visit')
       await panel.getByLabel(/Tu nombre/).fill(`Comprador ${run}`)
       await panel.getByLabel(/^Celular/).fill(`31${String(Date.now()).slice(-8)}`)
@@ -421,6 +423,7 @@ for (const [name, scenario] of Object.entries(SCENARIOS)) {
       await page.getByLabel(/Agregar una nota/).fill('Prefiere la mañana.')
       await page.getByRole('button', { name: 'Guardar la nota' }).click()
       await expect(page.getByTestId('notes')).toContainText('Prefiere la mañana.')
+      await expect(page.getByLabel(/Agregar una nota/)).toHaveValue('')
       await page.getByRole('button', { name: 'Ya hablé con la persona' }).click()
       await expect(page.getByTestId('lead-status')).toHaveText('Contactada')
       await healthy(page, 'consulta')
