@@ -1,5 +1,5 @@
 import 'server-only'
-import { PUBLIC_BUCKET, PUBLIC_WIDTHS, publicVariantPath } from '@/domain/inventory/public-media'
+import { PUBLIC_BUCKET, publicVariantPath } from '@/domain/inventory/public-media'
 import type { TypedSupabaseClient } from '@/lib/supabase/server'
 import { publicVariants } from './process-photo'
 
@@ -7,7 +7,8 @@ import { publicVariants } from './process-photo'
  * Private → public photos (RFC-004). Runs with the signed-in STAFF session: no privileged key.
  * Storage policies only accept variants of approved photos of an approved, commercially authorized
  * revision (migration 20261220130100). Every step can be repeated: an existing public file is
- * reused, and the listing is only published after all photos are ready.
+ * reused, and the listing is only published after all photos are ready. If the publication does
+ * not happen, the caller removes what was prepared (removeStalePublicPhotos).
  */
 const CONCURRENCY = 3
 
@@ -64,15 +65,36 @@ export async function promoteRevisionPhotos(db: TypedSupabaseClient, revisionId:
   })
 }
 
-/** Deletes public files that no published listing uses. Safe to run at any time. */
-export async function removeStalePublicPhotos(db: TypedSupabaseClient, assetId: string) {
-  const stale = await db.rpc('stale_public_media', { p_asset_id: assetId })
-  if (stale.error) return false
-  return inBatches(stale.data, async ({ media_id }) => {
-    const { error } = await db.storage
-      .from(PUBLIC_BUCKET)
-      .remove(PUBLIC_WIDTHS.map((w) => publicVariantPath(assetId, media_id, w)))
-    if (error) return false
-    return !(await db.rpc('clear_media_promotion', { p_media_id: media_id })).error
-  })
+/**
+ * Deletes public files that no published listing uses: withdrawn, expired, dropped in a newer
+ * version, or left by a publication that failed or was interrupted. Safe to repeat and to run at
+ * the same time as a publication: each photo is claimed first, the database refuses to release a
+ * live one, and a publication that loses its photos fails instead of showing them broken.
+ *
+ * Without `assetId` it sweeps the whole bucket, leaving alone files younger than ten minutes
+ * (longer than any publication can run).
+ */
+export async function removeStalePublicPhotos(db: TypedSupabaseClient, assetId?: string) {
+  const find = () =>
+    db.rpc('stale_public_files', assetId ? { p_asset_id: assetId } : { p_min_age: '10 minutes' })
+  try {
+    const stale = await find()
+    if (stale.error) return false
+    if (stale.data.length === 0) return true
+    const mediaIds = [...new Set(stale.data.flatMap((f) => f.media_id ?? []))]
+    const claimed = new Set<string>()
+    await inBatches(mediaIds, async (id) => {
+      if (!(await db.rpc('clear_media_promotion', { p_media_id: id })).error) claimed.add(id)
+      return true
+    })
+    const files = stale.data
+      .filter((f) => f.object_name && (!f.media_id || claimed.has(f.media_id)))
+      .map((f) => f.object_name)
+    if (files.length) await db.storage.from(PUBLIC_BUCKET).remove(files)
+    // Storage omits what it refused to delete, so look again instead of trusting the answer.
+    const left = await find()
+    return !left.error && left.data.length === 0
+  } catch {
+    return false
+  }
 }

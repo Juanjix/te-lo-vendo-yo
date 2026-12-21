@@ -5,6 +5,7 @@ import { InventoryTable } from '@/features/inventory/InventoryTable'
 import { parseInventoryFilters } from '@/domain/inventory/inventory-query'
 import { requireStaffSession } from '@/server/auth/staff'
 import { inventorySummary, listInventory, recentActivity } from '@/server/inventory/queries'
+import { removeStalePublicPhotos } from '@/server/media/promotion'
 import { ButtonLink } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 
@@ -13,10 +14,12 @@ export const metadata: Metadata = { title: 'Panel' }
 export default async function DashboardPage() {
   const session = await requireStaffSession('/admin')
   if (!session) return null
-  const [summary, pending, activity] = await Promise.all([
+  const [summary, pending, activity, photosClean] = await Promise.all([
     inventorySummary(session.db),
     listInventory(session.db, parseInventoryFilters({ version: 'en-revision' })),
     recentActivity(session.db),
+    // Recovery: public copies left by an interrupted publication or an expired authorization.
+    removeStalePublicPhotos(session.db),
   ])
   if (!summary || !pending || !activity) return <LoadError />
   const figures = [
@@ -34,6 +37,12 @@ export default async function DashboardPage() {
         <h1 className="font-poster text-3xl">Panel</h1>
         <ButtonLink href="/admin/inventario/nuevo">Cargar un activo</ButtonLink>
       </div>
+      {photosClean ? null : (
+        <p role="status" className="border-danger border-l-4 pl-4 text-sm font-semibold">
+          Quedan fotos retiradas sin borrar del almacenamiento público. Volvé a abrir el panel para
+          reintentar; si sigue, avisá a quien administra el sistema.
+        </p>
+      )}
       {summary.total === 0 ? (
         <EmptyState
           headingLevel={2}

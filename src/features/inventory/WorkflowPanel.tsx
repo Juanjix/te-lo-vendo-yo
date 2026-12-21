@@ -178,9 +178,11 @@ export function WorkflowPanel({ view }: { view: WorkflowView }) {
           state={
             !view.published
               ? 'No es pública'
-              : view.latestIsPublished
-                ? 'Publicada'
-                : 'Hay una versión más nueva'
+              : !view.authorization?.current
+                ? 'Oculta'
+                : view.latestIsPublished
+                  ? 'Publicada'
+                  : 'Hay una versión más nueva'
           }
         >
           {view.revisionStatus === 'approved' && !view.latestIsPublished && !closed ? (
@@ -197,6 +199,12 @@ export function WorkflowPanel({ view }: { view: WorkflowView }) {
                 Para publicar falta la autorización comercial.
               </p>
             )
+          ) : null}
+          {view.published && !view.authorization?.current ? (
+            <p className="text-ink-muted text-sm">
+              Venció la autorización y nadie la ve. Para volver a mostrarla: revocá la vencida,
+              registrá la nueva y publicá.
+            </p>
           ) : null}
           {view.published ? <div>{action('withdraw', 'Retirar de la publicación')}</div> : null}
           {view.hasStalePhotos ? (

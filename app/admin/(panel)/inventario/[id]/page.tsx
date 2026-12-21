@@ -29,7 +29,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
     mediaIds.length
       ? session.db.from('asset_media').select('id, width, height').in('id', mediaIds)
       : { data: [], error: null },
-    session.db.rpc('stale_public_media', { p_asset_id: id }),
+    session.db.rpc('stale_public_files', { p_asset_id: id }),
     recentActivity(session.db, id, 12),
   ])
   if (media.error || !activity) return <LoadError />

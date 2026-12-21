@@ -9,7 +9,8 @@ import { classifyWorkflowError } from '@/domain/workflow/errors'
 import type { Json } from '@/lib/supabase/database.types'
 import type { TypedSupabaseClient } from '@/lib/supabase/server'
 import { getStaffSession } from '@/server/auth/staff'
-import { promoteRevisionPhotos, removeStalePublicPhotos } from '@/server/media/promotion'
+import { removeStalePublicPhotos } from '@/server/media/promotion'
+import { publishRevision } from '@/server/media/publication'
 
 /**
  * Inventory actions. Each one re-checks the staff session, and the database functions check it
@@ -119,40 +120,15 @@ async function publish(
   assetId: string,
   revisionId: string,
 ): Promise<ActionState> {
-  // Checked here first so nothing becomes public unless the publication can succeed.
-  const [asset, authorization, revision] = await Promise.all([
-    db.from('assets').select('availability').eq('id', assetId).maybeSingle(),
-    db
-      .from('commercial_authorizations')
-      .select('id')
-      .eq('asset_id', assetId)
-      .eq('status', 'active')
-      .maybeSingle(),
-    db
-      .from('asset_revisions')
-      .select('status')
-      .eq('id', revisionId)
-      .eq('asset_id', assetId)
-      .maybeSingle(),
-  ])
-  if (revision.data?.status !== 'approved') return failure({ code: 'TLV02' })
-  if (!authorization.data || !['available', 'reserved'].includes(asset.data?.availability ?? ''))
-    return failure({ code: 'TLV04' })
-  if (!(await promoteRevisionPhotos(db, revisionId))) {
-    return {
-      ok: false,
-      message:
-        'No publicamos: alguna foto no se pudo preparar. Lo que ya se preparó se conserva; podés intentar de nuevo.',
-    }
+  const { error, cleaned } = await publishRevision(db, assetId, revisionId)
+  const pending = 'copias públicas por borrar: usá «Limpiar fotos retiradas».'
+  if (error) {
+    const { message } = failure(error)
+    return { ok: false, message: cleaned ? message : `${message} Quedaron ${pending}` }
   }
-  const { error } = await db.rpc('publish_revision', { p_revision_id: revisionId })
-  if (error) return failure(error)
-  const cleaned = await removeStalePublicPhotos(db, assetId)
   return {
     ok: true,
-    message: cleaned
-      ? 'Publicado. Ya se ve en el catálogo.'
-      : 'Publicado. Quedaron fotos viejas por borrar: usá «Limpiar fotos retiradas».',
+    message: cleaned ? 'Publicado. Ya se ve en el catálogo.' : `Publicado. Quedaron ${pending}`,
   }
 }
 
