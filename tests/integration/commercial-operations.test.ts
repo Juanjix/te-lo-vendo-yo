@@ -60,6 +60,8 @@ describe('quién entra', () => {
     'reservations',
     'sales',
     'sale_corrections',
+    'sale_attributions',
+    'commission_terms',
     'commissions',
     'commission_payments',
     'seller_requests',
@@ -183,6 +185,11 @@ describe('dos personas a la vez', () => {
   it('los cobros simultáneos no superan la comisión', async () => {
     const buyer = await negotiating((await asset()).id)
     const sale = (await sell(buyer)).data as string
+    await must(staff, 'rpc/set_sale_attribution', {
+      p_sale_id: sale,
+      p_attribution: 'tlv',
+      p_reason: 'Llamada sintética registrada',
+    })
     const commission = await must(staff, 'rpc/record_commission', {
       p_sale_id: sale,
       p_status: 'agreed',
@@ -192,7 +199,7 @@ describe('dos personas a la vez', () => {
       p_amount: 1_000_000,
       p_currency: 'COP',
       p_terms_source: 'Acuerdo sintético',
-      p_note: '',
+      p_note: 'Excepción sintética',
     })
     await must(staff, 'rpc/confirm_commission', { p_commission_id: commission })
     const results = await Promise.all(
@@ -212,5 +219,49 @@ describe('dos personas a la vez', () => {
       `sale_ledger?id=eq.${sale}&select=commission_collected`,
     )
     expect(row?.commission_collected).toBe(600_000)
+  })
+  it('atribuir al propietario y registrar la comisión no pueden quedar juntas', async () => {
+    const buyer = await negotiating((await asset()).id)
+    const sale = (await sell(buyer)).data as string
+    const attribute = (p_attribution: string) =>
+      staff('rpc/set_sale_attribution', {
+        p_sale_id: sale,
+        p_attribution,
+        p_reason: 'Decisión sintética',
+      })
+    expect(ok(await attribute('tlv'))).toBe(true)
+    const results = await Promise.all([
+      attribute('owner'),
+      staff('rpc/record_commission', {
+        p_sale_id: sale,
+        p_status: 'agreed',
+        p_method: 'percentage',
+        p_rate_bp: 400,
+        p_base_amount: null,
+        p_amount: null,
+        p_currency: 'COP',
+        p_terms_source: 'Modelo comercial v2',
+        p_note: '',
+      }),
+    ])
+    expect(results.filter(ok)).toHaveLength(1)
+    expect(conflicts(results)).toBe(1)
+  })
+  it('la venta del propietario y la del equipo no pueden pasar juntas', async () => {
+    const { id } = await asset()
+    const buyer = await negotiating(id)
+    const results = await Promise.all([
+      sell(buyer),
+      staff('rpc/record_owner_sale', {
+        p_asset_id: id,
+        p_final_price: null,
+        p_currency: null,
+        p_closed_on: today,
+        p_notes: '',
+        p_idempotency_key: randomUUID(),
+      }),
+    ])
+    expect(results.filter(ok)).toHaveLength(1)
+    expect(await must<unknown[]>(staff, `sales?asset_id=eq.${id}&select=id`)).toHaveLength(1)
   })
 })

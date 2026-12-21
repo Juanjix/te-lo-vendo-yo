@@ -11,9 +11,11 @@ import {
   OFFER_NEXT,
   OFFER_SIDE_LABELS,
   OFFER_STATUS_LABELS,
+  QUALIFICATION_LABELS,
   RESERVATION_STATUS_LABELS,
   SOURCE_LABELS,
   STAGE_LABELS,
+  TIMEFRAME_LABELS,
 } from '@/domain/commerce/labels'
 import { amountInput, formatMoney } from '@/domain/commerce/money'
 import { INTEREST_LABELS } from '@/domain/leads/inquiry'
@@ -174,7 +176,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
                   Vendido
                 </h2>
                 <p className="tabular text-2xl font-black">
-                  {formatMoney(sale.final_price, sale.currency)}
+                  {formatMoney(sale.final_price ?? 0, sale.currency ?? 'COP')}
                 </p>
                 <p className="text-sm">{longDate(sale.closed_on)}</p>
                 <TextLink href={`/admin/ventas/${sale.id}`}>
@@ -441,6 +443,77 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
                 <p className="text-ink-muted text-sm">
                   Los cambios se hacen desde la venta. Si se anula, la oportunidad vuelve a
                   negociación.
+                </p>
+              ) : null}
+            </section>
+
+            <section aria-labelledby="busca" className="flex flex-col gap-3">
+              <h2 id="busca" className="text-xl">
+                Qué busca
+              </h2>
+              <Facts
+                rows={[
+                  [
+                    'Calificación',
+                    <span key="q" data-testid="qualification">
+                      {QUALIFICATION_LABELS[o.qualification ?? 'unreviewed']}
+                    </span>,
+                  ],
+                  ...(o.declared_intent
+                    ? ([['Para qué la quiere', o.declared_intent]] as const)
+                    : []),
+                  ...(o.purchase_timeframe
+                    ? ([['Cuándo compraría', TIMEFRAME_LABELS[o.purchase_timeframe]]] as const)
+                    : []),
+                  ...(o.budget_max !== null && o.budget_currency
+                    ? ([
+                        ['Dice que llega hasta', formatMoney(o.budget_max, o.budget_currency)],
+                      ] as const)
+                    : []),
+                ]}
+              />
+              {open && o.contacted_at ? (
+                <Panel title="Calificar">
+                  <CommerceForm action="qualify" id={id} submit="Guardar la calificación">
+                    <p className="text-sm">
+                      Es lo que dijo la persona, no una verificación. No pidas ingresos, extractos
+                      ni documentos.
+                    </p>
+                    <Field
+                      name="qualification"
+                      label="Cómo lo ves"
+                      required
+                      defaultValue={o.qualification ?? 'unreviewed'}
+                      options={Object.entries(QUALIFICATION_LABELS)}
+                    />
+                    <Field
+                      name="intent"
+                      label="Para qué la quiere"
+                      maxLength={300}
+                      defaultValue={o.declared_intent ?? ''}
+                    />
+                    <Field
+                      name="timeframe"
+                      label="Cuándo compraría"
+                      defaultValue={o.purchase_timeframe ?? ''}
+                      options={[['', 'Sin preguntar'], ...Object.entries(TIMEFRAME_LABELS)]}
+                    />
+                    <MoneyFields
+                      name="amount"
+                      label="Hasta cuánto dice que llega"
+                      required={false}
+                      defaultValue={
+                        o.budget_max !== null && o.budget_currency
+                          ? amountInput(o.budget_max, o.budget_currency)
+                          : undefined
+                      }
+                      defaultCurrency={o.budget_currency ?? undefined}
+                    />
+                  </CommerceForm>
+                </Panel>
+              ) : open ? (
+                <p className="text-ink-muted text-sm">
+                  Se completa después de hablar con la persona.
                 </p>
               ) : null}
             </section>

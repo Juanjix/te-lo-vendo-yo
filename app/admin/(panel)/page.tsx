@@ -69,6 +69,7 @@ export default async function DashboardPage({
         'Reservas vencidas o por vencer',
         true,
       ],
+      ['/admin/ventas?estado=por-revisar', today.attribution, 'Ventas por atribuir'],
       ['/admin/asesorias', today.seller_requests, 'Pedidos de asesoría nuevos'],
       ['/admin/moderacion', work.review, 'Publicaciones de propietarios por revisar'],
       ['/admin/moderacion?estado=por-publicar', work.publish, 'Aprobadas que faltan publicar'],
@@ -191,7 +192,7 @@ export default async function DashboardPage({
             note={change(report.opportunities.opened, before.opportunities.opened)}
           />
           <Figure
-            label="Ventas confirmadas"
+            label="Ventas del equipo"
             value={report.sales.total}
             note={change(report.sales.total, before.sales.total)}
             href="/admin/ventas"
@@ -199,7 +200,7 @@ export default async function DashboardPage({
           <Figure
             label="Importe vendido"
             value={<MoneyLines lines={report.sales.by_currency} />}
-            note="Precio final de cada venta, no el publicado."
+            note="Valor de las máquinas, no ingresos propios."
           />
           <Figure
             label="Comisiones acordadas"

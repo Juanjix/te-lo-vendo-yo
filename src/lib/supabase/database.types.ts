@@ -571,6 +571,34 @@ export type Database = {
           },
         ]
       }
+      commission_terms: {
+        Row: {
+          base_label: string
+          created_at: string
+          effective_from: string
+          id: number
+          rate_bp: number
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_label?: string
+          created_at?: string
+          effective_from: string
+          id?: never
+          rate_bp: number
+          source: string
+        }
+        Update: {
+          base_label?: string
+          created_at?: string
+          effective_from?: string
+          id?: never
+          rate_bp?: number
+          source?: string
+        }
+        Relationships: []
+      }
       commissions: {
         Row: {
           amount: number
@@ -589,6 +617,7 @@ export type Database = {
           sale_id: string
           set_on: string
           status: Database['public']['Enums']['commission_status']
+          terms_id: number | null
           terms_source: string
           void_reason: string | null
           voided_at: string | null
@@ -611,6 +640,7 @@ export type Database = {
           sale_id: string
           set_on: string
           status: Database['public']['Enums']['commission_status']
+          terms_id?: number | null
           terms_source: string
           void_reason?: string | null
           voided_at?: string | null
@@ -632,6 +662,7 @@ export type Database = {
           sale_id?: string
           set_on?: string
           status?: Database['public']['Enums']['commission_status']
+          terms_id?: number | null
           terms_source?: string
           void_reason?: string | null
           voided_at?: string | null
@@ -663,6 +694,13 @@ export type Database = {
             columns: ['sale_id']
             isOneToOne: false
             referencedRelation: 'sales'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'commissions_terms_id_fkey'
+            columns: ['terms_id']
+            isOneToOne: false
+            referencedRelation: 'commission_terms'
             referencedColumns: ['id']
           },
         ]
@@ -1199,6 +1237,8 @@ export type Database = {
         Row: {
           asset_id: string
           assigned_to: string | null
+          budget_currency: string | null
+          budget_max: number | null
           buyer_name: string
           buyer_phone_e164: string
           closed_at: string | null
@@ -1206,9 +1246,12 @@ export type Database = {
           contacted_at: string | null
           created_at: string
           created_by: string | null
+          declared_intent: string | null
           id: string
           lost_note: string | null
           lost_reason: Database['public']['Enums']['lost_reason'] | null
+          purchase_timeframe: Database['public']['Enums']['purchase_timeframe'] | null
+          qualification: Database['public']['Enums']['buyer_qualification']
           reference_code: string
           source: Database['public']['Enums']['opportunity_source']
           stage: Database['public']['Enums']['opportunity_stage']
@@ -1219,6 +1262,8 @@ export type Database = {
         Insert: {
           asset_id: string
           assigned_to?: string | null
+          budget_currency?: string | null
+          budget_max?: number | null
           buyer_name: string
           buyer_phone_e164: string
           closed_at?: string | null
@@ -1226,9 +1271,12 @@ export type Database = {
           contacted_at?: string | null
           created_at?: string
           created_by?: string | null
+          declared_intent?: string | null
           id?: string
           lost_note?: string | null
           lost_reason?: Database['public']['Enums']['lost_reason'] | null
+          purchase_timeframe?: Database['public']['Enums']['purchase_timeframe'] | null
+          qualification?: Database['public']['Enums']['buyer_qualification']
           reference_code?: string
           source: Database['public']['Enums']['opportunity_source']
           stage?: Database['public']['Enums']['opportunity_stage']
@@ -1238,6 +1286,8 @@ export type Database = {
         Update: {
           asset_id?: string
           assigned_to?: string | null
+          budget_currency?: string | null
+          budget_max?: number | null
           buyer_name?: string
           buyer_phone_e164?: string
           closed_at?: string | null
@@ -1245,9 +1295,12 @@ export type Database = {
           contacted_at?: string | null
           created_at?: string
           created_by?: string | null
+          declared_intent?: string | null
           id?: string
           lost_note?: string | null
           lost_reason?: Database['public']['Enums']['lost_reason'] | null
+          purchase_timeframe?: Database['public']['Enums']['purchase_timeframe'] | null
+          qualification?: Database['public']['Enums']['buyer_qualification']
           reference_code?: string
           source?: Database['public']['Enums']['opportunity_source']
           stage?: Database['public']['Enums']['opportunity_stage']
@@ -1644,15 +1697,65 @@ export type Database = {
           },
         ]
       }
+      sale_attributions: {
+        Row: {
+          attribution: Database['public']['Enums']['sale_attribution']
+          decided_at: string
+          decided_by: string | null
+          id: number
+          reason: string
+          sale_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attribution: Database['public']['Enums']['sale_attribution']
+          decided_at?: string
+          decided_by?: string | null
+          id?: never
+          reason: string
+          sale_id: string
+        }
+        Update: {
+          attribution?: Database['public']['Enums']['sale_attribution']
+          decided_at?: string
+          decided_by?: string | null
+          id?: never
+          reason?: string
+          sale_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sale_attributions_decided_by_fkey'
+            columns: ['decided_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sale_attributions_sale_id_fkey'
+            columns: ['sale_id']
+            isOneToOne: false
+            referencedRelation: 'sale_ledger'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sale_attributions_sale_id_fkey'
+            columns: ['sale_id']
+            isOneToOne: false
+            referencedRelation: 'sales'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       sale_corrections: {
         Row: {
           corrected_at: string
           corrected_by: string | null
           id: number
           previous_closed_on: string
-          previous_currency: string
+          previous_currency: string | null
           previous_notes: string | null
-          previous_price: number
+          previous_price: number | null
           reason: string
           sale_id: string
         }
@@ -1662,9 +1765,9 @@ export type Database = {
           corrected_by?: string | null
           id?: never
           previous_closed_on: string
-          previous_currency: string
+          previous_currency?: string | null
           previous_notes?: string | null
-          previous_price: number
+          previous_price?: number | null
           reason: string
           sale_id: string
         }
@@ -1673,9 +1776,9 @@ export type Database = {
           corrected_by?: string | null
           id?: never
           previous_closed_on?: string
-          previous_currency?: string
+          previous_currency?: string | null
           previous_notes?: string | null
-          previous_price?: number
+          previous_price?: number | null
           reason?: string
           sale_id?: string
         }
@@ -1709,17 +1812,18 @@ export type Database = {
           annulled_by: string | null
           annulment_reason: string | null
           asset_id: string
-          authorization_id: string
+          attribution: Database['public']['Enums']['sale_attribution']
+          authorization_id: string | null
           closed_on: string
           created_at: string
           created_by: string | null
-          currency: string
-          final_price: number
+          currency: string | null
+          final_price: number | null
           id: string
           idempotency_key: string
           notes: string | null
           offer_id: string | null
-          opportunity_id: string
+          opportunity_id: string | null
           owner_id: string | null
           reference_code: string
           responsible_id: string | null
@@ -1732,17 +1836,18 @@ export type Database = {
           annulled_by?: string | null
           annulment_reason?: string | null
           asset_id: string
-          authorization_id: string
+          attribution?: Database['public']['Enums']['sale_attribution']
+          authorization_id?: string | null
           closed_on: string
           created_at?: string
           created_by?: string | null
-          currency: string
-          final_price: number
+          currency?: string | null
+          final_price?: number | null
           id?: string
           idempotency_key: string
           notes?: string | null
           offer_id?: string | null
-          opportunity_id: string
+          opportunity_id?: string | null
           owner_id?: string | null
           reference_code?: string
           responsible_id?: string | null
@@ -1754,17 +1859,18 @@ export type Database = {
           annulled_by?: string | null
           annulment_reason?: string | null
           asset_id?: string
-          authorization_id?: string
+          attribution?: Database['public']['Enums']['sale_attribution']
+          authorization_id?: string | null
           closed_on?: string
           created_at?: string
           created_by?: string | null
-          currency?: string
-          final_price?: number
+          currency?: string | null
+          final_price?: number | null
           id?: string
           idempotency_key?: string
           notes?: string | null
           offer_id?: string | null
-          opportunity_id?: string
+          opportunity_id?: string | null
           owner_id?: string | null
           reference_code?: string
           responsible_id?: string | null
@@ -2155,12 +2261,15 @@ export type Database = {
           assigned_name: string | null
           assigned_to: string | null
           availability: Database['public']['Enums']['asset_availability']
+          budget_currency: string | null
+          budget_max: number | null
           buyer_name: string
           buyer_phone_e164: string
           closed_at: string | null
           contact_basis: string | null
           contacted_at: string | null
           created_at: string
+          declared_intent: string | null
           id: string
           kind: Database['public']['Enums']['asset_kind']
           listing_status: Database['public']['Enums']['listing_status'] | null
@@ -2175,6 +2284,8 @@ export type Database = {
           offer_currency: string | null
           offer_side: Database['public']['Enums']['offer_side'] | null
           offer_status: Database['public']['Enums']['offer_status'] | null
+          purchase_timeframe: Database['public']['Enums']['purchase_timeframe'] | null
+          qualification: Database['public']['Enums']['buyer_qualification']
           reference_code: string
           reservation_expires_on: string | null
           reservation_id: string | null
@@ -2291,14 +2402,15 @@ export type Database = {
       }
       sale_ledger: {
         Row: {
-          agreement_reference: string
+          agreement_reference: string | null
           annulled_at: string | null
           annulment_reason: string | null
           asset_id: string
           asset_reference: string
           asset_title: string | null
-          authorization_id: string
-          buyer_name: string
+          attribution: Database['public']['Enums']['sale_attribution']
+          authorization_id: string | null
+          buyer_name: string | null
           closed_on: string
           commission_amount: number | null
           commission_collected: number | null
@@ -2307,18 +2419,18 @@ export type Database = {
           commission_status: Database['public']['Enums']['commission_status'] | null
           corrections: number | null
           created_at: string
-          currency: string
-          final_price: number
+          currency: string | null
+          final_price: number | null
           id: string
           kind: Database['public']['Enums']['asset_kind']
           notes: string | null
-          opportunity_id: string
-          opportunity_reference: string
+          opportunity_id: string | null
+          opportunity_reference: string | null
           owner_id: string | null
           reference_code: string
           responsible_id: string | null
           responsible_name: string | null
-          source: Database['public']['Enums']['opportunity_source']
+          source: Database['public']['Enums']['opportunity_source'] | null
           status: Database['public']['Enums']['sale_status']
         }
         ComputedFields: never
@@ -2552,6 +2664,17 @@ export type Database = {
       }
       owner_listing_missing: { Args: { p_revision_id: string }; Returns: string[] }
       publish_revision: { Args: { p_revision_id: string }; Returns: string }
+      qualify_buyer: {
+        Args: {
+          p_budget_currency: string
+          p_budget_max: number
+          p_intent: string
+          p_opportunity_id: string
+          p_qualification: Database['public']['Enums']['buyer_qualification']
+          p_timeframe: Database['public']['Enums']['purchase_timeframe']
+        }
+        Returns: undefined
+      }
       record_activity: {
         Args: {
           p_body: string
@@ -2599,6 +2722,17 @@ export type Database = {
           p_offered_on: string
           p_opportunity_id: string
           p_side: Database['public']['Enums']['offer_side']
+        }
+        Returns: string
+      }
+      record_owner_sale: {
+        Args: {
+          p_asset_id: string
+          p_closed_on: string
+          p_currency: string
+          p_final_price: number
+          p_idempotency_key: string
+          p_notes: string
         }
         Returns: string
       }
@@ -2669,6 +2803,14 @@ export type Database = {
       }
       set_offer_status: {
         Args: { p_offer_id: string; p_status: Database['public']['Enums']['offer_status'] }
+        Returns: undefined
+      }
+      set_sale_attribution: {
+        Args: {
+          p_attribution: Database['public']['Enums']['sale_attribution']
+          p_reason: string
+          p_sale_id: string
+        }
         Returns: undefined
       }
       staff_session_state: { Args: Record<PropertyKey, never>; Returns: string }
@@ -2744,10 +2886,13 @@ export type Database = {
         | 'stage_change'
         | 'reservation'
         | 'sale'
+        | 'presentation'
+        | 'qualification'
       asset_availability: 'available' | 'reserved' | 'sold' | 'withdrawn'
       asset_condition: 'excellent' | 'good' | 'fair' | 'needs_repair'
       asset_kind: 'machinery' | 'vehicle'
       authorization_status: 'active' | 'revoked'
+      buyer_qualification: 'unreviewed' | 'qualified' | 'not_qualified'
       commission_method: 'percentage' | 'fixed' | 'manual'
       commission_status: 'estimated' | 'agreed' | 'confirmed' | 'void'
       follow_up_kind: 'call' | 'whatsapp' | 'email' | 'visit' | 'other'
@@ -2774,8 +2919,10 @@ export type Database = {
       opportunity_source: 'inquiry' | 'whatsapp' | 'phone' | 'in_person' | 'referral' | 'other'
       opportunity_stage: 'new' | 'contacted' | 'negotiating' | 'reserved' | 'won' | 'lost'
       price_visibility: 'shown' | 'on_request'
+      purchase_timeframe: 'now' | 'this_month' | 'this_quarter' | 'later' | 'unknown'
       reservation_status: 'active' | 'cancelled' | 'expired' | 'fulfilled'
       revision_status: 'draft' | 'submitted' | 'changes_requested' | 'approved' | 'rejected'
+      sale_attribution: 'pending' | 'tlv' | 'owner'
       sale_status: 'confirmed' | 'annulled'
       slot_visibility: 'public' | 'verification_only'
       transmission: 'manual' | 'automatic'
@@ -2901,11 +3048,14 @@ export const Constants = {
         'stage_change',
         'reservation',
         'sale',
+        'presentation',
+        'qualification',
       ],
       asset_availability: ['available', 'reserved', 'sold', 'withdrawn'],
       asset_condition: ['excellent', 'good', 'fair', 'needs_repair'],
       asset_kind: ['machinery', 'vehicle'],
       authorization_status: ['active', 'revoked'],
+      buyer_qualification: ['unreviewed', 'qualified', 'not_qualified'],
       commission_method: ['percentage', 'fixed', 'manual'],
       commission_status: ['estimated', 'agreed', 'confirmed', 'void'],
       follow_up_kind: ['call', 'whatsapp', 'email', 'visit', 'other'],
@@ -2933,8 +3083,10 @@ export const Constants = {
       opportunity_source: ['inquiry', 'whatsapp', 'phone', 'in_person', 'referral', 'other'],
       opportunity_stage: ['new', 'contacted', 'negotiating', 'reserved', 'won', 'lost'],
       price_visibility: ['shown', 'on_request'],
+      purchase_timeframe: ['now', 'this_month', 'this_quarter', 'later', 'unknown'],
       reservation_status: ['active', 'cancelled', 'expired', 'fulfilled'],
       revision_status: ['draft', 'submitted', 'changes_requested', 'approved', 'rejected'],
+      sale_attribution: ['pending', 'tlv', 'owner'],
       sale_status: ['confirmed', 'annulled'],
       slot_visibility: ['public', 'verification_only'],
       transmission: ['manual', 'automatic'],

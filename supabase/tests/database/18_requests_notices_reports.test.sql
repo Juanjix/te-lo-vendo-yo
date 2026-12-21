@@ -65,10 +65,11 @@ select is((select count(*)::int from public.team_notices where kind = 'reservati
 
 -- ------------------------------------------------ report
 insert into g select 'sale', public.confirm_sale(pg_temp.g('o1'), 90000.5, 'USD', private.today(), null, false, gen_random_uuid());
-insert into g select 'c', public.record_commission(pg_temp.g('sale'), 'estimated', 'fixed', null, null, 5000000, 'COP', 'Charla', null);
+select public.set_sale_attribution(pg_temp.g('sale'), 'tlv', 'Consulta original del sitio');
+insert into g select 'c', public.record_commission(pg_temp.g('sale'), 'estimated', 'fixed', null, null, 5000000, 'COP', 'Charla', 'Importe fijo');
 create temp table rep as select public.commercial_report(private.today(), private.today()) as j;
 select is((select j -> 'commissions' from rep), '{"agreed": [], "collected": [], "confirmed": [], "pending_now": []}'::jsonb, 'an estimate is not counted as anything');
-select public.record_commission(pg_temp.g('sale'), 'agreed', 'fixed', null, null, 5000000, 'COP', 'Acuerdo', null);
+select public.record_commission(pg_temp.g('sale'), 'agreed', 'fixed', null, null, 5000000, 'COP', 'Acuerdo', 'Importe fijo');
 update g set v = (select commission_id from public.sale_ledger) where k = 'c';
 select public.confirm_commission(pg_temp.g('c'));
 select public.record_commission_payment(pg_temp.g('c'), 2000000, private.today(), 'Efectivo', gen_random_uuid());

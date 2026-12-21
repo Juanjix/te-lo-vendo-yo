@@ -1,7 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { longDate, today } from '@/domain/commerce/dates'
-import { commissionSituation, SOURCE_LABELS } from '@/domain/commerce/labels'
+import {
+  activityLabel,
+  ATTRIBUTION_LABELS,
+  commissionSituation,
+  SOURCE_LABELS,
+} from '@/domain/commerce/labels'
 import { amountInput, formatMoney, formatRate } from '@/domain/commerce/money'
 import { Choice, CommerceForm, CommerceNotice, Field, Panel } from '@/features/commerce/forms'
 import { BackLink, Facts, MoneyFields } from '@/features/commerce/parts'
@@ -20,7 +25,9 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
   const [loaded, features] = await Promise.all([loadSale(session.db, id), teamFeatures(session.db)])
   if (loaded.kind === 'missing') notFound()
   if (loaded.kind === 'error') return <LoadError />
-  const { sale, corrections, commissions } = loaded
+  const { sale, corrections, commissions, attributions, evidence, inquiries, terms } = loaded
+  const attribution = sale.attribution ?? 'pending'
+  const known = sale.final_price !== null
   const now = today()
   const confirmed = sale.status === 'confirmed'
   const price = sale.final_price ?? 0
@@ -52,7 +59,7 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
           <span className="text-ink-muted font-mono text-sm">{sale.reference_code}</span>
         </p>
         <p className="tabular text-3xl font-black" data-testid="final-price">
-          {formatMoney(price, currency)}
+          {known ? formatMoney(price, currency) : 'Sin precio informado'}
         </p>
         {!confirmed ? (
           <p className="border-danger border-l-4 pl-4 text-sm font-semibold">
@@ -64,6 +71,95 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
       <CommerceNotice>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="flex min-w-0 flex-col gap-10 lg:col-span-7">
+            <section
+              aria-labelledby="atribucion"
+              className="flex flex-col gap-3"
+              data-testid="attribution"
+            >
+              <h2 id="atribucion" className="text-2xl">
+                Quién trajo al comprador
+              </h2>
+              <p
+                data-testid="attribution-status"
+                className={
+                  attribution === 'pending'
+                    ? 'bg-signal text-on-signal self-start px-1.5 py-0.5 font-semibold'
+                    : 'font-semibold'
+                }
+              >
+                {ATTRIBUTION_LABELS[attribution]}
+              </p>
+              {sale.opportunity_id ? (
+                <>
+                  <h3 className="text-base">Lo que quedó registrado con esta persona</h3>
+                  <ol className="border-line border-t text-sm" data-testid="evidence">
+                    {inquiries.map((lead) => (
+                      <li key={lead.id} className="border-line border-b py-2">
+                        Consulta {lead.reference_code}, {dateTime.format(new Date(lead.created_at))}
+                      </li>
+                    ))}
+                    {evidence.map((e) => (
+                      <li key={e.id} className="border-line border-b py-2">
+                        {activityLabel(e.kind, e.detail)},{' '}
+                        {dateTime.format(new Date(e.occurred_at))}
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : (
+                <p className="text-sm">
+                  La registró el equipo como venta del propietario.
+                  {attribution === 'pending'
+                    ? ' Había interesados atendidos por el equipo: revisá si la compró uno de ellos.'
+                    : ''}{' '}
+                  <TextLink href={`/admin/inventario/${sale.asset_id}`}>
+                    Ver los interesados
+                  </TextLink>
+                </p>
+              )}
+              {attributions.length ? (
+                <ul className="text-ink-muted flex flex-col gap-1 text-sm">
+                  {attributions.map((a) => (
+                    <li key={a.id}>
+                      {ATTRIBUTION_LABELS[a.attribution]}: {a.reason} (
+                      {dateTime.format(new Date(a.decided_at))})
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {confirmed && !current ? (
+                <Panel
+                  title={
+                    attribution === 'pending' ? 'Decidir la atribución' : 'Cambiar la atribución'
+                  }
+                  open={attribution === 'pending'}
+                >
+                  <CommerceForm action="attribute" id={id} submit="Guardar la atribución">
+                    <p className="text-sm">
+                      El registro ayuda a decidir, pero no decide. Si hay dudas con el propietario,
+                      dejala por revisar.
+                    </p>
+                    <Field
+                      name="attribution"
+                      label="Quién lo trajo"
+                      required
+                      options={[
+                        ['', 'Elegí una opción'],
+                        ...(sale.opportunity_id
+                          ? ([['tlv', 'Lo captó, atendió o presentó TE LO VENDO YO']] as const)
+                          : []),
+                        ['owner', 'Era comprador del propietario'],
+                        ...(attribution === 'pending'
+                          ? []
+                          : ([['pending', 'Volver a dejarla por revisar']] as const)),
+                      ]}
+                    />
+                    <Field name="reason" label="Por qué" rows required maxLength={500} />
+                  </CommerceForm>
+                </Panel>
+              ) : null}
+            </section>
+
             <section
               aria-labelledby="comision"
               className="flex flex-col gap-3"
@@ -92,6 +188,12 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                       De dónde sale: {current.terms_source}. Registrada el{' '}
                       {longDate(current.set_on)}.
                     </p>
+                    {current.base_label === 'final_price' && current.base_amount !== price ? (
+                      <p className="border-danger border-l-4 pl-3 text-sm font-semibold">
+                        El precio se corrigió después: la comisión sigue calculada sobre el
+                        anterior. Si corresponde, anulala y registrala de nuevo.
+                      </p>
+                    ) : null}
                     {current.note ? (
                       <p className="text-sm whitespace-pre-line">{current.note}</p>
                     ) : null}
@@ -120,7 +222,12 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                       </p>
                       {features.commissions && confirmed ? (
                         <Panel title="Registrar la comisión acordada">
-                          <CommissionForm sale={id} price={price} currency={currency} />
+                          <CommissionForm
+                            sale={id}
+                            price={price}
+                            currency={currency}
+                            terms={terms}
+                          />
                         </Panel>
                       ) : null}
                     </>
@@ -226,14 +333,21 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                 </>
               ) : !confirmed ? (
                 <p className="text-ink-muted">La venta está anulada.</p>
+              ) : attribution === 'owner' ? (
+                <p data-testid="no-commission">
+                  No corresponde comisión: el comprador era del propietario.
+                </p>
+              ) : attribution === 'pending' ? (
+                <p className="text-ink-muted" data-testid="attribution-first">
+                  Primero decidí quién trajo al comprador.
+                </p>
               ) : features.commissions ? (
                 <>
                   <p className="text-ink-muted">
-                    Todavía no hay comisión. El sistema no propone ninguna: cargá lo que acordaste
-                    con el propietario.
+                    Todavía no está registrada. Revisá la condición antes de guardarla.
                   </p>
                   <Panel title="Registrar la comisión">
-                    <CommissionForm sale={id} price={price} currency={currency} />
+                    <CommissionForm sale={id} price={price} currency={currency} terms={terms} />
                   </Panel>
                 </>
               ) : (
@@ -264,8 +378,11 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                   {corrections.map((c) => (
                     <li key={c.id} className="border-line flex flex-col gap-1 border-b py-3">
                       <p>
-                        Antes decía {formatMoney(c.previous_price, c.previous_currency)}, cerrada el{' '}
-                        {longDate(c.previous_closed_on)}.
+                        Antes decía{' '}
+                        {c.previous_price !== null && c.previous_currency
+                          ? formatMoney(c.previous_price, c.previous_currency)
+                          : 'sin precio'}
+                        , cerrada el {longDate(c.previous_closed_on)}.
                       </p>
                       <p>{c.reason}</p>
                       <p className="text-ink-muted">{dateTime.format(new Date(c.corrected_at))}</p>
@@ -287,9 +404,13 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                 rows={[
                   [
                     'Comprador',
-                    <TextLink key="o" href={`/admin/oportunidades/${sale.opportunity_id}`}>
-                      {sale.buyer_name}
-                    </TextLink>,
+                    sale.opportunity_id ? (
+                      <TextLink key="o" href={`/admin/oportunidades/${sale.opportunity_id}`}>
+                        {sale.buyer_name}
+                      </TextLink>
+                    ) : (
+                      'Lo trajo el propietario'
+                    ),
                   ],
                   [
                     'Activo',
@@ -298,8 +419,8 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                     </TextLink>,
                   ],
                   ['Fecha del cierre', sale.closed_on ? longDate(sale.closed_on) : ''],
-                  ['Autorización', sale.agreement_reference],
-                  ['Cómo llegó', sale.source ? SOURCE_LABELS[sale.source] : ''],
+                  ['Autorización', sale.agreement_reference ?? 'Ninguna vigente ese día'],
+                  ...(sale.source ? ([['Cómo llegó', SOURCE_LABELS[sale.source]]] as const) : []),
                   ['Responsable', sale.responsible_name ?? 'Sin responsable'],
                   ['Notas', sale.notes || 'Sin notas'],
                 ]}
@@ -315,7 +436,8 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                     <MoneyFields
                       name="amount"
                       label="Precio final"
-                      defaultValue={amountInput(price, currency)}
+                      required={Boolean(sale.opportunity_id)}
+                      defaultValue={known ? amountInput(price, currency) : undefined}
                       defaultCurrency={currency}
                     />
                     <Field
@@ -368,10 +490,12 @@ function CommissionForm({
   sale,
   price,
   currency,
+  terms,
 }: {
   sale: string
   price: number
   currency: string
+  terms: { rate_bp: number; source: string } | null
 }) {
   return (
     <CommerceForm action="commission" id={sale} submit="Registrar la comisión" variant="primary">
@@ -387,14 +511,33 @@ function CommissionForm({
       <Choice
         name="method"
         label="Cómo se calcula"
-        initial=""
+        initial={terms ? 'standard' : ''}
         options={[
-          ['', 'Elegí una opción'],
-          ['percentage', 'Un porcentaje'],
-          ['fixed', 'Un importe fijo'],
-          ['manual', 'Otro acuerdo: cargo el importe'],
+          terms
+            ? ([
+                'standard',
+                `${formatRate(terms.rate_bp)} del precio final (condición vigente)`,
+              ] as const)
+            : (['', 'Elegí una opción'] as const),
+          ['percentage', 'Excepción: otro porcentaje o base'],
+          ['fixed', 'Excepción: un importe fijo'],
+          ['manual', 'Excepción: otro acuerdo'],
         ]}
         cases={{
+          standard: (
+            <>
+              <input type="hidden" name="currency" value={currency} />
+              <input
+                type="hidden"
+                name="rate"
+                value={terms ? formatRate(terms.rate_bp).replace('%', '') : ''}
+              />
+              <p className="text-sm">
+                Se calcula sobre el precio real de cierre, {formatMoney(price, currency)}, no sobre
+                el publicado. Es aparte del servicio profesional.
+              </p>
+            </>
+          ),
           percentage: (
             <>
               <input type="hidden" name="currency" value={currency} />
@@ -419,9 +562,16 @@ function CommissionForm({
         label="De dónde sale la condición"
         required
         maxLength={200}
+        defaultValue={terms?.source}
         hint="Por ejemplo, la autorización firmada o un acuerdo posterior."
       />
-      <Field name="note" label="Nota" rows maxLength={1000} />
+      <Field
+        name="note"
+        label="Nota"
+        rows
+        maxLength={1000}
+        hint="Obligatoria si es una excepción: explicá por qué."
+      />
     </CommerceForm>
   )
 }

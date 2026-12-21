@@ -157,6 +157,15 @@ describe('oportunidades y comisiones', () => {
     // What a person wrote is never rewritten.
     expect(activityBody('manual', 'COP 100')).toBe('COP 100')
   })
+  it('la atribución y la calificación se explican en palabras', () => {
+    expect(activityLabel('sale', 'attributed_tlv')).toContain('TE LO VENDO YO')
+    expect(activityLabel('presentation', 'to_owner')).toBe('Se presentó la persona al propietario')
+    expect(activityLabel('qualification', 'qualified')).toContain('interés serio')
+    expect(commerceError({ code: 'TLV09', details: 'attribution_owner' })?.message).toMatch(
+      /no lleva comisión/,
+    )
+    expect(commerceError({ code: 'TLV03', details: 'exception' })?.errors).toHaveProperty('note')
+  })
   it('cada aviso lleva a donde se resuelve', () => {
     expect(noticePath('lead_received', ID)).toBe(`/admin/consultas/${ID}`)
     expect(noticePath('commission_pending', ID)).toBe(`/admin/ventas/${ID}`)

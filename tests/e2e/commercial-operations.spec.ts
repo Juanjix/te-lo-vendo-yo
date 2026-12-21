@@ -135,6 +135,20 @@ test.describe('A. de la consulta a la comisión cobrada', () => {
     await expect(page.getByRole('list', { name: 'Para hoy' })).toContainText(buyer)
     await healthy(page, 'agenda')
 
+    // What the buyer said, and the presentation to the owner.
+    await page.goto(opportunity)
+    await panel(page, 'Calificar')
+    const qualify = page.locator('form').filter({ hasText: 'Cómo lo ves' })
+    await qualify.getByLabel(/Cómo lo ves/).selectOption('qualified')
+    await qualify.getByLabel(/Para qué la quiere/).fill('Una obra propia')
+    await qualify.getByLabel(/Cuándo compraría/).selectOption('this_month')
+    await qualify.getByLabel(/Hasta cuánto/).fill('370.000.000')
+    await qualify.getByRole('button', { name: 'Guardar la calificación' }).click()
+    await expect(page.getByTestId('qualification')).toHaveText('Interés serio')
+    await page.getByLabel(/^Qué pasó/).selectOption('presentation')
+    await page.getByRole('button', { name: 'Guardar en el historial' }).click()
+    await expect(page.getByTestId('history')).toContainText('Se presentó la persona al propietario')
+
     // Negotiation and offer.
     await page.goto(opportunity)
     await page.getByRole('button', { name: 'Pasar a negociación' }).click()
@@ -177,39 +191,52 @@ test.describe('A. de la consulta a la comisión cobrada', () => {
     await expect(page.getByTestId('final-price')).toContainText('360.000.000')
     await healthy(page, 'venta')
 
-    // Commission: nothing is proposed; the percentage and its source are typed by the person.
+    // Attribution first: a person decides, looking at what was recorded.
+    await expect(page.getByTestId('attribution-status')).toHaveText('Atribución por revisar')
+    await expect(page.getByTestId('evidence')).toContainText(/Consulta CON-\d+/)
+    await expect(page.getByTestId('evidence')).toContainText('Llamada: hablaron')
+    await expect(page.getByTestId('attribution-first')).toBeVisible()
+    await page.getByLabel(/Quién lo trajo/).selectOption('tlv')
+    await page.getByLabel(/^Por qué/).fill('Escribió desde la publicación')
+    await page.getByRole('button', { name: 'Guardar la atribución' }).click()
+    await done(page, 'Atribución guardada')
+
+    // Commission: the terms in force over the closing price, not over the published one.
     await panel(page, 'Registrar la comisión')
     const commission = page.locator('form').filter({ hasText: 'Qué tan firme es' })
+    await expect(commission.getByLabel(/Cómo se calcula/)).toHaveValue('standard')
+    await expect(commission).toContainText('4% del precio final')
     await commission.getByLabel(/Cómo se calcula/).selectOption('percentage')
-    await expect(commission.getByLabel(/^Porcentaje/)).toHaveValue('')
     await commission.getByLabel(/^Porcentaje/).fill('2,75')
-    await commission.getByLabel(/De dónde sale/).fill('Acuerdo sintético de prueba')
+    await commission.getByRole('button', { name: 'Registrar la comisión' }).click()
+    await expect(commission.getByText(/explicá la excepción/)).toBeVisible()
+    await commission.getByLabel(/Cómo se calcula/).selectOption('standard')
     await commission.getByRole('button', { name: 'Registrar la comisión' }).click()
     await expect(page.getByTestId('commission-status')).toHaveText('Acordada')
-    await expect(page.getByTestId('commission')).toContainText('9.900.000')
+    await expect(page.getByTestId('commission')).toContainText('14.400.000')
     await page.getByRole('button', { name: 'Confirmar que ya corresponde cobrarla' }).click()
     await page.getByRole('button', { name: /^Sí, confirmar que ya corresponde/ }).click()
     await expect(page.getByTestId('commission-status')).toHaveText('Pendiente de cobro')
     await panel(page, 'Registrar un cobro')
     const payment = page.locator('form').filter({ hasText: 'Importe recibido' })
-    await payment.getByLabel(/Importe recibido/).fill('10.000.000')
+    await payment.getByLabel(/Importe recibido/).fill('15.000.000')
     await payment.getByLabel(/Cómo identificarlo/).fill('Recibo sintético 1')
     await payment.getByRole('button', { name: 'Registrar el cobro' }).click()
     await expect(payment.getByRole('alert')).toContainText('supera lo que falta cobrar')
     await payment.getByLabel(/Importe recibido/).fill('4.000.000')
     await payment.getByRole('button', { name: 'Registrar el cobro' }).click()
     await expect(page.getByTestId('commission-status')).toHaveText('Cobrada en parte')
-    await expect(page.getByTestId('outstanding')).toContainText('5.900.000')
+    await expect(page.getByTestId('outstanding')).toContainText('10.400.000')
     await healthy(page, 'comisión')
     await panel(page, 'Registrar un cobro')
-    await payment.getByLabel(/Importe recibido/).fill('5.900.000')
+    await payment.getByLabel(/Importe recibido/).fill('10.400.000')
     await payment.getByLabel(/Cómo identificarlo/).fill('Recibo sintético 2')
     await payment.getByRole('button', { name: 'Registrar el cobro' }).click()
     await expect(page.getByTestId('commission-status')).toHaveText('Cobrada')
 
     // The panel and the report show it, without confusing prices.
     await page.goto('/admin')
-    await expect(page.getByTestId('business')).toContainText('Ventas confirmadas')
+    await expect(page.getByTestId('business')).toContainText('Ventas del equipo')
     await healthy(page, 'panel')
     const report = await must<{ sales: { total: number } }>(staff, 'rpc/commercial_report', {
       p_from: today,
@@ -466,5 +493,97 @@ test.describe('E. pedidos para vender y avisos', () => {
           'ya tiene una oportunidad abierta',
         )
     }
+  })
+})
+
+test.describe('F. quién trajo al comprador', () => {
+  const ownerSale = async (page: Page) => {
+    await panel(page, 'La vendió el propietario')
+    const form = page.locator('form').filter({ hasText: 'por su cuenta' })
+    await form.getByRole('button', { name: 'Registrar la venta' }).click()
+    await form.getByRole('button', { name: 'Sí, registrar la venta' }).click()
+    await expect(page.locator('main')).toContainText('Es un estado final')
+  }
+  const saleOf = async (staff: Api, asset: string) =>
+    (
+      await must<{ id: string; attribution: string }[]>(
+        staff,
+        `sales?asset_id=eq.${asset}&status=eq.confirmed&select=id,attribution`,
+      )
+    )[0]!
+
+  test('venta independiente: comisión cero y se cuenta aparte', async ({ page }) => {
+    const run = `${Date.now().toString(36)}g`
+    const staff = await api(STAFF)
+    const asset = await publishedAsset(staff, 'machinery', `[Sintético] Independiente ${run}`)
+    await staffSignIn(page)
+    await page.goto(`/admin/inventario/${asset.id}`)
+    await ownerSale(page)
+    const sale = await saleOf(staff, asset.id)
+    expect(sale.attribution).toBe('owner')
+    await page.goto(`/admin/ventas/${sale.id}`)
+    await expect(page.getByTestId('final-price')).toHaveText('Sin precio informado')
+    await expect(page.getByTestId('no-commission')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Registrar la comisión' })).toHaveCount(0)
+    await healthy(page, 'venta del propietario')
+    const { data } = await staff('rpc/record_commission', {
+      p_sale_id: sale.id,
+      p_status: 'agreed',
+      p_method: 'fixed',
+      p_rate_bp: null,
+      p_base_amount: null,
+      p_amount: 1_000_000,
+      p_currency: 'COP',
+      p_terms_source: 'Por la API',
+      p_note: 'Intento sintético',
+    })
+    expect(data.code).toBe('TLV09')
+  })
+
+  test('venta directa después de una presentación: queda para revisar y se puede corregir', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000)
+    const run = `${Date.now().toString(36)}h`
+    const staff = await api(STAFF)
+    const asset = await publishedAsset(staff, 'vehicle', `[Sintético] Directa ${run}`)
+    const id = await negotiating(staff, asset, `Presentado ${run}`)
+    await must(staff, 'rpc/record_activity', {
+      p_opportunity_id: id,
+      p_kind: 'presentation',
+      p_body: 'Se lo presentamos al propietario.',
+    })
+    await staffSignIn(page)
+    await page.goto(`/admin/inventario/${asset.id}`)
+    await ownerSale(page)
+    const sale = await saleOf(staff, asset.id)
+    expect(sale.attribution).toBe('pending')
+    await page.goto('/admin')
+    await expect(page.getByTestId('pending-work')).toContainText('Ventas por atribuir')
+    await page.goto('/admin/ventas?estado=por-revisar')
+    await expect(page.getByTestId('sales')).toContainText(run)
+    await page.goto(`/admin/ventas/${sale.id}`)
+    await expect(page.getByTestId('attribution')).toContainText('atendidos por el equipo')
+    await healthy(page, 'por atribuir')
+
+    // It was that buyer: the record is undone and made again from the opportunity.
+    await panel(page, 'Anular la venta')
+    const annul = page.locator('form').filter({ hasText: 'Para cuando el trato se cayó' })
+    await annul.getByLabel(/^Motivo/).fill('La compró quien presentamos nosotros')
+    await annul.getByRole('button', { name: 'Anular la venta' }).click()
+    await annul.getByRole('button', { name: 'Sí, anular la venta' }).click()
+    await expect(page.getByTestId('sale-status')).toHaveText('Anulada')
+    await page.goto(`/admin/oportunidades/${id}`)
+    await panel(page, 'Reabrir la oportunidad')
+    await page.getByLabel(/Por qué se reabre/).fill('Compró directo después de la presentación')
+    await page.getByRole('button', { name: 'Reabrir', exact: true }).click()
+    await done(page, 'Oportunidad reabierta')
+    await sell(page, '120.000.000')
+    await expect(stage(page)).toHaveText('Ganada')
+    await page.getByRole('link', { name: /Ver la venta/ }).click()
+    await expect(page.getByTestId('evidence')).toContainText(
+      'Se presentó la persona al propietario',
+    )
+    await expect(page.getByTestId('attribution-status')).toHaveText('Atribución por revisar')
   })
 })

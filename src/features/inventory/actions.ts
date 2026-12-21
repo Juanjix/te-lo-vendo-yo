@@ -228,9 +228,8 @@ export async function runWorkflow(_prev: ActionState, form: FormData): Promise<A
       break
     case 'available':
     case 'reserved':
-    case 'sold':
     case 'withdrawn': {
-      const availability = value(form, 'do') as 'available' | 'reserved' | 'sold' | 'withdrawn'
+      const availability = value(form, 'do') as 'available' | 'reserved' | 'withdrawn'
       const call = db.rpc('set_asset_availability', {
         p_asset_id: assetId,
         p_availability: availability,

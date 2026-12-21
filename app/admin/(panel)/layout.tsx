@@ -3,16 +3,18 @@ import { AdminNav } from '@/features/inventory/AdminNav'
 import { createSessionClient } from '@/lib/supabase/server'
 import { getStaffAccess } from '@/server/auth/staff'
 import { unreadNotices } from '@/server/commerce/queries'
-import { Button } from '@/ui/Button'
 import { signOutStaff } from '../actions'
 import { BackendUnavailable } from '../BackendUnavailable'
 
 function SignOut() {
   return (
     <form action={signOutStaff}>
-      <Button type="submit" variant="ghost" className="px-0">
+      <button
+        type="submit"
+        className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold underline underline-offset-4 hover:decoration-2"
+      >
         Cerrar sesión
-      </Button>
+      </button>
     </form>
   )
 }
@@ -48,7 +50,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="flex flex-col gap-10" data-testid="staff-area">
       <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b">
         <AdminNav />
-        <div className="flex flex-wrap items-center gap-x-4">
+        <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4">
           <Link
             href="/admin/notificaciones"
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-4"
@@ -64,7 +66,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </Link>
           <Link
             href="/admin/seguridad"
-            className="text-ink-muted inline-flex min-h-11 max-w-36 items-center text-sm"
+            className="text-ink-muted inline-flex min-h-11 max-w-28 sm:max-w-36 items-center text-sm"
           >
             <span className="sr-only">Seguridad de la cuenta de </span>
             <span className="truncate underline underline-offset-4">

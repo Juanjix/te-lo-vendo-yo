@@ -119,14 +119,23 @@ export default async function ReportsPage({
         </h2>
         <dl className={grid} data-testid="report-sales">
           <Figure
-            label="Confirmadas"
+            label="Del equipo"
             value={sales.total}
             note={change(sales.total, before.sales.total) ?? 'Por fecha de cierre, sin anuladas.'}
           />
           <Figure
             label="Importe vendido"
             value={<MoneyLines lines={sales.by_currency} />}
-            note="Suma de precios finales, no de precios publicados."
+            note="Precios finales de esas ventas. Es el valor de las máquinas, no un ingreso propio."
+          />
+          <Figure
+            label="Por el propietario"
+            value={sales.by_owner}
+            note={
+              sales.to_review
+                ? `Sin comisión. Además, ${sales.to_review} por atribuir.`
+                : 'Sin comisión. Se cuentan aparte.'
+            }
           />
           <Figure
             label="Días hasta vender"

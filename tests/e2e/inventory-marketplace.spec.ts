@@ -193,8 +193,10 @@ test('disponibilidad: reservado, vendido y retiro con borrado de las fotos públ
   await expect(page.getByText('Reservada').first()).toBeVisible()
   await expect(page.locator('#consultar')).toContainText('Está reservado')
   await page.goto(editorUrl)
-  await workflow(page).getByRole('button', { name: 'Marcar como vendido' }).click()
-  await workflow(page).getByRole('button', { name: 'Sí, marcar como vendido' }).click()
+  // «Sold» is always a recorded sale (business model v2).
+  await page.getByRole('button', { name: 'La vendió el propietario' }).click()
+  await page.getByRole('button', { name: 'Registrar la venta' }).click()
+  await page.getByRole('button', { name: 'Sí, registrar la venta' }).click()
   await expect(workflow(page)).toContainText('Es un estado final')
   await page.goto(publicPath)
   await expect(page.locator('#consultar')).toContainText('ya se vendió')

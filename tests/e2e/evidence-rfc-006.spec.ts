@@ -115,6 +115,19 @@ test('datos: operaciones sintéticas de ejemplo', async () => {
   )
   await contact(a, 'Trabaja en una obra en Rionegro. Quiere verla.')
   await plan(a, 'visit', 'Mostrar la máquina', today, '15:30')
+  await must(staff, 'rpc/qualify_buyer', {
+    p_opportunity_id: a,
+    p_qualification: 'qualified',
+    p_timeframe: 'this_month',
+    p_intent: 'Una obra propia en Rionegro',
+    p_budget_max: 365_000_000,
+    p_budget_currency: 'COP',
+  })
+  await must(staff, 'rpc/record_activity', {
+    p_opportunity_id: a,
+    p_kind: 'presentation',
+    p_body: '',
+  })
   await move(a)
   await offer(a, 350_000_000)
   await offer(a, 372_000_000, 'COP', 'owner')
@@ -153,15 +166,20 @@ test('datos: operaciones sintéticas de ejemplo', async () => {
     p_withdraw_listing: false,
     p_idempotency_key: randomUUID(),
   })
+  await must(staff, 'rpc/set_sale_attribution', {
+    p_sale_id: sale,
+    p_attribution: 'tlv',
+    p_reason: 'Escribió desde la publicación (ejemplo).',
+  })
   const commission = await must(staff, 'rpc/record_commission', {
     p_sale_id: sale,
     p_status: 'agreed',
-    p_method: 'fixed',
-    p_rate_bp: null,
+    p_method: 'percentage',
+    p_rate_bp: 400,
     p_base_amount: null,
-    p_amount: 2_500,
+    p_amount: null,
     p_currency: 'USD',
-    p_terms_source: 'Acuerdo sintético de ejemplo',
+    p_terms_source: 'Modelo comercial v2',
     p_note: '',
   })
   await must(staff, 'rpc/confirm_commission', { p_commission_id: commission })
@@ -170,6 +188,17 @@ test('datos: operaciones sintéticas de ejemplo', async () => {
     p_amount: 1_000,
     p_paid_on: today,
     p_reference: 'Recibo sintético 1',
+    p_idempotency_key: randomUUID(),
+  })
+  const bulldozer = await publishedAsset(staff, 'machinery', '[Sintético] Bulldozer de ejemplo')
+  const f = await open(await inquire(bulldozer.slug, 'Persona de Prueba Once', '¿Dónde está?'))
+  await contact(f, 'Dice que hablará con el propietario.')
+  await must(staff, 'rpc/record_owner_sale', {
+    p_asset_id: bulldozer.id,
+    p_final_price: null,
+    p_currency: null,
+    p_closed_on: today,
+    p_notes: '',
     p_idempotency_key: randomUUID(),
   })
   const lost = await open(await inquire(loader.slug, 'Persona de Prueba Nueve', '¿Precio final?'))
@@ -196,7 +225,12 @@ test('pantallas con datos', async ({ page }) => {
         `opportunity_board?buyer_name=eq.${encodeURIComponent(name)}&select=id`,
       )
     )[0]!.id
-  const [sale] = await must<{ id: string }[]>(staff, 'sales?select=id&limit=1')
+  const sales = await must<{ id: string; attribution: string }[]>(
+    staff,
+    'sales?select=id,attribution',
+  )
+  const sale = sales.find((x) => x.attribution === 'tlv')
+  const review = sales.find((x) => x.attribution === 'pending')
   const shots = [
     ['/admin', '01-panel'],
     ['/admin/consultas', '02-bandeja'],
@@ -206,6 +240,7 @@ test('pantallas con datos', async ({ page }) => {
     ['/admin/seguimientos', '06-agenda'],
     [`/admin/ventas/${sale!.id}`, '08-venta-y-comision'],
     ['/admin/ventas', '08-ventas'],
+    [`/admin/ventas/${review!.id}`, '15-atribucion-por-revisar'],
     ['/admin/reportes', '10-reportes'],
     ['/admin/notificaciones', '11-avisos'],
     ['/admin/asesorias', '13-asesorias'],

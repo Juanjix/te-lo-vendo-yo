@@ -159,12 +159,15 @@ export async function listAgenda(db: TypedSupabaseClient, assigned: string) {
 export type AgendaRow = NonNullable<Awaited<ReturnType<typeof listAgenda>>>[number]
 
 export const SALES_PAGE_SIZE = 20
-export async function listSales(db: TypedSupabaseClient, page: number, annulled: boolean) {
+export type SalesView = 'confirmadas' | 'por-revisar' | 'anuladas'
+export async function listSales(db: TypedSupabaseClient, page: number, view: SalesView) {
   const from = (page - 1) * SALES_PAGE_SIZE
-  const { data, count, error } = await db
+  let query = db
     .from('sale_ledger')
     .select('*', { count: 'exact' })
-    .eq('status', annulled ? 'annulled' : 'confirmed')
+    .eq('status', view === 'anuladas' ? 'annulled' : 'confirmed')
+  if (view === 'por-revisar') query = query.eq('attribution', 'pending')
+  const { data, count, error } = await query
     .order('closed_on', { ascending: false })
     .order('created_at', { ascending: false })
     .range(from, from + SALES_PAGE_SIZE - 1)
@@ -174,7 +177,7 @@ export async function listSales(db: TypedSupabaseClient, page: number, annulled:
 
 export async function loadSale(db: TypedSupabaseClient, id: string) {
   if (!UUID.test(id)) return { kind: 'missing' } as const
-  const [sale, corrections, commissions] = await Promise.all([
+  const [sale, corrections, commissions, attributions] = await Promise.all([
     db.from('sale_ledger').select('*').eq('id', id).maybeSingle(),
     db
       .from('sale_corrections')
@@ -188,14 +191,60 @@ export async function loadSale(db: TypedSupabaseClient, id: string) {
       )
       .eq('sale_id', id)
       .order('created_at', { ascending: false }),
+    db
+      .from('sale_attributions')
+      .select('id, attribution, reason, decided_at')
+      .eq('sale_id', id)
+      .order('id', { ascending: false }),
   ])
-  if (sale.error || corrections.error || commissions.error) return { kind: 'error' } as const
-  if (!sale.data) return { kind: 'missing' } as const
+  if ([sale, corrections, commissions, attributions].some((r) => r.error))
+    return { kind: 'error' } as const
+  if (!sale.data?.closed_on) return { kind: 'missing' } as const
+  const { opportunity_id: opportunity, closed_on: closed } = sale.data
+  // Evidence of the work done with this buyer, oldest first, and the terms in force that day.
+  const [evidence, terms] = await Promise.all([
+    opportunity
+      ? db
+          .from('opportunity_activities')
+          .select('id, kind, detail, body, origin, occurred_at')
+          .eq('opportunity_id', opportunity)
+          .in('kind', [
+            'call',
+            'whatsapp',
+            'email',
+            'visit',
+            'presentation',
+            'offer',
+            'reservation',
+          ])
+          .order('occurred_at')
+          .limit(100)
+      : { data: [], error: null },
+    db
+      .from('commission_terms')
+      .select('rate_bp, source, effective_from')
+      .lte('effective_from', closed)
+      .order('effective_from', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ])
+  const original = opportunity
+    ? await db
+        .from('leads')
+        .select('id, reference_code, created_at')
+        .eq('opportunity_id', opportunity)
+        .order('created_at')
+    : { data: [], error: null }
+  if (evidence.error || terms.error || original.error) return { kind: 'error' } as const
   return {
     kind: 'ok',
     sale: sale.data,
-    corrections: corrections.data,
-    commissions: commissions.data,
+    corrections: corrections.data ?? [],
+    commissions: commissions.data ?? [],
+    attributions: attributions.data ?? [],
+    evidence: evidence.data,
+    inquiries: original.data,
+    terms: terms.data,
   } as const
 }
 

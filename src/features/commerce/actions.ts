@@ -6,7 +6,14 @@ import { redirect } from 'next/navigation'
 import { SELLER_REQUEST_CONSENT } from '@/config/consents'
 import { areSellerRequestsEnabled } from '@/config/flags'
 import { isDate } from '@/domain/commerce/dates'
-import { commerceError, MANUAL_LOST_REASONS, SOURCE_LABELS } from '@/domain/commerce/labels'
+import {
+  ATTRIBUTION_LABELS,
+  commerceError,
+  MANUAL_LOST_REASONS,
+  QUALIFICATION_LABELS,
+  SOURCE_LABELS,
+  TIMEFRAME_LABELS,
+} from '@/domain/commerce/labels'
 import { isCurrency, parseAmount, parseRate, type Currency } from '@/domain/commerce/money'
 import { UUID } from '@/domain/commerce/queries'
 import { parseSellerRequest } from '@/domain/commerce/seller-request'
@@ -135,7 +142,7 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
     }
     case 'activity': {
       const kind = text('kind')
-      if (!['note', 'call', 'whatsapp', 'email', 'visit'].includes(kind))
+      if (!['note', 'call', 'whatsapp', 'email', 'visit', 'presentation'].includes(kind))
         errors.kind = 'Elegí qué pasó.'
       const body = long('body')
       if (kind === 'note' && body.length < 2) errors.body = 'Escribí la nota.'
@@ -150,7 +157,30 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
             p_body: body,
             p_reached: reached,
           }),
-        kind === 'note' ? 'Nota guardada.' : 'Contacto registrado.',
+        kind === 'note'
+          ? 'Nota guardada.'
+          : kind === 'presentation'
+            ? 'Presentación registrada.'
+            : 'Contacto registrado.',
+      )
+    }
+    case 'qualify': {
+      const qualification = text('qualification')
+      if (!Object.hasOwn(QUALIFICATION_LABELS, qualification))
+        errors.qualification = 'Elegí una opción.'
+      const timeframe = text('timeframe')
+      const budget = text('amount') ? amount() : null
+      return run(
+        () =>
+          db.rpc('qualify_buyer', {
+            p_opportunity_id: id,
+            p_qualification: qualification as 'qualified',
+            p_timeframe: (Object.hasOwn(TIMEFRAME_LABELS, timeframe) ? timeframe : null) as 'now',
+            p_intent: sanitizeText(text('intent'), 300),
+            p_budget_max: budget as number,
+            p_budget_currency: text('currency'),
+          }),
+        'Calificación guardada.',
       )
     }
     case 'negotiating':
@@ -300,18 +330,50 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
       )
     }
     case 'correct-sale': {
-      const [money, value, on, why] = [currency(), amount(), date(), reason()]
+      // Only a sale of the owner may have no price: the database checks it.
+      const value = text('amount') ? amount() : null
+      const [money, on, why] = [currency(), date(), reason()]
       return run(
         () =>
           db.rpc('correct_sale', {
             p_sale_id: id,
-            p_final_price: value,
+            p_final_price: value as number,
             p_currency: money,
             p_closed_on: on,
             p_notes: long('note'),
             p_reason: why,
           }),
         'Venta corregida. Los datos anteriores quedan en el historial.',
+      )
+    }
+    case 'owner-sale': {
+      const value = text('amount') ? amount() : null
+      const [money, on] = [currency(), date()]
+      return run(
+        () =>
+          db.rpc('record_owner_sale', {
+            p_asset_id: id,
+            p_final_price: value as number,
+            p_currency: money,
+            p_closed_on: on,
+            p_notes: long('note'),
+            p_idempotency_key: key,
+          }),
+        'Venta del propietario registrada.',
+      )
+    }
+    case 'attribute': {
+      const attribution = text('attribution')
+      if (!Object.hasOwn(ATTRIBUTION_LABELS, attribution)) errors.attribution = 'Elegí una opción.'
+      const why = reason()
+      return run(
+        () =>
+          db.rpc('set_sale_attribution', {
+            p_sale_id: id,
+            p_attribution: attribution as 'tlv',
+            p_reason: why,
+          }),
+        'Atribución guardada. Las anteriores quedan en el historial.',
       )
     }
     case 'annul-sale': {
@@ -324,7 +386,9 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
 
     // ------------------------------------------------------------ commissions
     case 'commission': {
-      const method = text('method')
+      // «standard»: the terms in force, over the closing price the database already has.
+      const standard = text('method') === 'standard'
+      const method = standard ? 'percentage' : text('method')
       if (!['percentage', 'fixed', 'manual'].includes(method)) errors.method = 'Elegí el método.'
       const terms = sanitizeText(text('terms_source'), 200)
       if (terms.length < 3) errors.terms_source = 'Indicá de dónde sale la condición.'
@@ -333,7 +397,7 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
       const rate = percentage ? parseRate(text('rate')) : null
       if (percentage && rate === null)
         errors.rate = 'Escribí un porcentaje mayor que 0 y de hasta 100, por ejemplo 3,5.'
-      const base = percentage ? amount('base') : null
+      const base = percentage && !standard ? amount('base') : null
       const value = percentage ? null : amount()
       return run(
         () =>

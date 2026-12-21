@@ -57,7 +57,8 @@ export function MoneyLines({
     <>
       {lines.map((line) => (
         <span key={line.currency} className="tabular block">
-          {formatMoney(line.amount, line.currency)}
+          {/* The code may go to the next line: long amounts do not fit in half a phone. */}
+          {formatMoney(line.amount, line.currency).replace('\u00a0COP', ' COP')}
         </span>
       ))}
     </>
@@ -353,6 +354,7 @@ export function ActivityForm({ id, closed }: { id: string; closed: boolean }) {
           ['whatsapp', 'Escribí por WhatsApp'],
           ['email', 'Escribí un correo'],
           ['visit', 'Vino a ver el activo'],
+          ['presentation', 'Le presenté la persona al propietario'],
           ['note', 'Solo quiero dejar una nota'],
         ]}
         cases={{ call: reached, whatsapp: reached, email: reached }}
@@ -413,6 +415,7 @@ export function AgendaList({
 
 /** An amount always carries its currency. */
 export function MoneyFields({
+  required = true,
   name,
   label,
   defaultValue,
@@ -420,6 +423,7 @@ export function MoneyFields({
 }: {
   name: string
   label: string
+  required?: boolean
   defaultValue?: string | undefined
   defaultCurrency?: string | undefined
 }) {
@@ -429,7 +433,7 @@ export function MoneyFields({
         <Field
           name={name}
           label={label}
-          required
+          required={required}
           inputMode="decimal"
           maxLength={20}
           defaultValue={defaultValue}

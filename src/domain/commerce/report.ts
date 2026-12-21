@@ -22,7 +22,10 @@ export interface CommercialReport {
     readonly lost_reasons: readonly { readonly reason: LostReason; readonly count: number }[]
   }
   readonly sales: {
+    /** Through the team; the ones the owner sold alone are `by_owner`. */
     readonly total: number
+    readonly by_owner: number
+    readonly to_review: number
     readonly by_currency: readonly MoneyLine[]
     readonly published_before: number
     readonly median_days_to_sale: number | null
@@ -42,6 +45,7 @@ export interface TodaySummary {
   readonly today: number
   readonly without_next_step: number
   readonly reservations: number
+  readonly attribution: number
   readonly published: number
 }
 

@@ -240,7 +240,7 @@ export function WorkflowPanel({ view }: { view: WorkflowView }) {
             <p className="text-ink-muted text-sm">
               {archived
                 ? 'Es un estado final y no se puede cambiar.'
-                : 'Es un estado final. Si la venta se confirmó desde una oportunidad, se corrige o se anula en Ventas.'}
+                : 'Es un estado final. La venta se corrige o se anula en Ventas.'}
             </p>
           ) : (
             <>
@@ -249,15 +249,6 @@ export function WorkflowPanel({ view }: { view: WorkflowView }) {
                   ? action('reserved', 'Marcar como reservado')
                   : action('available', 'Volver a disponible')}
               </div>
-              <p className="text-ink-muted text-sm">
-                Si lo vendió el equipo, confirmá la venta desde la oportunidad del comprador. Este
-                botón es para lo que se vendió por fuera: no guarda precio ni comprador.
-              </p>
-              {confirm(
-                'sold',
-                'Marcar como vendido',
-                '¿Marcar como vendido? No se puede deshacer.',
-              )}
               {confirm(
                 'withdrawn',
                 'Archivar',

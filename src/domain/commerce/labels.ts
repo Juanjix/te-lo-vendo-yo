@@ -24,6 +24,28 @@ export const SOURCE_LABELS = {
 } as const
 export type Source = keyof typeof SOURCE_LABELS
 
+/** Business model v2: who brought the buyer. Only a person decides it. */
+export const ATTRIBUTION_LABELS = {
+  pending: 'Atribución por revisar',
+  tlv: 'Comprador de TE LO VENDO YO',
+  owner: 'Comprador del propietario',
+} as const
+export type Attribution = keyof typeof ATTRIBUTION_LABELS
+
+/** What the team understood. It is not a check of solvency. */
+export const QUALIFICATION_LABELS = {
+  unreviewed: 'Sin calificar',
+  qualified: 'Interés serio',
+  not_qualified: 'No avanza por ahora',
+} as const
+export const TIMEFRAME_LABELS = {
+  now: 'Ya mismo',
+  this_month: 'En el mes',
+  this_quarter: 'En tres meses',
+  later: 'Más adelante',
+  unknown: 'No lo sabe',
+} as const
+
 /** The last two are set by the system when the asset is sold or withdrawn. */
 export const LOST_REASON_LABELS = {
   price: 'El precio',
@@ -124,6 +146,13 @@ const SYSTEM_LABELS: Readonly<Record<string, string>> = {
   'sale:confirmed': 'Se confirmó la venta',
   'sale:corrected': 'Se corrigió la venta',
   'sale:annulled': 'Se anuló la venta',
+  'sale:attributed_tlv': 'La venta se atribuyó a TE LO VENDO YO',
+  'sale:attributed_owner': 'La venta se atribuyó al propietario',
+  'sale:attributed_pending': 'La atribución volvió a revisión',
+  'presentation:to_owner': 'Se presentó la persona al propietario',
+  'qualification:qualified': 'Se calificó: interés serio',
+  'qualification:not_qualified': 'Se calificó: no avanza por ahora',
+  'qualification:unreviewed': 'Se quitó la calificación',
 }
 
 /** One line of the history. Contacts are what a person says happened: nothing else verifies them. */
@@ -173,6 +202,12 @@ export function noticePath(kind: string, id: string): string {
 
 /** DETAIL of error TLV09 and TLV03 (migrations 20261224…) → what happened and what to do. */
 const CONFLICTS: Readonly<Record<string, string>> = {
+  attribution_owner: 'El comprador es del propietario: esta venta no lleva comisión.',
+  attribution_pending: 'Primero decidí quién trajo al comprador.',
+  no_opportunity:
+    'Para atribuirla al equipo tiene que salir de una oportunidad. Anulá esta venta, reabrí la oportunidad del comprador y confirmala desde ahí.',
+  price_unknown: 'Falta el precio final de la venta.',
+  sale_required: 'Para marcarlo como vendido hay que registrar la venta.',
   asset_unavailable: 'El activo ya se vendió o se retiró.',
   asset_not_free:
     'El activo está reservado. Terminá esa reserva, o devolvelo a «Disponible» desde el inventario.',
@@ -206,6 +241,7 @@ const FIELD_ERRORS: Readonly<Record<string, readonly [string, string]>> = {
   closed_on: ['date', 'Elegí una fecha de hoy o anterior, de hasta un año atrás.'],
   currency: ['currency', 'Un porcentaje usa la misma moneda que la venta.'],
   due_on: ['date', 'Elegí una fecha desde hoy.'],
+  exception: ['note', 'No es la condición vigente: explicá la excepción.'],
   note: ['note', 'Contá el motivo.'],
   offered_on: ['date', 'Elegí una fecha de hoy o anterior.'],
   paid_on: ['date', 'Elegí una fecha de hoy o anterior.'],

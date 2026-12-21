@@ -25,7 +25,12 @@ export function Figure({
           label
         )}
       </dt>
-      <dd className={cx('tabular font-black', typeof value === 'number' ? 'text-2xl' : 'text-xl')}>
+      <dd
+        className={cx(
+          'tabular font-black',
+          typeof value === 'number' ? 'text-2xl' : 'text-base sm:text-xl',
+        )}
+      >
         {value}
       </dd>
       {note ? <dd className="text-ink-muted text-sm">{note}</dd> : null}

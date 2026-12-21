@@ -95,6 +95,8 @@ const AUDIT_LABELS: Readonly<Record<string, string>> = {
   'reservation.expired': 'Venció una reserva',
   'reservation.fulfilled': 'Una reserva terminó en venta',
   'sale.created': 'Se registró una venta',
+  'sale.attributed': 'Se decidió la atribución de una venta',
+  'opportunity.qualified': 'Se calificó a una persona interesada',
   'sale.corrected': 'Se corrigió una venta',
   'sale.annulled': 'Se anuló una venta',
   'commission.created': 'Se registró una comisión',

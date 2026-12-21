@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { longDate } from '@/domain/commerce/dates'
-import { commissionSituation } from '@/domain/commerce/labels'
+import { ATTRIBUTION_LABELS, commissionSituation } from '@/domain/commerce/labels'
 import { formatMoney } from '@/domain/commerce/money'
 import { LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
-import { listSales, SALES_PAGE_SIZE } from '@/server/commerce/queries'
+import { listSales, SALES_PAGE_SIZE, type SalesView } from '@/server/commerce/queries'
 import { ButtonLink } from '@/ui/Button'
+import { cx } from '@/ui/cx'
 import { EmptyState } from '@/ui/EmptyState'
 import { Pagination } from '@/ui/Pagination'
-import { TextLink } from '@/ui/TextLink'
 
 export const metadata: Metadata = { title: 'Ventas' }
 
@@ -21,9 +21,10 @@ export default async function SalesPage({
   const session = await requireStaffSession('/admin/ventas')
   if (!session) return null
   const { estado, pagina } = await searchParams
-  const annulled = estado === 'anuladas'
+  const view: SalesView = estado === 'anuladas' || estado === 'por-revisar' ? estado : 'confirmadas'
+  const annulled = view === 'anuladas'
   const page = Math.min(Math.max(Math.trunc(Number(pagina)) || 1, 1), 1000)
-  const result = await listSales(session.db, page, annulled)
+  const result = await listSales(session.db, page, view)
   if (!result) return <LoadError />
   return (
     <div className="flex flex-col gap-8">
@@ -34,9 +35,27 @@ export default async function SalesPage({
             ? 'Ventas que se registraron y después se anularon. No cuentan en los reportes.'
             : 'Tratos cerrados, con su precio final. Se confirman desde la oportunidad del comprador.'}
         </p>
-        <TextLink href={annulled ? '/admin/ventas' : '/admin/ventas?estado=anuladas'}>
-          {annulled ? 'Ver las ventas confirmadas' : 'Ver las anuladas'}
-        </TextLink>
+        <nav aria-label="Ventas" className="flex flex-wrap gap-x-5">
+          {(
+            [
+              ['confirmadas', 'Confirmadas'],
+              ['por-revisar', 'Por atribuir'],
+              ['anuladas', 'Anuladas'],
+            ] as const
+          ).map(([key, label]) => (
+            <Link
+              key={key}
+              href={key === 'confirmadas' ? '/admin/ventas' : `/admin/ventas?estado=${key}`}
+              aria-current={view === key ? 'page' : undefined}
+              className={cx(
+                'inline-flex min-h-11 items-center text-sm underline underline-offset-4',
+                view === key && 'decoration-signal font-bold decoration-4',
+              )}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
       </div>
       {result.rows.length ? (
         <ul className="border-ink flex flex-col border-t-2" data-testid="sales">
@@ -53,14 +72,15 @@ export default async function SalesPage({
                   {sale.asset_title}
                 </Link>
                 <p className="text-ink-muted text-sm">
-                  <span className="font-mono">{sale.reference_code}</span> · {sale.buyer_name} ·{' '}
+                  <span className="font-mono">{sale.reference_code}</span> ·{' '}
+                  {sale.buyer_name ?? 'Venta del propietario'} ·{' '}
                   {sale.closed_on ? longDate(sale.closed_on) : ''}
                 </p>
               </div>
               <p className="tabular text-xl font-black md:col-span-3">
                 {sale.final_price !== null && sale.currency
                   ? formatMoney(sale.final_price, sale.currency)
-                  : ''}
+                  : 'Sin precio'}
               </p>
               <p className="text-sm md:col-span-3">
                 {sale.commission_status && sale.commission_amount !== null
@@ -71,7 +91,9 @@ export default async function SalesPage({
                     ).toLowerCase()}`
                   : annulled
                     ? ''
-                    : 'Sin comisión registrada'}
+                    : sale.attribution === 'tlv'
+                      ? 'Falta registrar la comisión'
+                      : ATTRIBUTION_LABELS[sale.attribution ?? 'pending']}
               </p>
             </li>
           ))}
@@ -79,7 +101,13 @@ export default async function SalesPage({
       ) : (
         <EmptyState
           headingLevel={2}
-          title={annulled ? 'No hay ventas anuladas' : 'Todavía no hay ventas registradas'}
+          title={
+            annulled
+              ? 'No hay ventas anuladas'
+              : view === 'por-revisar'
+                ? 'No hay ventas por atribuir'
+                : 'Todavía no hay ventas registradas'
+          }
           description={
             annulled
               ? 'Si una venta se cae después de registrarla, queda acá con su motivo.'
@@ -97,7 +125,7 @@ export default async function SalesPage({
       <Pagination
         page={page}
         pages={Math.ceil(result.total / SALES_PAGE_SIZE)}
-        href={(n) => `/admin/ventas?${annulled ? 'estado=anuladas&' : ''}pagina=${n}`}
+        href={(n) => `/admin/ventas?${view === 'confirmadas' ? '' : `estado=${view}&`}pagina=${n}`}
       />
     </div>
   )

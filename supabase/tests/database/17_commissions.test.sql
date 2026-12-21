@@ -7,7 +7,7 @@ grant all on g to authenticated, anon;
 create function pg_temp.g(p text) returns uuid language sql as $$ select v from g where k = p $$;
 create function pg_temp.pct(p_bp integer, p_status text default 'agreed', p_base numeric default null) returns uuid language sql as $$
   select public.record_commission(pg_temp.g('sale'), p_status::public.commission_status, 'percentage', p_bp, p_base, null,
-    (select currency from public.sales where id = pg_temp.g('sale')), 'Acuerdo sintético', null) $$;
+    (select currency from public.sales where id = pg_temp.g('sale')), 'Acuerdo sintético', 'Excepción sintética') $$;
 create function pg_temp.pay(p_amount numeric, p_key uuid default gen_random_uuid()) returns uuid language sql as $$
   select public.record_commission_payment(pg_temp.g('c'), p_amount, private.today(), 'Transferencia sintética', p_key) $$;
 
@@ -19,6 +19,7 @@ select tests.authenticate_as('00000000-0000-4000-8000-0000000000a1');
 insert into g select 'opp', public.open_opportunity(id) from public.leads;
 select public.record_activity(pg_temp.g('opp'), 'call', null, true);
 insert into g select 'sale', public.confirm_sale(pg_temp.g('opp'), 333333333, 'COP', private.today(), null, true, gen_random_uuid());
+select public.set_sale_attribution(pg_temp.g('sale'), 'tlv', 'Consulta original del sitio');
 select is((select status::text from public.listings where asset_id = '10000000-0000-4000-8000-000000000001'), 'withdrawn', 'the sale can withdraw the listing');
 
 -- ------------------------------------------------ no terms of its own

@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { today as businessToday } from '@/domain/commerce/dates'
 import { STAGE_LABELS } from '@/domain/commerce/labels'
 import { REVISION_STATUS_LABELS } from '@/domain/inventory/labels'
 import { correctionLabel, missingLabels } from '@/domain/listing/corrections'
 import { QUALITY_LABELS, toQualityFlags } from '@/domain/media/quality'
+import { CommerceForm, CommerceNotice, Field, Panel } from '@/features/commerce/forms'
+import { MoneyFields } from '@/features/commerce/parts'
 import { AssetForm } from '@/features/inventory/AssetForm'
 import { ActivityList, dateOnly, dateTime, LoadError } from '@/features/inventory/parts'
 import { PhotoSection } from '@/features/inventory/PhotoSection'
@@ -278,27 +281,54 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
               </ul>
             </section>
           ) : null}
-          <WorkflowPanel
-            view={{
-              assetId: id,
-              revisionId: latest.id,
-              revisionStatus: latest.status,
-              availability: asset.availability,
-              managedByStaff: managed,
-              authorization: authorization
-                ? {
-                    reference: authorization.agreement_reference,
-                    detail: authorization.valid_until
-                      ? `Vence el ${dateOnly.format(new Date(authorization.valid_until))}`
-                      : 'Sin fecha de vencimiento',
-                    current: !authorization.valid_until || authorization.valid_until >= today,
-                  }
-                : null,
-              published,
-              latestIsPublished: published && listing.published_revision_id === latest.id,
-              hasStalePhotos: (stale.data ?? []).length > 0,
-            }}
-          />
+          <CommerceNotice>
+            <WorkflowPanel
+              view={{
+                assetId: id,
+                revisionId: latest.id,
+                revisionStatus: latest.status,
+                availability: asset.availability,
+                managedByStaff: managed,
+                authorization: authorization
+                  ? {
+                      reference: authorization.agreement_reference,
+                      detail: authorization.valid_until
+                        ? `Vence el ${dateOnly.format(new Date(authorization.valid_until))}`
+                        : 'Sin fecha de vencimiento',
+                      current: !authorization.valid_until || authorization.valid_until >= today,
+                    }
+                  : null,
+                published,
+                latestIsPublished: published && listing.published_revision_id === latest.id,
+                hasStalePhotos: (stale.data ?? []).length > 0,
+              }}
+            />
+            {asset.availability === 'available' || asset.availability === 'reserved' ? (
+              <Panel title="La vendió el propietario">
+                <CommerceForm
+                  action="owner-sale"
+                  id={id}
+                  submit="Registrar la venta"
+                  confirm="El activo queda vendido y se cierran las oportunidades abiertas. ¿Registramos la venta?"
+                >
+                  <p className="text-sm">
+                    Solo si la cerró el propietario por su cuenta. Si el comprador pasó por el
+                    equipo, confirmá la venta desde su oportunidad.
+                  </p>
+                  <Field
+                    name="date"
+                    label="Fecha de la venta"
+                    type="date"
+                    required
+                    max={businessToday()}
+                    defaultValue={businessToday()}
+                  />
+                  <MoneyFields name="amount" label="Precio, si lo contó" required={false} />
+                  <Field name="note" label="Nota interna" rows maxLength={1000} />
+                </CommerceForm>
+              </Panel>
+            ) : null}
+          </CommerceNotice>
           <section aria-labelledby="versiones" className="flex flex-col gap-3">
             <h2 id="versiones" className="text-xl">
               Versiones
