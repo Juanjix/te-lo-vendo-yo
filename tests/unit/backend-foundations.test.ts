@@ -73,41 +73,19 @@ describe('validación estricta del entorno de Supabase', () => {
 
 describe('decisión de acceso del equipo', () => {
   const user = '00000000-0000-4000-8000-0000000000a1'
+  const decide = (userId: string | null, state: string | null, backendAvailable = true) =>
+    decideStaffAccess({ backendAvailable, userId, state }).kind
   it('sin backend no decide nada', () => {
-    expect(
-      decideStaffAccess({ backendAvailable: false, userId: user, membership: null }).kind,
-    ).toBe('backend-unavailable')
+    expect(decide(user, 'staff', false)).toBe('backend-unavailable')
   })
-  it('sin sesión verificada es anónimo', () => {
-    expect(decideStaffAccess({ backendAvailable: true, userId: null, membership: null }).kind).toBe(
-      'anonymous',
-    )
+  it('sin sesión verificada es anónimo, diga lo que diga el estado', () => {
+    expect(decide(null, 'staff')).toBe('anonymous')
   })
-  it('solo una membresía activa del mismo usuario habilita el acceso', () => {
-    expect(
-      decideStaffAccess({
-        backendAvailable: true,
-        userId: user,
-        membership: { user_id: user, active: true },
-      }).kind,
-    ).toBe('staff')
-    expect(
-      decideStaffAccess({
-        backendAvailable: true,
-        userId: user,
-        membership: { user_id: user, active: false },
-      }).kind,
-    ).toBe('not-staff')
-    expect(
-      decideStaffAccess({
-        backendAvailable: true,
-        userId: user,
-        membership: { user_id: '00000000-0000-4000-8000-0000000000b1', active: true },
-      }).kind,
-    ).toBe('not-staff')
-    expect(decideStaffAccess({ backendAvailable: true, userId: user, membership: null }).kind).toBe(
-      'not-staff',
-    )
+  it('solo el estado que calcula la base habilita el acceso', () => {
+    expect(decide(user, 'staff')).toBe('staff')
+    expect(decide(user, 'needs-second-factor')).toBe('needs-second-factor')
+    for (const state of ['none', null, '', 'STAFF', 'admin'])
+      expect(decide(user, state)).toBe('not-staff')
   })
   it('el destino después de ingresar solo puede ser una ruta del área interna', () => {
     expect(safeStaffRedirect('/admin')).toBe('/admin')

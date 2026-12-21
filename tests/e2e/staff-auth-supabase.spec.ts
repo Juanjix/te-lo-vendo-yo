@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { staffPassword as signIn, staffSignIn } from './support/local'
 
 /**
  * Staff authentication against the REAL local Supabase stack (RFC-003 §9).
@@ -11,20 +12,10 @@ test.skip(
   'requiere el stack local de Supabase (TLV_E2E_SUPABASE=1)',
 )
 
-const PASSWORD = 'TlvLocal-2026-Demo'
-
-async function signIn(page: import('@playwright/test').Page, email: string, password = PASSWORD) {
-  await page.goto('/admin/ingresar')
-  await page.getByLabel('Correo').fill(email)
-  await page.getByLabel('Contraseña').fill(password)
-  await page.getByRole('button', { name: 'Ingresar' }).click()
-}
-
 test.describe('Equipo interno · Supabase real', () => {
   test('staff: ingresa, ve datos protegidos por RLS y cierra sesión', async ({ page }) => {
-    await signIn(page, 'personal.demo@tlv.test')
+    await staffSignIn(page)
     await expect(page).toHaveURL(/\/admin$/)
-    await expect(page.getByTestId('staff-area')).toBeVisible()
     await expect(
       page.getByRole('link', { name: '[Sintético] Camioneta doble cabina en revisión' }).first(),
     ).toBeVisible()
@@ -56,8 +47,7 @@ test.describe('Equipo interno · Supabase real', () => {
   })
 
   test('sesión alterada: el token manipulado deja de valer', async ({ page, context }) => {
-    await signIn(page, 'personal.demo@tlv.test')
-    await expect(page.getByTestId('staff-area')).toBeVisible()
+    await staffSignIn(page)
     const cookies = await context.cookies()
     const auth = cookies.filter((c) => /^sb-.*-auth-token/.test(c.name))
     expect(auth.length).toBeGreaterThan(0)

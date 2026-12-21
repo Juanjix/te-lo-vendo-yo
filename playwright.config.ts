@@ -72,6 +72,10 @@ export default defineConfig({
       env: {
         TLV_ENABLE_DESIGN_LAB: 'true',
         TLV_ENABLE_PROTOTYPES: 'true',
+        TLV_ENABLE_OWNER_PORTAL: 'true',
+        TLV_ENABLE_INQUIRIES: 'true',
+        // Synthetic number: tests read the link, they never open it.
+        TLV_CONTACT_WHATSAPP: '573000000000',
         TLV_INDEXING: 'disallow',
         // TLV_E2E_SUPABASE=1 runs against the real local stack (`pnpm db:start`).
         ...(process.env.TLV_E2E_SUPABASE === '1'

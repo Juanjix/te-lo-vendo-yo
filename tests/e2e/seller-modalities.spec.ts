@@ -10,7 +10,7 @@ test.describe('Vender: dos modalidades', () => {
     await expect(managed.getByRole('heading', { name: 'Lo hacemos por vos' })).toBeVisible()
     await expect(guided.getByRole('link', { name: 'Empezar publicación guiada' })).toHaveAttribute(
       'href',
-      '/preview/publicar',
+      '/cuenta/publicaciones/nueva',
     )
     await expect(managed.getByRole('link', { name: 'Pedir asesoría' })).toHaveAttribute(
       'href',
@@ -18,13 +18,11 @@ test.describe('Vender: dos modalidades', () => {
     )
   })
 
-  test('la publicación guiada abre el prototipo', async ({ page }) => {
+  test('la publicación guiada pide ingresar y vuelve a empezar', async ({ page }) => {
     await page.goto('/vender')
     await page.getByRole('link', { name: 'Empezar publicación guiada' }).click()
-    await expect(page).toHaveURL(/\/preview\/publicar$/)
-    await expect(
-      page.getByRole('heading', { name: 'Publicá tu activo desde el celular' }),
-    ).toBeVisible()
+    await expect(page).toHaveURL(/\/cuenta\/ingresar\?siguiente=%2Fcuenta%2Fpublicaciones%2Fnueva$/)
+    await expect(page.getByRole('heading', { name: 'Ingresá a tu cuenta' })).toBeVisible()
   })
 
   test('el servicio completo conserva el formulario simulado', async ({ page }) => {

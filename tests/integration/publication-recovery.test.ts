@@ -6,6 +6,7 @@ import type { Database } from '@/lib/supabase/database.types'
 import type { TypedSupabaseClient } from '@/lib/supabase/server'
 import { removeStalePublicPhotos } from '@/server/media/promotion'
 import { publishRevision } from '@/server/media/publication'
+import { accessToken, STAFF } from '../support/local-accounts'
 
 /**
  * RFC-004 closure: the real publication code against the real local APIs, with faults injected in
@@ -130,12 +131,7 @@ async function approvedAsset(photos = 3) {
 const NOTHING = { listed: 0, reachable: 0 }
 
 beforeAll(async () => {
-  const signIn = await createClient(url, key).auth.signInWithPassword({
-    email: 'personal.demo@tlv.test',
-    password: 'TlvLocal-2026-Demo',
-  })
-  if (!signIn.data.session) throw new Error('No se pudo ingresar: ¿está cargado el seed?')
-  token = signIn.data.session.access_token
+  token = await accessToken(url, key, STAFF, true)
   master = await sharp({
     create: { width: 1600, height: 1000, channels: 3, background: '#c08020' },
   })

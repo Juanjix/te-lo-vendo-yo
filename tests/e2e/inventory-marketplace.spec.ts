@@ -1,28 +1,18 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
 import { isMobile, watchConsole } from './helpers'
+import { api, NO_STACK, overflow, seriousViolations, staffSignIn } from './support/local'
 
 /**
  * RFC-004 end to end against the REAL local Supabase stack with the synthetic seed. Opt-in:
  *   TLV_E2E_SUPABASE=1 SUPABASE_URL=… SUPABASE_PUBLISHABLE_KEY=… pnpm e2e tests/e2e/inventory-marketplace.spec.ts
  * It publishes synthetic listings, so it refuses anything but localhost.
  */
-const API = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321'
-const KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? ''
-const LOCAL = ['127.0.0.1', 'localhost'].includes(new URL(API).hostname)
-test.skip(process.env.TLV_E2E_SUPABASE !== '1' || !LOCAL, 'requiere el stack local de Supabase')
+test.skip(NO_STACK, 'requiere el stack local de Supabase')
 test.describe.configure({ mode: 'serial' })
 
-const PASSWORD = 'TlvLocal-2026-Demo'
 const run = Date.now().toString(36)
 
-async function signIn(page: Page, email = 'personal.demo@tlv.test') {
-  await page.goto('/admin/ingresar')
-  await page.getByLabel('Correo').fill(email)
-  await page.getByLabel('Contraseña').fill(PASSWORD)
-  await page.getByRole('button', { name: 'Ingresar' }).click()
-}
 const photo = (color: string, width = 1800, height = 1200) =>
   sharp({ create: { width, height, channels: 3, background: color } })
     .withExif({ IFD0: { Make: 'CAMARA-SECRETA' }, IFD3: { GPSLatitude: '6/1 15/1 0/1' } })
@@ -34,39 +24,6 @@ async function step(page: Page, button: string, result: RegExp | string) {
   await workflow(page).getByRole('button', { name: button, exact: true }).click()
   await expect(workflow(page).getByRole('status')).toContainText(result)
 }
-async function seriousViolations(page: Page) {
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .analyze()
-  return violations
-    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
-    .map((v) => `${v.id}: ${v.nodes[0]?.target}`)
-}
-const overflow = (page: Page) =>
-  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-
-/** Direct API client: fixtures and manipulation attempts. */
-async function api(email: string) {
-  const session = await fetch(`${API}/auth/v1/token?grant_type=password`, {
-    method: 'POST',
-    headers: { apikey: KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ email, password: PASSWORD }),
-  })
-  const { access_token: token } = (await session.json()) as { access_token: string }
-  return async (path: string, body?: unknown) => {
-    const response = await fetch(`${API}/rest/v1/${path}`, {
-      method: body ? 'POST' : 'GET',
-      headers: {
-        apikey: KEY,
-        authorization: `Bearer ${token}`,
-        'content-type': 'application/json',
-      },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    })
-    return { status: response.status, data: await response.json().catch(() => null) }
-  }
-}
-
 let editorUrl = ''
 let publicPath = ''
 let title = ''
@@ -76,7 +33,7 @@ test('maquinaria: del borrador a la ficha pública', async ({ page, browser }, t
   test.setTimeout(90_000)
   title = `[Sintético] Excavadora ${testInfo.project.name} ${run}`
   const problems = watchConsole(page)
-  await signIn(page)
+  await staffSignIn(page)
   await page.getByRole('link', { name: 'Cargar un activo' }).first().click()
   await page.getByRole('button', { name: 'Crear borrador' }).click()
   await expect(page.locator('main').getByRole('alert')).toContainText('Revisá los campos marcados')
@@ -201,8 +158,7 @@ test('maquinaria: del borrador a la ficha pública', async ({ page, browser }, t
 })
 
 test('una versión nueva no cambia lo publicado hasta publicarla', async ({ page }) => {
-  await signIn(page)
-  await expect(page.getByTestId('staff-area')).toBeVisible()
+  await staffSignIn(page)
   await page.goto(editorUrl)
   await step(page, 'Editar en una versión nueva', 'Abrimos una versión nueva')
   await page.getByLabel(/Precio pedido/).fill('359.000.000')
@@ -230,8 +186,7 @@ test('una versión nueva no cambia lo publicado hasta publicarla', async ({ page
 test('disponibilidad: reservado, vendido y retiro con borrado de las fotos públicas', async ({
   page,
 }) => {
-  await signIn(page)
-  await expect(page.getByTestId('staff-area')).toBeVisible()
+  await staffSignIn(page)
   await page.goto(editorUrl)
   await step(page, 'Marcar como reservado', 'actualizada')
   await page.goto(publicPath)
@@ -341,7 +296,7 @@ test('vehículos: filtros, orden y paginación viven en la URL', async ({ page }
 test('el inventario se busca y se filtra; las pantallas del equipo son accesibles', async ({
   page,
 }, testInfo) => {
-  await signIn(page)
+  await staffSignIn(page)
   await expect(page.getByTestId('summary')).toBeVisible()
   for (const path of [
     '/admin',
@@ -394,8 +349,7 @@ test('seguridad: sin sesión o sin rol no hay lectura ni escritura', async ({ pa
   }
 
   // Staff session: cross-origin posts and files that are not images are rejected by the server.
-  await signIn(page)
-  await expect(page.getByTestId('staff-area')).toBeVisible()
+  await staffSignIn(page)
   const post = (origin: string, data: Buffer) =>
     page.request.post(upload, { data, headers: { origin } })
   const self = new URL(page.url()).origin

@@ -6,6 +6,7 @@
  * Refuses to run against anything but localhost: it writes synthetic rows and files.
  */
 import { randomUUID } from 'node:crypto'
+import { accessToken, PASSWORD, STAFF } from '../support/local-accounts.ts'
 
 const url = new URL(process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321')
 const key = process.env.SUPABASE_PUBLISHABLE_KEY
@@ -18,7 +19,6 @@ if (!key) {
   process.exit(64)
 }
 
-const PASSWORD = 'TlvLocal-2026-Demo'
 const OWNER_A = '00000000-0000-4000-8000-0000000000b1'
 const ASSET_1 = '10000000-0000-4000-8000-000000000001'
 const REV_1 = '20000000-0000-4000-8000-000000000011'
@@ -73,7 +73,22 @@ check(
   [staffS, aS, bS, noneS].every((s) => s.status === 200 && s.data.access_token),
   staffS,
 )
-const [staff, a, b, none] = [staffS, aS, bS, noneS].map((s) => s.data.access_token)
+const [passwordOnly, a, b, none] = [staffS, aS, bS, noneS].map((s) => s.data.access_token)
+check(
+  'mfa: staff with only the password reads nothing internal',
+  isEmpty(await call('/rest/v1/staff_inventory?select=asset_id', { token: passwordOnly })) &&
+    isEmpty(await call('/rest/v1/audit_events?select=id', { token: passwordOnly })),
+  'rows',
+)
+const weak = await rpc(passwordOnly, 'approve_revision', { p_revision_id: REV_SUBMITTED })
+check('mfa: staff with only the password cannot approve', weak.data.code === '42501', weak)
+const staff = await accessToken(url.href, key, STAFF, true)
+check(
+  'mfa: with the second factor the staff reads the inventory',
+  (await call('/rest/v1/staff_inventory?select=asset_id&limit=1', { token: staff })).data.length ===
+    1,
+  'rows',
+)
 
 const renewed = await call('/auth/v1/token?grant_type=refresh_token', {
   method: 'POST',
@@ -267,6 +282,12 @@ check(
     200,
 )
 check(
+  'mfa: staff with only the password cannot read the file',
+  denied(
+    await call(`/storage/v1/object/authenticated/asset-drafts/${path}`, { token: passwordOnly }),
+  ),
+)
+check(
   'storage: another owner cannot read it',
   denied(await call(`/storage/v1/object/authenticated/asset-drafts/${path}`, { token: b })),
 )
@@ -328,18 +349,24 @@ check(
   denied(await call(`/storage/v1/object/authenticated/asset-drafts/${path}`, { token: a })),
 )
 
-// Public sign-up stays closed until RFC-005.
+// --- Public sign-up (open locally, closed on the hosted project until it is authorised) -------
 {
-  const response = await fetch(new URL('/auth/v1/signup', url), {
-    method: 'POST',
-    headers: { apikey: key, 'content-type': 'application/json' },
-    body: JSON.stringify({ email: `intruso-${randomUUID()}@tlv.test`, password: randomUUID() }),
-  })
-  const body = await response.json()
+  const signUp = (email, data) =>
+    call('/auth/v1/signup', { method: 'POST', body: { email, password: PASSWORD, data } })
+  const email = `intruso-${randomUUID()}@tlv.test`
+  const fresh = await signUp(email, { display_name: 'Prueba', role: 'staff', is_staff: true })
   check(
-    'auth: public sign-up is closed',
-    response.status === 422 && body.error_code === 'signup_disabled',
-    body,
+    'auth: signing up gives no session until the e-mail is confirmed',
+    fresh.status === 200 && !fresh.data.access_token,
+    fresh,
+  )
+  const early = await signIn(email)
+  check('auth: an unconfirmed account cannot sign in', denied(early), early)
+  const known = await signUp('propietaria.a@tlv.test', {})
+  check(
+    'auth: signing up with a known e-mail does not reveal it',
+    known.status === 200 && !known.data.access_token,
+    known,
   )
 }
 
