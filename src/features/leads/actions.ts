@@ -52,6 +52,11 @@ export async function sendInquiry(_previous: InquiryState, form: FormData): Prom
       status: 'failed',
       message: 'Este activo ya no recibe consultas: se vendió o se retiró.',
     }
+  if (error?.code === 'TLV08')
+    return {
+      status: 'failed',
+      message: 'Por ahora no estamos recibiendo consultas desde el sitio. No guardamos tus datos.',
+    }
   if (error?.code === 'TLV07')
     return {
       status: 'failed',

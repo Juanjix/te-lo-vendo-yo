@@ -12,6 +12,7 @@ export type WorkflowErrorKind =
   | 'photos-not-ready'
   | 'stale'
   | 'limit'
+  | 'closed'
   | 'not-found'
   | 'conflict'
   | 'unknown'
@@ -25,6 +26,7 @@ const BY_CODE: Record<string, WorkflowErrorKind> = {
   TLV05: 'photos-not-ready',
   TLV06: 'stale',
   TLV07: 'limit',
+  TLV08: 'closed',
   P0002: 'not-found',
   '23505': 'conflict',
   '23503': 'integrity',
@@ -43,6 +45,7 @@ export const WORKFLOW_ERROR_MESSAGES: Record<WorkflowErrorKind, string> = {
     'Las fotos aprobadas todavía no están listas para el público. Volvé a intentar la publicación.',
   stale: 'Alguien cambió este activo mientras lo editabas. Actualizá la página antes de guardar.',
   limit: 'Llegaste al límite permitido por ahora. Probá más tarde.',
+  closed: 'Esta función está cerrada por ahora. Lo que ya guardaste no se pierde.',
   'not-found': 'No encontramos ese registro.',
   conflict: 'Ya hay una versión abierta para este activo.',
   unknown: 'No pudimos completar la operación. Probá de nuevo en unos minutos.',

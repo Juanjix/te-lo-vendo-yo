@@ -3,6 +3,7 @@ import { redirect, notFound } from 'next/navigation'
 import { isOwnerPortalEnabled } from '@/config/flags'
 import { AccountPage, AccountUnavailable } from '@/features/owner-account/AccountPage'
 import { RegisterForm } from '@/features/owner-account/forms'
+import { isOwnerPortalOpen } from '@/server/features'
 import { readSession } from '@/server/auth/session'
 import { TextLink } from '@/ui/TextLink'
 
@@ -16,6 +17,17 @@ export default async function RegisterPage({
   if (!isOwnerPortalEnabled()) notFound()
   const session = await readSession()
   if (session.kind === 'user') redirect('/cuenta')
+  if (!(await isOwnerPortalOpen()))
+    return (
+      <AccountPage
+        title="Todavía no abrimos el registro"
+        lead="Estamos preparando las cuentas de propietarios. Cuando abran, vas a poder crear la tuya desde acá."
+      >
+        <p>
+          <TextLink href="/vender">Mirá cómo va a funcionar</TextLink>
+        </p>
+      </AccountPage>
+    )
   if ((await searchParams).enviado)
     return (
       <AccountPage

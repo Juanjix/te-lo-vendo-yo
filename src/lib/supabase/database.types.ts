@@ -1376,6 +1376,7 @@ export type Database = {
       }
       discard_owner_draft: { Args: { p_revision_id: string }; Returns: undefined }
       mark_media_promoted: { Args: { p_media_id: string }; Returns: undefined }
+      open_features: { Args: Record<PropertyKey, never>; Returns: string[] }
       owner_contact: {
         Args: { p_asset_id: string }
         Returns: {

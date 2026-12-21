@@ -1,7 +1,7 @@
 import { whatsappInquiryUrl, whatsappNumber } from '@/config/contact'
-import { areInquiriesEnabled } from '@/config/flags'
 import { InquiryForm } from '@/features/leads/InquiryForm'
 import { WhatsAppLink } from '@/features/leads/WhatsAppLink'
+import { areInquiriesOpen } from '@/server/features'
 import type { PublicListing } from '@/server/marketplace/listings'
 import { ButtonLink } from '@/ui/Button'
 
@@ -9,7 +9,7 @@ import { ButtonLink } from '@/ui/Button'
  * Contextual inquiry. The visitor always knows how to ask about THIS asset. The form
  * stores the inquiry; opening WhatsApp is only counted as a click, never as a lead.
  */
-export function InquiryPanel({
+export async function InquiryPanel({
   asset,
   catalogHref,
 }: {
@@ -44,7 +44,7 @@ export function InquiryPanel({
           {asset.availability === 'reserved' ? (
             <p className="text-sm">Si la operación no se concreta, vuelve a estar disponible.</p>
           ) : null}
-          {areInquiriesEnabled() ? (
+          {(await areInquiriesOpen()) ? (
             <InquiryForm slug={asset.slug} whatsappUrl={whatsapp} />
           ) : whatsapp ? (
             <>
