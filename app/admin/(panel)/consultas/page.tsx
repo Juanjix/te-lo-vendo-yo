@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { STAGE_LABELS } from '@/domain/commerce/labels'
 import {
   INTEREST_LABELS,
-  LEAD_STATUS_LABELS,
+  LEAD_STATE_LABELS,
   LEAD_STATUS_PARAM,
+  leadState,
   parseLeadFilters,
-  type LeadStatus,
+  type LeadState,
 } from '@/domain/leads/inquiry'
 import { dateTime, LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
@@ -29,9 +31,13 @@ export default async function LeadsPage({
   const filters = parseLeadFilters(await searchParams)
   const result = await leadInbox(session.db, filters)
   if (!result) return <LoadError />
-  const filtered = Boolean(filters.estado || filters.activo || filters.desde || filters.hasta)
+  const filtered = Boolean(
+    filters.q || filters.estado || filters.activo || filters.desde || filters.hasta,
+  )
   const href = (page: number) =>
     `/admin/consultas?${new URLSearchParams({
+      ...(filters.q ? { q: filters.q } : {}),
+      ...(filters.orden === 'antiguas' ? { orden: 'antiguas' } : {}),
       ...(filters.estado ? { estado: LEAD_STATUS_PARAM[filters.estado] } : {}),
       ...(filters.activo ? { activo: filters.activo } : {}),
       ...(filters.desde ? { desde: filters.desde } : {}),
@@ -45,19 +51,24 @@ export default async function LeadsPage({
         <h1 className="font-poster text-3xl">Consultas</h1>
         <p className="text-ink-muted max-w-text">
           Lo que escribieron los compradores en el formulario de cada publicación. Abrir WhatsApp no
-          cuenta como consulta.
+          cuenta como consulta. Para seguir a una persona hasta la venta, abrí una oportunidad desde
+          su consulta.
         </p>
+        <TextLink href="/admin/asesorias">Ver los pedidos para vender</TextLink>
       </div>
-      <form className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-5 lg:items-end" role="search">
+      <form className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:items-end" role="search">
+        <FormField id="q" label="Buscar" optionalLabel="nombre, teléfono o activo">
+          <Input name="q" type="search" defaultValue={filters.q} maxLength={80} />
+        </FormField>
         <FormField id="estado" label="Estado" optionalLabel="filtro">
           <Select
             name="estado"
             defaultValue={filters.estado ? LEAD_STATUS_PARAM[filters.estado] : ''}
           >
             <option value="">Todas</option>
-            {(Object.keys(LEAD_STATUS_LABELS) as LeadStatus[]).map((status) => (
+            {(Object.keys(LEAD_STATE_LABELS) as LeadState[]).map((status) => (
               <option key={status} value={LEAD_STATUS_PARAM[status]}>
-                {LEAD_STATUS_LABELS[status]}
+                {LEAD_STATE_LABELS[status]}
               </option>
             ))}
           </Select>
@@ -71,10 +82,21 @@ export default async function LeadsPage({
         <FormField id="hasta" label="Hasta" optionalLabel="filtro">
           <Input name="hasta" type="date" defaultValue={filters.hasta} />
         </FormField>
+        <FormField id="orden" label="Orden" optionalLabel="filtro">
+          <Select name="orden" defaultValue={filters.orden}>
+            <option value="recientes">Primero las recientes</option>
+            <option value="antiguas">Primero las antiguas</option>
+          </Select>
+        </FormField>
         <Button type="submit" variant="secondary" className="col-span-2 min-h-12 lg:col-span-1">
           Filtrar
         </Button>
       </form>
+      {result.total ? (
+        <p className="tabular -mb-4 text-sm" role="status">
+          {result.total === 1 ? '1 consulta' : `${result.total} consultas`}
+        </p>
+      ) : null}
       {result.rows.length ? (
         <ul className="border-ink flex flex-col border-t-2" data-testid="leads">
           {result.rows.map((lead) => (
@@ -101,7 +123,18 @@ export default async function LeadsPage({
                 <p className="text-ink-muted font-mono">{lead.asset_reference}</p>
               </div>
               <div className="flex flex-col items-start gap-1 text-sm md:col-span-3">
-                {lead.status ? <LeadBadge status={lead.status} /> : null}
+                {lead.status ? (
+                  <LeadBadge state={leadState(lead.status, lead.opportunity_id)} />
+                ) : null}
+                {lead.opportunity_id && lead.opportunity_stage ? (
+                  <Link
+                    href={`/admin/oportunidades/${lead.opportunity_id}`}
+                    className="inline-flex min-h-11 items-center underline underline-offset-4"
+                  >
+                    Oportunidad: {STAGE_LABELS[lead.opportunity_stage]}
+                  </Link>
+                ) : null}
+                {lead.assigned_name ? <p>A cargo de {lead.assigned_name}</p> : null}
                 <p className="text-ink-muted">
                   {lead.created_at ? dateTime.format(new Date(lead.created_at)) : ''}
                 </p>
@@ -130,14 +163,14 @@ export default async function LeadsPage({
   )
 }
 
-function LeadBadge({ status }: { status: LeadStatus }) {
+function LeadBadge({ state }: { state: LeadState }) {
   return (
     <span
       className={
-        status === 'new' ? 'bg-signal text-on-signal px-1.5 py-0.5 font-semibold' : 'font-semibold'
+        state === 'new' ? 'bg-signal text-on-signal px-1.5 py-0.5 font-semibold' : 'font-semibold'
       }
     >
-      {LEAD_STATUS_LABELS[status]}
+      {LEAD_STATE_LABELS[state]}
     </span>
   )
 }

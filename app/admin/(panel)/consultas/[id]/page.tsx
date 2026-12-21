@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { INTEREST_LABELS, LEAD_STATUS_LABELS } from '@/domain/leads/inquiry'
+import { SOURCE_LABELS } from '@/domain/commerce/labels'
+import { INTEREST_LABELS, LEAD_STATE_LABELS, leadState } from '@/domain/leads/inquiry'
+import { CommerceForm } from '@/features/commerce/forms'
+import { StageBadge } from '@/features/commerce/parts'
 import { dateTime, LoadError } from '@/features/inventory/parts'
 import { LeadControls } from '@/features/leads/LeadControls'
 import { requireStaffSession } from '@/server/auth/staff'
@@ -25,7 +28,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
     ['Mensaje', lead.message || 'Sin mensaje'],
     ['Llegó', at(lead.created_at)],
     ['Primer contacto', at(lead.contacted_at) || 'Todavía no'],
-    ['Origen', 'Formulario de la publicación'],
+    ['Origen', SOURCE_LABELS.inquiry],
     ['Autorización de datos', `${at(lead.consented_at)} (${lead.consent_version})`],
   ] as const
   return (
@@ -41,7 +44,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
         <p className="text-ink-muted">
           <span className="font-mono">{lead.reference_code}</span> ·{' '}
           <span data-testid="lead-status">
-            {lead.status ? LEAD_STATUS_LABELS[lead.status] : ''}
+            {lead.status ? LEAD_STATE_LABELS[leadState(lead.status, lead.opportunity_id)] : ''}
           </span>
         </p>
       </header>
@@ -84,7 +87,51 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           </section>
         </div>
         <aside aria-label="Seguimiento" className="flex flex-col gap-8 lg:col-span-5">
-          <LeadControls id={id} status={lead.status ?? 'new'} noteCount={notes.length} />
+          {lead.opportunity_id && lead.opportunity_stage ? (
+            <section
+              aria-labelledby="oportunidad"
+              className="bg-paper-raised flex flex-col items-start gap-2 p-5"
+              data-testid="lead-opportunity"
+            >
+              <h2 id="oportunidad" className="text-xl">
+                Se sigue como oportunidad
+              </h2>
+              <StageBadge stage={lead.opportunity_stage} />
+              <p className="text-sm">
+                {lead.assigned_name ? `A cargo de ${lead.assigned_name}.` : 'Sin responsable.'} Los
+                contactos, ofertas y seguimientos se anotan ahí.
+              </p>
+              <TextLink href={`/admin/oportunidades/${lead.opportunity_id}`}>
+                Abrir {lead.opportunity_reference}
+              </TextLink>
+            </section>
+          ) : lead.status !== 'archived' &&
+            (lead.availability === 'available' || lead.availability === 'reserved') ? (
+            <section
+              aria-labelledby="oportunidad"
+              className="border-ink flex flex-col gap-3 border-2 p-5"
+            >
+              <h2 id="oportunidad" className="text-xl">
+                ¿Hay interés real?
+              </h2>
+              <p className="text-sm">
+                Abrí una oportunidad para llevar los contactos, los seguimientos y las ofertas. La
+                consulta queda guardada tal como llegó.
+              </p>
+              <CommerceForm
+                action="open-opportunity"
+                id={id}
+                submit="Abrir una oportunidad"
+                variant="primary"
+              />
+            </section>
+          ) : null}
+          <LeadControls
+            id={id}
+            status={lead.status ?? 'new'}
+            noteCount={notes.length}
+            managed={Boolean(lead.opportunity_id)}
+          />
           <section aria-labelledby="notas" className="flex flex-col gap-3">
             <h2 id="notas" className="text-xl">
               Notas internas

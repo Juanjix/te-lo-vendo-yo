@@ -204,7 +204,7 @@ export default async function DashboardPage({
           <Figure
             label="Comisiones acordadas"
             value={<MoneyLines lines={report.commissions.agreed} />}
-            note="Todavía no se pueden cobrar."
+            note="Pactadas en el período, cobradas o no."
           />
           <Figure
             label="Comisiones por cobrar"
