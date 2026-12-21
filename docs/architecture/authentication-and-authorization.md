@@ -92,11 +92,12 @@ Cada celda ✗ tiene al menos una prueba negativa en `supabase/tests/database/`.
 - **`service_role` solo lee, sin excepciones.** `20261220120000` le había dejado escritura en `profiles`, heredada de RFC-003. Nada la usaba (el perfil lo crea un *trigger* y lo edita su dueño) y permitía borrar un perfil y, en cascada, la membresía de staff. `20261221120000` la quitó.
 - **Eso no vuelve inofensiva a una clave secreta filtrada.** La plataforma le da acceso a Storage y a la API de administración de Auth, desde donde se puede cambiar la contraseña de una cuenta del equipo. Por eso la app no la usa, no se guarda en Vercel y, si se filtrara, hay que rotarla en el acto. El segundo factor (RFC-005) limita ese riesgo, pero una clave así también puede borrar factores.
 - **Registro público:** abierto en local desde RFC-005. En el proyecto alojado debe seguir cerrado hasta cumplir el [runbook, paso 7](../operations/rfc-005-deployment-runbook.md#7-registro-de-propietarios). Una cuenta nueva nunca fue staff, pero sí `authenticated`, y podría crear activos propios.
+- **Recuperar a alguien del equipo sin autenticador (RFC-005.1):** `scripts/ops/remove-staff-factors.mjs` usa la API administrativa de Auth. La clave secreta se escribe en el momento, no se guarda, y se revoca al terminar. Corre en la computadora de quien administra, nunca en la app.
 - **No hay ninguna en RFC-003.** El servidor nunca usa la clave secreta ni la de `service_role`. Si en el futuro una tarea las necesita (por ejemplo, promover medios al bucket público), irá:
   - en un módulo `server-only` propio;
   - con su verificación de autorización documentada aquí;
   - sin prefijo `NEXT_PUBLIC_`.
-- **Inventario de funciones `SECURITY DEFINER`:** todas fijan `search_path = ''` y tienen `EXECUTE` explícito. La prueba `01` falla si alguna no lo fija, o si `anon` puede ejecutar una función fuera de las dos previstas: `submit_listing_inquiry` y `record_public_signal`.
+- **Inventario de funciones `SECURITY DEFINER`:** todas fijan `search_path = ''` y tienen `EXECUTE` explícito. La prueba `01` falla si alguna no lo fija, o si `anon` puede ejecutar una función fuera de las tres previstas: `submit_listing_inquiry`, `record_public_signal` y `open_features`, que solo dice qué funciones están abiertas.
 
 ## 7. Auditoría
 

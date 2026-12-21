@@ -48,6 +48,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - El contenido de un propietario lo edita solo su dueño, mediante las funciones `*_owner_*`. El equipo pide correcciones; no reescribe.
 - `leads` y `lead_notes` son datos personales: ni `anon` ni propietarios los leen, y no se proyectan en vistas públicas.
 - `pnpm db:test` necesita el seed limpio: corré `pnpm db:reset` si antes corriste las E2E.
+- La demo (`supabase/demo`, `scripts/demo`) es solo para la base local o Staging. Nunca producción.
 - El seed es sintético (`@tlv.test`, títulos `[Sintético]`): nunca datos reales.
 
 ## Reglas de negocio que no se pueden romper
@@ -55,7 +56,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 1. **No inventar datos**: ni inventario, ni testimonios, ni cifras de ventas, ni afirmaciones comerciales no confirmadas. Los datos de prototipo llevan la marca «Ejemplo» visible.
 2. **No implementar condiciones comerciales sin confirmar** (comisiones, honorarios, pagos). La lógica de V5 sobre el 4% vive solo en `src/domain/reference/` y no se usa en la interfaz.
 3. **Un clic en WhatsApp nunca es un _lead_**. Los eventos `lead_received` y posteriores solo los emite el servidor.
-4. **Portal y consultas apagados en producción** (`TLV_ENABLE_OWNER_PORTAL`, `TLV_ENABLE_INQUIRIES`) hasta aprobar los textos legales. Cambiar un texto de `src/config/consents.ts` exige cambiar su versión.
+4. **Portal y consultas apagados en producción**, con dos llaves: la variable (`TLV_ENABLE_OWNER_PORTAL`, `TLV_ENABLE_INQUIRIES`) y el interruptor de la base (`private.set_feature`). Toda escritura nueva de un propietario o comprador tiene que respetar el interruptor (`TLV08`). Siguen cerrados hasta aprobar los textos legales. Cambiar un texto de `src/config/consents.ts` exige cambiar su versión.
 5. No mencionar drones, gafas inteligentes ni IA en textos públicos hasta que se cierre D-OPS-03.
 
 ## Seguridad

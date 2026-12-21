@@ -26,7 +26,7 @@ telovendoyo/
 │   └── features/                # Componentes por funcionalidad
 │       ├── site-chrome/         # Cabecera, menú móvil, pie, aviso de prototipo
 │       ├── assets/              # Tarjeta, estado, ficha técnica, galería, barra de contacto
-│       ├── seller-intake/       # Modelo + formulario de captación (prototipo)
+│       ├── seller-intake/       # Prototipo; retirado en RFC-005.1 (lo reemplaza owner-listing/)
 │       ├── buyer-inquiry/       # Modelo + consulta del comprador (prototipo)
 │       └── prototype/           # Controles de simulación y resumen de errores
 ├── public/prototype-media/      # Ilustraciones provisionales propias

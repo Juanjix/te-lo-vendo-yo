@@ -33,6 +33,8 @@ Actualizado el 2026-12-21 (RFC-005); antes, el 2026-12-14 con la revisión de RF
 | D-TEC-10 | Supabase como persistencia, autenticación y storage; Netlify como hosting propuesto; revisiones versionadas. | ✅ Aprobada (RFC-003 §2) | Implementada en local. No hay proyecto remoto (sigue D-TEC-03/04). |
 
 | D-AUTH-01 | Segundo factor (TOTP) obligatorio para el equipo, con nuevo código cada 12 horas. | ✅ Pedida en RFC-005 §11 | Implementada en local. El plazo de 12 horas es un supuesto técnico, ajustable con una migración. |
+| D-TEC-11 | Portal y consultas con dos llaves: variable en Vercel e interruptor en la base, cerrado por defecto. | ✅ Pedida en RFC-005.1 §2 | Implementada en local. |
+| D-TEC-12 | Staging separado de producción, con *preview* apuntando a Staging. | 🟡 Propuesta en RFC-005.1 §3 | Falta la autorización para crear el proyecto. [Guía](../operations/staging-setup.md). |
 | D-SL-02 | Implementar Smart Listing, portal de propietarios y registro de consultas. | ✅ Autorizada en RFC-005 | Reemplaza la restricción de D-SL-00, **solo en local**. La apertura pública sigue bloqueada por D-LEG-02/03, D-SL-LEG-01/02 y D-SL-COM-01/02. |
 
 ### 0.1.1 Clasificación de RFC-002.1

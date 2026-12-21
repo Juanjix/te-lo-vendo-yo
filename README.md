@@ -2,7 +2,7 @@
 
 Plataforma de intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas de terceros en Colombia.
 
-**Estado:** RFC-005. Los propietarios cargan sus activos en `/cuenta`, el equipo los revisa y publica en `/admin` con segundo factor, y los compradores dejan consultas desde la ficha. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
+**Estado:** RFC-005.1 (aceptación y demo). Los propietarios cargan sus activos en `/cuenta`, el equipo los revisa y publica en `/admin` con segundo factor, y los compradores dejan consultas desde la ficha. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
 
 ## Requisitos
 
@@ -32,7 +32,7 @@ Sin Supabase, la portada funciona, los catálogos muestran un aviso con reintent
 | ------------------------------------------------ | ------------------------------------------------------------- |
 | `http://localhost:3000/`                         | Portada (secuencia cinematográfica, sin three.js)             |
 | `http://localhost:3000/maquinaria`, `/vehiculos` | Catálogos públicos; cada ficha en `/maquinaria/tlv-0001`      |
-| `http://localhost:3000/vender`                   | Captación de propietarios (prototipo, envío simulado)         |
+| `http://localhost:3000/vender`                   | Las dos formas de vender; lleva al portal real                |
 | `http://localhost:3000/cuenta`                   | Portal de propietarios y carga guiada                         |
 | `http://localhost:3000/admin/ingresar`           | Ingreso del equipo interno, con segundo factor                |
 | `http://localhost:3000/admin`                    | Panel, inventario, moderación, consultas y publicaciones      |
@@ -73,6 +73,10 @@ Las crea `supabase/seed.sql`. Contraseña de todas: `TlvLocal-2026-Demo`. **Nunc
 El código de `personal.demo@tlv.test` sale de la clave TOTP sintética de `supabase/seed.sql`; cargala en una app de autenticación. Los correos de registro llegan a Mailpit.
 
 Para dar acceso de staff a otra cuenta local: `select private.grant_staff('<uuid>', 'motivo');` en el editor SQL de Studio. No existe otro camino, a propósito.
+
+## Demo
+
+`pnpm demo:reset` deja una base local limpia con una cuenta propietaria y una del equipo, y `pnpm demo prepare` publica un vehículo. Pasos, fotos y videos: [guía de la demo](docs/operations/demo-guide.md). `demo:reset` **borra la base local**.
 
 ## Comandos de calidad
 
@@ -140,10 +144,10 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Limitaciones conocidas
 
-- Las cuatro migraciones de RFC-005 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar enseguida el segundo factor del equipo: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
-- El portal y las consultas están apagados en producción hasta aprobar los textos legales.
+- Las cinco migraciones de RFC-005 y RFC-005.1 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar **antes** el segundo factor del equipo y pasar primero por [Staging](docs/operations/staging-setup.md), que todavía no existe: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
+- El portal y las consultas están apagados en producción, en Vercel y en la base, hasta aprobar los textos legales.
 - No hay avisos por correo: las correcciones y las consultas se ven solo dentro de la plataforma.
-- El formulario de asesoría de `/vender` sigue siendo una demostración.
+- La asesoría de `/vender` abre WhatsApp si hay un número configurado; si no, lo dice. No se registra en la plataforma.
 - Sin número de WhatsApp confirmado, no aparece ese botón. No hay CRM, pagos ni comisiones.
 
 ## Despliegue y material excluido

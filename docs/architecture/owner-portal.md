@@ -44,17 +44,34 @@ Como la regla está en `private.is_staff()`, con la contraseña sola no se lee n
 
 ### Activarlo en una cuenta existente
 
+**Antes de migrar** (lo recomendado, RFC-005.1): `node scripts/ops/enrol-staff-factor.mjs`. Usa la API pública de Auth con la contraseña propia y funciona con la base de RFC-004, así que nadie queda afuera cuando la regla empieza a regir.
+
+Desde la app, con la base ya migrada:
+
 1. Ingresar en `/admin/ingresar` con la contraseña de siempre.
 2. La app lleva a `/admin/verificacion`: tocar **Configurar el autenticador** y escanear el código.
 3. Escribir los 6 números.
 4. En `/admin/seguridad`, agregar un **segundo autenticador** en otro dispositivo.
 
-**Riesgo del primer paso:** hasta que se activa, quien tenga la contraseña podría registrar su propio factor. Por eso se hace apenas se despliega, como indica el [runbook](../operations/rfc-005-deployment-runbook.md).
+**Riesgo del segundo camino:** hasta que se activa, quien tenga la contraseña podría registrar su propio factor. Por eso el primero va antes, como indica el [runbook](../operations/rfc-005-deployment-runbook.md).
 
 ### Recuperar el acceso
 
 - **Con un segundo autenticador:** ingresar con ese y quitar el perdido. La app no permite quitar el último.
-- **Sin ninguno:** quien administra la base verifica la identidad por un canal conocido (no por correo) y borra los factores, según el runbook. Después se activa de nuevo.
+- **Sin ninguno:** quien administra el proyecto verifica la identidad por un canal conocido (no por correo) y quita los factores con la API administrativa oficial (`scripts/ops/remove-staff-factors.mjs`), según el runbook. El borrado por SQL queda como último recurso. Después se activa de nuevo.
 - La membresía no se pierde en ningún caso.
 
 Al verificar un código, Auth cierra las demás sesiones de esa cuenta que solo tenían contraseña. Es esperable tener que ingresar otra vez en otro dispositivo.
+
+## 5. Cierre del portal (RFC-005.1)
+
+Hay dos llaves independientes. La variable `TLV_ENABLE_OWNER_PORTAL` muestra u oculta las pantallas. El interruptor `owner_portal` de la base **rechaza las operaciones**, aunque lleguen directo a la API o a Storage.
+
+| Con el interruptor cerrado | Resultado |
+|---|---|
+| Crear un activo, guardar un borrador, enviar, cambiar datos de contacto | `TLV08` |
+| Subir o borrar un archivo propio en Storage | Rechazado por la política |
+| Leer lo propio | Sigue permitido: cerrar no le quita a nadie el acceso a sus datos |
+| Trabajo del equipo | Sin cambios |
+
+Nace cerrado. Lo cambia solo quien administra la base, con `select private.set_feature('owner_portal', true, 'motivo');`, y queda auditado. Crear una cuenta depende de otra cosa: *Allow new users to sign up*, en Supabase Auth.

@@ -50,6 +50,7 @@ erDiagram
 | `leads`, `lead_notes` | Consultas de compradores y notas internas (RFC-005). Ver [lead-management](lead-management.md). | Solo funciones. |
 | `product_events` | Embudo propio, sin datos personales (RFC-005). | *Triggers* y dos señales web. |
 | `private.rate_salts`, `private.rate_hits` | Límite de envíos sin guardar IP (RFC-005). | Solo funciones. |
+| `private.feature_switches` | Interruptores del portal y de las consultas, cerrados por defecto (RFC-005.1). | **Solo** `private.set_feature()`, como administrador de la base. |
 | `audit_events` | Bitácora de transiciones sensibles, solo de inserción. | Solo *triggers*. |
 
 ## 3. Campos específicos por categoría: tipado frente a JSONB

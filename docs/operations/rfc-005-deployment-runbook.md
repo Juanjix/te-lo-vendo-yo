@@ -1,66 +1,51 @@
-# Runbook — Despliegue de validación de RFC-005
+# Runbook — Despliegue de RFC-005 (actualizado en RFC-005.1)
 
 **Para:** Juanjo. **Nada de esto se ejecutó** sobre infraestructura real; lo marcado «probado en local» sí se probó en el Supabase local.
-**Objetivo:** probar RFC-005 en una *preview* de Vercel con el proyecto Supabase `bzggkesckrblfwgtwidt`.
+**Objetivo:** llevar RFC-005 a producción **después** de validarlo en Staging.
 
 Si un resultado no coincide con el esperado, **detenete** en ese paso.
 
-> **Antes de empezar, dos cosas:**
-> - La *preview* y la producción **comparten la base**. Al aplicar las migraciones, el panel de la versión anterior deja de funcionar hasta desplegar esta: exige un segundo factor que esa versión no sabe pedir. El catálogo público no debería cambiar.
-> - Hacé los pasos 4 a 6 **seguidos, sin pausa**. Reservá una hora.
+> **Orden obligatorio:** [Staging](staging-setup.md) → lista de aceptación (paso 8) → autorización → producción.
+> En Staging, los pasos 2 y 4 se reemplazan por los de su guía. **Este documento describe producción.**
+
+> **Por qué el orden de los pasos 4 a 6 importa.** Al aplicar las migraciones, el panel de la versión anterior deja de funcionar: no sabe pedir el segundo factor que la base ya exige. Con el autenticador activado **antes** y el despliegue **enseguida**, ese corte dura minutos y nadie queda afuera. El catálogo público no se interrumpe.
 
 ## 1. Requisitos
 
-- [ ] RFC-004 validado en el proyecto alojado con su [runbook](rfc-004-deployment-runbook.md) (paso 10). No hay constancia de que se haya completado.
-- [ ] Un teléfono con una app de autenticación y otro dispositivo para la segunda.
-- [ ] Espacio en disco y Docker abierto, para la copia de seguridad.
-- [ ] Confirmar que el repositorio de GitHub es privado. **Hoy figura como público**, contra lo decidido en D-TEC-05.
+- [ ] Lista de aceptación completa en Staging.
+- [ ] El estado de RFC-004 en producción, verificado: sus migraciones están aplicadas, pero **no hay constancia de que se haya validado su funcionamiento**. [Runbook](rfc-004-deployment-runbook.md), paso 10.
+- [ ] Un teléfono con una app de autenticación, y un segundo dispositivo para el respaldo.
+- [ ] Docker abierto y espacio en disco, para la copia de seguridad.
+- [ ] El repositorio de GitHub en **privado** (*Settings → General → Danger Zone*). Hoy es público, contra D-TEC-05: no se hace *push* hasta entonces.
+- [ ] En Vercel, *Preview* ya apunta a Staging y no a producción ([paso 6](staging-setup.md#6-conectar-vercel-preview)). **Es lo que evita que un *push* toque la base de producción.**
 
 ## 2. Copia de seguridad
 
 La misma del [paso 3 de RFC-004](rfc-004-deployment-runbook.md#3-copia-de-seguridad), fuera del repositorio.
 
-## 3. Publicar la rama y preparar la *preview*
+## 3. Publicar la rama
+
+Solo con el repositorio privado y *Preview* apuntando a Staging:
 
 ```bash
 git push -u origin rfc-005-smart-listing
 gh pr create --draft --base main --title "RFC-005: smart listing, owner portal and inquiries"
 ```
 
-En Vercel, para **Preview** y solo en esta rama:
+El *push* genera una *preview*; **no** aplica migraciones ni cambia producción: no hay ninguna automatización conectada a la base. El *merge* a `main` **sí** despliega producción.
 
-| Variable | Preview | Producción |
-|---|---|---|
-| `TLV_ENABLE_OWNER_PORTAL` | `true` | **No definir** hasta aprobar los textos legales |
-| `TLV_ENABLE_INQUIRIES` | `true` | **No definir** hasta aprobar los textos legales |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | las de RFC-004 | las de RFC-004 |
-| `NEXT_PUBLIC_SITE_URL` | URL de la rama | sin cambios |
-| `TLV_CONTACT_WHATSAPP` | vacía | vacía hasta D-OPS-01 |
-| `TLV_INDEXING` | `disallow` | `disallow` |
+## 4. Activar el segundo factor, antes de migrar
 
-Volvé a desplegar y esperá a que el CI termine. Mantené **Vercel Authentication** activa en la *preview*.
-
-## 4. Migraciones
+Cada persona del equipo, desde su computadora y con su propia contraseña:
 
 ```bash
-pnpm exec supabase migration list --remote                    # 11 en ambos lados, 4 solo en local
-pnpm exec supabase db push --remote --skip-vault --dry-run    # exactamente las cuatro de abajo
-pnpm exec supabase db push --remote --skip-vault
-pnpm exec supabase migration list --remote                    # 15 en ambos lados
+node scripts/ops/enrol-staff-factor.mjs     # URL y clave publicable de producción
+node scripts/ops/enrol-staff-factor.mjs     # otra vez, para el autenticador de respaldo
 ```
 
-`20261222100000_staff_mfa` · `20261222100100_owner_portal` · `20261222100200_leads` · `20261222100300_product_events`
+Usa la API pública de Supabase Auth, que ya existe en la base de RFC-004: el panel actual sigue funcionando. Requiere *Authentication → Multi-Factor → TOTP* encendido.
 
-Nunca uses `--include-seed`, `--include-all`, `db reset --remote` ni `config push`: este último abriría el registro con los valores de desarrollo.
-
-## 5. Activar el segundo factor, enseguida
-
-Hasta este paso la cuenta está protegida solo por la contraseña.
-
-1. Abrí `/admin/ingresar` **en la *preview*** e ingresá.
-2. Tocá **Configurar el autenticador**, escaneá el código y escribí los 6 números.
-3. En `/admin/seguridad`, agregá el segundo autenticador.
-4. Comprobá en *SQL Editor* que cada persona activa tenga al menos uno:
+Comprobá en *SQL Editor* que **cada persona activa tenga dos**:
 
 ```sql
 select u.email, count(f.id) filter (where f.status = 'verified') as factores
@@ -70,11 +55,28 @@ left join auth.mfa_factors f on f.user_id = s.user_id
 where s.active group by u.email;
 ```
 
-Si alguien no puede activarlo hoy, quitale el acceso con `select private.revoke_staff('<uuid>');` y devolvéselo después.
+**Con alguien en cero, no migres.** Si no puede activarlo hoy, quitale el acceso con `select private.revoke_staff('<uuid>');` y devolvéselo después.
+
+## 5. Migraciones y despliegue, sin pausa
+
+Primero, comprobá el destino: `cat supabase/.temp/project-ref` tiene que mostrar producción.
+
+```bash
+pnpm exec supabase migration list --remote                    # 11 en ambos lados, 5 solo en local
+pnpm exec supabase db push --remote --skip-vault --dry-run    # exactamente las cinco de abajo
+pnpm exec supabase db push --remote --skip-vault
+pnpm exec supabase migration list --remote                    # 16 en ambos lados
+```
+
+`20261222100000_staff_mfa` · `20261222100100_owner_portal` · `20261222100200_leads` · `20261222100300_product_events` · `20261223100000_feature_switches`
+
+Nunca uses `--include-seed`, `--include-all`, `db reset --remote` ni `config push`: este último abriría el registro con los valores de desarrollo.
+
+**Enseguida:** hacé *merge* **sin** las dos banderas y, cuando termine el despliegue, ingresá en `/admin` con contraseña y código.
 
 ## 6. Verificar la base
 
-En *SQL Editor*; solo lee. Esperado: `0 | 0 | 0`.
+En *SQL Editor*; solo lee. Esperado: `0 | 0 | 0 | 0`.
 
 ```sql
 select
@@ -82,12 +84,13 @@ select
    where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity) as tablas_sin_rls,
   (select count(*) from (values ('public.leads'), ('public.lead_notes'), ('public.product_events')) t(x)
    where has_table_privilege('anon', x, 'SELECT, INSERT, UPDATE, DELETE')) as visibles_para_anonimos,
-  (select count(*) from public.leads) as consultas;
+  (select count(*) from public.leads) as consultas,
+  (select count(*) from private.feature_switches where enabled) as funciones_abiertas;
 ```
 
 ## 7. Registro de propietarios
 
-**Mantenelo cerrado** hasta tener todo esto. Con el registro abierto, cualquiera puede crear una cuenta por la API aunque la bandera esté apagada.
+**Mantenelo cerrado** hasta tener todo esto. Con el registro abierto, cualquiera puede crear una cuenta por la API aunque el portal esté cerrado. No podría guardar nada, pero la cuenta existiría.
 
 | Dónde, en Supabase | Valor |
 |---|---|
@@ -110,7 +113,7 @@ curl -s "https://bzggkesckrblfwgtwidt.supabase.co/auth/v1/settings" -H "apikey: 
 
 Para probar el portal en la *preview* con el registro cerrado, creá una cuenta desde *Authentication → Users → Add user*.
 
-## 8. Lista de aceptación en la *preview*
+## 8. Lista de aceptación (en Staging)
 
 - [ ] Con la contraseña y sin el código, `/admin` lleva siempre a la verificación.
 - [ ] Con el código se abren moderación, consultas e inventario.
@@ -119,27 +122,48 @@ Para probar el portal en la *preview* con el registro cerrado, creá una cuenta 
 - [ ] *Logs* sin errores 500 ni tiempos agotados.
 - [ ] `/cuenta` y el formulario de consultas **no** aparecen en producción.
 
-**No publiques activos ficticios.** Terminá la prueba con el activo sin publicar y archivado. La consulta de un comprador necesita una ficha publicada: queda **pendiente** hasta el primer activo real autorizado.
+La lista completa está en [rfc-005.1-acceptance.md](../quality/rfc-005.1-acceptance.md). **En producción no se publica ni se carga nada ficticio**, ni siquiera para probar.
 
-## 9. Producción
+## 9. Abrir el portal o las consultas
 
-Con la lista aprobada, hacé *merge* **sin** las dos banderas. Eso entrega el panel con segundo factor y mantiene cerrado lo que guarda datos de terceros.
+Son **dos llaves**, y hacen falta las dos:
 
-Encender las banderas requiere: D-LEG-02 y D-LEG-03 aprobadas, los textos definitivos en `src/config/consents.ts` con una versión nueva, el paso 7 completo y una persona responsable de la bandeja.
+| Llave | Dónde | Qué hace |
+|---|---|---|
+| Variable | Vercel, *Production*: `TLV_ENABLE_OWNER_PORTAL`, `TLV_ENABLE_INQUIRIES` | Muestra u oculta las pantallas |
+| Interruptor | La base, *SQL Editor* | **Rechaza las operaciones**, también las que llegan directo a la API o a Storage |
+
+```sql
+select private.set_feature('owner_portal', true, 'textos legales aprobados el …');
+select private.set_feature('buyer_inquiries', true, 'textos legales aprobados el …');
+```
+
+Los dos interruptores nacen **cerrados** y cada cambio queda auditado. Abrirlos requiere: D-LEG-02 y D-LEG-03 aprobadas, los textos definitivos en `src/config/consents.ts` con una versión nueva, el paso 7 completo y una persona responsable de la bandeja.
 
 ## 10. Volver atrás
 
 | Problema | Qué hacer |
 |---|---|
-| Portal o consultas | Quitar la bandera y volver a desplegar. Los datos se conservan |
-| Falla general del sitio | *Instant Rollback* en Vercel. El catálogo vuelve; el panel anterior queda **sin acceso**: usá la *preview* para administrar |
+| Portal o consultas | `select private.set_feature('owner_portal', false, 'motivo');` Corta **en el momento**, sin desplegar. Después, quitar la variable. Los datos se conservan y se pueden leer |
+| Falla general del sitio | *Instant Rollback* en Vercel. El catálogo vuelve; el panel anterior queda **sin acceso**. Corré esta versión en tu computadora contra producción solo si hay que administrar algo urgente |
 | Error en una migración | No editarla ni revertirla a mano: guardar el error y corregir con una nueva |
 
 No quites la exigencia de segundo factor para salir del paso.
 
 ## 11. Autenticador perdido
 
-Solo si no queda ninguno. Verificá la identidad por teléfono o en persona, nunca por un correo recibido. Después, en *SQL Editor* (**probado en local**):
+**Si queda el de respaldo,** la persona entra con él y agrega otro en `/admin/seguridad`. No hace falta nada más.
+
+**Si no queda ninguno,** verificá la identidad por teléfono o en persona, nunca por un correo recibido. Después, con la API administrativa de Supabase Auth, que es el mecanismo oficial:
+
+1. *Settings → API Keys*: creá una clave secreta **temporal**.
+2. `node scripts/ops/remove-staff-factors.mjs`. Pide la clave sin mostrarla, muestra la cuenta y exige escribir su correo para confirmar.
+3. **Revocá la clave** apenas termine.
+4. La persona ingresa con su contraseña y activa un autenticador nuevo en ese momento, y enseguida el de respaldo.
+
+Si hay dudas sobre la contraseña, cambiala antes del paso 2.
+
+**Último recurso,** solo si la API no responde, en *SQL Editor*:
 
 ```sql
 begin;
@@ -148,7 +172,7 @@ delete from auth.sessions    where user_id = (select id from auth.users where em
 commit;
 ```
 
-La persona ingresa con su contraseña y activa uno nuevo en ese mismo momento. Si hay dudas sobre la contraseña, cambiala antes. Quien pueda entrar al Dashboard de Supabase puede hacer esto: esa cuenta también necesita segundo factor.
+Escribe en tablas internas de Supabase, que pueden cambiar sin aviso. Los dos caminos se probaron en local. Quien pueda entrar al Dashboard puede hacer esto: **esa cuenta también necesita segundo factor**.
 
 ## Operación diaria
 

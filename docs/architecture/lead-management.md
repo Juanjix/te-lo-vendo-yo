@@ -52,3 +52,7 @@ No se guarda la dirección IP: se usa un *hash* con una clave que cambia cada d�
 | Equipo con segundo factor | Leer, cambiar el estado y agregar notas |
 
 Las notas no se editan ni se borran. Falta definir cuánto tiempo se conservan los datos (D-LEG-14).
+
+## 6. Cierre (RFC-005.1)
+
+El interruptor `buyer_inquiries` de la base rechaza toda consulta nueva con `TLV08`, también por la API directa. Nace cerrado y es independiente de `TLV_ENABLE_INQUIRIES`, que solo decide si se muestra el formulario. Las consultas ya guardadas se siguen atendiendo.
