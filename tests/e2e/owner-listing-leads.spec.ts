@@ -235,6 +235,9 @@ for (const [name, scenario] of Object.entries(SCENARIOS)) {
     test('A4. sale, vuelve, revisa y envía', async ({ page }) => {
       const problems = watchConsole(page)
       await ownerSignIn(page, email)
+      // A private thumbnail still loading when the session ends answers 401, as it should.
+      await expect(page.getByTestId('listing-state')).toBeVisible()
+      await page.waitForLoadState('networkidle')
       await page.getByRole('button', { name: 'Salir' }).click()
       await expect(page).toHaveURL(/salida=1/)
       await page.goto(listingUrl)

@@ -38,13 +38,13 @@ test.describe('Prototipo 2 · ficha de activo', () => {
 
   test('galería: botones, miniaturas y flechas del teclado', async ({ page }) => {
     await page.goto('/preview/ficha-activo')
-    const counter = page.getByText(/Foto \d de 4$/).first()
+    const counter = page.getByText(/Foto\s\d\sde\s4$/).first()
     await expect(counter).toHaveText('Vista lateral · Foto 1 de 4')
     await page.getByRole('button', { name: 'Foto siguiente' }).click()
     await expect(counter).toHaveText('Cabina · Foto 2 de 4')
     await page.getByRole('button', { name: 'Foto anterior' }).click()
     await page.getByRole('button', { name: 'Foto anterior' }).click()
-    await expect(counter).toHaveText(/Foto 4 de 4/)
+    await expect(counter).toHaveText(/Foto\s4\sde\s4/)
     await page.getByRole('button', { name: /Ver foto 2 de 4/ }).click()
     await expect(page.getByRole('button', { name: /Ver foto 2 de 4/ })).toHaveAttribute(
       'aria-current',
@@ -52,7 +52,7 @@ test.describe('Prototipo 2 · ficha de activo', () => {
     )
     await page.getByRole('button', { name: 'Foto siguiente' }).focus()
     await page.keyboard.press('ArrowRight')
-    await expect(counter).toHaveText(/Foto 3 de 4/)
+    await expect(counter).toHaveText(/Foto\s3\sde\s4/)
   })
 
   test('galería ampliada: se abre, navega con el teclado y devuelve el foco', async ({ page }) => {
