@@ -1,13 +1,23 @@
 import { whatsappInquiryUrl, whatsappNumber } from '@/config/contact'
-import type { AssetPreview } from '@/features/assets/types'
-import { buttonClasses, ButtonLink } from '@/ui/Button'
+import { areInquiriesEnabled } from '@/config/flags'
+import { InquiryForm } from '@/features/leads/InquiryForm'
+import { WhatsAppLink } from '@/features/leads/WhatsAppLink'
+import type { PublicListing } from '@/server/marketplace/listings'
+import { ButtonLink } from '@/ui/Button'
 
 /**
- * Contextual inquiry. The visitor always knows how to ask about THIS asset. Opening WhatsApp is not
- * a lead: nothing is recorded here. The persistent inquiry form arrives with RFC-005.
+ * Contextual inquiry. The visitor always knows how to ask about THIS asset. The form
+ * stores the inquiry; opening WhatsApp is only counted as a click, never as a lead.
  */
-export function InquiryPanel({ asset, catalogHref }: { asset: AssetPreview; catalogHref: string }) {
+export function InquiryPanel({
+  asset,
+  catalogHref,
+}: {
+  asset: PublicListing
+  catalogHref: string
+}) {
   const number = whatsappNumber()
+  const whatsapp = number ? whatsappInquiryUrl(number, asset.title, asset.referenceCode) : null
   const heading = {
     available: 'Consultar por este activo',
     reserved: 'Está reservado, pero podés consultar',
@@ -34,17 +44,13 @@ export function InquiryPanel({ asset, catalogHref }: { asset: AssetPreview; cata
           {asset.availability === 'reserved' ? (
             <p className="text-sm">Si la operación no se concreta, vuelve a estar disponible.</p>
           ) : null}
-          {number ? (
+          {areInquiriesEnabled() ? (
+            <InquiryForm slug={asset.slug} whatsappUrl={whatsapp} />
+          ) : whatsapp ? (
             <>
-              <a
-                href={whatsappInquiryUrl(number, asset.title, asset.referenceCode)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses('primary', 'lg')}
-              >
+              <WhatsAppLink href={whatsapp} slug={asset.slug}>
                 Consultar por WhatsApp
-                <span className="sr-only"> (se abre en otra pestaña)</span>
-              </a>
+              </WhatsAppLink>
               <p className="text-ink-muted text-sm">
                 Se abre WhatsApp con el mensaje escrito. Lo podés cambiar, y nos llega recién cuando
                 lo enviás.

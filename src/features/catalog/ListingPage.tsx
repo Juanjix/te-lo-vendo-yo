@@ -56,11 +56,15 @@ function structuredData(asset: PublicListing) {
     ...(asset.kind === 'vehicle'
       ? {
           vehicleModelDate: String(asset.year),
-          mileageFromOdometer: {
-            '@type': 'QuantitativeValue',
-            value: asset.usage.value,
-            unitCode: 'KMT',
-          },
+          ...(asset.usage.value != null
+            ? {
+                mileageFromOdometer: {
+                  '@type': 'QuantitativeValue',
+                  value: asset.usage.value,
+                  unitCode: 'KMT',
+                },
+              }
+            : {}),
         }
       : {}),
     ...(asset.description ? { description: asset.description } : {}),
