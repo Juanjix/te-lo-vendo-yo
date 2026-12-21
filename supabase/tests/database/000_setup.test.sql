@@ -8,14 +8,35 @@ select plan(1);
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated, service_role;
 
+create or replace function tests.is_staff_member(p_user uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.staff_members where user_id = p_user and active)
+$$;
+
+-- Sends an owner's draft with the content rules only: for suites about moderation and publication
+-- that do not need image files. The real path (photos, declaration) is covered in 12_owner_portal.
+create or replace function tests.submit_without_photos(p_revision uuid) returns void
+language sql security definer set search_path = '' as $$
+  select private.mark_submitted(r, private.missing_content(r)) from public.asset_revisions r
+  where r.id = p_revision and r.status in ('draft', 'changes_requested')
+$$;
+
 -- Act as an authenticated user: same claims PostgREST sets from a verified JWT.
+-- Active staff get a session WITH second factor, unless the test passes its own «aal»
+-- (11_staff_mfa covers sessions without it).
 create or replace function tests.authenticate_as(p_user uuid, p_extra jsonb default '{}'::jsonb)
 returns void language plpgsql as $$
+declare
+  v_mfa jsonb := '{}';
 begin
+  if not p_extra ? 'aal' and tests.is_staff_member(p_user) then
+    v_mfa := jsonb_build_object('aal', 'aal2', 'amr', jsonb_build_array(
+      jsonb_build_object('method', 'totp', 'timestamp', extract(epoch from now())::bigint)));
+  end if;
   perform set_config('role', 'authenticated', true);
   perform set_config(
     'request.jwt.claims',
-    (jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aud', 'authenticated') || p_extra)::text,
+    (jsonb_build_object('sub', p_user, 'role', 'authenticated', 'aud', 'authenticated') || v_mfa || p_extra)::text,
     true
   );
 end

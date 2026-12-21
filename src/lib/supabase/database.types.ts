@@ -38,7 +38,9 @@ export type Database = {
           id: string
           mime_type: string
           object_path: string
+          perceptual_hash: string | null
           public_object_path: string | null
+          quality_flags: string[]
           status: Database['public']['Enums']['media_status']
           uploaded_by: string | null
           width: number | null
@@ -53,7 +55,9 @@ export type Database = {
           id?: string
           mime_type: string
           object_path: string
+          perceptual_hash?: string | null
           public_object_path?: string | null
+          quality_flags?: string[]
           status?: Database['public']['Enums']['media_status']
           uploaded_by?: string | null
           width?: number | null
@@ -67,7 +71,9 @@ export type Database = {
           id?: string
           mime_type?: string
           object_path?: string
+          perceptual_hash?: string | null
           public_object_path?: string | null
+          quality_flags?: string[]
           status?: Database['public']['Enums']['media_status']
           uploaded_by?: string | null
           width?: number | null
@@ -79,6 +85,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'assets'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'asset_media_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'asset_media_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
           },
           {
             foreignKeyName: 'asset_media_asset_id_fkey'
@@ -131,6 +151,20 @@ export type Database = {
             foreignKeyName: 'asset_private_details_asset_id_fkey'
             columns: ['asset_id']
             isOneToOne: true
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'asset_private_details_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: true
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'asset_private_details_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: true
             referencedRelation: 'staff_inventory'
             referencedColumns: ['asset_id']
           },
@@ -148,19 +182,25 @@ export type Database = {
           currency: string
           decided_at: string | null
           decided_by: string | null
+          declaration_version: string | null
           description: string
           id: string
           kind: Database['public']['Enums']['asset_kind']
           known_defects: string
           location_city: string | null
           location_department: string | null
+          maintenance: Database['public']['Enums']['maintenance_records'] | null
           model: string
+          no_known_defects: boolean
+          operating_state: Database['public']['Enums']['operating_state'] | null
+          owner_note: string
           price_visibility: Database['public']['Enums']['price_visibility']
           revision_number: number
           status: Database['public']['Enums']['revision_status']
           submitted_at: string | null
           title: string
           updated_at: string
+          usage_unknown: boolean
           year: number | null
         }
         ComputedFields: never
@@ -175,19 +215,25 @@ export type Database = {
           currency?: string
           decided_at?: string | null
           decided_by?: string | null
+          declaration_version?: string | null
           description?: string
           id?: string
           kind: Database['public']['Enums']['asset_kind']
           known_defects?: string
           location_city?: string | null
           location_department?: string | null
+          maintenance?: Database['public']['Enums']['maintenance_records'] | null
           model?: string
+          no_known_defects?: boolean
+          operating_state?: Database['public']['Enums']['operating_state'] | null
+          owner_note?: string
           price_visibility?: Database['public']['Enums']['price_visibility']
           revision_number: number
           status?: Database['public']['Enums']['revision_status']
           submitted_at?: string | null
           title?: string
           updated_at?: string
+          usage_unknown?: boolean
           year?: number | null
         }
         Update: {
@@ -201,19 +247,25 @@ export type Database = {
           currency?: string
           decided_at?: string | null
           decided_by?: string | null
+          declaration_version?: string | null
           description?: string
           id?: string
           kind?: Database['public']['Enums']['asset_kind']
           known_defects?: string
           location_city?: string | null
           location_department?: string | null
+          maintenance?: Database['public']['Enums']['maintenance_records'] | null
           model?: string
+          no_known_defects?: boolean
+          operating_state?: Database['public']['Enums']['operating_state'] | null
+          owner_note?: string
           price_visibility?: Database['public']['Enums']['price_visibility']
           revision_number?: number
           status?: Database['public']['Enums']['revision_status']
           submitted_at?: string | null
           title?: string
           updated_at?: string
+          usage_unknown?: boolean
           year?: number | null
         }
         Relationships: [
@@ -223,6 +275,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'assets'
             referencedColumns: ['id', 'kind']
+          },
+          {
+            foreignKeyName: 'asset_revisions_asset_id_kind_fkey'
+            columns: ['asset_id', 'kind']
+            isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id', 'kind']
+          },
+          {
+            foreignKeyName: 'asset_revisions_asset_id_kind_fkey'
+            columns: ['asset_id', 'kind']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id', 'kind']
           },
           {
             foreignKeyName: 'asset_revisions_asset_id_kind_fkey'
@@ -258,6 +324,7 @@ export type Database = {
         Row: {
           availability: Database['public']['Enums']['asset_availability']
           category_code: string
+          client_key: string | null
           created_at: string
           created_by: string | null
           id: string
@@ -270,6 +337,7 @@ export type Database = {
         Insert: {
           availability?: Database['public']['Enums']['asset_availability']
           category_code: string
+          client_key?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -281,6 +349,7 @@ export type Database = {
         Update: {
           availability?: Database['public']['Enums']['asset_availability']
           category_code?: string
+          client_key?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -403,6 +472,20 @@ export type Database = {
             foreignKeyName: 'commercial_authorizations_asset_id_fkey'
             columns: ['asset_id']
             isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'commercial_authorizations_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'commercial_authorizations_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
             referencedRelation: 'staff_inventory'
             referencedColumns: ['asset_id']
           },
@@ -419,6 +502,157 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
+          },
+        ]
+      }
+      lead_notes: {
+        Row: {
+          author_id: string | null
+          created_at: string
+          id: number
+          lead_id: string
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          created_at?: string
+          id?: never
+          lead_id: string
+          note: string
+        }
+        Update: {
+          author_id?: string | null
+          created_at?: string
+          id?: never
+          lead_id?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'lead_notes_author_id_fkey'
+            columns: ['author_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lead_notes_lead_id_fkey'
+            columns: ['lead_id']
+            isOneToOne: false
+            referencedRelation: 'lead_inbox'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lead_notes_lead_id_fkey'
+            columns: ['lead_id']
+            isOneToOne: false
+            referencedRelation: 'leads'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          asset_id: string
+          consent_version: string
+          consented_at: string
+          contacted_at: string | null
+          contacted_by: string | null
+          created_at: string
+          id: string
+          idempotency_key: string
+          interest: Database['public']['Enums']['lead_interest']
+          message: string
+          name: string
+          phone_e164: string
+          reference_code: string
+          revision_id: string
+          source_channel: string
+          status: Database['public']['Enums']['lead_status']
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          consent_version: string
+          consented_at?: string
+          contacted_at?: string | null
+          contacted_by?: string | null
+          created_at?: string
+          id?: string
+          idempotency_key: string
+          interest: Database['public']['Enums']['lead_interest']
+          message?: string
+          name: string
+          phone_e164: string
+          reference_code?: string
+          revision_id: string
+          source_channel?: string
+          status?: Database['public']['Enums']['lead_status']
+          updated_at?: string
+        }
+        Update: {
+          asset_id?: string
+          consent_version?: string
+          consented_at?: string
+          contacted_at?: string | null
+          contacted_by?: string | null
+          created_at?: string
+          id?: string
+          idempotency_key?: string
+          interest?: Database['public']['Enums']['lead_interest']
+          message?: string
+          name?: string
+          phone_e164?: string
+          reference_code?: string
+          revision_id?: string
+          source_channel?: string
+          status?: Database['public']['Enums']['lead_status']
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'assets'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'leads_contacted_by_fkey'
+            columns: ['contacted_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'leads_revision_id_asset_id_fkey'
+            columns: ['revision_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'asset_revisions'
+            referencedColumns: ['id', 'asset_id']
           },
         ]
       }
@@ -461,6 +695,20 @@ export type Database = {
             isOneToOne: true
             referencedRelation: 'assets'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'listings_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: true
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'listings_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: true
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
           },
           {
             foreignKeyName: 'listings_asset_id_fkey'
@@ -593,6 +841,7 @@ export type Database = {
           active: boolean
           id: string
           kind: Database['public']['Enums']['asset_kind']
+          max_photos: number
           required: boolean
           sort_order: number
           title: string
@@ -603,6 +852,7 @@ export type Database = {
           active?: boolean
           id: string
           kind: Database['public']['Enums']['asset_kind']
+          max_photos?: number
           required?: boolean
           sort_order: number
           title: string
@@ -612,10 +862,42 @@ export type Database = {
           active?: boolean
           id?: string
           kind?: Database['public']['Enums']['asset_kind']
+          max_photos?: number
           required?: boolean
           sort_order?: number
           title?: string
           visibility?: Database['public']['Enums']['slot_visibility']
+        }
+        Relationships: []
+      }
+      product_events: {
+        Row: {
+          asset_id: string | null
+          dedupe_key: string | null
+          detail: string | null
+          id: number
+          kind: Database['public']['Enums']['asset_kind'] | null
+          name: string
+          occurred_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id?: string | null
+          dedupe_key?: string | null
+          detail?: string | null
+          id?: never
+          kind?: Database['public']['Enums']['asset_kind'] | null
+          name: string
+          occurred_at?: string
+        }
+        Update: {
+          asset_id?: string | null
+          dedupe_key?: string | null
+          detail?: string | null
+          id?: never
+          kind?: Database['public']['Enums']['asset_kind'] | null
+          name?: string
+          occurred_at?: string
         }
         Relationships: []
       }
@@ -624,7 +906,12 @@ export type Database = {
           created_at: string
           display_name: string
           id: string
+          location_city: string | null
+          location_department: string | null
           phone_e164: string | null
+          privacy_accepted_at: string | null
+          privacy_version: string | null
+          surname: string
           updated_at: string
         }
         ComputedFields: never
@@ -632,17 +919,79 @@ export type Database = {
           created_at?: string
           display_name?: string
           id: string
+          location_city?: string | null
+          location_department?: string | null
           phone_e164?: string | null
+          privacy_accepted_at?: string | null
+          privacy_version?: string | null
+          surname?: string
           updated_at?: string
         }
         Update: {
           created_at?: string
           display_name?: string
           id?: string
+          location_city?: string | null
+          location_department?: string | null
           phone_e164?: string | null
+          privacy_accepted_at?: string | null
+          privacy_version?: string | null
+          surname?: string
           updated_at?: string
         }
         Relationships: []
+      }
+      revision_corrections: {
+        Row: {
+          asset_id: string
+          created_at: string
+          event_id: number
+          id: string
+          message: string
+          resolved_at: string | null
+          revision_id: string
+          target: string | null
+          target_kind: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          created_at?: string
+          event_id: number
+          id?: string
+          message: string
+          resolved_at?: string | null
+          revision_id: string
+          target?: string | null
+          target_kind: string
+        }
+        Update: {
+          asset_id?: string
+          created_at?: string
+          event_id?: number
+          id?: string
+          message?: string
+          resolved_at?: string | null
+          revision_id?: string
+          target?: string | null
+          target_kind?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'revision_corrections_event_id_fkey'
+            columns: ['event_id']
+            isOneToOne: false
+            referencedRelation: 'moderation_events'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'revision_corrections_revision_id_asset_id_fkey'
+            columns: ['revision_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'asset_revisions'
+            referencedColumns: ['id', 'asset_id']
+          },
+        ]
       }
       revision_media: {
         Row: {
@@ -762,6 +1111,112 @@ export type Database = {
       }
     }
     Views: {
+      lead_inbox: {
+        Row: {
+          asset_id: string
+          asset_reference: string
+          asset_title: string
+          availability: Database['public']['Enums']['asset_availability']
+          consent_version: string
+          consented_at: string
+          contacted_at: string | null
+          created_at: string
+          id: string
+          interest: Database['public']['Enums']['lead_interest']
+          kind: Database['public']['Enums']['asset_kind']
+          listing_status: Database['public']['Enums']['listing_status'] | null
+          message: string
+          name: string
+          note_count: number | null
+          phone_e164: string
+          reference_code: string
+          slug: string | null
+          source_channel: string
+          status: Database['public']['Enums']['lead_status']
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'assets'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'leads_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+        ]
+      }
+      moderation_queue: {
+        Row: {
+          asset_id: string
+          authorized: boolean | null
+          availability: Database['public']['Enums']['asset_availability']
+          category_label: string
+          flagged_photos: number | null
+          kind: Database['public']['Enums']['asset_kind']
+          latest_is_published: boolean | null
+          listing_status: Database['public']['Enums']['listing_status'] | null
+          missing_photos: number | null
+          open_corrections: number | null
+          owner_name: string | null
+          photo_count: number | null
+          reference_code: string
+          revision_id: string
+          revision_number: number
+          revision_status: Database['public']['Enums']['revision_status']
+          submitted_at: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      my_listings: {
+        Row: {
+          asset_id: string
+          authorized: boolean | null
+          availability: Database['public']['Enums']['asset_availability']
+          brand: string
+          category_label: string
+          cover_media_id: string | null
+          kind: Database['public']['Enums']['asset_kind']
+          listing_status: Database['public']['Enums']['listing_status'] | null
+          model: string
+          open_corrections: number | null
+          published_revision_id: string | null
+          reference_code: string
+          revision_id: string
+          revision_number: number
+          revision_status: Database['public']['Enums']['revision_status']
+          slug: string | null
+          submitted_at: string | null
+          title: string
+          updated_at: string
+          year: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       public_listing_media: {
         Row: {
           height: number | null
@@ -802,8 +1257,10 @@ export type Database = {
           last_published_at: string
           location_city: string | null
           location_department: string | null
+          maintenance: Database['public']['Enums']['maintenance_records'] | null
           mileage_km: number | null
           model: string
+          operating_state: Database['public']['Enums']['operating_state'] | null
           operating_weight_kg: number | null
           price_cop: number | null
           price_visibility: Database['public']['Enums']['price_visibility']
@@ -863,6 +1320,7 @@ export type Database = {
       }
     }
     Functions: {
+      add_lead_note: { Args: { p_lead_id: string; p_note: string }; Returns: number }
       approve_revision: {
         Args: { p_internal_note?: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
@@ -883,7 +1341,22 @@ export type Database = {
         }
         Returns: string
       }
+      attach_owner_media: {
+        Args: {
+          p_byte_size: number
+          p_flags: string[]
+          p_hash: string
+          p_height: number
+          p_object_path: string
+          p_replace_media_id?: string
+          p_revision_id: string
+          p_slot_id: string
+          p_width: number
+        }
+        Returns: string
+      }
       clear_media_promotion: { Args: { p_media_id: string }; Returns: undefined }
+      complete_listing_step: { Args: { p_revision_id: string; p_step: string }; Returns: undefined }
       create_managed_asset: {
         Args: {
           p_category_code: string
@@ -897,14 +1370,34 @@ export type Database = {
         Args: { p_media_id: string; p_revision_id: string }
         Returns: undefined
       }
+      detach_owner_media: {
+        Args: { p_media_id: string; p_revision_id: string }
+        Returns: undefined
+      }
+      discard_owner_draft: { Args: { p_revision_id: string }; Returns: undefined }
       mark_media_promoted: { Args: { p_media_id: string }; Returns: undefined }
+      owner_contact: {
+        Args: { p_asset_id: string }
+        Returns: {
+          display_name: string
+          email: string
+          phone_e164: string
+          surname: string
+        }[]
+      }
+      owner_listing_missing: { Args: { p_revision_id: string }; Returns: string[] }
       publish_revision: { Args: { p_revision_id: string }; Returns: string }
       record_commercial_authorization: {
         Args: { p_agreement_reference: string; p_asset_id: string; p_valid_until?: string }
         Returns: string
       }
+      record_public_signal: { Args: { p_name: string; p_slug?: string }; Returns: undefined }
       reject_revision: {
         Args: { p_internal_note?: string; p_message_to_owner: string; p_revision_id: string }
+        Returns: Database['public']['Enums']['revision_status']
+      }
+      request_listing_corrections: {
+        Args: { p_internal_note?: string; p_items: Json; p_message?: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
       request_revision_changes: {
@@ -916,6 +1409,10 @@ export type Database = {
         Args: { p_content: Json; p_expected_version: string; p_revision_id: string }
         Returns: string
       }
+      save_owner_draft: {
+        Args: { p_expected_version: string; p_patch: Json; p_revision_id: string }
+        Returns: string
+      }
       set_asset_availability: {
         Args: {
           p_asset_id: string
@@ -923,12 +1420,46 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_correction_resolved: {
+        Args: { p_correction_id: string; p_resolved: boolean }
+        Returns: undefined
+      }
+      set_lead_status: {
+        Args: { p_lead_id: string; p_status: Database['public']['Enums']['lead_status'] }
+        Returns: undefined
+      }
+      staff_session_state: { Args: Record<PropertyKey, never>; Returns: string }
       stale_public_files: {
         Args: { p_asset_id?: string; p_min_age?: string }
         Returns: {
           media_id: string
           object_name: string
         }[]
+      }
+      start_owner_listing: {
+        Args: {
+          p_category_code: string
+          p_client_key: string
+          p_kind: Database['public']['Enums']['asset_kind']
+        }
+        Returns: string
+      }
+      submit_listing_inquiry: {
+        Args: {
+          p_client?: string
+          p_consent_version: string
+          p_idempotency_key: string
+          p_interest: Database['public']['Enums']['lead_interest']
+          p_message: string
+          p_name: string
+          p_phone: string
+          p_slug: string
+        }
+        Returns: string
+      }
+      submit_owner_listing: {
+        Args: { p_declaration_version: string; p_expected_version: string; p_revision_id: string }
+        Returns: Database['public']['Enums']['revision_status']
       }
       submit_revision: {
         Args: { p_revision_id: string }
@@ -942,9 +1473,13 @@ export type Database = {
       asset_kind: 'machinery' | 'vehicle'
       authorization_status: 'active' | 'revoked'
       fuel: 'gasoline' | 'diesel' | 'hybrid' | 'electric' | 'gas'
+      lead_interest: 'information' | 'visit' | 'offer'
+      lead_status: 'new' | 'contacted' | 'archived'
       listing_status: 'published' | 'paused' | 'withdrawn'
+      maintenance_records: 'complete' | 'partial' | 'none'
       media_status: 'pending' | 'approved' | 'rejected'
       moderation_action: 'submitted' | 'changes_requested' | 'approved' | 'rejected'
+      operating_state: 'working' | 'working_with_issues' | 'not_working'
       price_visibility: 'shown' | 'on_request'
       revision_status: 'draft' | 'submitted' | 'changes_requested' | 'approved' | 'rejected'
       slot_visibility: 'public' | 'verification_only'
@@ -1065,9 +1600,13 @@ export const Constants = {
       asset_kind: ['machinery', 'vehicle'],
       authorization_status: ['active', 'revoked'],
       fuel: ['gasoline', 'diesel', 'hybrid', 'electric', 'gas'],
+      lead_interest: ['information', 'visit', 'offer'],
+      lead_status: ['new', 'contacted', 'archived'],
       listing_status: ['published', 'paused', 'withdrawn'],
+      maintenance_records: ['complete', 'partial', 'none'],
       media_status: ['pending', 'approved', 'rejected'],
       moderation_action: ['submitted', 'changes_requested', 'approved', 'rejected'],
+      operating_state: ['working', 'working_with_issues', 'not_working'],
       price_visibility: ['shown', 'on_request'],
       revision_status: ['draft', 'submitted', 'changes_requested', 'approved', 'rejected'],
       slot_visibility: ['public', 'verification_only'],

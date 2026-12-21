@@ -89,7 +89,7 @@ select is((select count(*)::int from storage.objects where bucket_id in ('asset-
 
 -- Once the revision is submitted, its media can no longer be deleted by the owner.
 select tests.authenticate_as('00000000-0000-4000-8000-0000000000b2');
-select public.submit_revision('20000000-0000-4000-8000-000000000041');
+select tests.submit_without_photos('20000000-0000-4000-8000-000000000041');
 select is(
   tests.affected_rows($$ delete from storage.objects where bucket_id = 'asset-drafts' $$),
   0, 'media of a submitted revision cannot be deleted by the owner');

@@ -36,7 +36,7 @@ select lives_ok(format($$ select public.save_managed_draft(%L, %L, '{"title":"Ex
   'staff saves a complete draft');
 select tests.authenticate_as('00000000-0000-4000-8000-0000000000b1');
 select throws_ok(format($$ select public.save_managed_draft(%L, now(), '{}') $$, pg_temp.g('rev')), '42501', null, 'an owner cannot edit managed drafts');
-select throws_ok(format($$ select public.submit_revision(%L) $$, pg_temp.g('rev')), 'P0002', null, 'an owner cannot submit managed drafts');
+select throws_ok(format($$ select public.submit_revision(%L) $$, pg_temp.g('rev')), '42501', null, 'an owner cannot submit managed drafts');
 select throws_ok(format($$ select public.create_revision_from_latest(%L) $$, pg_temp.g('asset')), 'P0002', null, 'an owner cannot version managed assets');
 
 -- ------------------------------------------------------------------ private photos

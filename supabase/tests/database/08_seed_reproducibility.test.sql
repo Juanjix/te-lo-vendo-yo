@@ -12,7 +12,7 @@ select results_eq(
   'seeded assets and revisions match the documented scenario'
 );
 select is((select count(*)::int from public.public_listings), 1, 'one public listing after seeding');
-select is((select count(*)::int from public.staff_members where active), 1, 'exactly one synthetic staff member');
+select is((select count(*)::int from public.staff_members where active), 2, 'exactly two synthetic staff members (one without second factor)');
 select is(
   (select count(*)::int from auth.users where email not like '%@tlv.test'),
   0, 'every seeded account uses the reserved synthetic domain'

@@ -36,7 +36,7 @@ select throws_ok(
   $$ insert into public.assets (kind, category_code, owner_id) values ('vehicle', 'carros', '00000000-0000-4000-8000-0000000000b1') $$,
   '42501', null, 'owner B cannot create an asset in the name of owner A');
 select throws_ok(
-  $$ select public.submit_revision((select '20000000-0000-4000-8000-000000000031'::uuid)) $$,
+  $$ select public.submit_owner_listing('20000000-0000-4000-8000-000000000031', now(), 'declaracion-prueba') $$,
   'P0002', null, 'owner B cannot submit owner A revision (not found for the caller)');
 select throws_ok(
   $$ select public.create_revision_from_latest('10000000-0000-4000-8000-000000000001') $$,

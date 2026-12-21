@@ -3,7 +3,8 @@
 -- Applied by `supabase db reset` (and scripts/db/local-postgres.sh reset).
 --
 -- Accounts (password for all: see README §Cuentas sintéticas; local only):
---   personal.demo@tlv.test     staff (granted below with private.grant_staff)
+--   personal.demo@tlv.test     staff (granted below with private.grant_staff), second factor enrolled
+--   personal.nuevo@tlv.test    staff without a second factor yet (enrolment, RFC-005)
 --   propietaria.a@tlv.test     owner A
 --   propietario.b@tlv.test     owner B
 --   sin.permisos@tlv.test      authenticated user without assets or staff role
@@ -15,6 +16,7 @@
 -- Fixed ids keep the seed reproducible (database tests and README refer to them).
 -- users
 --   00000000-0000-4000-8000-0000000000a1  staff
+--   00000000-0000-4000-8000-0000000000a2  staff without second factor
 --   00000000-0000-4000-8000-0000000000b1  owner A
 --   00000000-0000-4000-8000-0000000000b2  owner B
 --   00000000-0000-4000-8000-0000000000c1  no permissions
@@ -31,6 +33,7 @@ select
   jsonb_build_object('display_name', u.display_name), now(), now(), '', '', '', ''
 from (values
   ('00000000-0000-4000-8000-0000000000a1'::uuid, 'personal.demo@tlv.test', 'Personal demo (sintético)'),
+  ('00000000-0000-4000-8000-0000000000a2'::uuid, 'personal.nuevo@tlv.test', 'Personal sin segundo factor (sintético)'),
   ('00000000-0000-4000-8000-0000000000b1'::uuid, 'propietaria.a@tlv.test', 'Propietaria A (sintética)'),
   ('00000000-0000-4000-8000-0000000000b2'::uuid, 'propietario.b@tlv.test', 'Propietario B (sintético)'),
   ('00000000-0000-4000-8000-0000000000c1'::uuid, 'sin.permisos@tlv.test', 'Usuario sin permisos (sintético)')
@@ -44,10 +47,27 @@ where u.email like '%@tlv.test';
 
 -- Staff membership: privileged path only (not reachable through the API).
 select private.grant_staff('00000000-0000-4000-8000-0000000000a1', 'seed: synthetic local staff');
+select private.grant_staff('00000000-0000-4000-8000-0000000000a2', 'seed: synthetic local staff');
+
+-- Second factor of the demo staff account. The secret is public on purpose: it only exists in local
+-- databases created by this seed. Add it to an authenticator app to use the panel (README).
+insert into auth.mfa_factors (id, user_id, friendly_name, factor_type, status, secret, created_at, updated_at)
+values ('00000000-0000-4000-8000-00000000fa01', '00000000-0000-4000-8000-0000000000a1',
+        'Demo local', 'totp', 'verified', 'TLVLOCALDEMOSECRETNOTREAL234567A', now(), now());
 
 -- Helper to act as a user inside this seed (session-level, reset at the end).
 create function pg_temp.act_as(p_user uuid) returns void language sql as $$
-  select set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, false);
+  -- aal2 + a recent code, as the Auth server issues after the second factor. Harmless for owners.
+  select set_config('request.jwt.claims', json_build_object(
+    'sub', p_user, 'role', 'authenticated', 'aal', 'aal2',
+    'amr', json_build_array(json_build_object('method', 'totp', 'timestamp', extract(epoch from now())::bigint))
+  )::text, false);
+$$;
+
+-- These listings predate the photo requirement of RFC-005 (the seed has no image files), so they are
+-- sent with the content rules only. API roles cannot execute this function.
+create function pg_temp.submit(p_revision uuid) returns void language sql as $$
+  select private.mark_submitted(r, private.missing_content(r)) from public.asset_revisions r where r.id = p_revision;
 $$;
 
 -- -----------------------------------------------------------------------------
@@ -79,8 +99,8 @@ insert into public.machinery_specs (revision_id, hours_used, operating_weight_kg
   ('20000000-0000-4000-8000-000000000011', 8450, 20000),
   ('20000000-0000-4000-8000-000000000031', 6100, null);
 
-select public.submit_revision('20000000-0000-4000-8000-000000000011');
-select public.submit_revision('20000000-0000-4000-8000-000000000031');
+select pg_temp.submit('20000000-0000-4000-8000-000000000011');
+select pg_temp.submit('20000000-0000-4000-8000-000000000031');
 
 -- -----------------------------------------------------------------------------
 -- Assets 2 and 4 · owner B · vehicles
@@ -111,8 +131,8 @@ insert into public.vehicle_specs (revision_id, mileage_km, transmission, fuel, d
   ('20000000-0000-4000-8000-000000000021', 38000, 'automatic', 'diesel', true),
   ('20000000-0000-4000-8000-000000000041', 72000, 'manual', 'gasoline', null);
 
-select public.submit_revision('20000000-0000-4000-8000-000000000021');
-select public.submit_revision('20000000-0000-4000-8000-000000000041');
+select pg_temp.submit('20000000-0000-4000-8000-000000000021');
+select pg_temp.submit('20000000-0000-4000-8000-000000000041');
 
 -- -----------------------------------------------------------------------------
 -- Staff decisions
@@ -121,8 +141,9 @@ select pg_temp.act_as('00000000-0000-4000-8000-0000000000a1');
 
 select public.approve_revision('20000000-0000-4000-8000-000000000011', 'Nota interna sintética: fotos revisadas.');
 select public.approve_revision('20000000-0000-4000-8000-000000000031');
-select public.request_revision_changes(
+select public.request_listing_corrections(
   '20000000-0000-4000-8000-000000000041',
+  '[{"kind": "photo", "target": "vehicle.dashboard", "message": "Falta la foto del tablero con el kilometraje visible."}]',
   'Falta la foto del tablero con el kilometraje visible.',
   'Nota interna sintética: confirmar documentos antes de aprobar.'
 );

@@ -36,7 +36,7 @@ select is(
 -- Resubmission and publication switch are traced too.
 select tests.authenticate_as('00000000-0000-4000-8000-0000000000b2');
 update public.vehicle_specs set mileage_km = 72001 where revision_id = '20000000-0000-4000-8000-000000000041';
-select public.submit_revision('20000000-0000-4000-8000-000000000041');
+select tests.submit_without_photos('20000000-0000-4000-8000-000000000041');
 select tests.clear_authentication();
 select is(
   (select count(*)::int from public.audit_events where action = 'revision.resubmitted'

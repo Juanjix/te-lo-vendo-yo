@@ -43,7 +43,7 @@ select throws_ok($$ select public.publish_revision('20000000-0000-4000-8000-0000
 -- ---------------------------------------------------------------- scenario 7
 -- Owner A submits rev 2 (new price) of the published TLV-0001.
 select tests.authenticate_as('00000000-0000-4000-8000-0000000000b1');
-select public.submit_revision((select id from public.asset_revisions where asset_id = '10000000-0000-4000-8000-000000000001' and revision_number = 2));
+select tests.submit_without_photos((select id from public.asset_revisions where asset_id = '10000000-0000-4000-8000-000000000001' and revision_number = 2));
 select tests.authenticate_as_anon();
 select is((select price_cop from public.public_listings where slug = 'tlv-0001'), 385000000::bigint,
   'a submitted revision does not replace the published one');
@@ -96,7 +96,7 @@ select throws_ok(
 
 -- ---------------------------------------------------------------- scenario 11
 select tests.authenticate_as('00000000-0000-4000-8000-0000000000b2');
-select throws_ok($$ select public.submit_revision('20000000-0000-4000-8000-000000000021') $$,
+select throws_ok($$ select public.submit_owner_listing('20000000-0000-4000-8000-000000000021', now(), 'declaracion-prueba') $$,
   'TLV02', null, 'duplicate submission is rejected safely');
 select throws_ok(
   $$ insert into public.asset_revisions (asset_id, kind, title) values ('10000000-0000-4000-8000-000000000002', 'vehicle', 'Segundo borrador') $$,
@@ -131,7 +131,7 @@ values ('vehicle', 'carros', '00000000-0000-4000-8000-0000000000b1');
 insert into public.asset_revisions (asset_id, kind, title)
 select id, 'vehicle', 'Borrador incompleto' from public.assets
 where owner_id = '00000000-0000-4000-8000-0000000000b1' and kind = 'vehicle';
-select throws_ok($$ select public.submit_revision((select id from public.asset_revisions where title = 'Borrador incompleto')) $$,
+select throws_ok($$ select public.submit_owner_listing(id, updated_at, 'declaracion-prueba') from public.asset_revisions where title = 'Borrador incompleto' $$,
   'TLV03', null, 'an incomplete revision cannot be submitted');
 
 select * from finish();
