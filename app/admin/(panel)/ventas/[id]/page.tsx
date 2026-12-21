@@ -408,8 +408,10 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                       <TextLink key="o" href={`/admin/oportunidades/${sale.opportunity_id}`}>
                         {sale.buyer_name}
                       </TextLink>
-                    ) : (
+                    ) : sale.attribution === 'owner' ? (
                       'Lo trajo el propietario'
+                    ) : (
+                      'Sin interesado vinculado'
                     ),
                   ],
                   [

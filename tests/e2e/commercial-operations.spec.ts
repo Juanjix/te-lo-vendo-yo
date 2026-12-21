@@ -311,10 +311,13 @@ test.describe('C. seguridad', () => {
       await page.goto(route)
       await expect(page, route).toHaveURL(/\/admin\/ingresar/)
     }
-    await staffPassword(page)
-    await expect(page).toHaveURL(/\/admin\/verificacion/)
+    await expect(async () => {
+      await staffPassword(page)
+      await expect(page).toHaveURL(/\/admin\/verificacion/)
+    }).toPass({ timeout: 20_000 })
     await page.goto('/admin/ventas')
-    await expect(page).toHaveURL(/\/admin\/verificacion/)
+    // Another suite that enters the code closes this half-open session: then it asks to sign in.
+    await expect(page).toHaveURL(/\/admin\/(verificacion|ingresar)/)
     await expect(page.getByTestId('sales')).toHaveCount(0)
     await page.context().clearCookies()
     await ownerSignIn(page, 'propietaria.a@tlv.test')

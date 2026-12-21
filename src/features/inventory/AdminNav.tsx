@@ -46,7 +46,7 @@ export function AdminNav() {
   )
   return (
     <nav aria-label="Equipo interno" className="flex w-full flex-wrap items-center xl:w-auto">
-      <ul className="-mx-1 flex flex-wrap gap-x-1">{DAILY.map(link)}</ul>
+      <ul className="-ml-1 flex flex-wrap gap-x-1">{DAILY.map(link)}</ul>
       <button
         type="button"
         aria-expanded={open}

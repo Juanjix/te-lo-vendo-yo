@@ -156,11 +156,11 @@ test('datos: operaciones sintéticas de ejemplo', async () => {
   )
   await contact(d, 'Cierra esta semana.')
   await move(d)
-  await offer(d, 88_000, 'USD')
+  await offer(d, 280_000_000)
   const sale = await must(staff, 'rpc/confirm_sale', {
     p_opportunity_id: d,
-    p_final_price: 88_000,
-    p_currency: 'USD',
+    p_final_price: 280_000_000,
+    p_currency: 'COP',
     p_closed_on: today,
     p_notes: 'Venta sintética de ejemplo.',
     p_withdraw_listing: false,
@@ -178,14 +178,14 @@ test('datos: operaciones sintéticas de ejemplo', async () => {
     p_rate_bp: 400,
     p_base_amount: null,
     p_amount: null,
-    p_currency: 'USD',
+    p_currency: 'COP',
     p_terms_source: 'Modelo comercial v2',
     p_note: '',
   })
   await must(staff, 'rpc/confirm_commission', { p_commission_id: commission })
   await must(staff, 'rpc/record_commission_payment', {
     p_commission_id: commission,
-    p_amount: 1_000,
+    p_amount: 5_000_000,
     p_paid_on: today,
     p_reference: 'Recibo sintético 1',
     p_idempotency_key: randomUUID(),

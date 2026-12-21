@@ -100,6 +100,8 @@ export async function healthy(page: Page, name: string) {
   await page.evaluate(() =>
     Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))),
   )
+  // A link passing under the fixed header would count as a target too small.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   expect(await seriousViolations(page), name).toEqual([])
   expect(await overflow(page), name).toBeLessThanOrEqual(0)
 }
