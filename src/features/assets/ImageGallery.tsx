@@ -111,7 +111,7 @@ export function ImageGallery({
         ) : null}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-3">
           <p
-            className="bg-ink/80 text-paper px-3 py-1.5 text-sm"
+            className="bg-ink/80 text-paper px-3 py-1.5 text-xs sm:text-sm"
             aria-live="polite"
             aria-atomic="true"
           >
@@ -121,7 +121,7 @@ export function ImageGallery({
             ref={openerRef}
             type="button"
             onClick={() => setExpanded(true)}
-            className="bg-paper-raised text-ink hover:bg-signal transition-standard min-h-11 px-4 text-sm font-semibold"
+            className="bg-paper-raised text-ink hover:bg-signal transition-standard min-h-11 shrink-0 px-4 text-sm font-semibold whitespace-nowrap"
           >
             Ver en grande
           </button>

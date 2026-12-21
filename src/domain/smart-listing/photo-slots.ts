@@ -12,6 +12,8 @@ export interface PhotoSlotDefinition {
   readonly title: string
   readonly instructions: string
   readonly referenceImage: string
+  /** Own render of a well-framed photo, for the views that have one. */
+  readonly exampleImage?: string
   readonly required: boolean
   readonly order: number
   readonly visibility: SlotVisibility
@@ -25,6 +27,16 @@ export interface PhotoSlotDefinition {
 
 const DEFAULT_VALIDATION = { minWidth: 1200, minHeight: 800, maxBytes: 15 * 1024 * 1024 }
 const ref = (id: string) => `/prototype-media/slots/${id}.svg`
+const WITH_EXAMPLE = new Set([
+  'vehicle-front-34',
+  'vehicle-left',
+  'vehicle-right',
+  'vehicle-rear-34',
+  'machinery-overall-34',
+  'machinery-side',
+])
+const example = (id: string) =>
+  WITH_EXAMPLE.has(id) ? { exampleImage: `/prototype-media/slots/ejemplo-${id}.webp` } : {}
 
 const vehicle = (
   order: number,
@@ -39,6 +51,7 @@ const vehicle = (
   title,
   instructions,
   referenceImage: ref(`vehicle-${id}`),
+  ...example(`vehicle-${id}`),
   required,
   order,
   visibility: 'public',
@@ -59,6 +72,7 @@ const machine = (
   title,
   instructions,
   referenceImage: ref(`machinery-${id}`),
+  ...example(`machinery-${id}`),
   required,
   order,
   visibility: options.visibility ?? 'public',

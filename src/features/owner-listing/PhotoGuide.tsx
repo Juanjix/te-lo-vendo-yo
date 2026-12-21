@@ -254,15 +254,35 @@ export function PhotoGuide({
           ) : null}
           {guide ? (
             <figure className="flex flex-col gap-1">
-              <Picture
-                src={guide.referenceImage}
-                alt={`Guía de encuadre: ${slot.title.toLowerCase()}`}
-                width={1000}
-                height={1000}
-                className="border-line aspect-square max-w-48 border object-cover md:max-w-64"
-              />
+              <div className={cx(guide.exampleImage && 'grid grid-cols-8 items-end gap-2')}>
+                {guide.exampleImage ? (
+                  <Picture
+                    src={guide.exampleImage}
+                    alt={`Ejemplo bien encuadrado: ${slot.title.toLowerCase()}`}
+                    width={800}
+                    height={500}
+                    className="bg-night col-span-5 aspect-[16/10] w-full object-cover"
+                  />
+                ) : null}
+                <Picture
+                  src={guide.referenceImage}
+                  alt={
+                    guide.exampleImage
+                      ? 'Plano visto desde arriba: dónde pararte con la cámara'
+                      : `Guía de encuadre: ${slot.title.toLowerCase()}`
+                  }
+                  width={1000}
+                  height={1000}
+                  className={cx(
+                    'border-line aspect-square border object-cover',
+                    guide.exampleImage ? 'col-span-3 w-full' : 'max-w-48 md:max-w-64',
+                  )}
+                />
+              </div>
               <figcaption className="text-ink-muted text-xs">
-                Así se encuadra (dibujo de referencia).
+                {guide.exampleImage
+                  ? 'Así queda bien encuadrada, y desde dónde sacarla (vista desde arriba).'
+                  : 'Así se encuadra (dibujo de referencia).'}
               </figcaption>
             </figure>
           ) : null}

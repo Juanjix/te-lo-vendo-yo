@@ -16,7 +16,7 @@ export function AdminNav() {
   const path = usePathname()
   return (
     <nav aria-label="Equipo interno">
-      <ul className="flex flex-wrap gap-x-1">
+      <ul className="-mx-1 flex flex-wrap sm:mx-0 sm:gap-x-1">
         {ITEMS.map(({ href, label }) => {
           const current = href === '/admin' ? path === href : path.startsWith(href)
           return (
@@ -25,7 +25,7 @@ export function AdminNav() {
                 href={href}
                 aria-current={current ? 'page' : undefined}
                 className={cx(
-                  'inline-flex min-h-11 items-center border-b-4 px-2 text-sm font-semibold sm:px-3',
+                  'inline-flex min-h-11 items-center border-b-4 px-1 text-xs font-semibold sm:px-3 sm:text-sm',
                   current ? 'border-signal' : 'hover:border-line-strong border-transparent',
                 )}
               >

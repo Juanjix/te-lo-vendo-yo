@@ -166,7 +166,7 @@ writeFileSync(
 const planVehicle = `<rect x="330" y="200" width="340" height="600" rx="70" fill="${C.light}" stroke="${C.ink}" stroke-width="6"/><rect x="360" y="300" width="280" height="150" rx="20" fill="${C.glass}" stroke="${C.ink}" stroke-width="4"/><rect x="360" y="480" width="280" height="270" rx="10" fill="#D9D7D1" stroke="${C.ink}" stroke-width="4"/><text x="500" y="186" text-anchor="middle" font-family="${FONT}" font-size="26" fill="${C.muted}">frente</text>`
 const planMachine = `<rect x="300" y="300" width="400" height="420" rx="30" fill="${C.ink}"/><rect x="330" y="340" width="340" height="340" fill="${C.signal}" stroke="${C.ink}" stroke-width="6"/><rect x="560" y="360" width="90" height="120" fill="${C.glass}" stroke="${C.ink}" stroke-width="4"/><path d="M500 340 L500 120 L560 120 L560 340Z" fill="${C.signal}" stroke="${C.ink}" stroke-width="6"/><text x="530" y="100" text-anchor="middle" font-family="${FONT}" font-size="26" fill="${C.muted}">brazo</text>`
 const camera = (x, y, angle) =>
-  `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M0 0 L-70 -42 L-70 42Z" fill="${C.signal}" opacity="0.55"/><rect x="-30" y="-22" width="60" height="44" rx="8" fill="${C.ink}"/><circle cx="0" cy="0" r="12" fill="${C.light}"/></g>`
+  `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M0 0 L70 -42 L70 42Z" fill="${C.signal}" opacity="0.55"/><rect x="-30" y="-22" width="60" height="44" rx="8" fill="${C.ink}"/><circle cx="0" cy="0" r="12" fill="${C.light}"/></g>`
 const slot = (id, plan, cam, title) =>
   writeFileSync(
     join(OUT, 'slots', `${id}.svg`),

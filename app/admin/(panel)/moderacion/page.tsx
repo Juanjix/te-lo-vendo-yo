@@ -60,7 +60,7 @@ export default async function ModerationPage({
           ))}
         </ul>
       </nav>
-      <form className="grid max-w-2xl gap-4 sm:grid-cols-3 sm:items-end">
+      <form className="grid max-w-2xl grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 sm:items-end">
         <input type="hidden" name="estado" value={filters.estado} />
         <FormField id="tipo" label="Tipo" optionalLabel="filtro">
           <Select name="tipo" defaultValue={filters.tipo}>
@@ -75,7 +75,7 @@ export default async function ModerationPage({
             <option value="recientes">Más recientes primero</option>
           </Select>
         </FormField>
-        <Button type="submit" variant="secondary" className="min-h-12">
+        <Button type="submit" variant="secondary" className="col-span-2 min-h-12 sm:col-span-1">
           Aplicar
         </Button>
       </form>

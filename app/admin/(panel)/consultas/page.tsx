@@ -48,7 +48,7 @@ export default async function LeadsPage({
           cuenta como consulta.
         </p>
       </div>
-      <form className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end" role="search">
+      <form className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-5 lg:items-end" role="search">
         <FormField id="estado" label="Estado" optionalLabel="filtro">
           <Select
             name="estado"
@@ -62,7 +62,7 @@ export default async function LeadsPage({
             ))}
           </Select>
         </FormField>
-        <FormField id="activo" label="Referencia del activo" optionalLabel="filtro">
+        <FormField id="activo" label="Referencia" optionalLabel="filtro">
           <Input name="activo" defaultValue={filters.activo} placeholder="TLV-0000" />
         </FormField>
         <FormField id="desde" label="Desde" optionalLabel="filtro">
@@ -71,7 +71,7 @@ export default async function LeadsPage({
         <FormField id="hasta" label="Hasta" optionalLabel="filtro">
           <Input name="hasta" type="date" defaultValue={filters.hasta} />
         </FormField>
-        <Button type="submit" variant="secondary" className="min-h-12">
+        <Button type="submit" variant="secondary" className="col-span-2 min-h-12 lg:col-span-1">
           Filtrar
         </Button>
       </form>

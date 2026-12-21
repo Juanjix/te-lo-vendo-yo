@@ -214,7 +214,7 @@ export function OwnerListingWizard({ listing }: { listing: EditableListing }) {
             <p className="text-sm font-semibold" data-testid="step-counter">
               Paso {index + 1} de {OWNER_STEPS.length}
             </p>
-            <SaveState status={draft.status} savedAt={draft.savedAt} />
+            <SaveState status={draft.status} savedAt={draft.savedAt} className="hidden lg:block" />
           </div>
           <progress
             value={index + 1}
@@ -390,6 +390,12 @@ export function OwnerListingWizard({ listing }: { listing: EditableListing }) {
           ) : (
             <span />
           )}
+          {/* On a phone the top of the step scrolls away: what is saved stays in sight here. */}
+          <SaveState
+            status={draft.status}
+            savedAt={null}
+            className="flex-1 text-center leading-tight lg:hidden"
+          />
           {step === 'revision' ? (
             <Button
               size="lg"
@@ -422,13 +428,22 @@ const SAVE_TEXT: Record<SaveStatus, string> = {
   conflict: 'Sin guardar',
   expired: 'Sin guardar',
 }
-function SaveState({ status, savedAt }: { status: SaveStatus; savedAt: Date | null }) {
+function SaveState({
+  status,
+  savedAt,
+  className,
+}: {
+  status: SaveStatus
+  savedAt: Date | null
+  className?: string
+}) {
   return (
     <p
       data-testid="save-state"
       data-status={status}
       className={cx(
         'text-sm font-semibold',
+        className,
         status === 'saved'
           ? 'text-ink-muted'
           : status === 'pending' || status === 'saving'
