@@ -2,18 +2,14 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { addDays, dueLabel } from '@/domain/commerce/dates'
 import { FOLLOW_UP_KIND_LABELS, STAGE_LABELS, type Stage } from '@/domain/commerce/labels'
-import { formatMoney } from '@/domain/commerce/money'
+import { CURRENCIES, formatMoney } from '@/domain/commerce/money'
 import { STAGE_PARAM } from '@/domain/commerce/queries'
 import type { MoneyLine } from '@/domain/commerce/report'
 import type { AgendaRow, OpportunityRow } from '@/server/commerce/queries'
 import { cx } from '@/ui/cx'
 import { Choice, CommerceForm, Field, Panel } from './forms'
 
-export const linkClasses = 'underline underline-offset-4'
-export const CURRENCY_OPTIONS = [
-  ['COP', 'Pesos (COP)'],
-  ['USD', 'Dólares (USD)'],
-] as const
+const linkClasses = 'underline underline-offset-4'
 
 export function StageBadge({ stage }: { stage: Stage }) {
   return (
@@ -395,5 +391,40 @@ export function AgendaList({
         ) : null,
       )}
     </ul>
+  )
+}
+
+/** An amount always carries its currency. */
+export function MoneyFields({
+  name,
+  label,
+  defaultValue,
+  defaultCurrency,
+}: {
+  name: string
+  label: string
+  defaultValue?: string | undefined
+  defaultCurrency?: string | undefined
+}) {
+  return (
+    <div className="grid grid-cols-3 gap-3">
+      <div className="col-span-2">
+        <Field
+          name={name}
+          label={label}
+          required
+          inputMode="decimal"
+          maxLength={20}
+          defaultValue={defaultValue}
+        />
+      </div>
+      <Field
+        name="currency"
+        label="Moneda"
+        required
+        options={CURRENCIES.map((code) => [code, code] as const)}
+        defaultValue={defaultCurrency}
+      />
+    </div>
   )
 }
