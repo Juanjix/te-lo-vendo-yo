@@ -98,11 +98,11 @@ select is(
 );
 
 -- Hosted projects grant ALL to service_role by default (found 2026-12-20): writes stay limited to
--- profiles and to the media promotion step.
+-- the platform's own schemas. There are no exceptions in public, profiles included.
 select is(
   (select array_agg(c.relname::text order by c.relname)::text
    from pg_class c join pg_namespace n on n.oid = c.relnamespace
-   where n.nspname = 'public' and c.relkind = 'r' and c.relname <> 'profiles'
+   where n.nspname = 'public' and c.relkind = 'r'
      and (has_table_privilege('service_role', c.oid, 'INSERT')
        or has_table_privilege('service_role', c.oid, 'UPDATE')
        or has_table_privilege('service_role', c.oid, 'DELETE')

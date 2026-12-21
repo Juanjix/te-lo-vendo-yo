@@ -923,10 +923,11 @@ export type Database = {
         }
         Returns: undefined
       }
-      stale_public_media: {
-        Args: { p_asset_id: string }
+      stale_public_files: {
+        Args: { p_asset_id?: string; p_min_age?: string }
         Returns: {
           media_id: string
+          object_name: string
         }[]
       }
       submit_revision: {

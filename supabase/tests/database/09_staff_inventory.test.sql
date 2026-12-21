@@ -102,9 +102,9 @@ select throws_ok(format($$ select public.publish_revision(%L) $$, pg_temp.g('rev
 select is(tests.affected_rows(format('delete from storage.objects where name = %L', pg_temp.g('pub1'))), 0, 'a live public photo cannot be deleted');
 select throws_ok(format($$ select public.clear_media_promotion(%L) $$, pg_temp.g('m1')), 'TLV02', null, 'a live photo stays promoted');
 select public.withdraw_listing(pg_temp.g('asset')::uuid);
-select is((select count(*)::int from public.stale_public_media(pg_temp.g('asset')::uuid)), 1, 'after withdrawal the public files are stale');
-select is(tests.affected_rows(format('delete from storage.objects where bucket_id = ''listing-media'' and name like %L', pg_temp.g('asset') || '/%')), 3, 'and can be deleted');
+select is((select count(*)::int from public.stale_public_files(pg_temp.g('asset')::uuid)), 3, 'after withdrawal the public files are stale');
 select lives_ok(format($$ select public.clear_media_promotion(%L) $$, pg_temp.g('m1')), 'the promotion is cleared');
+select is(tests.affected_rows(format('delete from storage.objects where bucket_id = ''listing-media'' and name like %L', pg_temp.g('asset') || '/%')), 3, 'and can be deleted');
 select tests.authenticate_as_anon();
 select is((select count(*)::int from public.public_listings where slug = pg_temp.g('slug')), 0, 'a withdrawn listing is not public');
 
