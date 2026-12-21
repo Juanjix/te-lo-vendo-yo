@@ -11,7 +11,7 @@ export const STORYBOARDS = {
   vender: {
     format: 'vertical',
     music: { bpm: 98, key: 0, chords: 'warm', pattern: 'steady' },
-    poster: 2.4,
+    poster: 1.1,
     scenes: [
       {
         clip: 'v-portada',
@@ -151,7 +151,7 @@ export const STORYBOARDS = {
   administrar: {
     format: 'horizontal',
     music: { bpm: 92, key: -2, chords: 'warm', pattern: 'gentle' },
-    poster: 21,
+    poster: 17,
     scenes: [
       {
         clip: 'a-ingreso',
@@ -267,7 +267,7 @@ export const STORYBOARDS = {
   'business-experience': {
     format: 'horizontal',
     music: { bpm: 96, key: 0, chords: 'open', pattern: 'gentle' },
-    poster: 32,
+    poster: 5.5,
     scenes: [
       { logo: true, fit: 2.6 },
       {

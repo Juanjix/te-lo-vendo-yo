@@ -43,3 +43,6 @@ supabase/.branches/
 supabase/.env
 supabase/functions/.env
 supabase/signing_keys.json
+
+# RFC-005.1 videos: about 70 MB, reproducible with `pnpm demo:video`; posters are tracked
+evidence/rfc-005.1/video/*.mp4

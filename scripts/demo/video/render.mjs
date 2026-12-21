@@ -69,16 +69,20 @@ async function* framesOf(s) {
   const child = spawn(
     'ffmpeg',
     ['-v', 'error', ...pick(s), '-vf', filter(s), '-q:v', '2', '-f', 'mjpeg', '-'],
-    { stdio: ['ignore', 'pipe', 'inherit'] },
+    { stdio: ['ignore', 'pipe', 'ignore'] },
   )
   let buffer = Buffer.alloc(0)
-  for await (const chunk of child.stdout) {
-    buffer = Buffer.concat([buffer, chunk])
-    let end
-    while ((end = buffer.indexOf(Buffer.from([0xff, 0xd9]))) >= 0) {
-      yield buffer.subarray(0, end + 2)
-      buffer = buffer.subarray(end + 2)
+  try {
+    for await (const chunk of child.stdout) {
+      buffer = Buffer.concat([buffer, chunk])
+      let end
+      while ((end = buffer.indexOf(Buffer.from([0xff, 0xd9]))) >= 0) {
+        yield buffer.subarray(0, end + 2)
+        buffer = buffer.subarray(end + 2)
+      }
     }
+  } finally {
+    child.kill() // a scene may end before its recording does
   }
 }
 let serial = 0
@@ -174,6 +178,7 @@ if (flag === '--stills') {
     const { scene, state } = frameAt(timeline, i)
     if (scene !== current) {
       if (scene.clip && last && state.push < 1) await put('out', last)
+      await source?.return()
       current = scene
       source = scene.clip ? framesOf(scene) : null
     }
@@ -189,6 +194,7 @@ if (flag === '--stills') {
         `${name} ${i + 1}/${timeline.frames} · ${((Date.now() - began) / (i + 1)).toFixed(0)} ms/cuadro`,
       )
   }
+  await source?.return()
   encoder.stdin.end()
   await finished
   console.log(`${name}: ${timeline.seconds.toFixed(1)} s`)
