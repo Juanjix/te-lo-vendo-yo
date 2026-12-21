@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { STAGE_LABELS } from '@/domain/commerce/labels'
 import { REVISION_STATUS_LABELS } from '@/domain/inventory/labels'
 import { correctionLabel, missingLabels } from '@/domain/listing/corrections'
 import { QUALITY_LABELS, toQualityFlags } from '@/domain/media/quality'
@@ -12,7 +13,9 @@ import { formValues, summaryRows } from '@/features/inventory/view-model'
 import { WorkflowPanel } from '@/features/inventory/WorkflowPanel'
 import { requireStaffSession } from '@/server/auth/staff'
 import { loadAsset, loadOwnerSide, recentActivity } from '@/server/inventory/queries'
+import { assetOpportunities } from '@/server/commerce/queries'
 import { Picture } from '@/ui/Picture'
+import { TextLink } from '@/ui/TextLink'
 
 export const metadata: Metadata = { title: 'Activo' }
 /** Publishing prepares every photo within this request. */
@@ -29,15 +32,16 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
 
   const mediaIds = latest.revision_media.map((m) => m.media_id)
   const managed = asset.owner_id === null
-  const [media, stale, activity, owner] = await Promise.all([
+  const [media, stale, activity, owner, buyers] = await Promise.all([
     mediaIds.length
       ? session.db.from('asset_media').select('id, width, height, quality_flags').in('id', mediaIds)
       : { data: [], error: null },
     session.db.rpc('stale_public_files', { p_asset_id: id }),
     recentActivity(session.db, id, 12),
     managed ? null : loadOwnerSide(session.db, id, latest.id),
+    assetOpportunities(session.db, id),
   ])
-  if (media.error || !activity || (!managed && !owner)) return <LoadError />
+  if (media.error || !activity || !buyers || (!managed && !owner)) return <LoadError />
   const sizes = new Map(media.data.map((m) => [m.id, m]))
   const photos = [...latest.revision_media]
     .sort((a, b) => a.position - b.position)
@@ -248,6 +252,30 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
                   {latest.owner_note}
                 </p>
               ) : null}
+            </section>
+          ) : null}
+          {buyers.length ? (
+            <section
+              aria-labelledby="interesados"
+              className="flex flex-col gap-2 text-sm"
+              data-testid="asset-buyers"
+            >
+              <h2 id="interesados" className="text-xl">
+                Interesados
+              </h2>
+              <ul className="flex flex-col gap-1">
+                {buyers.map((b) => (
+                  <li key={b.id} className="flex flex-wrap items-center gap-x-3">
+                    <TextLink
+                      href={`/admin/oportunidades/${b.id}`}
+                      className="inline-flex min-h-11 items-center"
+                    >
+                      {b.buyer_name}
+                    </TextLink>
+                    {b.stage ? STAGE_LABELS[b.stage] : ''}
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
           <WorkflowPanel

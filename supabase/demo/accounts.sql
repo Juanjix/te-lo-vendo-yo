@@ -37,6 +37,9 @@ begin
 
   perform private.set_feature('owner_portal', true, 'demo: local database');
   perform private.set_feature('buyer_inquiries', true, 'demo: local database');
+  perform private.set_feature('manual_contacts', true, 'demo: local database');
+  perform private.set_feature('seller_requests', true, 'demo: local database');
+  perform private.set_feature('commissions', true, 'demo: local database');
   perform private.grant_staff('00000000-0000-4000-8000-00000000de01', 'demo: local team member');
 
   -- Same public, local-only secret as supabase/seed.sql.

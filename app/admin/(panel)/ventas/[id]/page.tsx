@@ -113,12 +113,19 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                     ) : null}
                   </div>
                   {current.status === 'estimated' ? (
-                    <p className="text-ink-muted text-sm">
-                      Es una estimación: no cuenta como acordada ni como por cobrar. Cuando se
-                      acuerde, anulala y registrá la definitiva, o confirmá esta si coincide.
-                    </p>
+                    <>
+                      <p className="text-ink-muted text-sm">
+                        Es una estimación: no cuenta como acordada ni como por cobrar. Cuando la
+                        acuerden, registrá la definitiva: reemplaza a esta.
+                      </p>
+                      {features.commissions && confirmed ? (
+                        <Panel title="Registrar la comisión acordada">
+                          <CommissionForm sale={id} price={price} currency={currency} />
+                        </Panel>
+                      ) : null}
+                    </>
                   ) : null}
-                  {features.commissions && current.status !== 'confirmed' ? (
+                  {features.commissions && current.status === 'agreed' ? (
                     <CommerceForm
                       action="confirm-commission"
                       id={current.id}
@@ -226,70 +233,7 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                     con el propietario.
                   </p>
                   <Panel title="Registrar la comisión">
-                    <CommerceForm
-                      action="commission"
-                      id={id}
-                      submit="Registrar la comisión"
-                      variant="primary"
-                    >
-                      <Field
-                        name="status"
-                        label="Qué tan firme es"
-                        required
-                        options={[
-                          ['agreed', 'Acordada con el propietario'],
-                          ['estimated', 'Una estimación mía'],
-                        ]}
-                      />
-                      <Choice
-                        name="method"
-                        label="Cómo se calcula"
-                        initial=""
-                        options={[
-                          ['', 'Elegí una opción'],
-                          ['percentage', 'Un porcentaje'],
-                          ['fixed', 'Un importe fijo'],
-                          ['manual', 'Otro acuerdo: cargo el importe'],
-                        ]}
-                        cases={{
-                          percentage: (
-                            <>
-                              <input type="hidden" name="currency" value={currency} />
-                              <Field
-                                name="rate"
-                                label="Porcentaje"
-                                required
-                                inputMode="decimal"
-                                maxLength={7}
-                              />
-                              <Field
-                                name="base"
-                                label={`Se calcula sobre, en ${currency}`}
-                                required
-                                inputMode="decimal"
-                                maxLength={20}
-                                defaultValue={amountInput(price, currency)}
-                                hint="Viene el precio final de la venta. Cambialo si acordaron otra base."
-                              />
-                            </>
-                          ),
-                          fixed: (
-                            <MoneyFields name="amount" label="Importe" defaultCurrency={currency} />
-                          ),
-                          manual: (
-                            <MoneyFields name="amount" label="Importe" defaultCurrency={currency} />
-                          ),
-                        }}
-                      />
-                      <Field
-                        name="terms_source"
-                        label="De dónde sale la condición"
-                        required
-                        maxLength={200}
-                        hint="Por ejemplo, la autorización firmada o un acuerdo posterior."
-                      />
-                      <Field name="note" label="Nota" rows maxLength={1000} />
-                    </CommerceForm>
+                    <CommissionForm sale={id} price={price} currency={currency} />
                   </Panel>
                 </>
               ) : (
@@ -302,7 +246,9 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
                 <ul className="text-ink-muted flex flex-col gap-1 text-sm">
                   {void_.map((c) => (
                     <li key={c.id}>
-                      Anulada: {formatMoney(c.amount, c.currency)}. {c.void_reason}
+                      {c.void_reason === 'replaced' ? 'Reemplazada' : 'Anulada'}:{' '}
+                      {formatMoney(c.amount, c.currency)}
+                      {c.void_reason === 'replaced' ? '' : `. ${c.void_reason}`}
                     </li>
                   ))}
                 </ul>
@@ -415,5 +361,67 @@ export default async function SalePage({ params }: { params: Promise<{ id: strin
         </div>
       </CommerceNotice>
     </div>
+  )
+}
+
+function CommissionForm({
+  sale,
+  price,
+  currency,
+}: {
+  sale: string
+  price: number
+  currency: string
+}) {
+  return (
+    <CommerceForm action="commission" id={sale} submit="Registrar la comisión" variant="primary">
+      <Field
+        name="status"
+        label="Qué tan firme es"
+        required
+        options={[
+          ['agreed', 'Acordada con el propietario'],
+          ['estimated', 'Una estimación mía'],
+        ]}
+      />
+      <Choice
+        name="method"
+        label="Cómo se calcula"
+        initial=""
+        options={[
+          ['', 'Elegí una opción'],
+          ['percentage', 'Un porcentaje'],
+          ['fixed', 'Un importe fijo'],
+          ['manual', 'Otro acuerdo: cargo el importe'],
+        ]}
+        cases={{
+          percentage: (
+            <>
+              <input type="hidden" name="currency" value={currency} />
+              <Field name="rate" label="Porcentaje" required inputMode="decimal" maxLength={7} />
+              <Field
+                name="base"
+                label={`Se calcula sobre, en ${currency}`}
+                required
+                inputMode="decimal"
+                maxLength={20}
+                defaultValue={amountInput(price, currency)}
+                hint="Viene el precio final de la venta. Cambialo si acordaron otra base."
+              />
+            </>
+          ),
+          fixed: <MoneyFields name="amount" label="Importe" defaultCurrency={currency} />,
+          manual: <MoneyFields name="amount" label="Importe" defaultCurrency={currency} />,
+        }}
+      />
+      <Field
+        name="terms_source"
+        label="De dónde sale la condición"
+        required
+        maxLength={200}
+        hint="Por ejemplo, la autorización firmada o un acuerdo posterior."
+      />
+      <Field name="note" label="Nota" rows maxLength={1000} />
+    </CommerceForm>
   )
 }

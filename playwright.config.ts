@@ -78,6 +78,7 @@ export default defineConfig({
         TLV_ENABLE_PROTOTYPES: 'true',
         TLV_ENABLE_OWNER_PORTAL: 'true',
         TLV_ENABLE_INQUIRIES: 'true',
+        TLV_ENABLE_SELLER_REQUESTS: 'true',
         // Synthetic number: tests read the link, they never open it.
         TLV_CONTACT_WHATSAPP: '573000000000',
         TLV_INDEXING: 'disallow',

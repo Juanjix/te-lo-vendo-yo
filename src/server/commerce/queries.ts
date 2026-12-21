@@ -254,3 +254,14 @@ export async function negotiableAssets(db: TypedSupabaseClient) {
     .limit(300)
   return error ? null : data
 }
+
+/** Who is interested in an asset, most recent first. */
+export async function assetOpportunities(db: TypedSupabaseClient, assetId: string) {
+  const { data, error } = await db
+    .from('opportunity_board')
+    .select('id, buyer_name, stage')
+    .eq('asset_id', assetId)
+    .order('updated_at', { ascending: false })
+    .limit(20)
+  return error ? null : data
+}

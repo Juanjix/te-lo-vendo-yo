@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { whatsappNumber } from '@/config/contact'
-import { isOwnerPortalOpen } from '@/server/features'
+import { areSellerRequestsOpen, isOwnerPortalOpen } from '@/server/features'
 import { ButtonLink } from '@/ui/Button'
 import { Container } from '@/ui/Container'
 import { Picture } from '@/ui/Picture'
+import { adviceUrl } from './advice'
 
 export const metadata: Metadata = {
   title: 'Vender maquinaria o un vehículo',
@@ -41,12 +42,8 @@ const MODALITIES = [
   },
 ] as const
 
-/** Opens WhatsApp with an editable message. It stores nothing and is not a request until it is sent. */
-const adviceUrl = (number: string) =>
-  `https://wa.me/${number}?text=${encodeURIComponent('Hola, quiero que me ayuden a vender un activo.')}`
-
 export default async function SellPage() {
-  const portal = await isOwnerPortalOpen()
+  const [portal, requests] = await Promise.all([isOwnerPortalOpen(), areSellerRequestsOpen()])
   const number = whatsappNumber()
   // Only actions that work today. Without a channel, the page says so instead of showing a form.
   const actions: Record<string, { href?: string; label?: string; note: string }> = {
@@ -57,13 +54,19 @@ export default async function SellPage() {
           note: 'Creás una cuenta, y se guarda a medida que avanzás.',
         }
       : { note: 'Todavía no está abierta. Cuando lo esté, vas a poder empezar desde acá.' },
-    asesoria: number
+    asesoria: requests
       ? {
-          href: adviceUrl(number),
-          label: 'Pedir asesoría por WhatsApp',
-          note: 'Se abre WhatsApp con el mensaje escrito. Nos llega recién cuando lo enviás.',
+          href: '/vender/asesoria',
+          label: 'Pedir asesoría',
+          note: 'Dejás tus datos y una persona del equipo te llama.',
         }
-      : { note: 'Todavía no recibimos pedidos de asesoría desde el sitio.' },
+      : number
+        ? {
+            href: adviceUrl(number),
+            label: 'Pedir asesoría por WhatsApp',
+            note: 'Se abre WhatsApp con el mensaje escrito. Nos llega recién cuando lo enviás.',
+          }
+        : { note: 'Todavía no recibimos pedidos de asesoría desde el sitio.' },
   }
   return (
     <>

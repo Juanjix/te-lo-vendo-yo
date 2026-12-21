@@ -6,6 +6,7 @@ import { parseAssetDraft } from '@/domain/inventory/draft-form'
 import { missingFieldErrors } from '@/domain/inventory/labels'
 import { parseCorrections } from '@/domain/listing/corrections'
 import { sanitizeText } from '@/domain/validation/text'
+import { commerceError } from '@/domain/commerce/labels'
 import { classifyWorkflowError } from '@/domain/workflow/errors'
 import type { Json } from '@/lib/supabase/database.types'
 import type { TypedSupabaseClient } from '@/lib/supabase/server'
@@ -31,7 +32,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 type DbError = { code?: string | null; details?: string | null }
 const failure = (error: DbError): ActionState => ({
   ok: false,
-  message: classifyWorkflowError(error).message,
+  message: commerceError(error)?.message ?? classifyWorkflowError(error).message,
 })
 const value = (form: FormData, key: string) => {
   const entry = form.get(key)
