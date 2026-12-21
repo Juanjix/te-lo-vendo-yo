@@ -63,7 +63,7 @@ Disponible después del primer contacto: interés, plazo, para qué la quiere y 
 
 ## 7. Cambios simultáneos
 
-Todas las operaciones bloquean **primero el activo y después la oportunidad**, en ese orden, para que dos personas no se traben. Ante un choque la base responde `TLV09` con un código, y la pantalla explica qué pasó y ofrece actualizar. Las operaciones que crean algo llevan una clave que evita duplicarlas si se toca dos veces.
+Todas las operaciones bloquean **primero el activo y después la oportunidad**, en ese orden, para que dos personas no se traben. Ante un choque la base responde `TLV09` con un código, y la pantalla explica qué pasó y ofrece actualizar. Las operaciones que crean algo llevan una clave que evita duplicarlas si se toca dos veces o si se repite después de perder la respuesta. Qué ve la persona en cada caso está en [Consistencia entre lo guardado y la pantalla](commercial-consistency.md).
 
 ## 8. Reportes
 

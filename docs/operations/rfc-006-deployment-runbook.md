@@ -31,11 +31,11 @@ Confirmá el destino con `cat supabase/.temp/project-ref`.
 
 ```bash
 pnpm exec supabase migration list --remote
-pnpm exec supabase db push --remote --skip-vault --dry-run   # exactamente siete
+pnpm exec supabase db push --remote --skip-vault --dry-run   # exactamente ocho
 pnpm exec supabase db push --remote --skip-vault
 ```
 
-`20261224100000` · `20261224100100` · `20261224100200` · `20261224100300` · `20261224100400` · `20261226100000` · `20261226100100`
+`20261224100000` · `20261224100100` · `20261224100200` · `20261224100300` · `20261224100400` · `20261226100000` · `20261226100100` · `20261227100000`
 
 Si en el listado faltan también las de RFC-005, **detenete**: esas tienen un orden propio.
 

@@ -150,7 +150,7 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Limitaciones conocidas
 
-- Las siete migraciones de RFC-006 y las cinco de RFC-005 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar **antes** el segundo factor del equipo y pasar primero por [Staging](docs/operations/staging-setup.md), que todavía no existe: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
+- Las ocho migraciones de RFC-006 y las cinco de RFC-005 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar **antes** el segundo factor del equipo y pasar primero por [Staging](docs/operations/staging-setup.md), que todavía no existe: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
 - El portal, las consultas, las asesorías, las comisiones y los contactos cargados a mano están apagados en la base hasta aprobar los textos y condiciones que necesita cada uno.
 - No hay avisos por correo: las correcciones y las consultas se ven solo dentro de la plataforma.
 - La asesoría de `/vender` se guarda en la plataforma solo con su interruptor abierto; si no, abre WhatsApp cuando hay un número configurado.

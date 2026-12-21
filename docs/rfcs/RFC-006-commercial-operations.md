@@ -41,7 +41,8 @@ Cómo funciona: [oportunidades](../architecture/commercial-pipeline.md) · [vent
 
 - **Toda escritura pasa por funciones** de la base que exigen al equipo con segundo factor. Las tablas no admiten escritura directa.
 - Un solo orden de bloqueo: activo y después oportunidad.
-- Claves contra duplicados en ventas, pagos, oportunidades manuales y asesorías.
+- Claves contra duplicados en contactos, notas, ofertas, ventas, comisiones, pagos, oportunidades manuales y asesorías.
+- La pantalla separa «guardando», «guardado, actualizando», «al día» y «sin confirmar» ([consistencia](../architecture/commercial-consistency.md)).
 - Dinero en `numeric`, transportado como texto.
 - Historiales que solo crecen: actividades, atribuciones, correcciones y pagos.
 - `TLV09`: conflicto comercial con un código que la pantalla traduce.
@@ -68,8 +69,9 @@ Consultas y portal siguen con los suyos de RFC-005.1.
 | `20261224100400_notices_reports_privacy` | Avisos, reportes, exportar y anonimizar |
 | `20261226100000_business_model_v2_types` | Valores nuevos |
 | `20261226100100_business_model_v2` | 4% configurable, atribución, venta del propietario, calificación |
+| `20261227100000_operation_keys` | Una operación, un registro: claves para repetir sin duplicar ([consistencia](../architecture/commercial-consistency.md)) |
 
-Las siete están **sin aplicar** en cualquier entorno remoto.
+Las ocho están **sin aplicar** en cualquier entorno remoto.
 
 ## 7. Fuera de alcance
 

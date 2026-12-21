@@ -1,7 +1,15 @@
 import { randomUUID } from 'node:crypto'
 import { expect, test, type Page } from '@playwright/test'
 import { must, randomPhone } from '../support/local-api'
-import { api, healthy, NO_STACK, publishedAsset, STAFF, staffSignIn } from './support/local'
+import {
+  api,
+  capture,
+  healthy,
+  NO_STACK,
+  publishedAsset,
+  STAFF,
+  staffSignIn,
+} from './support/local'
 
 /**
  * What the screen says about an operation and what the database has (RFC-006,
@@ -114,6 +122,7 @@ test.describe('guardado, pero la pantalla todavía no', () => {
     // Eight seconds without the data: that is when the screen starts to say it.
     await expect(notice(page)).toContainText('todavía puede ser lo anterior', { timeout: 12_000 })
     await healthy(page, 'actualizando')
+    await capture(page, '40-guardado-actualizando')
     await notice(page).getByRole('button', { name: 'Ver los datos actuales' }).click()
     await expect(page.getByTestId('final-price')).toContainText('290.000.000')
     await expect(notice(page)).toHaveAttribute('data-state', 'saved')
@@ -133,6 +142,7 @@ test.describe('guardado, pero la pantalla todavía no', () => {
     await correct(page, '280.000.000')
     await expect(page.getByText('No pudimos leer los datos')).toBeVisible()
     await expect(notice(page)).toContainText('Venta corregida')
+    await capture(page, '41-guardado-sin-lectura')
     await repair(sale)
     await page.getByRole('button', { name: 'Volver a cargar los datos' }).click()
     await expect(page.getByTestId('final-price')).toContainText('280.000.000')
@@ -160,6 +170,7 @@ test.describe('guardado, pero la pantalla todavía no', () => {
     await expect(page.getByRole('heading', { name: 'No pudimos mostrar los datos' })).toBeVisible()
     await expect(page.getByTestId('last-operation')).toContainText('Venta corregida')
     await healthy(page, 'página cortada')
+    await capture(page, '42-pagina-cortada')
     await page.getByRole('button', { name: 'Ver los datos actuales' }).click()
     await expect(page.getByTestId('final-price')).toContainText('270.000.000')
     await expect(notice(page)).toContainText('Venta corregida')
@@ -183,6 +194,12 @@ test.describe('sin respuesta: no se inventa ni un sí ni un no', () => {
     await unconfirmed(page)
     await expect(page.getByTestId('history')).toContainText('Prefiere que la llamen de tarde.')
     await expect(form.getByLabel(/^Detalle/)).toHaveValue('Prefiere que la llamen de tarde.')
+    await healthy(page, 'sin confirmar')
+    // A random number could be somebody's: it does not go into the evidence.
+    await page
+      .getByRole('link', { name: /^\+57/ })
+      .evaluate((link) => (link.textContent = '+573000000000'))
+    await capture(page, '43-sin-confirmar')
     await form.getByRole('button', { name: 'Guardar en el historial' }).click()
     await expect(notice(page)).toHaveText('Nota guardada.')
     expect(await count(staff, `opportunity_activities?opportunity_id=eq.${id}&kind=eq.note`)).toBe(
