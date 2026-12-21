@@ -42,7 +42,7 @@ telovendoyo/
 | Frontera | Motivo | Cómo se hace cumplir |
 |---|---|---|
 | `src/domain` sin framework | La misma lógica la usarán formularios, Server Actions, administración y el futuro portal del propietario (Smart Listing). Debe poder probarse sin navegador. | Regla ESLint `no-restricted-imports` (React, Next, `@/ui`, `@/features`). |
-| `src/domain/reference` aislado | La regla del 4% no está confirmada (D-COM-01). | ESLint prohíbe importarlo desde `app/`, `src/ui/`, `src/features/` y `proxy.ts`. |
+| `src/domain/reference` aislado | Es la calculadora de V5, que ya no coincide con el modelo v2. La regla vigente está en la base (`commission_terms`). | ESLint prohíbe importarlo desde `app/`, `src/ui/`, `src/features/` y `proxy.ts`. |
 | `src/ui` vs `src/features` | `ui` no conoce el negocio (botón, campo, contenedor); `features` sí (activo, vendedor). Evita una «librería de componentes» genérica anticipada. | Convención + revisión. |
 | `app/(site)` vs `app/(lab)` vs `app/admin` | Público, interno y privado tienen reglas de acceso, indexación y despliegue distintas. Los grupos de rutas no cambian las URL. | `(lab)`: bandera por página → 404 en producción salvo activación. `admin`: `notFound()` en el layout. |
 | `src/security` | La CSP es crítica: se construye en una función pura con pruebas que fallan si aparece `unsafe-inline` o `unsafe-eval` en producción. | `tests/unit/security.test.ts`. |
@@ -76,6 +76,9 @@ Detalle de comandos en el `README.md`.
 | `TLV_INDEXING` | No | (vacía) → no indexar | Solo `allow` habilita la indexación |
 | `TLV_ENABLE_DESIGN_LAB` | No | En desarrollo siempre activo; en build de producción, apagado | `/design-lab` |
 | `TLV_ENABLE_PROTOTYPES` | No | Ídem | `/preview/*` |
+| `TLV_ENABLE_OWNER_PORTAL` | No | Apagado | `/cuenta`. Segunda llave en la base |
+| `TLV_ENABLE_INQUIRIES` | No | Apagado | Formulario de la ficha. Segunda llave en la base |
+| `TLV_ENABLE_SELLER_REQUESTS` | No | Apagado | `/vender/asesoria`. Segunda llave en la base |
 
 Nombres reservados para RFC-003 (no usados): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (solo servidor). Una regla ESLint rechaza leer variables `NEXT_PUBLIC_*SECRET|SERVICE_ROLE|PRIVATE|TOKEN|PASSWORD`.
 

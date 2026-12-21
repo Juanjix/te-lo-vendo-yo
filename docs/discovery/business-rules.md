@@ -2,7 +2,9 @@
 
 **RFC:** RFC-001 · **Principio rector:** este documento **registra** las condiciones comerciales existentes; no las crea, cierra ni modifica. Toda regla marcada como *pendiente* necesita una decisión escrita de Mariano y, cuando corresponda, la revisión de un abogado colombiano.
 
-## 1. Condiciones vigentes según la documentación V5
+> **Reemplazado en parte (21 de diciembre de 2026).** Las condiciones comerciales vigentes están en [commercial-rules.md](../product/commercial-rules.md), definidas por Mariano. BR-01 a BR-04 y BR-07, y la ambigüedad del §2, se conservan como antecedente de V5. Cambios principales: la comisión es 4% del precio real de cierre **solo con comprador de TE LO VENDO YO**, y la publicidad **está incluida** en el servicio. BR-05, BR-06, BR-08, BR-09 y BR-10 siguen igual.
+
+## 1. Condiciones según la documentación V5
 
 | ID | Regla | Fuente | Estado |
 |---|---|---|---|

@@ -1,5 +1,7 @@
 # Autenticación y autorización (RFC-003)
 
+> **RFC-006** no agregó roles ni claves: toda la operación comercial exige `private.is_staff()`, es decir, segundo factor reciente. Exportar o anonimizar a una persona y cambiar el porcentaje de comisión son operaciones del **administrador de la base**, sin función en la API.
+>
 > **RFC-005** hizo obligatorio el segundo factor del equipo y abrió las cuentas de propietarios. Lo vigente sobre ambos está en [owner-portal](owner-portal.md) y reemplaza las §4 y §5. Las consultas de compradores: [lead-management](lead-management.md).
 
 ## 1. Modelo de acceso inicial

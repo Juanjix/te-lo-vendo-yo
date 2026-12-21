@@ -6,7 +6,7 @@ Fuente única de instrucciones para cualquier agente (Claude Code, Codex, Cursor
 
 TE LO VENDO YO: intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas **de terceros** en Colombia (COP). No es una tienda en línea: no hay carrito ni pagos. La plataforma genera, registra y hace avanzar oportunidades comerciales.
 
-Estado: **RFC-005 (Smart Listing, portal de propietarios y consultas)**, sin desplegar. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
+Estado: **RFC-006 (operación comercial: consultas, ventas y comisiones)** con el modelo de negocio v2, sin desplegar. RFC-006.1 está propuesto y no se empieza sin aprobación. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
 
 ## Idioma
 
@@ -16,7 +16,7 @@ Estado: **RFC-005 (Smart Listing, portal de propietarios y consultas)**, sin des
 ## Antes de escribir código
 
 - Next.js 16 tiene cambios incompatibles con versiones anteriores (por ejemplo, `middleware` ahora es `proxy`). Leé la guía correspondiente en `node_modules/next/dist/docs/` antes de usar una API de Next.js.
-- Leé el RFC vigente en `docs/rfcs/` y el registro de decisiones en `docs/discovery/stakeholder-questions.md §0`.
+- Leé las reglas del negocio en `docs/product/commercial-rules.md`, el RFC vigente en `docs/rfcs/` y el registro de decisiones en `docs/discovery/stakeholder-questions.md §0`.
 
 ## Comandos
 
@@ -46,7 +46,8 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - No usar claves `secret`/`service_role` en la app sin documentar la operación en `docs/architecture/authentication-and-authorization.md` §6. No hay cliente de Supabase en el navegador.
 - **Segundo factor:** `private.is_staff()` exige `aal2` reciente. Toda regla del equipo pasa por esa función; no uses `is_staff_member()` para autorizar.
 - El contenido de un propietario lo edita solo su dueño, mediante las funciones `*_owner_*`. El equipo pide correcciones; no reescribe.
-- `leads` y `lead_notes` son datos personales: ni `anon` ni propietarios los leen, y no se proyectan en vistas públicas.
+- `leads`, `lead_notes`, `opportunities` y `seller_requests` son datos personales: ni `anon` ni propietarios los leen, y no se proyectan en vistas públicas.
+- **Operación comercial (RFC-006):** toda función bloquea primero el activo y después la oportunidad. Los historiales solo crecen. Un choque se informa con `private.conflict('codigo')` (`TLV09`) y su texto va en `src/domain/commerce/`. El dinero es `numeric` y viaja como texto.
 - `pnpm db:test` necesita el seed limpio: corré `pnpm db:reset` si antes corriste las E2E.
 - La demo (`supabase/demo`, `scripts/demo`) es solo para la base local o Staging. Nunca producción.
 - El seed es sintético (`@tlv.test`, títulos `[Sintético]`): nunca datos reales.
@@ -54,9 +55,10 @@ Una tarea no está terminada si alguno de esos comandos falla.
 ## Reglas de negocio que no se pueden romper
 
 1. **No inventar datos**: ni inventario, ni testimonios, ni cifras de ventas, ni afirmaciones comerciales no confirmadas. Los datos de prototipo llevan la marca «Ejemplo» visible.
-2. **No implementar condiciones comerciales sin confirmar** (comisiones, honorarios, pagos). La lógica de V5 sobre el 4% vive solo en `src/domain/reference/` y no se usa en la interfaz.
+2. **No implementar condiciones comerciales sin confirmar.** Las confirmadas y las pendientes están en `docs/product/`. La comisión del 4% vive en la tabla `commission_terms`, nunca en el código, y solo se acuerda si la venta está atribuida a TE LO VENDO YO. La atribución la decide una persona. `src/domain/reference/` es la calculadora de V5 y no se usa.
+   Un activo pasa a vendido **solo registrando una venta**. El valor de una máquina vendida nunca se suma como ingreso propio.
 3. **Un clic en WhatsApp nunca es un _lead_**. Los eventos `lead_received` y posteriores solo los emite el servidor.
-4. **Portal y consultas apagados en producción**, con dos llaves: la variable (`TLV_ENABLE_OWNER_PORTAL`, `TLV_ENABLE_INQUIRIES`) y el interruptor de la base (`private.set_feature`). Toda escritura nueva de un propietario o comprador tiene que respetar el interruptor (`TLV08`). Siguen cerrados hasta aprobar los textos legales. Cambiar un texto de `src/config/consents.ts` exige cambiar su versión.
+4. **Portal, consultas y asesorías apagados en producción**, con dos llaves: la variable (`TLV_ENABLE_OWNER_PORTAL`, `TLV_ENABLE_INQUIRIES`, `TLV_ENABLE_SELLER_REQUESTS`) y el interruptor de la base (`private.set_feature`). Toda escritura nueva de un propietario o comprador tiene que respetar el interruptor (`TLV08`). Siguen cerrados hasta aprobar los textos legales. Cambiar un texto de `src/config/consents.ts` exige cambiar su versión.
 5. No mencionar drones, gafas inteligentes ni IA en textos públicos hasta que se cierre D-OPS-03.
 
 ## Seguridad

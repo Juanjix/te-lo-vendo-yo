@@ -8,6 +8,24 @@ Cada decisión tiene un identificador que se usa en el resto de la documentació
 
 ## 0. Registro de decisiones
 
+### 0.0 Cerradas por el modelo de negocio v2 (21 de diciembre de 2026)
+
+**Prevalece sobre lo que dicen las tablas de abajo.** Detalle en [commercial-rules.md](../product/commercial-rules.md); lo que falta, en [pending-decisions.md](../product/pending-decisions.md).
+
+| ID | Resolución de Mariano | Qué queda abierto |
+|---|---|---|
+| D-COM-01 | ✅ 4% del precio **real** de cierre, solo si el comprador vino por TE LO VENDO YO. Si el propietario vende a su comprador, cero | Plazo durante el que cuenta un comprador presentado |
+| D-COM-02 | Sin definir para vehículos | Si el 4% también les aplica |
+| D-COM-03 | ✅ El servicio se paga por adelantado | Cuándo se cobra la comisión |
+| D-COM-04 | ✅ Traslado incluido en la zona habitual; adicional fuera | La zona y la tarifa |
+| D-COM-05 | Sin definir | Se redondea la mitad hacia arriba, como supuesto |
+| D-COM-06 | ✅ Sin exclusividad. El servicio dura 180 días | Desde qué hecho se cuentan |
+| D-COM-07 | 🟡 Mariano propone que no sea reembolsable | Revisión legal |
+| D-COM-10 | ✅ La publicidad está incluida, con presupuesto interno | El presupuesto |
+| D-PRD-01 | ✅ Primero, captar propietarios | — |
+| D-SL-COM-01, D-SL-COM-02 | Sin definir. No se supone que la autogestión sea gratuita | Precio y comisión |
+| D-PRD-04 | Se prevén colaboradores sin acceso al dinero | Roles concretos (RFC-006.2) |
+
 Actualizado el 2026-12-21 (RFC-005); antes, el 2026-12-14 con la revisión de RFC-001 (enmiendas incorporadas en RFC-002).
 
 ### 0.1 Decisiones aprobadas

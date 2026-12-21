@@ -1,5 +1,7 @@
 # Consultas de compradores (RFC-005)
 
+> **RFC-006:** al atender una consulta se abre una **oportunidad**, y el seguimiento pasa ahí. La consulta conserva su texto original y deja de cambiar de estado a mano. Ver [commercial-pipeline](commercial-pipeline.md).
+
 ## 1. Qué es una consulta
 
 Es un mensaje que un comprador envió y **quedó guardado**: nombre, celular, interés, mensaje opcional y autorización. Tocar WhatsApp no crea una consulta ni cambia su estado.

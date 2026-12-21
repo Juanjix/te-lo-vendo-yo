@@ -1,8 +1,26 @@
 # Hoja de ruta de implementación
 
+> **Orden vigente: [§0](#0-orden-vigente-desde-el-modelo-de-negocio-v2).** Lo demás se conserva como historia de la planificación.
+>
 > **Numeración real (diciembre de 2026):** RFC-004 entregó inventario y catálogo. RFC-005 entregó Smart Listing, portal de propietarios y consultas, es decir, lo que abajo figura como «Leads» y «RFC-SL-1». La propuesta vigente para RFC-006 está en [RFC-005 §8](../rfcs/RFC-005-smart-listing-lead-management.md#8-propuesta-para-rfc-006-sin-empezar-requiere-aprobación).
 
 **RFC:** RFC-001 · **Forma de trabajo:** un RFC por incremento; cada uno termina con una demostración en previsualización y **aprobación explícita** antes de empezar el siguiente. Ningún RFC arranca automáticamente.
+
+## 0. Orden vigente desde el modelo de negocio v2
+
+Definido el 21 de diciembre de 2026 a partir del [modelo v2](../product/business-model-v2.md). **Se hace de a uno, y cada uno espera aprobación.**
+
+| RFC | Objetivo | Estado |
+|---|---|---|
+| **RFC-006** Operación con compradores | Consultas, oportunidades, agenda, ofertas, reservas, ventas, atribución, comisiones y reportes | Implementado en local. [Documento](../rfcs/RFC-006-commercial-operations.md) |
+| **RFC-006.1** Captación y contratación | Prospectos, planes y paquetes, propuestas, órdenes, pagos del servicio, 180 días | [Propuesta](../rfcs/RFC-006.1-owner-acquisition-proposal.md), sin empezar |
+| **RFC-006.2** Gestión operativa | Producción por máquina, agenda de grabación, responsables, roles sin acceso al dinero, capacidad real contra la meta, presupuesto de pauta | Sin empezar |
+| **RFC-006.3** Experiencia comercial | Portada, `/vender` y condiciones públicas según el modelo v2; medición de captación | Sin empezar. Necesita la revisión legal |
+| **RFC-007** Preparación para producción | Staging, textos legales, correos, privacidad y retención, teléfonos reales, copias de seguridad, dominio, lanzamiento | Sin empezar |
+
+**Lo que no espera a ningún RFC** y puede avanzar ya: repositorio en privado, proyecto de Staging, contrato y textos con un abogado, y las [decisiones pendientes](../product/pending-decisions.md).
+
+La revisión legal es la dependencia más larga: frena RFC-006.3 y RFC-007.
 
 ## 1. Secuencia
 

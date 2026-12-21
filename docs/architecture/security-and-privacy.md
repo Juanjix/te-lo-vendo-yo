@@ -2,6 +2,8 @@
 
 **RFC:** RFC-001 · **Aviso:** este documento identifica riesgos técnicos y puntos que requieren revisión legal. **No afirma cumplimiento** de la Ley 1581 de 2012 ni de ninguna otra norma. Todo lo marcado ⚖️ necesita un abogado colombiano.
 
+> **Estado tras RFC-006** (en local): oportunidades, ventas, comisiones y pedidos de asesoría se leen solo con segundo factor. S21 y S22 tienen las herramientas (`export_person`, `anonymize_person`), pero **no el plazo**, que es una decisión legal. Sigue abierto S17. Riesgo aceptado por ahora: todo el equipo ve los importes, porque hay un solo nivel de acceso.
+>
 > **Estado tras RFC-005** (en local): S6 y S8 mitigados con límites de envío y segundo factor obligatorio; S13 guarda versión del texto y hora en el servidor, con textos **provisionales**. Siguen abiertos S17 (el repositorio figura público), S21 (retención) y S22 (derechos del titular). Las consultas se guardan en `leads`; las notas y eventos se describen en [lead-management](lead-management.md).
 
 ## 1. Datos tratados y su clasificación

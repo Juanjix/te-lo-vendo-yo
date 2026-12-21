@@ -1,5 +1,7 @@
 # Modelo de base de datos (RFC-003)
 
+> **RFC-006** agregó la operación comercial, descripta en la [§10](#10-operación-comercial-rfc-006). Donde este documento dice que ventas y comisiones no existen, vale la §10.
+
 Implementación mínima y coherente del modelo conceptual de `domain-model.md`, enfocada en activos versionados y en la moderación de publicaciones enviadas por los propietarios. CRM, negociaciones, ventas, comisiones y pagos quedan para RFC posteriores.
 
 Fuente de verdad: `supabase/migrations/`. Tipos generados: `src/lib/supabase/database.types.ts`.
@@ -127,3 +129,37 @@ Una publicación solo existe si `publish_revision()` encuentra **todo** esto en 
 ## 9. Datos de prueba (seed)
 
 `supabase/seed.sql`: cuentas `@tlv.test` (dominio reservado) y activos con títulos `[Sintético]`. El seed usa las mismas funciones del flujo, actuando como cada usuario. El estado que deja es el documentado: una publicación pública (TLV-0001, revisión 1) con una revisión 2 en borrador, una versión aprobada sin autorización (TLV-0002), una enviada (VEH-0001) y una con cambios solicitados (VEH-0002). Instrucciones en el README, sección «Base de datos local».
+
+## 10. Operación comercial (RFC-006)
+
+```mermaid
+erDiagram
+  ASSETS ||--o{ OPPORTUNITIES : "interesados"
+  OPPORTUNITIES ||--o{ LEADS : "consultas de origen"
+  OPPORTUNITIES ||--o{ FOLLOW_UPS : "próximas acciones"
+  OPPORTUNITIES ||--o{ OPPORTUNITY_ACTIVITIES : "historial"
+  OPPORTUNITIES ||--o{ OFFERS : "ofertas"
+  OPPORTUNITIES ||--o{ RESERVATIONS : "reservas"
+  OPPORTUNITIES |o--o{ SALES : "termina en"
+  ASSETS ||--o{ SALES : "se vende"
+  SALES ||--o{ SALE_CORRECTIONS : "valores anteriores"
+  SALES ||--o{ SALE_ATTRIBUTIONS : "quién aportó al comprador"
+  SALES ||--o{ COMMISSIONS : "una vigente"
+  COMMISSION_TERMS |o--o{ COMMISSIONS : "condición aplicada"
+  COMMISSIONS ||--o{ COMMISSION_PAYMENTS : "cobros y reversiones"
+```
+
+| Tabla | Propósito | Quién escribe |
+|---|---|---|
+| `opportunities` | Una persona interesada en un activo | Funciones del equipo |
+| `follow_ups` | Próxima acción con fecha | Ídem |
+| `opportunity_activities` | Historial. Solo crece | Ídem, y el sistema |
+| `offers`, `reservations` | Oferta y reserva; una aceptada, una vigente | Ídem |
+| `sales` | Venta del equipo o del propietario; una vigente por activo | `confirm_sale`, `record_owner_sale` |
+| `sale_corrections`, `sale_attributions` | Historia de la venta. Solo crecen | `correct_sale`, `set_sale_attribution` |
+| `commission_terms` | Porcentaje con vigencia | **Solo** el administrador de la base |
+| `commissions`, `commission_payments` | Comisión y lo cobrado | Funciones, con el interruptor `commissions` abierto |
+| `seller_requests` | Pedidos de asesoría de propietarios | `submit_seller_request` (anónimo, con límites) |
+| `notice_reads` | Qué avisos leyó cada persona | `mark_notices_read` |
+
+Invariantes y su prueba: `15` a `19` en `supabase/tests/database`. Detalle: [oportunidades](commercial-pipeline.md), [ventas](sales-management.md), [comisiones](commission-management.md).

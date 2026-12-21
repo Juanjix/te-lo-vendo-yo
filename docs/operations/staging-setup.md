@@ -96,6 +96,8 @@ select private.set_feature('owner_portal', true, 'staging: datos ficticios');
 select private.set_feature('buyer_inquiries', true, 'staging: datos ficticios');
 ```
 
+Con RFC-006 aplicado, abrí también `seller_requests`, `manual_contacts` y `commissions` ([runbook](rfc-006-deployment-runbook.md#5-interruptores)).
+
 Activá el segundo factor de la cuenta del equipo desde tu computadora:
 
 ```bash
@@ -114,6 +116,7 @@ En *Vercel → Settings → Environment Variables*:
 |---|---|---|
 | `TLV_ENABLE_OWNER_PORTAL` | `true` | no definir |
 | `TLV_ENABLE_INQUIRIES` | `true` | no definir |
+| `TLV_ENABLE_SELLER_REQUESTS` (desde RFC-006) | `true` | no definir |
 | `NEXT_PUBLIC_SITE_URL` | dirección de la *preview* | sin cambios |
 | `TLV_CONTACT_WHATSAPP` | vacía | vacía hasta D-OPS-01 |
 | `TLV_INDEXING` | `disallow` | `disallow` |
