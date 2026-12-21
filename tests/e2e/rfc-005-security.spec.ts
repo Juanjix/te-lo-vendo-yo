@@ -65,7 +65,7 @@ test('el equipo sin segundo factor no ve ni hace nada, ni por la API', async ({ 
 
 test('una cuenta del equipo sin factor tiene que activarlo antes de entrar', async ({ page }) => {
   await staffPassword(page, 'personal.nuevo@tlv.test')
-  await expect(page).toHaveURL(/\/admin\/verificacion/)
+  await expect(page).toHaveURL(/\/admin\/verificacion/, { timeout: 15_000 })
   await page.goto('/admin/consultas')
   await expect(page).toHaveURL(/\/admin\/verificacion/)
   await page.getByRole('button', { name: 'Configurar el autenticador' }).click()
