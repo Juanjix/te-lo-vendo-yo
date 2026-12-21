@@ -1,6 +1,6 @@
 # RFC-003 — Fundaciones de backend, autenticación y seguridad
 
-**Estado:** implementado; base de datos verificada sobre PostgreSQL 16 + pgTAP; **verificación con el stack oficial de Supabase pendiente** (ver [verificación](../quality/rfc-003-verification.md) §6) · **Base:** RFC-002.3 aprobado · **No incluye:** CRUD administrativo, catálogo con datos reales, Smart Listing de producción, carga de medios, moderación completa, CRM, negociaciones, comisiones, pagos, integraciones, IA, infraestructura externa, despliegue ni *push*.
+**Estado:** implementado y **verificado en integración** el 20 de diciembre de 2026 (ver [verificación](../quality/rfc-003-verification.md) §7); no equivale a producción · **Base:** RFC-002.3 aprobado · **No incluye:** CRUD administrativo, catálogo con datos reales, Smart Listing de producción, carga de medios, moderación completa, CRM, negociaciones, comisiones, pagos, integraciones, IA, infraestructura externa, despliegue ni *push*.
 
 ## 1. Qué se entregó
 

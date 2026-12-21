@@ -91,4 +91,34 @@ TLV_E2E_SUPABASE=1 SUPABASE_PUBLISHABLE_KEY=<publishable> pnpm e2e tests/e2e/sta
 
 Si se hace una prueba manual de Storage, conviene confirmar también que la API rechaza un archivo de más de 15 MiB y un `image/svg+xml` en `asset-drafts`.
 
-**RFC-003 no está completamente verificado hasta que esos comandos se ejecuten y pasen.**
+> La sección 7 registra esa verificación, hecha el 20 de diciembre de 2026.
+
+## 7. Verificación de integración (20 de diciembre de 2026)
+
+Mac del product owner, Node 22.23.3. **RFC-003 queda verificado en integración.** Eso no equivale a estar listo para producción.
+
+### 7.1 Dónde se verificó cada capacidad
+
+| Capacidad | Proyecto alojado `bzggkesckrblfwgtwidt` | Stack oficial local (PostgreSQL 17.12, GoTrue 2.199, PostgREST 16.7, Storage 1.106) |
+|---|---|---|
+| Conexión y proyecto correcto | ✅ | ✅ |
+| Historial de migraciones | ✅ 7/7 | ✅ 7/7 más la corrección de §7.2 |
+| Tipos de TypeScript | ✅ idénticos a los versionados (0 diferencias) | — |
+| Tablas, RLS, políticas, funciones, *buckets*, referencia | ✅ por inspección, en transacciones de solo lectura | ✅ pgTAP |
+| Anónimo sin acceso a tablas privadas, RPC ni esquema `private` | ✅ ejecutado | ✅ ejecutado |
+| Credenciales inválidas, token falsificado, sesión vencida, redirección abierta | ✅ ejecutado (API y app) | ✅ ejecutado |
+| Ingreso válido, persistencia, renovación, cierre de sesión | ⚠️ sin ejecutar: requiere la contraseña de la cuenta real | ✅ E2E 10/10 y API |
+| Usuario autenticado sin rol de staff | ⚠️ sin ejecutar | ✅ |
+| Aislamiento entre propietarios, permisos de revisión y publicación | ⚠️ solo inspección | ✅ API y pgTAP |
+| Storage: visibilidad, tamaño, MIME, propiedad, borrado | ⚠️ configuración inspeccionada | ✅ API |
+
+Totales locales: pgTAP **133/133**, `tests/integration/backend-boundaries.mjs` **42/42**, E2E de ingreso real **10/10**. Línea base sin cambios: 189 unitarias, E2E 179 pasan y 0 fallan, build y control de *bundles* correctos.
+
+No se escribió ningún dato en el proyecto alojado.
+
+### 7.2 Hallazgos
+
+1. **`service_role` tenía escritura en todas las tablas del proyecto alojado, incluida `staff_members`.** Contradice lo documentado en RFC-003. Los privilegios por defecto de Supabase lo conceden y las migraciones solo los revocaban para `anon` y `authenticated`. El simulador de PostgreSQL no lo mostraba. Riesgo real solo si se filtra la clave secreta, que la app no usa. Corrección: `20261220120000_service_role_least_privilege.sql`, **pendiente de aplicar en el remoto**.
+2. **`06_storage` fallaba en el stack oficial**: la plataforma bloquea el `DELETE` por SQL en `storage`. Se corrigió la prueba; las políticas estaban bien.
+3. **El registro de usuarios está abierto** en el proyecto alojado (con confirmación por correo). Una cuenta nueva no obtiene acceso de staff, pero conviene desactivarlo hasta que exista el ingreso de propietarios.
+4. **El despliegue de Vercel no tiene las variables de Supabase**: `/admin/ingresar` informa que el backend no está disponible.

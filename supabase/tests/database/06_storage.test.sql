@@ -2,6 +2,9 @@
 -- Size/MIME limits are enforced by the Storage API from the bucket row; here we
 -- verify the row values and the path/extension policies (defence in depth).
 begin;
+-- The platform blocks direct SQL deletes on storage tables (storage.protect_delete). The Storage API
+-- sets this flag for its own deletes; setting it here lets the RLS delete policies be tested.
+select set_config('storage.allow_delete_query', 'true', true);
 select plan(18);
 
 select results_eq(

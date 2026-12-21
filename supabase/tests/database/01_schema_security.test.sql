@@ -1,6 +1,6 @@
 -- Structural security checks: RLS everywhere, explicit grants, safe functions.
 begin;
-select plan(12);
+select plan(14);
 
 select is(
   (select array_agg(c.relname order by c.relname)::text
@@ -95,6 +95,26 @@ select is(
    where n.nspname = 'public' and c.relkind = 'v'),
   '{public_listing_media,public_listings}',
   'only the two reviewed public projection views exist'
+);
+
+-- Hosted projects grant ALL to service_role by default (found 2026-12-20): writes stay limited to
+-- profiles and to the media promotion step.
+select is(
+  (select array_agg(c.relname::text order by c.relname)::text
+   from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind = 'r' and c.relname <> 'profiles'
+     and (has_table_privilege('service_role', c.oid, 'INSERT')
+       or has_table_privilege('service_role', c.oid, 'UPDATE')
+       or has_table_privilege('service_role', c.oid, 'DELETE')
+       or has_table_privilege('service_role', c.oid, 'TRUNCATE'))),
+  null,
+  'service_role cannot write business tables directly'
+);
+select ok(
+  not has_function_privilege('anon', 'private.owns_asset(uuid)', 'EXECUTE')
+  and not has_function_privilege('anon', 'private.revision_is_editable_by_owner(uuid)', 'EXECUTE')
+  and has_function_privilege('authenticated', 'private.owns_asset(uuid)', 'EXECUTE'),
+  'ownership helpers are for signed-in callers only'
 );
 
 select * from finish();
