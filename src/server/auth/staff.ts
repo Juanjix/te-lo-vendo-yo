@@ -3,50 +3,33 @@ import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import { decideStaffAccess, type StaffAccess } from '@/domain/auth/staff-access'
 import { createSessionClient, type TypedSupabaseClient } from '@/lib/supabase/server'
+import { readSession } from './session'
 
 /**
  * Server-authoritative staff check. The database stays the final authority: even if this
- * check were bypassed, RLS and the workflow functions reject non-staff callers.
+ * check were bypassed, RLS and the workflow functions reject anybody without an active membership
+ * AND a recent second factor (RFC-005).
  */
 export const getStaffAccess = cache(async (): Promise<StaffAccess> => {
-  let supabase: TypedSupabaseClient | null
-  try {
-    supabase = await createSessionClient()
-  } catch {
-    return decideStaffAccess({ backendAvailable: false, userId: null, membership: null })
-  }
-  if (!supabase)
-    return decideStaffAccess({ backendAvailable: false, userId: null, membership: null })
-
-  const { data, error } = await supabase.auth.getUser()
-  if (
-    error &&
-    error.status !== 401 &&
-    error.status !== 403 &&
-    error.name !== 'AuthSessionMissingError'
-  ) {
-    return decideStaffAccess({ backendAvailable: false, userId: null, membership: null })
-  }
-  const userId = data.user?.id ?? null
-  if (!userId) return decideStaffAccess({ backendAvailable: true, userId: null, membership: null })
-
-  const membership = await supabase
-    .from('staff_members')
-    .select('user_id, active')
-    .eq('user_id', userId)
-    .maybeSingle()
-  if (membership.error) {
-    return decideStaffAccess({ backendAvailable: false, userId: null, membership: null })
-  }
-  return decideStaffAccess({ backendAvailable: true, userId, membership: membership.data })
+  const session = await readSession()
+  if (session.kind === 'unavailable')
+    return decideStaffAccess({ backendAvailable: false, userId: null, state: null })
+  if (session.kind === 'anonymous')
+    return decideStaffAccess({ backendAvailable: true, userId: null, state: null })
+  const { data, error } = await session.db.rpc('staff_session_state')
+  return decideStaffAccess({
+    backendAvailable: !error,
+    userId: session.user.id,
+    state: data ?? null,
+  })
 })
 
-/** For protected staff pages: redirects anonymous visitors, returns the access decision. */
+/** For protected staff pages: sends visitors to sign in or to the second factor. */
 export async function requireStaffPage(currentPath = '/admin') {
   const access = await getStaffAccess()
-  if (access.kind === 'anonymous') {
-    redirect(`/admin/ingresar?siguiente=${encodeURIComponent(currentPath)}`)
-  }
+  const next = `?siguiente=${encodeURIComponent(currentPath)}`
+  if (access.kind === 'anonymous') redirect(`/admin/ingresar${next}`)
+  if (access.kind === 'needs-second-factor') redirect(`/admin/verificacion${next}`)
   return access
 }
 

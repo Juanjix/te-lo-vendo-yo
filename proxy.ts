@@ -19,10 +19,10 @@ function photoOrigins(): string[] {
  * Static security headers (nosniff, HSTS, etc.) are set in next.config.ts for every route.
  */
 export async function proxy(request: NextRequest) {
-  // Staff area only (RFC-003): refresh the Supabase session before rendering.
-  const isStaffArea =
-    request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')
-  const sessionCookies = isStaffArea ? await refreshSupabaseSession(request) : []
+  // Staff area, owner portal and e-mail links: refresh the Supabase session before rendering.
+  const path = request.nextUrl.pathname
+  const usesSession = /^\/(admin|cuenta|auth)(\/|$)/.test(path)
+  const sessionCookies = usesSession ? await refreshSupabaseSession(request) : []
 
   const nonce = createNonce()
   const csp = buildContentSecurityPolicy({
@@ -37,11 +37,11 @@ export async function proxy(request: NextRequest) {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })
   response.headers.set('Content-Security-Policy', csp)
-  if (isStaffArea) {
+  if (usesSession) {
     for (const { name, value, options } of sessionCookies)
       response.cookies.set(name, value, options)
     // Private photo previews set their own short, private cache.
-    if (!request.nextUrl.pathname.startsWith('/admin/fotos/'))
+    if (!/^\/(admin|cuenta)\/fotos\//.test(path))
       response.headers.set('Cache-Control', 'private, no-store')
   }
   return response

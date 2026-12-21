@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { AdminNav } from '@/features/inventory/AdminNav'
 import { createSessionClient } from '@/lib/supabase/server'
 import { getStaffAccess } from '@/server/auth/staff'
@@ -34,7 +35,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </div>
     )
   }
-  if (access.kind === 'anonymous') return children // each page redirects to sign-in
+  // Each page redirects to sign-in or to the second factor.
+  if (access.kind !== 'staff') return children
 
   const db = await createSessionClient()
   const profile = await db
@@ -47,9 +49,13 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b">
         <AdminNav />
         <div className="flex items-center">
-          <p className="text-ink-muted text-sm">
+          <Link
+            href="/admin/seguridad"
+            className="text-ink-muted inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+          >
+            <span className="sr-only">Seguridad de la cuenta de </span>
             {profile?.data?.display_name || 'Personal interno'}
-          </p>
+          </Link>
           <SignOut />
         </div>
       </div>

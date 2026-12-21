@@ -16,6 +16,8 @@ export default async function StaffSignInPage({
   const next = safeStaffRedirect(params.siguiente)
   const access = await getStaffAccess()
   if (access.kind === 'staff') redirect(next)
+  if (access.kind === 'needs-second-factor')
+    redirect(`/admin/verificacion?siguiente=${encodeURIComponent(next)}`)
 
   return (
     <div className="flex flex-col gap-8">
