@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { isOwnerPortalEnabled } from '@/config/flags'
 import { SellerIntakeForm } from '@/features/seller-intake/SellerIntakeForm'
 import { ButtonLink } from '@/ui/Button'
 import { Container } from '@/ui/Container'
@@ -45,6 +46,7 @@ const MODALITIES = [
 ] as const
 
 export default function SellPage() {
+  const portal = isOwnerPortalEnabled()
   return (
     <>
       <section data-surface="night" aria-labelledby="vender-title">
@@ -101,13 +103,21 @@ export default function SellPage() {
                   </ul>
                   <div className="mt-auto flex flex-col items-start gap-2 pt-2">
                     <ButtonLink
-                      href={modality.cta.href}
+                      href={
+                        portal && modality.id === 'guiada'
+                          ? '/cuenta/publicaciones/nueva'
+                          : modality.cta.href
+                      }
                       size="lg"
                       variant={modality.id === 'guiada' ? 'primary' : 'secondary'}
                     >
                       {modality.cta.label}
                     </ButtonLink>
-                    <p className="text-ink-muted text-sm">{modality.note}</p>
+                    <p className="text-ink-muted text-sm">
+                      {portal && modality.id === 'guiada'
+                        ? 'Creás una cuenta, y se guarda a medida que avanzás.'
+                        : modality.note}
+                    </p>
                   </div>
                 </div>
               </article>

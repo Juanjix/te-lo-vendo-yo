@@ -3,13 +3,16 @@
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { buttonClasses } from '@/ui/Button'
-import { PRIMARY_NAV } from './navigation'
 
 /**
  * Disclosure-pattern mobile menu (V5 audit D2: V5 had no mobile navigation at all).
  * Escape closes and returns focus to the toggle; choosing a link closes the panel.
  */
-export function MobileNav() {
+export function MobileNav({
+  items,
+}: {
+  items: readonly { readonly href: string; readonly label: string }[]
+}) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -49,7 +52,7 @@ export function MobileNav() {
         className="border-ink bg-paper shadow-menu absolute inset-x-0 top-full z-40 border-b-2"
       >
         <ul className="px-gutter flex flex-col py-2">
-          {PRIMARY_NAV.map((item) => (
+          {items.map((item) => (
             <li key={item.href} className="border-line border-b last:border-b-0">
               <Link
                 href={item.href}
