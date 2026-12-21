@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <style>
+    @font-face {
+      font-family: Archivo;
+      src: url(/font.woff2);
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    body {
+      width: var(--w);
+      height: var(--h);
+      overflow: hidden;
+      font-family: Archivo;
+      color: #f3f1ec;
+      background: #0b0d10;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(90% 70% at 78% 100%, #24272a 0%, #14171a 45%, #0b0d10 100%);
+    }
+    .abs {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform, opacity;
+    }
+    .eyebrow {
+      color: #ffc400;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    .title {
+      font-stretch: 64%;
+      font-weight: 900;
+      letter-spacing: -0.012em;
+      line-height: 0.98;
+      white-space: pre-line;
+    }
+    .sub {
+      color: #b5b0a6;
+      font-weight: 450;
+      line-height: 1.35;
+      white-space: pre-line;
+    }
+    .pill {
+      color: #b5b0a6;
+      font-weight: 550;
+      border: 2px solid #6b7075;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .device {
+      position: absolute;
+      overflow: hidden;
+      background: #050607;
+      box-shadow: 0 30px 80px #000a;
+    }
+    .screen {
+      position: absolute;
+      overflow: hidden;
+      background: #f2f1ee;
+    }
+    .screen img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0;
+    }
+    .ring {
+      position: absolute;
+      border: solid #ffc400;
+      border-radius: 14px;
+      box-shadow: 0 0 0 4000px #0b0d1066;
+    }
+    .tap {
+      position: absolute;
+      border-radius: 50%;
+      background: #14141438;
+      border: solid #ffc400;
+    }
+    .logo {
+      font-stretch: 64%;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .logo b {
+      background: #ffc400;
+      color: #141414;
+      font-weight: 900;
+    }
+  </style>
+  <body>
+    <div class="bg"></div>
+    <div id="device" class="device">
+      <div id="screen" class="screen">
+        <img id="out" /><img id="in" />
+        <div id="ring" class="ring"></div>
+        <div id="tap" class="tap"></div>
+        <svg id="cursor" class="abs" viewBox="0 0 24 24" width="44">
+          <path
+            d="M4 2v18l5-4.6 3 6.6 3-1.4-3-6.4h7z"
+            fill="#141414"
+            stroke="#fff"
+            stroke-width="1.6"
+          />
+        </svg>
+      </div>
+    </div>
+    <div id="eyebrow" class="abs eyebrow"></div>
+    <div id="title" class="abs title"></div>
+    <div id="sub" class="abs sub"></div>
+    <div id="pill" class="abs pill"></div>
+    <div id="logo" class="abs logo">
+      <span id="l1">TE LO</span><b id="l2">VENDO</b><span id="l3">YO</span>
+    </div>
+    <div id="foot" class="abs sub" style="text-align: center"></div>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+      const out = (x) => 1 - (1 - clamp(x)) ** 3
+      const io = (x) => ((x = clamp(x)), x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2)
+      const mix = (a, b, k) => a + (b - a) * k
+      let S
+      window.setup = async (scene) => {
+        S = scene
+        document.body.style.setProperty('--w', S.w + 'px')
+        document.body.style.setProperty('--h', S.h + 'px')
+        await Promise.all([600, 900].map((w) => document.fonts.load(`${w} 40px Archivo`)))
+      }
+      window.load = (id, src) =>
+        new Promise((done, fail) => {
+          const img = $(id)
+          if (!src) {
+            img.style.display = 'none'
+            return done()
+          }
+          img.style.display = ''
+          img.onload = () => img.decode().then(done, done)
+          img.onerror = fail
+          img.src = src
+        })
+      const style = (id, o) => Object.assign($(id).style, o)
+      /** Every frame is a pure function of `f`, computed by render.mjs from the storyboard. */
+      window.draw = (f) => {
+        const V = S.h > S.w
+        const u = V ? 1 : 1
+        // text: the old one leaves before the new one enters
+        const words = f.text
+        for (const [id, delay] of [
+          ['eyebrow', 0],
+          ['title', 0.07],
+          ['sub', 0.16],
+        ]) {
+          const k =
+            out((words.age - delay) / 0.45) *
+            (1 - io((words.left < 0.28 ? 0.28 - words.left : 0) / 0.26))
+          const enter = out((words.age - delay) / 0.45)
+          $(id).textContent = words[id] ?? ''
+          style(id, { opacity: k, transform: `translateY(${(1 - enter) * 34}px)` })
+        }
+        const card = f.device === 'none'
+        const L = f.layout
+        style('eyebrow', {
+          left: L.text.x + 'px',
+          top: L.text.y + 'px',
+          fontSize: L.eyebrow + 'px',
+        })
+        style('title', {
+          left: L.text.x + 'px',
+          top: L.text.y + L.eyebrow * 1.5 + 'px',
+          fontSize: L.title + 'px',
+          width: L.text.w + 'px',
+        })
+        const titleBottom = L.text.y + L.eyebrow * 1.5 + $('title').offsetHeight
+        style(
+          'sub',
+          L.subAside
+            ? {
+                left: L.subAside.x + 'px',
+                top: L.subAside.y + 'px',
+                width: L.subAside.w + 'px',
+                fontSize: L.sub + 'px',
+                textAlign: 'right',
+              }
+            : {
+                left: L.text.x + 'px',
+                top: titleBottom + L.sub * 0.75 + 'px',
+                width: L.text.w + 'px',
+                fontSize: L.sub + 'px',
+                textAlign: 'left',
+              },
+        )
+        $('pill').textContent = 'Datos de demostración'
+        style('pill', {
+          fontSize: L.pill.size + 'px',
+          padding: `${L.pill.size * 0.35}px ${L.pill.size * 0.9}px`,
+          opacity: f.pill,
+        })
+        style('pill', {
+          left: L.pill.right ? L.pill.right - $('pill').offsetWidth + 'px' : L.pill.x + 'px',
+          top: L.pill.y + 'px',
+        })
+
+        // device
+        const d = f.screen
+        $('device').style.display = d && f.show > 0 ? '' : 'none'
+        if (d) {
+          const b = d.bezel
+          style('device', {
+            left: d.x - b + 'px',
+            top: d.y - b + (1 - f.show) * 90 + 'px',
+            width: d.w + 2 * b + 'px',
+            height: d.h + 2 * b + 'px',
+            borderRadius: d.radius + b + 'px',
+            opacity: f.show,
+            border: b ? '3px solid #3a3e42' : '0',
+          })
+          style('screen', {
+            left: (b ? b - 3 : 0) + 'px',
+            top: (b ? b - 3 : 0) + 'px',
+            width: d.w + 'px',
+            height: d.h + 'px',
+            borderRadius: d.radius + 'px',
+          })
+          const z = f.zoom
+          const tx = d.w / 2 - z.x * z.k,
+            ty = d.h / 2 - z.y * z.k
+          const cx = clamp(tx, d.w - d.w * z.k, 0),
+            cy = clamp(ty, d.h - d.h * z.k, 0)
+          const at = `translate(${cx}px, ${cy}px) scale(${z.k})`
+          style('in', { transform: `translateX(${(1 - f.push) * d.w}px) ${at}` })
+          style('out', {
+            transform: `translateX(${-f.push * d.w * 0.35}px)`,
+            filter: `brightness(${1 - f.push * 0.5})`,
+            zIndex: 0,
+          })
+          const P = (x, y) => [cx + x * z.k, cy + y * z.k]
+          const r = f.ring
+          $('ring').style.display = r ? '' : 'none'
+          if (r) {
+            const [x, y] = P(r.x, r.y),
+              pad = 10 + (1 - r.a) * 26
+            const x0 = Math.max(4, x - pad),
+              y0 = Math.max(4, y - pad)
+            const x1 = Math.min(d.w - 4, x + r.w * z.k + pad),
+              y1 = Math.min(d.h - 4, y + r.h * z.k + pad)
+            style('ring', {
+              left: x0 + 'px',
+              top: y0 + 'px',
+              width: x1 - x0 + 'px',
+              height: y1 - y0 + 'px',
+              borderWidth: (V ? 6 : 5) + 'px',
+              opacity: r.a,
+            })
+          }
+          const p = f.pointer
+          const touch = d.touch
+          $('tap').style.display = p && (touch || p.press) ? '' : 'none'
+          $('cursor').style.display = p && !touch ? '' : 'none'
+          if (p) {
+            const [x, y] = P(p.x, p.y)
+            const size = touch ? mix(64, 46, p.down) + p.press * 70 : 26 + p.press * 60
+            style('tap', {
+              left: x - size / 2 + 'px',
+              top: y - size / 2 + 'px',
+              width: size + 'px',
+              height: size + 'px',
+              borderWidth: '5px',
+              opacity: touch ? p.a * (1 - p.press) : 1 - p.press,
+            })
+            style('cursor', {
+              transform: `translate(${x - 6}px, ${y - 4}px) scale(${1 - p.down * 0.15})`,
+              opacity: p.a,
+            })
+          }
+        }
+        // logo and closing
+        const g = f.logo
+        for (const id of ['logo', 'foot']) $(id).style.display = g ? '' : 'none'
+        if (g) {
+          const size = V ? 150 : 170
+          style('logo', { fontSize: size + 'px', gap: size * 0.16 + 'px' })
+          style('l2', {
+            padding: `0 ${size * 0.12}px`,
+            clipPath: `inset(0 ${(1 - io((g.age - 0.15) / 0.5)) * 100}% 0 0)`,
+          })
+          style('l1', {
+            opacity: out((g.age - 0.35) / 0.4),
+            transform: `translateX(${(1 - out((g.age - 0.35) / 0.5)) * 50}px)`,
+          })
+          style('l3', {
+            opacity: out((g.age - 0.35) / 0.4),
+            transform: `translateX(${(1 - out((g.age - 0.35) / 0.5)) * -50}px)`,
+          })
+          const lift = g.end ? 90 : 0
+          style('logo', {
+            left: (S.w - $('logo').offsetWidth) / 2 + 'px',
+            top: (S.h - $('logo').offsetHeight) / 2 - lift + 'px',
+            opacity: g.a,
+          })
+          $('foot').textContent = g.foot ?? ''
+          style('foot', {
+            width: S.w * 0.84 + 'px',
+            left: S.w * 0.08 + 'px',
+            top: S.h / 2 + (V ? 60 : 50) + 'px',
+            fontSize: (V ? 38 : 30) + 'px',
+            opacity: g.a * out((g.age - 0.8) / 0.5),
+          })
+        }
+      }
+    </script>
+  </body>
+</html>

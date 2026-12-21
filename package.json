@@ -18,7 +18,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:integration": "node tests/integration/backend-boundaries.mjs && vitest run --config vitest.integration.config.ts",
+    "test:integration": "node tests/integration/backend-boundaries.mjs && node tests/integration/closed-features.mjs && vitest run --config vitest.integration.config.ts",
     "e2e": "playwright test",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm check:bundle",
     "db:start": "supabase start",
@@ -30,6 +30,9 @@
     "db:types": "supabase gen types typescript --local --schema public > src/lib/supabase/database.types.ts && prettier --write src/lib/supabase/database.types.ts",
     "db:reproducible": "DB_RUNNER=supabase scripts/db/check-reset-reproducible.sh",
     "db:local": "scripts/db/local-postgres.sh",
+    "demo:reset": "scripts/demo/reset.sh",
+    "demo": "node scripts/demo/run.mjs",
+    "demo:video": "node scripts/demo/video/render.mjs",
     "check:bundle": "node scripts/check-client-bundle.mjs"
   },
   "dependencies": {
