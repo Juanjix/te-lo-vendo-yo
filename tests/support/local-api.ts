@@ -4,8 +4,25 @@ import { accessToken, STAFF } from './local-accounts'
 export const API = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321'
 export const KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? ''
 
+/** One token per account and process: verifying the same factor in parallel makes Auth fail. */
+const tokens = new Map<string, Promise<string>>()
+function tokenFor(email: string, secondFactor: boolean): Promise<string> {
+  const id = `${email} ${secondFactor}`
+  const open = async () => {
+    for (let attempt = 1; ; attempt++)
+      try {
+        return await accessToken(API, KEY, email, secondFactor)
+      } catch (error) {
+        if (attempt === 4) throw error
+        await new Promise((resolve) => setTimeout(resolve, 300 * attempt))
+      }
+  }
+  if (!tokens.has(id)) tokens.set(id, open())
+  return tokens.get(id)!
+}
+
 export async function api(email: string | null, secondFactor = email === STAFF) {
-  const token = email ? await accessToken(API, KEY, email, secondFactor) : null
+  const token = email ? await tokenFor(email, secondFactor) : null
   return async (path: string, body?: unknown, method = body ? 'POST' : 'GET') => {
     const response = await fetch(`${API}/rest/v1/${path}`, {
       method,

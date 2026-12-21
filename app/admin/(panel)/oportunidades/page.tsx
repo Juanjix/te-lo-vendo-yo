@@ -70,7 +70,13 @@ export default async function PipelinePage({
       <form className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:items-end" role="search">
         <div className="col-span-2 lg:col-span-1">
           <FormField id="q" label="Buscar" optionalLabel="nombre, teléfono o activo">
-            <Input name="q" type="search" defaultValue={filters.q} maxLength={80} />
+            <Input
+              className="h-12"
+              name="q"
+              type="search"
+              defaultValue={filters.q}
+              maxLength={80}
+            />
           </FormField>
         </div>
         <FormField id="etapa" label="Etapa" optionalLabel="filtro">

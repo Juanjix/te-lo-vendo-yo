@@ -99,7 +99,7 @@ export default async function ReportsPage({
           {lost ? (
             <Bars
               title="Por qué se perdieron"
-              note={`${lost} ${lost === 1 ? 'cerrada' : 'cerradas'} como perdidas en el período.`}
+              note={`${lost} en el período.`}
               rows={opportunities.lost_reasons.map(
                 (r) => [LOST_REASON_LABELS[r.reason], r.count] as const,
               )}

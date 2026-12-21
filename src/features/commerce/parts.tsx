@@ -7,7 +7,7 @@ import { STAGE_PARAM } from '@/domain/commerce/queries'
 import type { MoneyLine } from '@/domain/commerce/report'
 import type { AgendaRow, OpportunityRow } from '@/server/commerce/queries'
 import { cx } from '@/ui/cx'
-import { Choice, CommerceForm, Field, Panel } from './forms'
+import { Choice, CommerceForm, Field, PanelRow } from './forms'
 
 const linkClasses = 'underline underline-offset-4'
 
@@ -239,7 +239,7 @@ export function ScheduleFields({ now }: { now: string }) {
         label="Detalle"
         required
         maxLength={200}
-        placeholder="Confirmar la visita"
+        placeholder="Confirmar si puede venir"
       />
       <div className="grid grid-cols-2 gap-3">
         <Field
@@ -272,47 +272,64 @@ export function FollowUpControls({
 }) {
   const contact = kind !== 'other'
   return (
-    <div>
-      <Panel title="Completar">
-        <CommerceForm action="complete" id={id} submit="Marcar como completado" variant="primary">
-          {contact ? (
-            <Field
-              name="reached"
-              label={kind === 'visit' ? '¿Se hizo la visita?' : '¿Pudieron hablar?'}
-              optionalLabel="queda en el historial"
-              options={
-                kind === 'visit'
-                  ? [
-                      ['', 'Prefiero no indicarlo'],
-                      ['yes', 'Sí, se hizo'],
-                      ['no', 'No se presentó'],
-                    ]
-                  : [['', 'Prefiero no indicarlo'], REACHED[1], REACHED[2]]
-              }
-            />
-          ) : null}
-          <Field name="result" label="Cómo salió" rows maxLength={1000} />
-        </CommerceForm>
-      </Panel>
-      <Panel title="Reprogramar">
-        <CommerceForm action="reschedule" id={id} submit="Guardar la fecha nueva">
-          <div className="grid grid-cols-2 gap-3">
-            <Field
-              name="date"
-              label="Fecha"
-              type="date"
-              required
-              min={now}
-              defaultValue={date < now ? now : date}
-            />
-            <Field name="time" label="Hora" type="time" defaultValue={time?.slice(0, 5)} />
-          </div>
-        </CommerceForm>
-      </Panel>
-      <Panel title="Cancelar">
-        <CommerceForm action="cancel-follow-up" id={id} submit="Cancelar el seguimiento" />
-      </Panel>
-    </div>
+    <PanelRow
+      label="Este seguimiento"
+      panels={[
+        {
+          title: 'Completar',
+          content: (
+            <CommerceForm
+              action="complete"
+              id={id}
+              submit="Marcar como completado"
+              variant="primary"
+            >
+              {contact ? (
+                <Field
+                  name="reached"
+                  label={kind === 'visit' ? '¿Se hizo la visita?' : '¿Pudieron hablar?'}
+                  optionalLabel="queda en el historial"
+                  options={
+                    kind === 'visit'
+                      ? [
+                          ['', 'Prefiero no indicarlo'],
+                          ['yes', 'Sí, se hizo'],
+                          ['no', 'No se presentó'],
+                        ]
+                      : [['', 'Prefiero no indicarlo'], REACHED[1], REACHED[2]]
+                  }
+                />
+              ) : null}
+              <Field name="result" label="Cómo salió" rows maxLength={1000} />
+            </CommerceForm>
+          ),
+        },
+        {
+          title: 'Reprogramar',
+          content: (
+            <CommerceForm action="reschedule" id={id} submit="Guardar la fecha nueva">
+              <div className="grid grid-cols-2 gap-3">
+                <Field
+                  name="date"
+                  label="Fecha"
+                  type="date"
+                  required
+                  min={now}
+                  defaultValue={date < now ? now : date}
+                />
+                <Field name="time" label="Hora" type="time" defaultValue={time?.slice(0, 5)} />
+              </div>
+            </CommerceForm>
+          ),
+        },
+        {
+          title: 'Cancelar',
+          content: (
+            <CommerceForm action="cancel-follow-up" id={id} submit="Cancelar el seguimiento" />
+          ),
+        },
+      ]}
+    />
   )
 }
 

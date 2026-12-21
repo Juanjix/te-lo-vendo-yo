@@ -28,6 +28,7 @@ export async function enterCode(page: Page, secret?: string) {
  */
 export async function staffSignIn(page: Page) {
   await expect(async () => {
+    await page.context().clearCookies()
     await staffPassword(page)
     await enterCode(page)
     await expect(page.getByTestId('staff-area')).toBeVisible()
@@ -122,6 +123,9 @@ export async function capture(page: Page, name: string) {
       return document.documentElement.scrollHeight
     })
     await page.setViewportSize({ width, height: Math.max(height, Math.min(full, 6000)) })
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 150))),
+    )
     await page.screenshot({ path: `${folder}/${name}-${width}.png` })
   }
   if (before) await page.setViewportSize(before)

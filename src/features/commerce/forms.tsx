@@ -92,6 +92,46 @@ export function Panel({
   )
 }
 
+/** Alternatives for one item of a list, side by side: opening one closes the other. */
+export function PanelRow({
+  label,
+  panels,
+}: {
+  label: string
+  panels: readonly { readonly title: string; readonly content: ReactNode }[]
+}) {
+  const [shown, setShown] = useState('')
+  const id = useId()
+  return (
+    <div role="group" aria-label={label}>
+      <div className="flex flex-wrap gap-x-5">
+        {panels.map(({ title }) => (
+          <button
+            key={title}
+            type="button"
+            aria-expanded={shown === title}
+            aria-controls={id}
+            onClick={() => setShown(shown === title ? '' : title)}
+            className={cx(
+              'min-h-11 cursor-pointer text-sm font-semibold underline underline-offset-4 hover:decoration-2',
+              shown === title && 'decoration-signal decoration-4',
+            )}
+          >
+            {title}
+          </button>
+        ))}
+      </div>
+      <div id={id} className={cx(shown && 'pt-3 pb-4')}>
+        <ClosePanel value={() => setShown('')}>
+          {panels.map(({ title, content }) =>
+            title === shown ? <div key={title}>{content}</div> : null,
+          )}
+        </ClosePanel>
+      </div>
+    </div>
+  )
+}
+
 export function CommerceForm({
   action,
   id,

@@ -14,7 +14,6 @@ export function Figure({
   note?: ReactNode
   href?: string
 }) {
-  const money = typeof value !== 'number' && typeof value !== 'string'
   return (
     <div className="border-line relative flex flex-col gap-1 border-b py-4 pr-3">
       <dt className="text-sm font-semibold">
@@ -26,7 +25,9 @@ export function Figure({
           label
         )}
       </dt>
-      <dd className={cx('tabular font-black', money ? 'text-xl' : 'text-3xl')}>{value}</dd>
+      <dd className={cx('tabular font-black', typeof value === 'number' ? 'text-2xl' : 'text-xl')}>
+        {value}
+      </dd>
       {note ? <dd className="text-ink-muted text-sm">{note}</dd> : null}
     </div>
   )

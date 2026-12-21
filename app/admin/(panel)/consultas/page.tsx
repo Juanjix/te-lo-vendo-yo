@@ -58,7 +58,7 @@ export default async function LeadsPage({
       </div>
       <form className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:items-end" role="search">
         <FormField id="q" label="Buscar" optionalLabel="nombre, teléfono o activo">
-          <Input name="q" type="search" defaultValue={filters.q} maxLength={80} />
+          <Input className="h-12" name="q" type="search" defaultValue={filters.q} maxLength={80} />
         </FormField>
         <FormField id="estado" label="Estado" optionalLabel="filtro">
           <Select
@@ -74,13 +74,18 @@ export default async function LeadsPage({
           </Select>
         </FormField>
         <FormField id="activo" label="Referencia" optionalLabel="filtro">
-          <Input name="activo" defaultValue={filters.activo} placeholder="TLV-0000" />
+          <Input
+            className="h-12"
+            name="activo"
+            defaultValue={filters.activo}
+            placeholder="TLV-0000"
+          />
         </FormField>
         <FormField id="desde" label="Desde" optionalLabel="filtro">
-          <Input name="desde" type="date" defaultValue={filters.desde} />
+          <Input className="h-12" name="desde" type="date" defaultValue={filters.desde} />
         </FormField>
         <FormField id="hasta" label="Hasta" optionalLabel="filtro">
-          <Input name="hasta" type="date" defaultValue={filters.hasta} />
+          <Input className="h-12" name="hasta" type="date" defaultValue={filters.hasta} />
         </FormField>
         <FormField id="orden" label="Orden" optionalLabel="filtro">
           <Select name="orden" defaultValue={filters.orden}>

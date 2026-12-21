@@ -10,7 +10,7 @@ import { BackendUnavailable } from '../BackendUnavailable'
 function SignOut() {
   return (
     <form action={signOutStaff}>
-      <Button type="submit" variant="ghost">
+      <Button type="submit" variant="ghost" className="px-0">
         Cerrar sesión
       </Button>
     </form>
@@ -64,10 +64,12 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </Link>
           <Link
             href="/admin/seguridad"
-            className="text-ink-muted inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+            className="text-ink-muted inline-flex min-h-11 max-w-36 items-center text-sm"
           >
             <span className="sr-only">Seguridad de la cuenta de </span>
-            {profile?.data?.display_name || 'Personal interno'}
+            <span className="truncate underline underline-offset-4">
+              {profile?.data?.display_name || 'Personal interno'}
+            </span>
           </Link>
           <SignOut />
         </div>

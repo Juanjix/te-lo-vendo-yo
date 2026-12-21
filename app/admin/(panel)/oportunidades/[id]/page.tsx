@@ -83,7 +83,7 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
         </p>
       </header>
       <CommerceNotice>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start">
           <div className="flex min-w-0 flex-col gap-10 lg:col-span-7">
             <section aria-labelledby="contactar" className="flex flex-col gap-1">
               <h2 id="contactar" className="text-xl">
@@ -109,6 +109,25 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
                 Abrir el teléfono o WhatsApp no deja registro. Después anotá cómo salió.
               </p>
             </section>
+
+            {inquiries.length ? (
+              <section aria-labelledby="consultas" className="flex flex-col gap-2">
+                <h2 id="consultas" className="text-xl">
+                  Lo que escribió
+                </h2>
+                <ul className="flex flex-col gap-3">
+                  {inquiries.map((lead) => (
+                    <li key={lead.id} className="border-line border-l-4 pl-4 text-sm">
+                      <p className="font-semibold">{INTEREST_LABELS[lead.interest]}</p>
+                      <p className="whitespace-pre-line">{lead.message || 'Sin mensaje'}</p>
+                      <TextLink href={`/admin/consultas/${lead.id}`}>
+                        {lead.reference_code}, {dateTime.format(new Date(lead.created_at))}
+                      </TextLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             <section aria-labelledby="proximo" className="flex flex-col gap-3">
               <h2 id="proximo" className="text-xl">
@@ -283,51 +302,12 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
                 </Panel>
               ) : null}
             </section>
-
-            <section aria-labelledby="historial" className="flex flex-col gap-3">
-              <h2 id="historial" className="text-xl">
-                Historial
-              </h2>
-              <p className="text-ink-muted text-sm">
-                Los contactos son lo que anotó el equipo: el sistema no comprueba llamadas ni
-                mensajes.
-              </p>
-              <ol className="border-ink border-t-2" data-testid="history">
-                {loaded.activities.map((a) => {
-                  const body = activityBody(a.origin, a.body)
-                  return (
-                    <li
-                      key={a.id}
-                      className="border-line flex flex-col gap-1 border-b py-3 text-sm"
-                    >
-                      <p>
-                        <strong>{activityLabel(a.kind, a.detail)}</strong>{' '}
-                        <span className="text-ink-muted">
-                          {a.origin === 'manual' ? 'Lo anotó el equipo' : 'Automático'}
-                        </span>
-                      </p>
-                      {body ? <p className="break-words whitespace-pre-line">{body}</p> : null}
-                      <p className="text-ink-muted">
-                        <time dateTime={a.occurred_at}>
-                          {dateTime.format(new Date(a.occurred_at))}
-                        </time>
-                        {a.actor_id
-                          ? ` · ${team.find((m) => m.id === a.actor_id)?.name ?? 'Equipo'}`
-                          : ''}
-                      </p>
-                    </li>
-                  )
-                })}
-              </ol>
-              {loaded.activities.length === 200 ? (
-                <p className="text-ink-muted text-sm">
-                  Se muestran los 200 movimientos más nuevos.
-                </p>
-              ) : null}
-            </section>
           </div>
 
-          <aside aria-label="Acciones" className="flex min-w-0 flex-col gap-8 lg:col-span-5">
+          <aside
+            aria-label="Acciones"
+            className="flex min-w-0 flex-col gap-8 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1"
+          >
             <section aria-labelledby="anotar" className="bg-paper-raised flex flex-col gap-3 p-5">
               <h2 id="anotar" className="text-xl">
                 {open ? 'Anotar un contacto' : 'Agregar una nota'}
@@ -505,25 +485,6 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
               ) : null}
             </section>
 
-            {inquiries.length ? (
-              <section aria-labelledby="consultas" className="flex flex-col gap-2">
-                <h2 id="consultas" className="text-xl">
-                  Lo que escribió
-                </h2>
-                <ul className="flex flex-col gap-3">
-                  {inquiries.map((lead) => (
-                    <li key={lead.id} className="border-line border-l-4 pl-4 text-sm">
-                      <p className="font-semibold">{INTEREST_LABELS[lead.interest]}</p>
-                      <p className="whitespace-pre-line">{lead.message || 'Sin mensaje'}</p>
-                      <TextLink href={`/admin/consultas/${lead.id}`}>
-                        {lead.reference_code}, {dateTime.format(new Date(lead.created_at))}
-                      </TextLink>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-
             {rivals.length ? (
               <section aria-labelledby="otros" className="flex flex-col gap-2">
                 <h2 id="otros" className="text-xl">
@@ -589,6 +550,49 @@ export default async function OpportunityPage({ params }: { params: Promise<{ id
               </section>
             ) : null}
           </aside>
+          <div className="min-w-0 lg:col-span-7">
+            <section aria-labelledby="historial" className="flex flex-col gap-3">
+              <h2 id="historial" className="text-xl">
+                Historial
+              </h2>
+              <p className="text-ink-muted text-sm">
+                Los contactos son lo que anotó el equipo: el sistema no comprueba llamadas ni
+                mensajes.
+              </p>
+              <ol className="border-ink border-t-2" data-testid="history">
+                {loaded.activities.map((a) => {
+                  const body = activityBody(a.origin, a.body)
+                  return (
+                    <li
+                      key={a.id}
+                      className="border-line flex flex-col gap-1 border-b py-3 text-sm"
+                    >
+                      <p>
+                        <strong>{activityLabel(a.kind, a.detail)}</strong>{' '}
+                        <span className="text-ink-muted">
+                          {a.origin === 'manual' ? 'Lo anotó el equipo' : 'Automático'}
+                        </span>
+                      </p>
+                      {body ? <p className="break-words whitespace-pre-line">{body}</p> : null}
+                      <p className="text-ink-muted">
+                        <time dateTime={a.occurred_at}>
+                          {dateTime.format(new Date(a.occurred_at))}
+                        </time>
+                        {a.actor_id
+                          ? ` · ${team.find((m) => m.id === a.actor_id)?.name ?? 'Equipo'}`
+                          : ''}
+                      </p>
+                    </li>
+                  )
+                })}
+              </ol>
+              {loaded.activities.length === 200 ? (
+                <p className="text-ink-muted text-sm">
+                  Se muestran los 200 movimientos más nuevos.
+                </p>
+              ) : null}
+            </section>
+          </div>
         </div>
       </CommerceNotice>
     </div>

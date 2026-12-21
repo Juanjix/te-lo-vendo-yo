@@ -28,7 +28,8 @@ export function AdminNav() {
   const open = openOn === path
   const isCurrent = (href: string) => (href === '/admin' ? path === href : path.startsWith(href))
   const hidden = REST.find(({ href }) => isCurrent(href))
-  const item = 'inline-flex min-h-11 items-center border-b-4 px-1 text-sm font-semibold lg:px-2'
+  const item =
+    'inline-flex min-h-11 items-center border-b-4 px-1 text-xs font-semibold sm:text-sm lg:px-2'
   const link = ({ href, label }: { href: string; label: string }) => (
     <li key={href}>
       <Link
@@ -53,7 +54,7 @@ export function AdminNav() {
         onClick={() => setOpenOn(open ? null : path)}
         className={cx(
           item,
-          'ml-1 cursor-pointer gap-1 lg:hidden',
+          'cursor-pointer gap-1 lg:hidden',
           hidden ? 'border-signal' : 'border-transparent',
         )}
       >
@@ -63,7 +64,7 @@ export function AdminNav() {
       <ul
         id="admin-mas"
         className={cx(
-          '-mx-1 w-full flex-wrap gap-x-1 lg:mx-0 lg:flex lg:w-auto',
+          '-mx-1 w-full flex-wrap gap-x-1 lg:mx-0 lg:ml-2 lg:flex lg:w-auto',
           open ? 'flex' : 'hidden',
         )}
       >

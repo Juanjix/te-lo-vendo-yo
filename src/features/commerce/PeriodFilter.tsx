@@ -25,10 +25,10 @@ export function PeriodFilter({ period }: { period: Period }) {
           </Select>
         </FormField>
         <FormField id="desde" label="Desde" optionalLabel="entre fechas">
-          <Input name="desde" type="date" defaultValue={period.from} />
+          <Input className="h-12" name="desde" type="date" defaultValue={period.from} />
         </FormField>
         <FormField id="hasta" label="Hasta" optionalLabel="entre fechas">
-          <Input name="hasta" type="date" defaultValue={period.to} />
+          <Input className="h-12" name="hasta" type="date" defaultValue={period.to} />
         </FormField>
         <Button type="submit" variant="secondary" className="col-span-2 min-h-12 lg:col-span-1">
           Aplicar
