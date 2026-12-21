@@ -84,7 +84,9 @@ Cada celda ✗ tiene al menos una prueba negativa en `supabase/tests/database/0{
 ## 6. Operaciones privilegiadas
 
 - **RFC-004 tampoco usa ninguna clave privilegiada.** La carga, la aprobación, la promoción de fotos y la publicación corren con la sesión del staff que ingresó; las limitan RLS, las políticas de Storage y las RPC. El staff solo edita activos **sin propietario con cuenta** (`owner_id is null`); los de un propietario los puede revisar, no reescribir. Detalle en [inventory-media-lifecycle](inventory-media-lifecycle.md).
-- `service_role` quedó en solo lectura desde `20261220120000_service_role_least_privilege.sql`.
+- **`service_role` solo lee, sin excepciones.** `20261220120000` le había dejado escritura en `profiles`, heredada de RFC-003. Nada la usaba (el perfil lo crea un *trigger* y lo edita su dueño) y permitía borrar un perfil y, en cascada, la membresía de staff. `20261221120000` la quitó.
+- **Eso no vuelve inofensiva a una clave secreta filtrada.** La plataforma le da acceso a Storage y a la API de administración de Auth, desde donde se puede cambiar la contraseña de una cuenta del equipo. Por eso la app no la usa, no se guarda en Vercel y, si se filtrara, hay que rotarla en el acto. MFA es la mitigación pendiente.
+- **Registro público cerrado hasta RFC-005.** `supabase/config.jsonc` lo cierra en local y una prueba lo comprueba. El proyecto alojado se configura a mano: [runbook, paso 7](../operations/rfc-004-deployment-runbook.md#7-confirmar). Una cuenta nueva nunca fue staff, pero sí `authenticated`, y podría crear activos propios.
 - **No hay ninguna en RFC-003.** El servidor nunca usa la clave secreta ni la de `service_role`. Si en el futuro una tarea las necesita (por ejemplo, promover medios al bucket público), irá:
   - en un módulo `server-only` propio;
   - con su verificación de autorización documentada aquí;

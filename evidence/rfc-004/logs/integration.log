@@ -1,0 +1,58 @@
+ok   auth: valid sign-in for the four synthetic users
+ok   auth: refresh token renews the session
+ok   auth: after logout the refresh token is dead
+ok   auth: after logout the access token is no longer accepted by Auth
+ok   rls: owner B cannot read assets of A
+ok   rls: owner B cannot read revisions of A
+ok   rls: owner B cannot read private details of A
+ok   rls: owner B cannot modify revisions of A
+ok   rls: owner B cannot create an asset owned by A
+ok   rls: owner A does read their own asset
+ok   rls: anonymous cannot read revisions
+ok   staff: owner cannot insert their own membership
+ok   staff: editable metadata grants nothing
+ok   workflow: owner of another asset cannot approve
+ok   workflow: owner of the asset cannot approve
+ok   workflow: user without role cannot approve
+ok   workflow: owner cannot publish their own asset
+ok   workflow: owner cannot record commercial authorization
+ok   workflow: publishing requires commercial authorization
+ok   workflow: an unapproved revision cannot be published
+ok   workflow: an approved revision cannot be rewritten
+ok   workflow: status is not writable through the API
+ok   public: the approved listing is visible
+ok   public: pending price change is not visible
+ok   public: no owner, private or internal field is projected
+ok   storage: owner uploads to their open draft
+ok   storage: owner reads their file
+ok   storage: staff reads it for moderation
+ok   storage: another owner cannot read it
+ok   storage: anonymous cannot read it
+ok   storage: not reachable through a public URL
+ok   storage: another owner cannot upload into it
+ok   storage: anonymous cannot upload
+ok   storage: no uploads into an approved revision
+ok   storage: overwriting in place is rejected
+ok   storage: files over 15 MiB are rejected
+ok   storage: SVG is rejected
+ok   storage: owner cannot write to the public bucket
+ok   storage: staff session cannot write to the public bucket
+ok   storage: anonymous cannot write to the public bucket
+ok   storage: another owner cannot delete it
+ok   storage: owner deletes from an open draft
+ok   auth: public sign-up is closed
+43/43 ok
+ RUN  v5.1.2 
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:14:19
+   Duration  7.94s (tests 97%, import 3%)
+ ✓ tests/integration/publication-recovery.test.ts > publication failures > a variant that cannot be uploaded leaves nothing public, and a retry works 644ms
+ ✓ tests/integration/publication-recovery.test.ts > publication failures > a failing publish_revision leaves nothing public 398ms
+ ✓ tests/integration/publication-recovery.test.ts > publication failures > a publication whose answer is lost keeps its photos 319ms
+ ✓ tests/integration/publication-recovery.test.ts > publication failures > a process killed halfway is recovered later without a record of its files 436ms
+ ✓ tests/integration/publication-recovery.test.ts > competing changes > an authorization revoked during the publication stops it 290ms
+ ✓ tests/integration/publication-recovery.test.ts > competing changes > photos deleted by somebody else before publishing: it fails instead of showing them broken 322ms
+ ✓ tests/integration/publication-recovery.test.ts > competing changes > two sessions publishing and a third one cleaning never break the invariant 3065ms
+ ✓ tests/integration/publication-recovery.test.ts > competing changes > an old tab cannot replace a newer approved version 249ms
+ ✓ tests/integration/publication-recovery.test.ts > withdrawal > hides the listing at once, deletes the public copies and allows publishing again 755ms

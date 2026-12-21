@@ -25,6 +25,7 @@
 | `20261220120000_service_role_least_privilege` | `service_role` pasa a solo lectura (hallazgo de RFC-003) |
 | `20261220130000_staff_managed_inventory` | Defectos conocidos, implementos, RPC para crear y guardar borradores, vista `staff_inventory`, vistas públicas ampliadas, índices |
 | `20261220130100_staff_media_promotion` | Políticas de Storage para el staff, RPC de fotos y promoción; `publish_revision` exige fotos promovidas |
+| `20261221120000_publication_recovery` | Limpieza a partir del *bucket*, bloqueos al publicar y borrar, la autorización vencida oculta la ficha, `service_role` sin escritura en `profiles` |
 
 Agregan o reemplazan objetos; no borran datos.
 
@@ -44,13 +45,15 @@ Arquitectura: [inventory-media-lifecycle](../architecture/inventory-media-lifecy
 
 ## 6. Aplicar las migraciones en el proyecto alojado
 
+> Las cuatro migraciones, la copia de seguridad, las variables y la verificación están paso a paso en el [runbook](../operations/rfc-004-deployment-runbook.md). Lo que sigue es un resumen.
+
 Las aplica la persona responsable del proyecto, **antes** de desplegar esta rama. Conviene hacer antes una copia de seguridad.
 
 ```bash
-pnpm exec supabase migration list --remote      # deben faltar solo las tres del 20 de diciembre
-pnpm exec supabase db push --remote --skip-vault --dry-run    # debe listar esas tres y ninguna otra
+pnpm exec supabase migration list --remote      # deben faltar solo las cuatro de §3
+pnpm exec supabase db push --remote --skip-vault --dry-run    # debe listar esas cuatro y ninguna otra
 pnpm exec supabase db push --remote --skip-vault
-pnpm exec supabase migration list --remote      # 10 de 10
+pnpm exec supabase migration list --remote      # 11 de 11
 ```
 
 - **No usar** `--include-seed` ni `supabase db reset --remote`.
@@ -63,7 +66,7 @@ pnpm exec supabase migration list --remote      # 10 de 10
 - Solo fotos, no video ni HEIC. En un iPhone, elegir una foto suele convertirla a JPG; falta probarlo en un dispositivo real.
 - Las consultas no se guardan en la plataforma.
 - No se puede asociar a un propietario con cuenta un activo cargado por el staff.
-- Sin tarea programada de limpieza: borradores abandonados y archivos huérfanos se acumulan.
+- Sin tarea programada de limpieza: los borradores abandonados se acumulan y las copias públicas de una publicación interrumpida esperan a que alguien abra el panel.
 
 ## 8. Propuesta para RFC-005 (sin empezar; requiere aprobación)
 

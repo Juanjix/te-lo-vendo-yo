@@ -24,7 +24,7 @@ pnpm db:reset            # aplica las migraciones y el seed sintético
 pnpm dev                 # http://localhost:3000
 ```
 
-> **Revisá `SUPABASE_URL` en `.env.local` antes de escribir datos.** `.env.example` trae al final la URL del proyecto alojado: si no la reemplazás por la local, `pnpm dev` trabaja contra ese proyecto.
+> **Ambientes separados.** `.env.local` apunta siempre al Supabase local. Los valores del proyecto alojado van solo en Vercel ([runbook](docs/operations/rfc-004-deployment-runbook.md)). Las pruebas de integración y E2E se niegan a correr contra otro host.
 
 Sin Supabase, la portada funciona, los catálogos muestran un aviso con reintento y `/admin` informa que el backend no está disponible.
 
@@ -77,6 +77,7 @@ pnpm typecheck      # TypeScript estricto
 pnpm lint           # ESLint, 0 advertencias
 pnpm format:check   # Prettier
 pnpm test           # Vitest
+pnpm test:integration  # API reales del Supabase local, con fallos inyectados
 pnpm build          # build de producción
 pnpm check:bundle   # el bundle del navegador no contiene Supabase ni claves (después de build)
 pnpm check          # todo lo anterior
@@ -119,7 +120,8 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 - [RFC-004 — Inventario y catálogo](docs/rfcs/RFC-004-inventory-marketplace.md): alcance, rutas, migraciones remotas
 - [Ciclo de vida del inventario y las fotos](docs/architecture/inventory-media-lifecycle.md)
-- [Verificación de RFC-004](docs/quality/rfc-004-verification.md)
+- [Verificación de RFC-004](docs/quality/rfc-004-verification.md) y [aceptación](docs/quality/rfc-004-acceptance.md)
+- [Runbook de despliegue](docs/operations/rfc-004-deployment-runbook.md)
 
 - [RFC-003 — Fundaciones de backend](docs/rfcs/RFC-003-backend-foundations.md)
 - [Modelo de base de datos](docs/architecture/database-model.md): diagrama ER, estados, invariantes, migraciones, seed
@@ -130,7 +132,7 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Limitaciones conocidas
 
-- Las tres migraciones del 20 de diciembre (`20261220120000`, `20261220130000`, `20261220130100`) **no están aplicadas** en el proyecto alojado. El código de esta rama las necesita antes de desplegarse ([comandos](docs/rfcs/RFC-004-inventory-marketplace.md#6-aplicar-las-migraciones-en-el-proyecto-alojado)).
+- Hay cuatro migraciones **sin aplicar** en el proyecto alojado. El código de esta rama las necesita antes de desplegarse: seguí el [runbook](docs/operations/rfc-004-deployment-runbook.md).
 - El ingreso con contraseña no es la configuración de producción: falta exigir MFA al staff.
 - Sin número de WhatsApp confirmado, las fichas no ofrecen un canal de contacto.
 - Las consultas no se registran. No hay cuentas de propietarios, CRM ni comisiones.

@@ -36,14 +36,40 @@ La regla vive en la base (RLS, RPC y políticas de Storage). La interfaz solo la
 | Original privado | `asset-drafts/staff/{activo}/{versión}/photos/{uuid}.webp` | Sin acceso anónimo. El staff lo ve por `/admin/fotos/[id]`, que valida la sesión en cada pedido. |
 | Ordenar y clasificar | RPC `arrange_managed_media` | La primera es la portada. Las tomas internas (placa, documentos) no se publican nunca. |
 | Promover | al publicar | Genera `listing-media/{activo}/{foto}/{480,960,1600}.webp`. La política de Storage solo acepta variantes de fotos de una versión aprobada y autorizada. |
-| Limpiar | al retirar, o al publicar otra versión | Se borran las públicas que ninguna publicación usa. |
+| Limpiar | al publicar (salga bien o mal), al retirar y al abrir el panel | Se borran las públicas que ninguna publicación usa. |
 
 - **Sin clave privilegiada:** todo corre con la sesión del staff que ingresó.
-- **Fallos a mitad de camino:** cada paso se puede repetir. Si falla una foto, no se publica nada y «Publicar» reintenta desde donde quedó. Si falla el borrado al retirar, la ficha ya no existe y el panel avisa para reintentar.
+- **Costo:** preparar una foto consume cerca de 0,4 s de CPU (medido en una Mac). La publicación tiene 60 s; si Vercel la corta, «Publicar» sigue con las fotos que falten.
 - **Límite de 4 MB:** Vercel rechaza cuerpos de más de 4,5 MB. La subida directa a Storage queda para cuando haga falta video.
-- **Caché de fotos:** una hora. Después de retirar, una copia puede seguir en la CDN o en un navegador durante ese plazo.
 
-## 4. Lectura pública y caché
+## 4. Garantías ante fallos
+
+Una foto es **pública** si su archivo está en `listing-media`. Está **vigente** si pertenece a la versión publicada y la autorización comercial no venció ni se revocó.
+
+| Situación | Qué pasa |
+|---|---|
+| Falla la subida de una variante | No se publica. En el mismo pedido se borran las copias preparadas. |
+| Falla `publish_revision` | Ídem. Si en realidad publicó y se perdió la respuesta, las fotos se conservan. |
+| El proceso se corta | Nada se publica. Las copias quedan sin enlace hasta la próxima limpieza: reintentar, retirar o abrir el panel. |
+| Dos personas publican a la vez | La base las pone en fila. Queda una sola publicación, completa. |
+| Alguien limpia mientras otra persona publica | La publicación falla y se reintenta. Nunca sale con fotos rotas. |
+| La autorización se revoca o vence durante la publicación | Se rechaza y se borran las copias. |
+| Se aprueba una versión más nueva | Una pestaña vieja no puede publicar la anterior. |
+| Se retira o vence | La ficha desaparece en el siguiente pedido. Al retirar, las fotos se borran en el acto; al vencer, en la próxima limpieza. |
+
+**Cómo se sostiene:** publicar, marcar y borrar bloquean la misma fila de la foto y vuelven a mirar el estado después del bloqueo. Para borrar hay que soltar primero la marca, y la base se niega si la foto está vigente. La lista de lo que sobra sale del propio *bucket*, no de un registro que un corte puede dejar incompleto. Todo se puede repetir.
+
+**Se garantiza siempre:** solo llegan al *bucket* público fotos de una versión aprobada y autorizada en ese momento; nunca un borrador, una placa ni un documento.
+
+**No se garantiza:**
+
+- **Ventana al publicar.** Las copias existen unos segundos antes que la ficha. Su URL tiene dos UUID y no aparece en ningún lado, pero quien la tuviera podría abrirla.
+- **Plazo de recuperación tras un corte o un vencimiento.** Depende de que alguien del equipo abra el panel. Automatizarlo exige una tarea programada con una clave privilegiada, que hoy no se usa.
+- **Copias en caché.** Se sirven con una hora de vigencia. La CDN de Supabase puede tardar hasta 60 s en enterarse de un borrado con Smart CDN, o la hora completa sin él. Lo que alguien ya descargó no se puede retirar.
+
+**Alternativa evaluada:** *bucket* privado y un *proxy* propio que consulte la vigencia en cada pedido. Elimina las dos primeras limitaciones, a cambio de servir todas las imágenes desde funciones de Vercel. No se justifica para fotos ya aprobadas; conviene reconsiderarlo si cambia el volumen o la sensibilidad.
+
+## 5. Lectura pública y caché
 
 - Catálogos, fichas y destacados de la portada se leen en cada pedido, **sin caché entre visitas**: lo retirado desaparece en el siguiente. Con el volumen esperado alcanza; si crece, conviene invalidar por etiqueta desde la acción de publicar.
 - Los filtros viven solo en la URL. La búsqueda ignora tildes y mayúsculas, y sus términos se sanean antes de llegar a la consulta.

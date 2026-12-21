@@ -1,0 +1,15 @@
+psql:000_setup.test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+000_setup.test.sql ................ ok
+01_schema_security.test.sql ....... ok
+02_anonymous_access.test.sql ...... ok
+03_owner_isolation.test.sql ....... ok
+04_revision_lifecycle.test.sql .... ok
+05_staff_privileges.test.sql ...... ok
+06_storage.test.sql ............... ok
+07_audit.test.sql ................. ok
+08_seed_reproducibility.test.sql .. ok
+09_staff_inventory.test.sql ....... ok
+10_publication_recovery.test.sql .. ok
+All tests successful.
+Files=11, Tests=212,  1 wallclock secs ( 0.03 usr  0.04 sys +  0.06 cusr  0.04 csys =  0.17 CPU)
+Result: PASS

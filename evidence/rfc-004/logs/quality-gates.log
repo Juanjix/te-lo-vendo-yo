@@ -1,0 +1,7 @@
+typecheck ok
+lint ok
+All matched files use Prettier code style!
+      Tests  210 passed (210)
+build ok
+scanned 34 client files
+client bundles: no Supabase client code, keys or server env names

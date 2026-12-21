@@ -1,5 +1,7 @@
 # Verificación de RFC-004
 
+> Foto del cierre de la implementación. La auditoría posterior, sus correcciones y los resultados vigentes están en [rfc-004-acceptance](rfc-004-acceptance.md).
+
 20 de diciembre de 2026 · Mac del product owner, Node 22.23.3, Chrome instalado. Base de datos: stack oficial de Supabase **local y aislado** (PostgreSQL 17.12, GoTrue 2.199, PostgREST 16.7, Storage 1.106), con datos sintéticos.
 
 ## 1. Resultados

@@ -6,7 +6,7 @@ Fuente única de instrucciones para cualquier agente (Claude Code, Codex, Cursor
 
 TE LO VENDO YO: intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas **de terceros** en Colombia (COP). No es una tienda en línea: no hay carrito ni pagos. La plataforma genera, registra y hace avanzar oportunidades comerciales.
 
-Estado: **RFC-003 (backend local)**. Supabase local con migraciones, RLS, storage y auditoría; ingreso del equipo interno. Sin despliegues ni proyectos remotos. Todos los datos son sintéticos.
+Estado: **RFC-004 (inventario y catálogo)**. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
 
 ## Idioma
 
