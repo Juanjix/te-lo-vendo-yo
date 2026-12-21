@@ -1,5 +1,7 @@
 # Storage y ciclo de vida de los medios (RFC-003)
 
+> RFC-004 implementó la carga del equipo y la promoción a público. Lo vigente está en [inventory-media-lifecycle](inventory-media-lifecycle.md), que reemplaza las §5 y §6 y las filas «Staff» de la §3.
+
 En este RFC no hay interfaz de carga. Quedan definidos los *buckets*, las rutas, las políticas y la estrategia de promoción, y hay pruebas con objetos sintéticos.
 
 ## 1. Buckets

@@ -83,6 +83,8 @@ Cada celda ✗ tiene al menos una prueba negativa en `supabase/tests/database/0{
 
 ## 6. Operaciones privilegiadas
 
+- **RFC-004 tampoco usa ninguna clave privilegiada.** La carga, la aprobación, la promoción de fotos y la publicación corren con la sesión del staff que ingresó; las limitan RLS, las políticas de Storage y las RPC. El staff solo edita activos **sin propietario con cuenta** (`owner_id is null`); los de un propietario los puede revisar, no reescribir. Detalle en [inventory-media-lifecycle](inventory-media-lifecycle.md).
+- `service_role` quedó en solo lectura desde `20261220120000_service_role_least_privilege.sql`.
 - **No hay ninguna en RFC-003.** El servidor nunca usa la clave secreta ni la de `service_role`. Si en el futuro una tarea las necesita (por ejemplo, promover medios al bucket público), irá:
   - en un módulo `server-only` propio;
   - con su verificación de autorización documentada aquí;

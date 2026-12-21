@@ -1,0 +1,30 @@
+{
+  "conditions": "local build, 390x844, CPU 4x, 1.6 Mbps / 150 ms, median of 3",
+  "/": {
+    "ttfb": 151,
+    "lcp": 784,
+    "lcpElement": "IMG.",
+    "cls": 0,
+    "jsKB": 194,
+    "totalKB": 571,
+    "three": false
+  },
+  "/maquinaria": {
+    "ttfb": 151,
+    "lcp": 1460,
+    "lcpElement": "IMG.block h-auto w-full transition-standard ",
+    "cls": 0,
+    "jsKB": 143,
+    "totalKB": 207,
+    "three": false
+  },
+  "/maquinaria/tlv-0004": {
+    "ttfb": 151,
+    "lcp": 1384,
+    "lcpElement": "IMG.block h-auto w-full h-full w-full object",
+    "cls": 0,
+    "jsKB": 143,
+    "totalKB": 208,
+    "three": false
+  }
+}

@@ -2,15 +2,15 @@
 
 Plataforma de intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas de terceros en Colombia.
 
-**Estado:** RFC-003. La portada cinematográfica aprobada ya está en `/`. Hay backend local con Supabase (migraciones, RLS, storage, auditoría, datos sintéticos) e ingreso del equipo interno. No hay despliegues ni proyectos remotos. Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
+**Estado:** RFC-004. El equipo carga, revisa y publica activos reales en `/admin`; `/maquinaria` y `/vehiculos` muestran solo lo aprobado. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
 
 ## Requisitos
 
-| Herramienta    | Versión                                                                     |
-| -------------- | --------------------------------------------------------------------------- |
-| Node.js        | **22.23.5** (acepta `>=22.12.0 <23`)                                        |
-| pnpm           | **10.28.0** (`corepack enable` lo toma de `packageManager`)                 |
-| Docker Desktop | Para el Supabase local (el CLI `supabase` 3.6.0 viene en `devDependencies`) |
+| Herramienta    | Versión                                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Node.js        | **22.23.5** (acepta `>=22.12.0 <23`)                                                                                                       |
+| pnpm           | **10.28.0** (`corepack enable` lo toma de `packageManager`)                                                                                |
+| Docker Desktop | Solo para el Supabase local; no hace falta para desarrollar el sitio ni para el build (el CLI `supabase` 3.6.0 viene en `devDependencies`) |
 
 ## Puesta en marcha (checkout limpio)
 
@@ -24,14 +24,17 @@ pnpm db:reset            # aplica las migraciones y el seed sintético
 pnpm dev                 # http://localhost:3000
 ```
 
-Sin Supabase, el sitio público funciona igual y `/admin` avisa que el backend no está disponible.
+> **Revisá `SUPABASE_URL` en `.env.local` antes de escribir datos.** `.env.example` trae al final la URL del proyecto alojado: si no la reemplazás por la local, `pnpm dev` trabaja contra ese proyecto.
+
+Sin Supabase, la portada funciona, los catálogos muestran un aviso con reintento y `/admin` informa que el backend no está disponible.
 
 | URL local                                        | Qué es                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------- |
 | `http://localhost:3000/`                         | Portada (secuencia cinematográfica, sin three.js)             |
+| `http://localhost:3000/maquinaria`, `/vehiculos` | Catálogos públicos; cada ficha en `/maquinaria/tlv-0001`      |
 | `http://localhost:3000/vender`                   | Captación de propietarios (prototipo, envío simulado)         |
 | `http://localhost:3000/admin/ingresar`           | Ingreso del equipo interno                                    |
-| `http://localhost:3000/admin`                    | Área protegida mínima (lecturas bajo RLS)                     |
+| `http://localhost:3000/admin`                    | Panel, inventario, editor, fotos y publicaciones              |
 | `http://localhost:3000/preview/publicaciones`    | Verificación: proyección pública leída como visitante anónimo |
 | `http://localhost:3000/preview/portada-anterior` | Portada anterior (RFC-002.1), referencia interna              |
 | `http://localhost:3000/preview/*`, `/design-lab` | Prototipos y laboratorio (apagados en producción por defecto) |
@@ -89,7 +92,10 @@ pnpm e2e --project=chromium --project=mobile-chromium
 Playwright levanta el build en `:3400` y un _stub_ que solo rechaza, como el servidor de Auth (`:54399`), para probar los caminos negativos del ingreso. Con el Supabase real:
 
 ```bash
-TLV_E2E_SUPABASE=1 SUPABASE_PUBLISHABLE_KEY=<publishable> pnpm e2e tests/e2e/staff-auth-supabase.spec.ts
+TLV_E2E_SUPABASE=1 SUPABASE_PUBLISHABLE_KEY=<publishable> \
+  pnpm e2e tests/e2e/staff-auth-supabase.spec.ts tests/e2e/inventory-marketplace.spec.ts \
+  --project=chromium --project=mobile-chromium --workers=1
+pnpm db:reset   # esa prueba publica activos sintéticos: solo corre contra localhost
 ```
 
 Si no se pueden descargar los navegadores: `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/google-chrome` (solo proyectos Chromium). WebKit no equivale a Safari en un iPhone.
@@ -109,7 +115,11 @@ tests/               unit (Vitest) · e2e (Playwright)
 docs/                RFC y documentación · evidence/ resultados de verificación
 ```
 
-## Documentación de RFC-003
+## Documentación
+
+- [RFC-004 — Inventario y catálogo](docs/rfcs/RFC-004-inventory-marketplace.md): alcance, rutas, migraciones remotas
+- [Ciclo de vida del inventario y las fotos](docs/architecture/inventory-media-lifecycle.md)
+- [Verificación de RFC-004](docs/quality/rfc-004-verification.md)
 
 - [RFC-003 — Fundaciones de backend](docs/rfcs/RFC-003-backend-foundations.md)
 - [Modelo de base de datos](docs/architecture/database-model.md): diagrama ER, estados, invariantes, migraciones, seed
@@ -120,10 +130,11 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Limitaciones conocidas
 
-- El stack oficial de Supabase (Auth, PostgREST, Storage API) no se ejecutó en el entorno de esta entrega. Los pasos pendientes están en el documento de verificación.
+- Las tres migraciones del 20 de diciembre (`20261220120000`, `20261220130000`, `20261220130100`) **no están aplicadas** en el proyecto alojado. El código de esta rama las necesita antes de desplegarse ([comandos](docs/rfcs/RFC-004-inventory-marketplace.md#6-aplicar-las-migraciones-en-el-proyecto-alojado)).
 - El ingreso con contraseña no es la configuración de producción: falta exigir MFA al staff.
-- No hay interfaz de moderación, carga de medios, catálogo con datos reales, CRM ni comisiones.
+- Sin número de WhatsApp confirmado, las fichas no ofrecen un canal de contacto.
+- Las consultas no se registran. No hay cuentas de propietarios, CRM ni comisiones.
 
 ## Despliegue y material excluido
 
-`netlify.toml` está preparado, pero **no hay ningún sitio conectado** ni proyecto Supabase remoto. La entrega V5 original **no** forma parte de este repositorio. `noindex` y `robots.txt` no son control de acceso.
+Hay un despliegue en Vercel (<https://te-lo-vendo-yo.vercel.app/>) sin las variables de Supabase. `netlify.toml` quedó preparado, sin uso. La entrega V5 original **no** forma parte de este repositorio. `noindex` y `robots.txt` no son control de acceso.

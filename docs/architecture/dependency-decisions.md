@@ -23,9 +23,10 @@ Todas las versiones están **fijadas exactamente** en `package.json` (`save-exac
 | `three` | **0.187.0** (RFC-002.2) | React Three Fiber; Babylon.js | MIT. Solo en las rutas experimentales `/preview/assembly-3d` y `/preview/cinematic-home`, importado con `import()` diferido; nunca en rutas operativas (prueba E2E). 155 KB transferidos con la escena. `@types/three` 0.187.0 como dependencia de desarrollo. |
 | `@supabase/supabase-js` | **2.120.1** (RFC-003) | Cliente HTTP propio sobre PostgREST | SDK oficial; solo en el servidor (`src/lib/supabase/server.ts`, `server-only`). `pnpm check:bundle` verifica que no llegue al navegador. |
 | `@supabase/ssr` | **0.12.7** (RFC-003) | `auth-helpers-nextjs` (obsoleto) | Enfoque SSR soportado por Supabase para Next.js (sesión en cookies, renovación en `proxy.ts`). |
+| `sharp` | **0.35.6** (RFC-004) | Confiar en el MIME declarado; transformación de imágenes de Supabase (plan pago) | Decodifica y recodifica cada foto en el servidor: valida el contenido real, quita EXIF/GPS y genera las variantes públicas. Es la misma versión que Next.js ya traía en el *lockfile*: pasa a dependencia directa y no suma paquetes. Solo en `src/server/media/` (`server-only`). |
 | `server-only` | **0.0.1** (RFC-003) | Convención sin verificación | Hace fallar el build si un módulo de servidor se importa desde un componente de cliente. |
 
-No hay más dependencias de ejecución. **Zod no se instaló**: la validación de RFC-002 son funciones puras portadas de V5 y no hay fronteras de servidor todavía. Se evaluará en RFC-004, cuando existan Server Actions con datos externos.
+No hay más dependencias de ejecución. **Zod no se instaló**: la validación de RFC-002 son funciones puras portadas de V5 y no hay fronteras de servidor todavía. En RFC-004 se evaluó y tampoco hizo falta: `src/domain/inventory/draft-form.ts` valida el formulario con funciones puras y probadas, y la base vuelve a validar.
 
 ## 3. Dependencias de desarrollo
 
