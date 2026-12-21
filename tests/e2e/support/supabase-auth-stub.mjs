@@ -8,6 +8,8 @@
  *   POST /auth/v1/token?grant_type=refresh_token  → 400 refresh_token_not_found
  *   GET  /auth/v1/user                            → 403 bad_jwt
  *   POST /auth/v1/logout                          → 204
+ *   GET  /rest/v1/public_*                        → 200 [] (empty catalogue), or 503 when the
+ *                                                    search contains «falla»
  *   anything else (REST, Storage)                 → 503
  * It never issues a session, so it cannot make a test pass by accepting something.
  * Successful sign-in, refresh and logout are covered by staff-auth-supabase.spec.ts
@@ -62,6 +64,11 @@ http
           error_code: 'refresh_token_not_found',
           msg: 'Invalid Refresh Token: Refresh Token Not Found',
         })
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/rest/v1/public_')) {
+        if (url.search.includes('falla')) return json(res, 503, { message: 'unavailable' })
+        res.setHeader('content-range', '*/0')
+        return json(res, 200, [])
       }
       if (req.method === 'GET' && url.pathname === '/auth/v1/user') {
         return json(res, 403, {

@@ -21,11 +21,18 @@ export function ImageGallery({
 }) {
   const [index, setIndex] = useState(0)
   const [expanded, setExpanded] = useState(false)
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set())
   const dialogRef = useRef<HTMLDialogElement>(null)
   const openerRef = useRef<HTMLButtonElement>(null)
   const labelId = useId()
   const count = media.length
   const current = media[index]
+  const counter = `Foto ${index + 1} de ${count}`
+  // Unclassified photos are already called «Foto N»: do not say it twice.
+  const position =
+    !current || current.caption === `Foto ${index + 1}`
+      ? counter
+      : `${current.caption} · ${counter}`
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -34,7 +41,13 @@ export function ImageGallery({
     if (!expanded && dialog.open) dialog.close()
   }, [expanded])
 
-  if (!current) return null
+  if (!current) {
+    return (
+      <div className="bg-paper-sunken text-ink-muted grid aspect-[16/10] place-items-center p-6 text-center">
+        <p data-testid="no-photos">Todavía no hay fotos de este activo.</p>
+      </div>
+    )
+  }
   const go = (next: number) => setIndex((next + count) % count)
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
@@ -56,15 +69,23 @@ export function ImageGallery({
       <div className="bg-night-raised relative overflow-hidden" onKeyDown={onKeyDown}>
         <figure key={current.src} className="motion-fade">
           <div className="grid aspect-[16/10] place-items-center">
-            <Picture
-              src={current.src}
-              alt={current.alt}
-              width={current.width}
-              height={current.height}
-              priority={index === 0}
-              sizes="(min-width: 1024px) 62vw, 100vw"
-              className="h-full w-full object-cover"
-            />
+            {failed.has(current.src) ? (
+              <p role="status" className="text-on-night p-6 text-center">
+                No pudimos cargar esta foto. Probá actualizar la página.
+              </p>
+            ) : (
+              <Picture
+                src={current.src}
+                srcSet={current.srcSet}
+                alt={current.alt}
+                width={current.width}
+                height={current.height}
+                priority={index === 0}
+                sizes="(min-width: 1024px) 62vw, 100vw"
+                onError={() => setFailed((previous) => new Set(previous).add(current.src))}
+                className="h-full w-full object-cover"
+              />
+            )}
           </div>
           <figcaption className="sr-only">{current.caption}</figcaption>
         </figure>
@@ -94,7 +115,7 @@ export function ImageGallery({
             aria-live="polite"
             aria-atomic="true"
           >
-            {current.caption} · Foto {index + 1} de {count}
+            {position}
           </p>
           <button
             ref={openerRef}
@@ -123,6 +144,7 @@ export function ImageGallery({
               >
                 <Picture
                   src={item.src}
+                  srcSet={item.srcSet}
                   alt=""
                   width={item.width}
                   height={item.height}
@@ -148,7 +170,7 @@ export function ImageGallery({
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 px-4 py-3">
             <p aria-live="polite" className="text-sm">
-              {current.caption} · Foto {index + 1} de {count}
+              {position}
             </p>
             <button
               type="button"
@@ -160,7 +182,7 @@ export function ImageGallery({
           </div>
           <div className="relative grid min-h-0 flex-1 place-items-center px-4 pb-4">
             <Picture
-              src={current.src}
+              src={current.large ?? current.src}
               alt={current.alt}
               width={current.width}
               height={current.height}

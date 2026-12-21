@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { AssetCard } from '@/features/assets/AssetCard'
-import { exampleMachinery, exampleVehicle } from '@/features/assets/fixtures'
+import { Suspense } from 'react'
+import { FeaturedListings } from '@/features/catalog/FeaturedListings'
 import { SequenceExperience } from '@/features/assembly-3d/components/SequenceExperience'
 import type { SceneCopy } from '@/features/assembly-3d/components/CinemaMarkup'
 import { HOME_POSTERS, HOME_SEQUENCES } from '@/features/assembly-3d/config/sequence'
@@ -136,8 +136,8 @@ export function HomePage() {
                   Excavadoras, retroexcavadoras, cargadores, volquetas y más.
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-                  <Link href="/preview/ficha-activo" className="underline underline-offset-4">
-                    Ver una ficha de maquinaria
+                  <Link href="/maquinaria" className="underline underline-offset-4">
+                    Ver maquinaria publicada
                   </Link>
                   <Link href="/vender" className="underline underline-offset-4">
                     Vender mi máquina
@@ -153,11 +153,8 @@ export function HomePage() {
                   Particulares y de trabajo: sedanes, camionetas y pick-ups.
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-                  <Link
-                    href="/preview/ficha-activo?tipo=vehiculo"
-                    className="underline underline-offset-4"
-                  >
-                    Ver una ficha de vehículo
+                  <Link href="/vehiculos" className="underline underline-offset-4">
+                    Ver vehículos publicados
                   </Link>
                   <Link href="/vender" className="underline underline-offset-4">
                     Vender mi vehículo
@@ -210,30 +207,27 @@ export function HomePage() {
           </Container>
         </section>
 
-        <section aria-labelledby="hf-ejemplos" className="py-section">
+        <section aria-labelledby="hf-publicados" className="py-section">
           <Container className="flex flex-col gap-10">
             <div className="flex flex-col gap-3">
               <RevealText
-                id="hf-ejemplos"
+                id="hf-publicados"
                 className="font-poster text-display measure-heading"
-                lines={['Así se ve una ficha.']}
+                lines={['Lo último publicado.']}
               />
               <p className="text-ink-muted max-w-text">
-                Todavía no hay activos publicados: estas dos fichas son ejemplos del formato.
+                Cada ficha muestra el estado real del activo, también sus defectos.
               </p>
             </div>
-            <div className="grid gap-10 md:grid-cols-2">
-              <AssetCard
-                asset={exampleMachinery}
-                href="/preview/ficha-activo"
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
-              <AssetCard
-                asset={exampleVehicle}
-                href="/preview/ficha-activo?tipo=vehiculo"
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
-            </div>
+            <Suspense
+              fallback={
+                <p role="status" className="text-ink-muted min-h-48 text-lg">
+                  Cargando publicaciones…
+                </p>
+              }
+            >
+              <FeaturedListings />
+            </Suspense>
           </Container>
         </section>
 

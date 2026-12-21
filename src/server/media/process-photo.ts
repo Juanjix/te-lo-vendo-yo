@@ -1,0 +1,67 @@
+import 'server-only'
+import sharp from 'sharp'
+import { PUBLIC_WIDTHS } from '@/domain/inventory/public-media'
+
+/**
+ * Trusted image boundary. The file name and the browser's MIME type are ignored: the bytes are
+ * fully decoded and re-encoded, so what gets stored is always a WebP produced here, without EXIF
+ * (including GPS) and with its orientation applied.
+ */
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024 // Vercel rejects request bodies over 4.5 MB
+const MIN_WIDTH = 600
+const MIN_HEIGHT = 400
+const MAX_SIDE = 2400
+const FORMATS = new Set(['jpeg', 'png', 'webp'])
+const DECODE = { limitInputPixels: 60_000_000, failOn: 'error' } as const
+
+export type ProcessedPhoto =
+  | { readonly ok: true; readonly data: Buffer; readonly width: number; readonly height: number }
+  | { readonly ok: false; readonly message: string }
+
+export async function processPhoto(input: Buffer): Promise<ProcessedPhoto> {
+  try {
+    const meta = await sharp(input, DECODE).metadata()
+    if (!meta.format || !FORMATS.has(meta.format) || (meta.pages ?? 1) > 1) {
+      return { ok: false, message: 'El archivo no es una foto JPG, PNG o WebP.' }
+    }
+    const { data, info } = await sharp(input, DECODE)
+      .rotate()
+      .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 86 })
+      .toBuffer({ resolveWithObject: true })
+    if (
+      Math.max(info.width, info.height) < MIN_WIDTH ||
+      Math.min(info.width, info.height) < MIN_HEIGHT
+    ) {
+      return {
+        ok: false,
+        message: `La foto es muy chica (mínimo ${MIN_WIDTH} × ${MIN_HEIGHT} píxeles).`,
+      }
+    }
+    return { ok: true, data, width: info.width, height: info.height }
+  } catch {
+    return {
+      ok: false,
+      message: 'No pudimos leer la foto: el archivo está dañado o no es una imagen.',
+    }
+  }
+}
+
+export async function publicVariants(master: Buffer): Promise<{ width: number; data: Buffer }[]> {
+  return Promise.all(
+    PUBLIC_WIDTHS.map(async (width) => ({
+      width,
+      data: await sharp(master, DECODE)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toBuffer(),
+    })),
+  )
+}
+
+export async function thumbnail(master: Buffer): Promise<Buffer> {
+  return sharp(master, DECODE)
+    .resize({ width: 480, withoutEnlargement: true })
+    .webp({ quality: 74 })
+    .toBuffer()
+}

@@ -1,7 +1,6 @@
-/** Public navigation (prototype). Catalog routes do not exist yet; items point to home sections. */
+/** Public navigation. */
 export const PRIMARY_NAV = [
-  { href: '/#comprar', label: 'Comprar' },
+  { href: '/maquinaria', label: 'Maquinaria' },
+  { href: '/vehiculos', label: 'Carros y camionetas' },
   { href: '/vender', label: 'Vender' },
-  { href: '/#como-funciona', label: 'Cómo funciona' },
-  { href: '/#nosotros', label: 'Nosotros' },
 ] as const

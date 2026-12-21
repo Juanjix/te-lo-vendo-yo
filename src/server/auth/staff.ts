@@ -49,3 +49,22 @@ export async function requireStaffPage(currentPath = '/admin') {
   }
   return access
 }
+
+export interface StaffSession {
+  readonly db: TypedSupabaseClient
+  readonly userId: string
+}
+
+/** Staff session for pages, actions and route handlers; null for anybody else. */
+export async function getStaffSession(): Promise<StaffSession | null> {
+  const access = await getStaffAccess()
+  if (access.kind !== 'staff') return null
+  const db = await createSessionClient()
+  return db ? { db, userId: access.userId } : null
+}
+
+/** Pages: anonymous visitors go to sign-in; the panel layout explains the other cases. */
+export async function requireStaffSession(path: string): Promise<StaffSession | null> {
+  await requireStaffPage(path)
+  return getStaffSession()
+}

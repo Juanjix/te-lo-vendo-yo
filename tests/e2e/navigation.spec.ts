@@ -25,7 +25,7 @@ test.describe('Navegación pública', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
     const mobileNav = page.getByRole('navigation', { name: 'Principal (móvil)' })
     await expect(mobileNav).toBeVisible()
-    await expect(mobileNav.getByRole('link')).toHaveCount(5)
+    await expect(mobileNav.getByRole('link')).toHaveCount(4)
     await page.keyboard.press('Escape')
     await expect(mobileNav).toBeHidden()
     await expect(toggle).toBeFocused()
@@ -47,6 +47,8 @@ test.describe('Navegación pública', () => {
     for (const path of [
       '/',
       '/vender',
+      '/maquinaria',
+      '/vehiculos',
       '/preview/ficha-activo',
       '/preview/publicar',
       '/preview/motion-lab',
@@ -64,6 +66,7 @@ test.describe('Navegación pública', () => {
     expect([303, 307]).toContain(admin.status())
     expect(admin.headers()['location']).toContain('/admin/ingresar')
     expect((await request.get('/admin/ingresar')).status()).toBe(200)
+    expect((await request.get('/maquinaria/tlv-9999')).status()).toBe(404)
     const notFound = await request.get('/no-existe')
     expect(notFound.status()).toBe(404)
     expect(await notFound.text()).toContain('No encontramos esta página')

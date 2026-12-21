@@ -50,7 +50,14 @@ test.describe('Portada integrada (candidata RFC-002.3, en `/` desde RFC-003)', (
     )
     for (const name of ['Maquinaria pesada', 'Carros y camionetas'])
       await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Ver una ficha de vehículo' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Ver maquinaria publicada' })).toHaveAttribute(
+      'href',
+      '/maquinaria',
+    )
+    await expect(page.getByRole('link', { name: 'Ver vehículos publicados' })).toHaveAttribute(
+      'href',
+      '/vehiculos',
+    )
     await context.close()
   })
 

@@ -6,13 +6,12 @@ export function BackendUnavailable() {
       className="border-ink bg-paper-sunken flex max-w-text flex-col gap-3 border-l-4 px-5 py-4"
     >
       <h2 id="backend-off" className="text-xl font-semibold">
-        El backend local no está disponible
+        El backend no está disponible
       </h2>
       <p>
-        Levantá Supabase con <code className="font-mono">pnpm db:start</code> y definí{' '}
-        <code className="font-mono">SUPABASE_URL</code> y{' '}
-        <code className="font-mono">SUPABASE_PUBLISHABLE_KEY</code> en{' '}
-        <code className="font-mono">.env.local</code> (ver README, «Base de datos local»).
+        Este entorno necesita <code className="font-mono">SUPABASE_URL</code> y{' '}
+        <code className="font-mono">SUPABASE_PUBLISHABLE_KEY</code>. Si ya están definidas, puede
+        ser una falla momentánea: actualizá la página en unos minutos (ver README, «Supabase»).
       </p>
     </section>
   )

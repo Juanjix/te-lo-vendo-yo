@@ -1,0 +1,221 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { REVISION_STATUS_LABELS } from '@/domain/inventory/labels'
+import { AssetForm } from '@/features/inventory/AssetForm'
+import { ActivityList, dateOnly, dateTime, LoadError } from '@/features/inventory/parts'
+import { PhotoSection } from '@/features/inventory/PhotoSection'
+import { formValues, summaryRows } from '@/features/inventory/view-model'
+import { WorkflowPanel } from '@/features/inventory/WorkflowPanel'
+import { requireStaffSession } from '@/server/auth/staff'
+import { loadAsset, recentActivity } from '@/server/inventory/queries'
+import { Picture } from '@/ui/Picture'
+
+export const metadata: Metadata = { title: 'Activo' }
+/** Publishing prepares every photo within this request. */
+export const maxDuration = 60
+
+export default async function AssetPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const session = await requireStaffSession(`/admin/inventario/${id}`)
+  if (!session) return null
+  const loaded = await loadAsset(session.db, id)
+  if (loaded.kind === 'missing') notFound()
+  if (loaded.kind === 'error') return <LoadError />
+  const { asset, latest, listing, authorization, slots } = loaded
+
+  const mediaIds = latest.revision_media.map((m) => m.media_id)
+  const [media, stale, activity] = await Promise.all([
+    mediaIds.length
+      ? session.db.from('asset_media').select('id, width, height').in('id', mediaIds)
+      : { data: [], error: null },
+    session.db.rpc('stale_public_media', { p_asset_id: id }),
+    recentActivity(session.db, id, 12),
+  ])
+  if (media.error || !activity) return <LoadError />
+  const sizes = new Map(media.data.map((m) => [m.id, m]))
+  const photos = [...latest.revision_media]
+    .sort((a, b) => a.position - b.position)
+    .map((m) => ({
+      id: m.media_id,
+      previewUrl: `/admin/fotos/${m.media_id}`,
+      slotId: m.slot_id ?? '',
+      width: sizes.get(m.media_id)?.width ?? 4,
+      height: sizes.get(m.media_id)?.height ?? 3,
+    }))
+  const managed = asset.owner_id === null
+  const open = latest.status === 'draft' || latest.status === 'changes_requested'
+  const editable = managed && open && ['available', 'reserved'].includes(asset.availability)
+  const published = listing?.status === 'published'
+  const today = new Date().toISOString().slice(0, 10)
+  const feedback = loaded.messages.find((m) => m.revision_id === latest.id)?.message_to_owner
+
+  return (
+    <div className="flex flex-col gap-8">
+      <header className="flex flex-col gap-2">
+        <Link
+          href="/admin/inventario"
+          className="inline-flex min-h-11 items-center self-start text-sm underline underline-offset-4"
+        >
+          Inventario
+        </Link>
+        <h1 className="text-3xl measure-heading">{latest.title || 'Sin título'}</h1>
+        <p className="text-ink-muted flex flex-wrap gap-x-4">
+          <span className="font-mono">{asset.reference_code}</span>
+          <span>{asset.asset_categories?.label}</span>
+          <span>
+            Versión {latest.revision_number}: {REVISION_STATUS_LABELS[latest.status].toLowerCase()}
+          </span>
+          {published ? (
+            <Link
+              href={`/${asset.kind === 'machinery' ? 'maquinaria' : 'vehiculos'}/${listing.slug}`}
+              className="text-ink font-semibold underline underline-offset-4"
+            >
+              Ver la ficha pública
+            </Link>
+          ) : null}
+        </p>
+      </header>
+
+      {feedback && latest.status !== 'approved' ? (
+        <div className="border-signal bg-paper-raised border-l-4 p-4">
+          <h2 className="text-base font-bold">
+            {latest.status === 'rejected' ? 'Por qué se rechazó' : 'Qué hay que corregir'}
+          </h2>
+          <p className="whitespace-pre-line">{feedback}</p>
+        </div>
+      ) : null}
+      {published && listing.published_revision_id !== latest.id ? (
+        <p className="border-ink border-l-4 pl-4 text-sm">
+          El público sigue viendo la versión anterior hasta que publiques esta.
+        </p>
+      ) : null}
+
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-12 lg:col-span-8">
+          <section aria-labelledby="fotos" className="flex flex-col gap-4">
+            <h2 id="fotos" className="text-2xl">
+              Fotos
+            </h2>
+            {editable ? (
+              <PhotoSection
+                assetId={id}
+                revisionId={latest.id}
+                photos={photos}
+                slots={slots.map((s) => ({
+                  id: s.id,
+                  title: s.title,
+                  internal: s.visibility !== 'public',
+                }))}
+              />
+            ) : photos.length ? (
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {photos.map((photo, index) => (
+                  <li key={photo.id} className="bg-paper-sunken aspect-[4/3] overflow-hidden">
+                    <Picture
+                      src={photo.previewUrl}
+                      alt={`Foto ${index + 1}`}
+                      width={photo.width}
+                      height={photo.height}
+                      className="h-full w-full object-cover"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-ink-muted">Esta versión no tiene fotos.</p>
+            )}
+          </section>
+          {editable ? (
+            <AssetForm
+              key={latest.id}
+              assetId={id}
+              revisionId={latest.id}
+              version={latest.updated_at}
+              kind={asset.kind}
+              values={formValues(loaded)}
+            />
+          ) : (
+            <section aria-labelledby="datos" className="flex flex-col gap-4">
+              <h2 id="datos" className="text-2xl">
+                Datos de la versión {latest.revision_number}
+              </h2>
+              <dl className="border-ink border-t-2">
+                {summaryRows(latest).map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="border-line grid gap-1 border-b py-3 sm:grid-cols-3 sm:gap-4"
+                  >
+                    <dt className="text-ink-muted text-sm">{label}</dt>
+                    <dd className="whitespace-pre-line sm:col-span-2">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </div>
+        <aside aria-label="Estado del activo" className="flex flex-col gap-10 lg:col-span-4">
+          <WorkflowPanel
+            view={{
+              assetId: id,
+              revisionId: latest.id,
+              revisionStatus: latest.status,
+              availability: asset.availability,
+              managedByStaff: managed,
+              authorization: authorization
+                ? {
+                    reference: authorization.agreement_reference,
+                    detail: authorization.valid_until
+                      ? `Vence el ${dateOnly.format(new Date(authorization.valid_until))}`
+                      : 'Sin fecha de vencimiento',
+                    current: !authorization.valid_until || authorization.valid_until >= today,
+                  }
+                : null,
+              published,
+              latestIsPublished: published && listing.published_revision_id === latest.id,
+              hasStalePhotos: (stale.data ?? []).length > 0,
+            }}
+          />
+          <section aria-labelledby="versiones" className="flex flex-col gap-3">
+            <h2 id="versiones" className="text-xl">
+              Versiones
+            </h2>
+            <ol className="flex flex-col text-sm" data-testid="revisions">
+              {loaded.revisions.map((r) => (
+                <li key={r.id} className="border-line border-b py-2.5">
+                  <details>
+                    <summary className="cursor-pointer">
+                      <span className="font-semibold">Versión {r.revision_number}</span>:{' '}
+                      {REVISION_STATUS_LABELS[r.status].toLowerCase()}
+                      {published && listing.published_revision_id === r.id
+                        ? ' (la que ve el público)'
+                        : ''}
+                    </summary>
+                    <p className="text-ink-muted pt-2">
+                      {dateTime.format(new Date(r.decided_at ?? r.updated_at))}
+                    </p>
+                    <p className="pt-2 font-semibold">{r.title}</p>
+                    <dl className="flex flex-col gap-1 pt-2">
+                      {summaryRows(r).map(([label, value]) => (
+                        <div key={label} className="grid grid-cols-2 gap-2">
+                          <dt className="text-ink-muted">{label}</dt>
+                          <dd className="line-clamp-3">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section aria-labelledby="historial" className="flex flex-col gap-3">
+            <h2 id="historial" className="text-xl">
+              Historial
+            </h2>
+            <ActivityList events={activity} />
+          </section>
+        </aside>
+      </div>
+    </div>
+  )
+}

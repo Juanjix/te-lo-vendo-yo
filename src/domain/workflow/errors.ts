@@ -9,6 +9,8 @@ export type WorkflowErrorKind =
   | 'invalid-transition'
   | 'incomplete'
   | 'publication-preconditions'
+  | 'photos-not-ready'
+  | 'stale'
   | 'not-found'
   | 'conflict'
   | 'unknown'
@@ -19,9 +21,13 @@ const BY_CODE: Record<string, WorkflowErrorKind> = {
   TLV02: 'invalid-transition',
   TLV03: 'incomplete',
   TLV04: 'publication-preconditions',
+  TLV05: 'photos-not-ready',
+  TLV06: 'stale',
   P0002: 'not-found',
   '23505': 'conflict',
   '23503': 'integrity',
+  '23514': 'integrity',
+  '22P02': 'integrity',
 }
 
 export const WORKFLOW_ERROR_MESSAGES: Record<WorkflowErrorKind, string> = {
@@ -31,6 +37,9 @@ export const WORKFLOW_ERROR_MESSAGES: Record<WorkflowErrorKind, string> = {
   incomplete: 'Faltan datos obligatorios para continuar.',
   'publication-preconditions':
     'Todavía no se puede publicar: falta una autorización comercial vigente o el activo no está disponible.',
+  'photos-not-ready':
+    'Las fotos aprobadas todavía no están listas para el público. Volvé a intentar la publicación.',
+  stale: 'Alguien cambió este activo mientras lo editabas. Actualizá la página antes de guardar.',
   'not-found': 'No encontramos ese registro.',
   conflict: 'Ya hay una versión abierta para este activo.',
   unknown: 'No pudimos completar la operación. Probá de nuevo en unos minutos.',

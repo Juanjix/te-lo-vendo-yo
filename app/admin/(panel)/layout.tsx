@@ -1,0 +1,59 @@
+import { AdminNav } from '@/features/inventory/AdminNav'
+import { createSessionClient } from '@/lib/supabase/server'
+import { getStaffAccess } from '@/server/auth/staff'
+import { Button } from '@/ui/Button'
+import { signOutStaff } from '../actions'
+import { BackendUnavailable } from '../BackendUnavailable'
+
+function SignOut() {
+  return (
+    <form action={signOutStaff}>
+      <Button type="submit" variant="ghost">
+        Cerrar sesión
+      </Button>
+    </form>
+  )
+}
+
+/**
+ * Navigation and account of the staff area. NOT the access control: every page, action and route
+ * handler checks the session itself, and RLS checks it again (RFC-003).
+ */
+export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+  const access = await getStaffAccess()
+  if (access.kind === 'backend-unavailable') return <BackendUnavailable />
+  if (access.kind === 'not-staff') {
+    return (
+      <div className="flex flex-col items-start gap-6">
+        <h1 className="font-poster text-display">Sin acceso</h1>
+        <p className="max-w-text" data-testid="staff-denied">
+          Tu cuenta no tiene acceso al equipo interno. Si creés que es un error, pedile a un
+          administrador que revise tu cuenta.
+        </p>
+        <SignOut />
+      </div>
+    )
+  }
+  if (access.kind === 'anonymous') return children // each page redirects to sign-in
+
+  const db = await createSessionClient()
+  const profile = await db
+    ?.from('profiles')
+    .select('display_name')
+    .eq('id', access.userId)
+    .maybeSingle()
+  return (
+    <div className="flex flex-col gap-10" data-testid="staff-area">
+      <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b">
+        <AdminNav />
+        <div className="flex items-center">
+          <p className="text-ink-muted text-sm">
+            {profile?.data?.display_name || 'Personal interno'}
+          </p>
+          <SignOut />
+        </div>
+      </div>
+      {children}
+    </div>
+  )
+}

@@ -1,6 +1,17 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { refreshSupabaseSession } from '@/lib/supabase/proxy-session'
+import { parseSupabaseEnv } from '@/config/supabase-env'
 import { buildContentSecurityPolicy, createNonce } from '@/security/csp'
+
+/** Public listing photos are served by Supabase Storage: only that exact origin, only images. */
+function photoOrigins(): string[] {
+  try {
+    const env = parseSupabaseEnv(process.env)
+    return env.configured ? [`${env.url}/storage/v1/object/public/`] : []
+  } catch {
+    return []
+  }
+}
 
 /**
  * Per-request nonce + CSP (strategy chosen in docs/architecture/csp-technical-spike.md).
@@ -17,6 +28,7 @@ export async function proxy(request: NextRequest) {
   const csp = buildContentSecurityPolicy({
     nonce,
     isDevelopment: process.env.NODE_ENV === 'development',
+    extra: { 'img-src': photoOrigins() },
   })
 
   const requestHeaders = new Headers(request.headers)
@@ -28,7 +40,9 @@ export async function proxy(request: NextRequest) {
   if (isStaffArea) {
     for (const { name, value, options } of sessionCookies)
       response.cookies.set(name, value, options)
-    response.headers.set('Cache-Control', 'private, no-store')
+    // Private photo previews set their own short, private cache.
+    if (!request.nextUrl.pathname.startsWith('/admin/fotos/'))
+      response.headers.set('Cache-Control', 'private, no-store')
   }
   return response
 }
@@ -36,7 +50,8 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      source: '/((?!api|_next/static|_next/image|favicon.ico|prototype-media|robots.txt).*)',
+      source:
+        '/((?!api|_next/static|_next/image|favicon.ico|prototype-media|robots.txt|sitemap.xml).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

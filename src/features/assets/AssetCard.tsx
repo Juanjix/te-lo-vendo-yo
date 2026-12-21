@@ -22,13 +22,18 @@ export function AssetCard({
         {cover ? (
           <Picture
             src={cover.src}
+            srcSet={cover.srcSet}
             alt={cover.alt}
             width={cover.width}
             height={cover.height}
             sizes={sizes}
-            className="transition-standard h-full w-full object-cover group-hover:scale-[1.02]"
+            className="transition-standard text-on-night h-full w-full object-cover group-hover:scale-[1.02]"
           />
-        ) : null}
+        ) : (
+          <p className="text-on-night-muted grid h-full place-items-center text-sm">
+            Fotos en preparación
+          </p>
+        )}
         {asset.isExample ? (
           <p className="bg-paper-raised text-ink absolute top-3 left-3 px-2.5 py-1 text-xs font-semibold">
             Ficha de ejemplo

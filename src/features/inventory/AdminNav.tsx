@@ -1,0 +1,38 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { cx } from '@/ui/cx'
+
+const ITEMS = [
+  { href: '/admin', label: 'Panel' },
+  { href: '/admin/inventario', label: 'Inventario' },
+  { href: '/admin/publicaciones', label: 'Publicaciones' },
+] as const
+
+export function AdminNav() {
+  const path = usePathname()
+  return (
+    <nav aria-label="Equipo interno">
+      <ul className="flex gap-1">
+        {ITEMS.map(({ href, label }) => {
+          const current = href === '/admin' ? path === href : path.startsWith(href)
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={current ? 'page' : undefined}
+                className={cx(
+                  'inline-flex min-h-11 items-center border-b-4 px-2 text-sm font-semibold sm:px-3',
+                  current ? 'border-signal' : 'hover:border-line-strong border-transparent',
+                )}
+              >
+                {label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}

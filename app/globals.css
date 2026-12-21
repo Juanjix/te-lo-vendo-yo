@@ -682,3 +682,23 @@ html:has([data-dark-hero]):not([data-header-tone='light'])
     overflow: hidden;
   }
 }
+
+/* Catalogue filters (RFC-004): a <details> on small screens, always open from lg up. Browsers
+ * without ::details-content keep the toggle at every size. */
+.filters-toggle::before {
+  content: '+';
+}
+.catalog-filters[open] .filters-toggle::before {
+  content: '−';
+}
+@supports selector(::details-content) {
+  @media (width >= 64rem) {
+    .catalog-filters::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+    .catalog-filters > summary {
+      display: none;
+    }
+  }
+}

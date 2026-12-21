@@ -44,7 +44,7 @@ export function SiteFooter() {
       </div>
       <div className="border-line-night border-t">
         <p className="px-gutter max-w-page text-on-night-muted mx-auto py-5 text-xs">
-          Prototipo de diseño, sin datos reales. Las marcas citadas pertenecen a sus titulares.
+          Sitio en preparación. Las marcas citadas pertenecen a sus titulares.
         </p>
       </div>
     </footer>

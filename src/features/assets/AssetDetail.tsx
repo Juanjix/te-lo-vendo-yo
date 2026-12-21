@@ -88,7 +88,7 @@ export function AssetDetail({
           <section aria-labelledby="estado" className="grid gap-6 md:grid-cols-2">
             <div className="flex items-baseline justify-between gap-4 md:col-span-2">
               <h2 id="estado" className="text-2xl">
-                Estado y mantenimiento
+                {asset.condition.maintenance ? 'Estado y mantenimiento' : 'Estado informado'}
               </h2>
               {sectionAction?.('condition')}
             </div>
@@ -97,10 +97,12 @@ export function AssetDetail({
                 <h3 className="text-ink-muted text-sm font-semibold">Estado general</h3>
                 <p data-testid="asset-condition">{asset.condition.general}</p>
               </div>
-              <div>
-                <h3 className="text-ink-muted text-sm font-semibold">Mantenimiento</h3>
-                <p>{asset.condition.maintenance}</p>
-              </div>
+              {asset.condition.maintenance ? (
+                <div>
+                  <h3 className="text-ink-muted text-sm font-semibold">Mantenimiento</h3>
+                  <p>{asset.condition.maintenance}</p>
+                </div>
+              ) : null}
             </div>
             <div className="border-signal bg-paper-raised flex flex-col gap-2 border-l-4 p-4">
               <h3 className="font-bold">Defectos conocidos</h3>
@@ -133,12 +135,14 @@ export function AssetDetail({
             <h2 id="descripcion" className="text-2xl">
               Descripción
             </h2>
-            <p className="max-w-text" data-testid="asset-description">
-              {asset.description}
+            <p className="max-w-text whitespace-pre-line" data-testid="asset-description">
+              {asset.description || 'Sin descripción. Consultanos y te contamos más.'}
             </p>
             <p className="text-ink-muted text-sm">
-              Lo marcado «por verificar» lo confirma el equipo antes de publicar. Revisá siempre el
-              activo en persona antes de comprar.
+              {asset.specs.some((spec) => spec.pendingVerification)
+                ? 'Lo marcado «por verificar» lo confirma el equipo antes de publicar. '
+                : null}
+              Revisá siempre el activo en persona antes de comprar.
             </p>
           </section>
         </div>

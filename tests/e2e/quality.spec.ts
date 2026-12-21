@@ -5,6 +5,8 @@ import { scrollThrough, watchConsole } from './helpers'
 const ROUTES = [
   '/',
   '/vender',
+  '/maquinaria',
+  '/vehiculos?q=falla',
   '/preview/ficha-activo',
   '/preview/ficha-activo?tipo=vehiculo',
   '/preview/publicar',
@@ -165,12 +167,12 @@ test.describe('Seguridad (verificación local, no Netlify)', () => {
     expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /')
   })
 
-  test('ninguna página produce violaciones de CSP ni errores de consola', async ({ page }) => {
-    const problems = watchConsole(page)
-    for (const route of ROUTES) {
+  for (const route of ROUTES) {
+    test(`${route}: sin violaciones de CSP ni errores de consola`, async ({ page }) => {
+      const problems = watchConsole(page)
       await page.goto(route)
       await scrollThrough(page)
-    }
-    expect(problems).toEqual([])
-  })
+      expect(problems).toEqual([])
+    })
+  }
 })

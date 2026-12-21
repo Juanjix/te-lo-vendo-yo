@@ -1,8 +1,8 @@
 {
   "name": "telovendoyo",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
-  "description": "TE LO VENDO YO — plataforma de intermediación comercial (RFC-003: backend local, autenticación y seguridad).",
+  "description": "TE LO VENDO YO — plataforma de intermediación comercial (RFC-004: inventario administrativo y catálogo público).",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.12.0 <23",
@@ -41,6 +41,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
+    "sharp": "0.35.6",
     "three": "0.187.0"
   },
   "devDependencies": {

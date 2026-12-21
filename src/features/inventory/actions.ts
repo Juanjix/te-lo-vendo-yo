@@ -1,0 +1,312 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
+import { parseAssetDraft } from '@/domain/inventory/draft-form'
+import { missingFieldErrors } from '@/domain/inventory/labels'
+import { sanitizeText } from '@/domain/validation/text'
+import { classifyWorkflowError } from '@/domain/workflow/errors'
+import type { Json } from '@/lib/supabase/database.types'
+import type { TypedSupabaseClient } from '@/lib/supabase/server'
+import { getStaffSession } from '@/server/auth/staff'
+import { promoteRevisionPhotos, removeStalePublicPhotos } from '@/server/media/promotion'
+
+/**
+ * Inventory actions. Each one re-checks the staff session, and the database functions check it
+ * again: these actions add Spanish messages and ordering, never authority.
+ */
+export interface ActionState {
+  readonly ok: boolean
+  readonly message: string
+  readonly errors?: Readonly<Record<string, string>>
+  /** updated_at of the draft after saving (optimistic concurrency). */
+  readonly version?: string
+}
+
+const DENIED: ActionState = { ok: false, message: 'Tu sesión terminó. Volvé a ingresar.' }
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
+
+type DbError = { code?: string | null; details?: string | null }
+const failure = (error: DbError): ActionState => ({
+  ok: false,
+  message: classifyWorkflowError(error).message,
+})
+const value = (form: FormData, key: string) => {
+  const entry = form.get(key)
+  return typeof entry === 'string' ? entry : ''
+}
+const refresh = (assetId: string) => {
+  revalidatePath(`/admin/inventario/${assetId}`)
+}
+
+export async function createAsset(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const session = await getStaffSession()
+  if (!session) return DENIED
+  const title = sanitizeText(value(form, 'title'), 121)
+  const category = value(form, 'category')
+  const errors: Record<string, string> = {}
+  if (title.length < 5 || title.length > 120) errors.title = 'Escribí un título de 5 a 120 letras.'
+  const { data: found } = await session.db
+    .from('asset_categories')
+    .select('kind')
+    .eq('code', category)
+    .eq('active', true)
+    .maybeSingle()
+  if (!found) errors.category = 'Elegí una categoría.'
+  if (!found || errors.title) {
+    return { ok: false, message: 'Revisá los campos marcados.', errors }
+  }
+  const created = await session.db.rpc('create_managed_asset', {
+    p_kind: found.kind,
+    p_category_code: category,
+    p_title: title,
+  })
+  if (created.error) return failure(created.error)
+  redirect(`/admin/inventario/${created.data}`)
+}
+
+/** Saves the draft; with intent=submit it also sends it to review. */
+export async function saveDraft(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const session = await getStaffSession()
+  if (!session) return DENIED
+  const revisionId = value(form, 'revision_id')
+  const assetId = value(form, 'asset_id')
+  const version = value(form, 'version')
+  if (!UUID.test(revisionId) || !UUID.test(assetId)) return failure({ code: 'P0002' })
+  const kind = value(form, 'kind') === 'machinery' ? 'machinery' : 'vehicle'
+  const parsed = parseAssetDraft(
+    kind,
+    Object.fromEntries([...form].filter((e): e is [string, string] => typeof e[1] === 'string')),
+  )
+  if (!parsed.ok) {
+    return {
+      ok: false,
+      message: 'No guardamos los cambios: revisá los campos marcados.',
+      errors: parsed.errors,
+      version,
+    }
+  }
+  const saved = await session.db.rpc('save_managed_draft', {
+    p_revision_id: revisionId,
+    p_expected_version: version,
+    p_content: { ...parsed.content } as Json,
+  })
+  if (saved.error) return { ...failure(saved.error), version }
+
+  if (value(form, 'intent') === 'submit') {
+    const submitted = await session.db.rpc('submit_revision', { p_revision_id: revisionId })
+    if (submitted.error) {
+      refresh(assetId)
+      return {
+        ok: false,
+        message:
+          submitted.error.code === 'TLV03'
+            ? 'Guardamos el borrador, pero falta completar algunos datos para enviarlo.'
+            : failure(submitted.error).message,
+        errors: missingFieldErrors(submitted.error.details),
+        version: saved.data,
+      }
+    }
+    refresh(assetId)
+    return { ok: true, message: 'Enviamos la versión a revisión.', version: saved.data }
+  }
+  refresh(assetId)
+  return { ok: true, message: 'Borrador guardado.', version: saved.data }
+}
+
+async function publish(
+  db: TypedSupabaseClient,
+  assetId: string,
+  revisionId: string,
+): Promise<ActionState> {
+  // Checked here first so nothing becomes public unless the publication can succeed.
+  const [asset, authorization, revision] = await Promise.all([
+    db.from('assets').select('availability').eq('id', assetId).maybeSingle(),
+    db
+      .from('commercial_authorizations')
+      .select('id')
+      .eq('asset_id', assetId)
+      .eq('status', 'active')
+      .maybeSingle(),
+    db
+      .from('asset_revisions')
+      .select('status')
+      .eq('id', revisionId)
+      .eq('asset_id', assetId)
+      .maybeSingle(),
+  ])
+  if (revision.data?.status !== 'approved') return failure({ code: 'TLV02' })
+  if (!authorization.data || !['available', 'reserved'].includes(asset.data?.availability ?? ''))
+    return failure({ code: 'TLV04' })
+  if (!(await promoteRevisionPhotos(db, revisionId))) {
+    return {
+      ok: false,
+      message:
+        'No publicamos: alguna foto no se pudo preparar. Lo que ya se preparó se conserva; podés intentar de nuevo.',
+    }
+  }
+  const { error } = await db.rpc('publish_revision', { p_revision_id: revisionId })
+  if (error) return failure(error)
+  const cleaned = await removeStalePublicPhotos(db, assetId)
+  return {
+    ok: true,
+    message: cleaned
+      ? 'Publicado. Ya se ve en el catálogo.'
+      : 'Publicado. Quedaron fotos viejas por borrar: usá «Limpiar fotos retiradas».',
+  }
+}
+
+/** Every workflow button. `do` names the transition; the database decides if it is allowed. */
+export async function runWorkflow(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const session = await getStaffSession()
+  if (!session) return DENIED
+  const { db } = session
+  const assetId = value(form, 'asset_id')
+  const revisionId = value(form, 'revision_id')
+  if (!UUID.test(assetId) || !UUID.test(revisionId)) return failure({ code: 'P0002' })
+  const message = value(form, 'message').trim().slice(0, 2000)
+
+  const run = async (
+    call: PromiseLike<{ error: DbError | null }>,
+    done: string,
+  ): Promise<ActionState> => {
+    const { error } = await call
+    return error ? failure(error) : { ok: true, message: done }
+  }
+  /** Withdrawing also deletes the public copies of the photos. */
+  const withdraw = async (call: PromiseLike<{ error: DbError | null }>, done: string) => {
+    const result = await run(call, done)
+    if (!result.ok || (await removeStalePublicPhotos(db, assetId))) return result
+    return {
+      ok: true,
+      message: `${done} Faltó borrar algunas fotos públicas: usá «Limpiar fotos retiradas».`,
+    }
+  }
+
+  let result: ActionState
+  switch (value(form, 'do')) {
+    case 'approve':
+      result = await run(
+        db.rpc('approve_revision', { p_revision_id: revisionId }),
+        'Versión aprobada. Todavía no es pública.',
+      )
+      break
+    case 'request-changes':
+    case 'reject': {
+      if (!message) {
+        return { ok: false, message: 'Escribí el motivo.', errors: { message: 'Falta el motivo.' } }
+      }
+      const args = { p_revision_id: revisionId, p_message_to_owner: message }
+      result =
+        value(form, 'do') === 'reject'
+          ? await run(db.rpc('reject_revision', args), 'Versión rechazada.')
+          : await run(db.rpc('request_revision_changes', args), 'Pediste correcciones.')
+      break
+    }
+    case 'authorize': {
+      const reference = sanitizeText(value(form, 'agreement_reference'), 121)
+      const until = value(form, 'valid_until')
+      const errors: Record<string, string> = {}
+      if (!reference || reference.length > 120)
+        errors.agreement_reference = 'Escribí la referencia del acuerdo firmado.'
+      if (until && !/^\d{4}-\d{2}-\d{2}$/.test(until)) errors.valid_until = 'La fecha no es válida.'
+      if (Object.keys(errors).length)
+        return { ok: false, message: 'Revisá los campos marcados.', errors }
+      result = await run(
+        db.rpc('record_commercial_authorization', {
+          p_asset_id: assetId,
+          p_agreement_reference: reference,
+          ...(until ? { p_valid_until: until } : {}),
+        }),
+        'Autorización comercial registrada.',
+      )
+      break
+    }
+    case 'revoke-authorization':
+      result = await withdraw(
+        db.rpc('revoke_commercial_authorization', { p_asset_id: assetId }),
+        'Autorización revocada. Si estaba publicado, ya no se ve.',
+      )
+      break
+    case 'publish':
+      result = await publish(db, assetId, revisionId)
+      break
+    case 'withdraw':
+      result = await withdraw(
+        db.rpc('withdraw_listing', { p_asset_id: assetId }),
+        'Publicación retirada.',
+      )
+      break
+    case 'clean-photos':
+      result = (await removeStalePublicPhotos(db, assetId))
+        ? { ok: true, message: 'No quedan fotos retiradas en línea.' }
+        : { ok: false, message: 'Todavía quedan fotos por borrar. Probá de nuevo.' }
+      break
+    case 'new-version':
+      result = await run(
+        db.rpc('create_revision_from_latest', { p_asset_id: assetId }),
+        'Abrimos una versión nueva. Lo publicado no cambia hasta que la publiques.',
+      )
+      break
+    case 'available':
+    case 'reserved':
+    case 'sold':
+    case 'withdrawn': {
+      const availability = value(form, 'do') as 'available' | 'reserved' | 'sold' | 'withdrawn'
+      const call = db.rpc('set_asset_availability', {
+        p_asset_id: assetId,
+        p_availability: availability,
+      })
+      result =
+        availability === 'withdrawn'
+          ? await withdraw(call, 'Activo archivado.')
+          : await run(call, 'Disponibilidad actualizada.')
+      break
+    }
+    default:
+      return failure({})
+  }
+  refresh(assetId)
+  return result
+}
+
+export async function arrangePhotos(
+  assetId: string,
+  revisionId: string,
+  photos: readonly { id: string; slotId: string }[],
+): Promise<ActionState> {
+  const session = await getStaffSession()
+  if (!session) return DENIED
+  if (!Array.isArray(photos) || photos.length > 100) return failure({})
+  const { error } = await session.db.rpc('arrange_managed_media', {
+    p_revision_id: revisionId,
+    p_media_ids: photos.map((p) => String(p.id)),
+    p_slot_ids: photos.map((p) => String(p.slotId)),
+  })
+  if (error) return failure(error)
+  refresh(assetId)
+  return { ok: true, message: 'Orden guardado.' }
+}
+
+export async function removePhoto(
+  assetId: string,
+  revisionId: string,
+  mediaId: string,
+): Promise<ActionState> {
+  const session = await getStaffSession()
+  if (!session) return DENIED
+  const { data: media } = await session.db
+    .from('asset_media')
+    .select('object_path')
+    .eq('id', mediaId)
+    .maybeSingle()
+  const { error } = await session.db.rpc('detach_managed_media', {
+    p_revision_id: revisionId,
+    p_media_id: mediaId,
+  })
+  if (error) return failure(error)
+  // The Storage policy refuses while another version still uses the file.
+  if (media) await session.db.storage.from('asset-drafts').remove([media.object_path])
+  refresh(assetId)
+  return { ok: true, message: 'Foto quitada.' }
+}

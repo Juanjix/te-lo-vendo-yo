@@ -9,15 +9,15 @@ export const metadata: Metadata = {
 /**
  * Internal staff area (RFC-003). Authentication and authorization are enforced per page on
  * the server (src/server/auth/staff.ts) and, independently, by RLS in the database.
- * Deliberately minimal: the administration system arrives in later RFCs.
+ * RFC-004 adds inventory and publications under (panel).
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <aside aria-label="Aviso de entorno" className="bg-ink text-paper">
         <p className="px-gutter max-w-page mx-auto py-1.5 text-xs font-semibold">
-          Entorno local de desarrollo: datos sintéticos. El acceso con contraseña todavía no es la
-          configuración de seguridad de producción (falta MFA).
+          Área interna en desarrollo. El acceso con contraseña todavía no es la configuración de
+          seguridad de producción (falta MFA).
         </p>
       </aside>
       <header className="border-ink bg-paper border-b-2">

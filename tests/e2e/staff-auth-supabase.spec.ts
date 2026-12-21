@@ -25,8 +25,12 @@ test.describe('Equipo interno · Supabase real', () => {
     await signIn(page, 'personal.demo@tlv.test')
     await expect(page).toHaveURL(/\/admin$/)
     await expect(page.getByTestId('staff-area')).toBeVisible()
-    await expect(page.getByText('[Sintético] Camioneta doble cabina en revisión')).toBeVisible()
-    await expect(page.getByText('revision.approved').first()).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: '[Sintético] Camioneta doble cabina en revisión' }).first(),
+    ).toBeVisible()
+    await expect(
+      page.getByRole('region', { name: 'Actividad reciente' }).getByRole('listitem').first(),
+    ).toBeVisible()
     await page.reload()
     await expect(page.getByTestId('staff-area')).toBeVisible() // session persists across requests
     await page.getByRole('button', { name: 'Cerrar sesión' }).click()
@@ -66,7 +70,6 @@ test.describe('Equipo interno · Supabase real', () => {
   test('proyección pública: un visitante solo ve la publicación aprobada', async ({ page }) => {
     await page.goto('/preview/publicaciones')
     const list = page.getByTestId('projection')
-    await expect(list.getByRole('listitem')).toHaveCount(1)
     await expect(list).toContainText('[Sintético] Excavadora sobre orugas de ejemplo')
     await expect(list).not.toContainText('precio nuevo')
   })

@@ -19,6 +19,8 @@ export function Picture({
   priority = false,
   sizes,
   source,
+  srcSet: providedSrcSet,
+  onError,
   className,
 }: {
   src: string
@@ -30,12 +32,16 @@ export function Picture({
   /** Required whenever `source.widths` is set, e.g. "(min-width: 1024px) 60vw, 100vw". */
   sizes?: string
   source?: ImageSource
+  /** Ready-made srcset (serialisable, unlike `source`). */
+  srcSet?: string
+  onError?: () => void
   className?: string
 }) {
   const srcSet =
-    source?.loader && source.widths?.length
+    providedSrcSet ??
+    (source?.loader && source.widths?.length
       ? source.widths.map((w) => `${source.loader!(src, w)} ${w}w`).join(', ')
-      : undefined
+      : undefined)
   return (
     <img
       src={src}
@@ -47,6 +53,7 @@ export function Picture({
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       fetchPriority={priority ? 'high' : 'auto'}
+      onError={onError}
       className={cx('block h-auto w-full', className)}
     />
   )
