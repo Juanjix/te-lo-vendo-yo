@@ -187,6 +187,8 @@ describe('filtros de las bandejas', () => {
     })
     expect(parseLeadFilters({ estado: 'nuevas', activo: "x' or 1=1", desde: '2026-1-1' })).toEqual({
       estado: 'new',
+      q: '',
+      orden: 'recientes',
       activo: '',
       desde: '',
       hasta: '',

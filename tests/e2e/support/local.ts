@@ -1,12 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page } from '@playwright/test'
 import sharp from 'sharp'
-import { accessToken, PASSWORD, STAFF, totp } from '../../support/local-accounts'
+import { PASSWORD, STAFF, totp } from '../../support/local-accounts'
+import { api, API, KEY, publishedAsset } from '../../support/local-api'
 
 /** Shared by the suites that need the real local Supabase stack (synthetic seed). */
-export { PASSWORD, STAFF, totp }
-export const API = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321'
-export const KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? ''
+export { api, API, KEY, PASSWORD, publishedAsset, STAFF, totp }
 const LOCAL = ['127.0.0.1', 'localhost'].includes(new URL(API).hostname)
 export const NO_STACK = process.env.TLV_E2E_SUPABASE !== '1' || !LOCAL
 /** Local mailbox of the CLI: nothing leaves the computer. */
@@ -40,23 +39,6 @@ export async function ownerSignIn(page: Page, email: string, password = PASSWORD
   await page.getByLabel(/^Contraseña/).fill(password)
   await page.locator('main').getByRole('button', { name: 'Ingresar' }).click()
   await expect(page).toHaveURL(/\/cuenta$/)
-}
-
-/** Direct API client: fixtures and manipulation attempts. */
-export async function api(email: string | null, secondFactor = email === STAFF) {
-  const token = email ? await accessToken(API, KEY, email, secondFactor) : null
-  return async (path: string, body?: unknown, method = body ? 'POST' : 'GET') => {
-    const response = await fetch(`${API}/rest/v1/${path}`, {
-      method,
-      headers: {
-        apikey: KEY,
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-        'content-type': 'application/json',
-      },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    })
-    return { status: response.status, data: await response.json().catch(() => null) }
-  }
 }
 
 /** Link of the last message for an address. */

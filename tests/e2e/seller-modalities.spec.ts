@@ -12,10 +12,11 @@ test.describe('Vender: dos modalidades', () => {
       'href',
       '/cuenta/publicaciones/nueva',
     )
-    await expect(
-      managed.getByRole('link', { name: 'Pedir asesoría por WhatsApp' }),
-    ).toHaveAttribute('href', /^https:\/\/wa\.me\/573000000000\?text=/)
-    // No form that looks like it works (RFC-005.1).
+    await expect(managed.getByRole('link', { name: 'Pedir asesoría' })).toHaveAttribute(
+      'href',
+      '/vender/asesoria',
+    )
+    // The form lives in its own page and stores the request (RFC-006).
     await expect(page.locator('main form')).toHaveCount(0)
   })
 
@@ -34,5 +35,24 @@ test.describe('Vender: dos modalidades', () => {
         .getByRole('link', { name: /cuenta/i })
         .first(),
     ).toBeVisible()
+  })
+
+  test('el pedido de asesoría marca lo que falta y no dice que llegó si no se guardó', async ({
+    page,
+  }) => {
+    await page.goto('/vender/asesoria')
+    await page.getByRole('button', { name: 'Pedir que me llamen' }).click()
+    await expect(page.getByRole('alert').first()).toContainText('Revisá los datos marcados')
+    await expect(page.getByLabel(/Qué querés vender/)).toBeFocused()
+    await page.getByLabel(/Qué querés vender/).selectOption('vehicle')
+    await page.getByLabel(/Contanos qué es/).fill('Camioneta de prueba, modelo 2018')
+    await page.getByLabel(/Tu nombre/).fill('Persona de Prueba')
+    await page.getByLabel(/Celular/).fill('300 000 0000')
+    await page.getByLabel(/Autorizo/).check()
+    await page.getByRole('button', { name: 'Pedir que me llamen' }).click()
+    // This suite has no database: the page must say so and keep what was typed.
+    await expect(page.getByRole('alert').first()).toContainText('probá de nuevo')
+    await expect(page.getByLabel(/Tu nombre/)).toHaveValue('Persona de Prueba')
+    await expect(page.getByTestId('request-received')).toHaveCount(0)
   })
 })

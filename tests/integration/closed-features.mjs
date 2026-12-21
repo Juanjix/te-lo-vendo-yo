@@ -6,6 +6,7 @@
  */
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
+import { accessToken, STAFF } from '../support/local-accounts.ts'
 
 const url = new URL(process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321')
 const key = process.env.SUPABASE_PUBLISHABLE_KEY
@@ -13,6 +14,7 @@ if (!['127.0.0.1', 'localhost'].includes(url.hostname))
   throw new Error('Solo contra un Supabase local.')
 if (!key) throw new Error('Falta SUPABASE_PUBLISHABLE_KEY.')
 
+const ALL = ['owner_portal', 'buyer_inquiries', 'manual_contacts', 'seller_requests', 'commissions']
 let failed = 0
 let total = 0
 function check(name, ok, detail = '') {
@@ -20,8 +22,9 @@ function check(name, ok, detail = '') {
   if (!ok) failed++
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ` → ${detail}`}`)
 }
-function setFeature(feature, enabled) {
-  const sql = `select private.set_feature('${feature}', ${enabled}, 'integration test')`
+/** One call to the CLI for every switch: starting it is the slow part. */
+function setFeatures(features, enabled) {
+  const sql = `select private.set_feature(f, ${enabled}, 'integration test') from unnest(array['${features.join("','")}']) f`
   // Without --remote the CLI only reaches the local database.
   const workdir = process.env.SUPABASE_WORKDIR
   execFileSync('supabase', ['db', 'query', sql, ...(workdir ? ['--workdir', workdir] : [])], {
@@ -53,8 +56,7 @@ const inquiry = (phone) => ({
 const phone = () => `+5730${String(Math.floor(Math.random() * 1e8)).padStart(8, '0')}`
 
 try {
-  setFeature('owner_portal', true)
-  setFeature('buyer_inquiries', true)
+  setFeatures(ALL, true)
   const signIn = await call('/auth/v1/token?grant_type=password', {
     body: { email: 'propietaria.a@tlv.test', password: 'TlvLocal-2026-Demo' },
   })
@@ -75,8 +77,7 @@ try {
   const upload = () => call(photoPath(), { token, body: bytes, type: 'image/webp' })
   check('open: Storage accepts the photo of a draft', (await upload()).status === 200)
 
-  setFeature('owner_portal', false)
-  setFeature('buyer_inquiries', false)
+  setFeatures(ALL, false)
   const closed = (name, r) => check(name, r.data?.code === 'TLV08', JSON.stringify(r))
   closed(
     'closed: new listing',
@@ -135,14 +136,60 @@ try {
     JSON.stringify(forged),
   )
 
-  setFeature('owner_portal', true)
-  setFeature('buyer_inquiries', true)
+  setFeatures(['owner_portal', 'buyer_inquiries'], true)
   const again = await call('/rest/v1/rpc/submit_listing_inquiry', { body: inquiry(secret) })
   check('reopened: the same inquiry is received', /^CON-/.test(again.data), JSON.stringify(again))
+
+  // RFC-006: the three commercial switches.
+  const staff = await accessToken(url.href, key, STAFF, true)
+  const request = {
+    p_idempotency_key: randomUUID(),
+    p_kind: 'vehicle',
+    p_description: 'Camioneta sintética',
+    p_name: 'Persona de Prueba',
+    p_phone: phone(),
+    p_city: '',
+    p_consent_version: 'asesoria-1',
+  }
+  const advice = () => call('/rest/v1/rpc/submit_seller_request', { body: request })
+  closed('closed: advisory request', await advice())
+  closed(
+    'closed: contact written by hand',
+    await call('/rest/v1/rpc/create_manual_opportunity', {
+      token: staff,
+      body: {
+        p_asset_id: '10000000-0000-4000-8000-000000000001',
+        p_source: 'phone',
+        p_name: 'Persona de Prueba',
+        p_phone: phone(),
+        p_basis: 'Llamó y lo pidió',
+      },
+    }),
+  )
+  closed(
+    'closed: commission',
+    await call('/rest/v1/rpc/record_commission', {
+      token: staff,
+      body: {
+        p_sale_id: randomUUID(),
+        p_status: 'agreed',
+        p_method: 'fixed',
+        p_rate_bp: null,
+        p_base_amount: null,
+        p_amount: 1000,
+        p_currency: 'COP',
+        p_terms_source: 'Prueba',
+        p_note: '',
+      },
+    }),
+  )
+  setFeatures(['seller_requests'], true)
+  const received = await advice()
+  check('reopened: the request is received', /^ASE-/.test(received.data), JSON.stringify(received))
+  check('and repeating it does not create another', (await advice()).data === received.data)
   await call('/rest/v1/rpc/discard_owner_draft', { token, body: { p_revision_id: revision.id } })
 } finally {
-  setFeature('owner_portal', true)
-  setFeature('buyer_inquiries', true)
+  setFeatures(ALL, true)
 }
 console.log(`\n${total - failed}/${total} ok`)
 if (failed) process.exitCode = 1
