@@ -84,7 +84,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           </section>
         </div>
         <aside aria-label="Seguimiento" className="flex flex-col gap-8 lg:col-span-5">
-          <LeadControls id={id} status={lead.status ?? 'new'} />
+          <LeadControls id={id} status={lead.status ?? 'new'} noteCount={notes.length} />
           <section aria-labelledby="notas" className="flex flex-col gap-3">
             <h2 id="notas" className="text-xl">
               Notas internas

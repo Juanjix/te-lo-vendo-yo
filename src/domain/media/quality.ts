@@ -118,7 +118,8 @@ export function assessPhoto(input: {
   const short = Math.min(input.width, input.height)
   if (isDark(input.grey)) flags.push('dark')
   else if (isBright(input.grey)) flags.push('bright')
-  if (sharpness(input.grey) < BLUR_VARIANCE) flags.push('blurry')
+  // A dark photo has no visible edges: calling it blurry too would be a guess.
+  if (!flags.includes('dark') && sharpness(input.grey) < BLUR_VARIANCE) flags.push('blurry')
   if (long < RECOMMENDED_WIDTH || short < RECOMMENDED_HEIGHT) flags.push('small')
   if (isDuplicate(input.hash, input.otherHashes)) flags.push('duplicate')
   return flags

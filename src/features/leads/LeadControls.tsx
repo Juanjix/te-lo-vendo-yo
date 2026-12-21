@@ -8,7 +8,15 @@ import { FormField } from '@/ui/FormField'
 import { Textarea } from '@/ui/form-controls'
 import { updateLead } from './staff-actions'
 
-export function LeadControls({ id, status }: { id: string; status: LeadStatus }) {
+export function LeadControls({
+  id,
+  status,
+  noteCount,
+}: {
+  id: string
+  status: LeadStatus
+  noteCount: number
+}) {
   const { state, pending, onSubmit } = useFormAction(updateLead)
   const button = (name: string, label: string, variant: 'primary' | 'secondary' = 'secondary') => (
     <Button type="submit" name="do" value={name} variant={variant} disabled={pending}>
@@ -33,7 +41,8 @@ export function LeadControls({ id, status }: { id: string; status: LeadStatus })
             : button('archived', 'Archivar')}
         </div>
       </form>
-      <form onSubmit={onSubmit} className="flex flex-col gap-3">
+      {/* A stored note empties the field, so nobody saves it twice. */}
+      <form key={noteCount} onSubmit={onSubmit} className="flex flex-col gap-3">
         <input type="hidden" name="lead" value={id} />
         <FormField
           id="note"

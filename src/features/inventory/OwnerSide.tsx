@@ -65,7 +65,7 @@ export function CorrectionsForm({
             <div>
               <Button
                 variant="ghost"
-                className="px-0"
+                className="-ml-5"
                 onClick={() => setRows((all) => all.filter((r) => r !== row))}
               >
                 Quitar este punto

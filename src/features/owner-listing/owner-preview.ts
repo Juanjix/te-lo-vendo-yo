@@ -1,4 +1,4 @@
-import { categoryNoun, suggestTitle, type OwnerValues } from '@/domain/listing/owner-draft'
+import { suggestTitle, type OwnerValues } from '@/domain/listing/owner-draft'
 import {
   CONDITION_LABELS,
   FUEL_LABELS,
@@ -51,7 +51,7 @@ export function ownerPreview(input: {
     usage: machinery ? { kind: 'hours', value: usage } : { kind: 'mileage', value: usage },
     highlights: [],
     specs: [
-      { label: 'Categoría', value: categoryNoun(v.category_code, input.categoryLabel) },
+      { label: 'Categoría', value: input.categoryLabel },
       { label: 'Marca', value: v.brand.trim() || PENDING },
       { label: 'Modelo', value: v.model.trim() || PENDING },
       ...(machinery

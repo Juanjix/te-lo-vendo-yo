@@ -499,7 +499,7 @@ function SaveProblem({
           {recovery.applied ? (
             <>
               <p>Recuperamos lo último que habías escrito y no se había llegado a guardar.</p>
-              <Button variant="ghost" className="px-0" onClick={() => draft.answerRecovery(true)}>
+              <Button variant="ghost" className="-ml-5" onClick={() => draft.answerRecovery(true)}>
                 Entendido
               </Button>
             </>
@@ -577,7 +577,7 @@ function Corrections({
                 {step && !c.resolved ? (
                   <Button
                     variant="ghost"
-                    className="px-0"
+                    className="-ml-5"
                     onClick={() => onGo(step, c.target)}
                     aria-label={`Ir a corregir: ${label}`}
                   >
@@ -586,7 +586,7 @@ function Corrections({
                 ) : null}
                 <Button
                   variant="ghost"
-                  className="px-0"
+                  className="-ml-5"
                   disabled={busy === c.id}
                   aria-label={`${c.resolved ? 'Marcar como pendiente' : 'Ya lo resolví'}: ${label}`}
                   onClick={async () => {

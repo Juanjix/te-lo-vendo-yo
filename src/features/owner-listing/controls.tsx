@@ -149,7 +149,7 @@ export function DiscardDraft({
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <div>
-      <Button variant="ghost" className="px-0" onClick={() => dialog.current?.showModal()}>
+      <Button variant="ghost" className="-ml-5" onClick={() => dialog.current?.showModal()}>
         {isNew ? 'Descartar este borrador' : 'Descartar estos cambios'}
       </Button>
       <dialog

@@ -374,11 +374,7 @@ export function PriceStep({ kind, draft }: StepProps) {
           />
         </div>
         {title && title !== values.title ? (
-          <Button
-            variant="ghost"
-            onClick={() => change({ title })}
-            className="h-auto px-0 text-left"
-          >
+          <Button variant="ghost" onClick={() => change({ title })} className="-ml-5 text-left">
             Usar: {title}
           </Button>
         ) : null}
@@ -402,7 +398,7 @@ export function PriceStep({ kind, draft }: StepProps) {
         {description && description !== values.description ? (
           <Button
             variant="ghost"
-            className="px-0"
+            className="-ml-5"
             onClick={() => {
               if (
                 !values.description.trim() ||
