@@ -181,7 +181,7 @@ export default function CinematicHomePage() {
               [
                 'Lo hacemos por vos',
                 'Vamos a ver tu activo, registramos su estado real, atendemos a los compradores y negociamos.',
-                '/vender#formulario',
+                '/vender#asesoria',
                 'Pedir asesoría',
               ],
             ].map(([title, text, href, cta]) => (

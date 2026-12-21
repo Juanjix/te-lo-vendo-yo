@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
+import { isOwnerPortalEnabled } from '@/config/flags'
 import { FeaturedListings } from '@/features/catalog/FeaturedListings'
 import { SequenceExperience } from '@/features/assembly-3d/components/SequenceExperience'
 import type { SceneCopy } from '@/features/assembly-3d/components/CinemaMarkup'
@@ -180,15 +181,15 @@ export function HomePage() {
                   [
                     'Lo preparás vos, con ayuda',
                     'Publicación guiada desde el celular: te decimos qué foto sacar y cómo. El equipo revisa todo antes de publicar.',
-                    '/preview/publicar',
-                    'Empezar publicación guiada',
+                    isOwnerPortalEnabled() ? '/cuenta/publicaciones/nueva' : '/vender#guiada',
+                    isOwnerPortalEnabled() ? 'Empezar publicación guiada' : 'Ver cómo funciona',
                     'primary',
                   ],
                   [
                     'Lo hacemos por vos',
                     'Vamos a ver tu activo, registramos su estado real, atendemos a los compradores y negociamos.',
-                    '/vender#formulario',
-                    'Pedir asesoría',
+                    '/vender#asesoria',
+                    'Conocer el servicio',
                     'secondary',
                   ],
                 ] as const

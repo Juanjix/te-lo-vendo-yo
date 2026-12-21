@@ -39,13 +39,9 @@ test.describe('capturas de pantalla', () => {
       })
     }
   }
-  test('390-mobile estados del formulario y menú', async ({ page }) => {
+  test('390-mobile menú abierto', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/vender')
-    await page.locator('#formulario').scrollIntoViewIfNeeded()
-    await page.getByRole('button', { name: 'Quiero que vendan mi activo' }).click()
-    await page.screenshot({ path: 'evidence/rfc-002.1/after/390-mobile/vender-errores.png' })
     await page.goto('/')
     await page.getByRole('button', { name: 'Menú' }).click()
     await page.screenshot({ path: 'evidence/rfc-002.1/after/390-mobile/menu-abierto.png' })

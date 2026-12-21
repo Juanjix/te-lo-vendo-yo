@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { isOwnerPortalEnabled } from '@/config/flags'
-import { SellerIntakeForm } from '@/features/seller-intake/SellerIntakeForm'
+import { whatsappNumber } from '@/config/contact'
+import { isOwnerPortalOpen } from '@/server/features'
 import { ButtonLink } from '@/ui/Button'
 import { Container } from '@/ui/Container'
 import { Picture } from '@/ui/Picture'
@@ -25,8 +25,6 @@ const MODALITIES = [
     ],
     image: '/prototype-media/slots/machinery-overall-34.svg',
     imageAlt: 'Ilustración de referencia: cómo encuadrar una máquina para la primera foto',
-    cta: { href: '/preview/publicar', label: 'Empezar publicación guiada' },
-    note: 'Prototipo navegable: no guarda datos ni sube fotos.',
   },
   {
     id: 'asesoria',
@@ -40,13 +38,33 @@ const MODALITIES = [
     ],
     image: '/prototype-media/machinery-03-cab.svg',
     imageAlt: 'Ilustración: cabina de una excavadora',
-    cta: { href: '#formulario', label: 'Pedir asesoría' },
-    note: 'Te pedimos solo lo básico para contactarte.',
   },
 ] as const
 
-export default function SellPage() {
-  const portal = isOwnerPortalEnabled()
+/** Opens WhatsApp with an editable message. It stores nothing and is not a request until it is sent. */
+const adviceUrl = (number: string) =>
+  `https://wa.me/${number}?text=${encodeURIComponent('Hola, quiero que me ayuden a vender un activo.')}`
+
+export default async function SellPage() {
+  const portal = await isOwnerPortalOpen()
+  const number = whatsappNumber()
+  // Only actions that work today. Without a channel, the page says so instead of showing a form.
+  const actions: Record<string, { href?: string; label?: string; note: string }> = {
+    guiada: portal
+      ? {
+          href: '/cuenta/publicaciones/nueva',
+          label: 'Empezar publicación guiada',
+          note: 'Creás una cuenta, y se guarda a medida que avanzás.',
+        }
+      : { note: 'Todavía no está abierta. Cuando lo esté, vas a poder empezar desde acá.' },
+    asesoria: number
+      ? {
+          href: adviceUrl(number),
+          label: 'Pedir asesoría por WhatsApp',
+          note: 'Se abre WhatsApp con el mensaje escrito. Nos llega recién cuando lo enviás.',
+        }
+      : { note: 'Todavía no recibimos pedidos de asesoría desde el sitio.' },
+  }
   return (
     <>
       <section data-surface="night" aria-labelledby="vender-title">
@@ -102,53 +120,21 @@ export default function SellPage() {
                     ))}
                   </ul>
                   <div className="mt-auto flex flex-col items-start gap-2 pt-2">
-                    <ButtonLink
-                      href={
-                        portal && modality.id === 'guiada'
-                          ? '/cuenta/publicaciones/nueva'
-                          : modality.cta.href
-                      }
-                      size="lg"
-                      variant={modality.id === 'guiada' ? 'primary' : 'secondary'}
-                    >
-                      {modality.cta.label}
-                    </ButtonLink>
-                    <p className="text-ink-muted text-sm">
-                      {portal && modality.id === 'guiada'
-                        ? 'Creás una cuenta, y se guarda a medida que avanzás.'
-                        : modality.note}
-                    </p>
+                    {actions[modality.id]?.href ? (
+                      <ButtonLink
+                        href={actions[modality.id]!.href!}
+                        size="lg"
+                        variant={modality.id === 'guiada' ? 'primary' : 'secondary'}
+                      >
+                        {actions[modality.id]!.label}
+                      </ButtonLink>
+                    ) : null}
+                    <p className="text-ink-muted text-sm">{actions[modality.id]!.note}</p>
                   </div>
                 </div>
               </article>
             ))}
           </div>
-          <p className="text-ink-muted max-w-text">
-            ¿No sabés cuál elegir? Pedí asesoría y lo vemos juntos.
-          </p>
-        </Container>
-      </section>
-
-      <section
-        id="formulario"
-        aria-labelledby="formulario-title"
-        className="bg-paper-sunken py-section scroll-mt-16"
-      >
-        <Container width="narrow" className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <h2 id="formulario-title" className="text-3xl measure-heading">
-              Contanos qué querés vender
-            </h2>
-            <p className="text-ink-muted text-lg">
-              Solo lo básico: una persona del equipo te contacta para el resto. Los campos marcados
-              con * son obligatorios.
-            </p>
-            <p className="border-signal-ink text-signal-ink border-l-4 pl-3 text-sm font-semibold">
-              Este formulario es una demostración: no guarda ni envía ningún dato y no abre
-              WhatsApp.
-            </p>
-          </div>
-          <SellerIntakeForm />
         </Container>
       </section>
     </>
