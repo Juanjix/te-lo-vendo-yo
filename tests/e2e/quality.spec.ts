@@ -24,6 +24,15 @@ test.describe('Accesibilidad automática (axe-core, WCAG 2.2 A/AA)', () => {
     test(`sin violaciones graves en ${route}`, async ({ page }, testInfo) => {
       await page.goto(route)
       await scrollThrough(page)
+      // Contrast is measured on the settled page, not halfway through a colour transition.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => null)),
+        ),
+      )
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
         .analyze()
@@ -61,9 +70,14 @@ test.describe('Diseño adaptable', () => {
 })
 
 test.describe('Teclado y foco', () => {
-  test('el primer Tab muestra "Saltar al contenido" y lleva al contenido', async ({ page }) => {
+  test('el primer Tab muestra "Saltar al contenido" y lleva al contenido', async ({
+    page,
+    browserName,
+  }) => {
     await page.goto('/vender')
-    await page.keyboard.press('Tab')
+    // Safari on macOS only walks links with Option + Tab (system preference, not the page).
+    const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+    await page.keyboard.press(tab)
     const skip = page.getByRole('link', { name: 'Saltar al contenido' })
     await expect(skip).toBeFocused()
     await expect(skip).toBeInViewport()

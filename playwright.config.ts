@@ -7,10 +7,14 @@ import { defineConfig, devices } from '@playwright/test'
  */
 const PORT = Number(process.env.E2E_PORT ?? 3400)
 const STUB_PORT = Number(process.env.E2E_AUTH_STUB_PORT ?? 54399)
+const TLS_PORT = Number(process.env.E2E_TLS_PORT ?? 3443)
 const chromiumExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
 const chromiumLaunch = chromiumExecutable
   ? { launchOptions: { executablePath: chromiumExecutable } }
   : {}
+
+// WebKit needs HTTPS (see tests/e2e/support/https-proxy.mjs).
+const overTls = { baseURL: `https://localhost:${TLS_PORT}`, ignoreHTTPSErrors: true }
 
 // The suite signs in with synthetic accounts and publishes synthetic listings: localhost only.
 if (process.env.TLV_E2E_SUPABASE === '1') {
@@ -49,11 +53,11 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 }, ...overTls },
     },
     {
       name: 'mobile-webkit',
-      use: { ...devices['iPhone 14'], viewport: { width: 390, height: 844 } },
+      use: { ...devices['iPhone 14'], viewport: { width: 390, height: 844 }, ...overTls },
     },
   ],
   webServer: [
@@ -89,6 +93,14 @@ export default defineConfig({
             }),
         TLV_ALLOW_LOCAL_SUPABASE: 'true',
       },
+    },
+    {
+      command: `node tests/e2e/support/https-proxy.mjs`,
+      url: `https://localhost:${TLS_PORT}/vender`,
+      ignoreHTTPSErrors: true,
+      timeout: 240_000,
+      reuseExistingServer: !process.env.CI,
+      env: { PROXY_PORT: String(TLS_PORT), UPSTREAM_PORT: String(PORT) },
     },
   ],
 })
