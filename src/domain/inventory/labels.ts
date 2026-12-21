@@ -9,6 +9,20 @@ export const CONDITION_LABELS = {
 } as const
 export type ConditionCode = keyof typeof CONDITION_LABELS
 
+export const OPERATING_STATE_LABELS = {
+  working: 'Funciona bien',
+  working_with_issues: 'Funciona, con detalles',
+  not_working: 'No funciona',
+} as const
+export type OperatingStateCode = keyof typeof OPERATING_STATE_LABELS
+
+export const MAINTENANCE_LABELS = {
+  complete: 'Registros completos',
+  partial: 'Algunos registros',
+  none: 'Sin registros',
+} as const
+export type MaintenanceCode = keyof typeof MAINTENANCE_LABELS
+
 export const TRANSMISSION_LABELS = { manual: 'Manual', automatic: 'Automática' } as const
 export type TransmissionCode = keyof typeof TRANSMISSION_LABELS
 
@@ -60,6 +74,10 @@ const AUDIT_LABELS: Readonly<Record<string, string>> = {
   'listing.withdrawn': 'Se retiró de la publicación',
   'authorization.recorded': 'Se registró la autorización comercial',
   'authorization.revoked': 'Se revocó la autorización comercial',
+  'lead.received': 'Entró una consulta',
+  'lead.contacted': 'Se contactó a una persona interesada',
+  'lead.archived': 'Se archivó una consulta',
+  'lead.reopened': 'Se reabrió una consulta',
   'staff.granted': 'Se habilitó una cuenta del equipo',
   'staff.revoked': 'Se deshabilitó una cuenta del equipo',
 }

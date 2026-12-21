@@ -1,6 +1,7 @@
 import 'server-only'
 import sharp from 'sharp'
 import { PUBLIC_WIDTHS } from '@/domain/inventory/public-media'
+import { assessPhoto, differenceHash, type QualityFlag } from '@/domain/media/quality'
 
 /**
  * Trusted image boundary. The file name and the browser's MIME type are ignored: the bytes are
@@ -65,9 +66,34 @@ export async function publicVariants(master: Buffer): Promise<{ width: number; d
   )
 }
 
-export async function thumbnail(master: Buffer): Promise<Buffer> {
+export async function thumbnail(master: Buffer, width: 480 | 1200 = 480): Promise<Buffer> {
   return sharp(master, DECODE)
-    .resize({ width: 480, withoutEnlargement: true })
+    .resize({ width, withoutEnlargement: true })
     .webp({ quality: 74 })
     .toBuffer()
+}
+
+/** Light, blur, size and similarity, on a small copy: a few milliseconds and no external service. */
+export async function observePhoto(
+  photo: { readonly data: Buffer; readonly width: number; readonly height: number },
+  otherHashes: readonly (string | null)[],
+): Promise<{ readonly hash: string; readonly flags: QualityFlag[] }> {
+  const grey = () => sharp(photo.data, DECODE).greyscale()
+  const [small, tiny] = await Promise.all([
+    grey().resize({ width: 256, height: 256, fit: 'inside' }).raw().toBuffer({
+      resolveWithObject: true,
+    }),
+    grey().resize({ width: 9, height: 8, fit: 'fill' }).raw().toBuffer(),
+  ])
+  const hash = differenceHash(tiny)
+  return {
+    hash,
+    flags: assessPhoto({
+      grey: { data: small.data, width: small.info.width, height: small.info.height },
+      width: photo.width,
+      height: photo.height,
+      hash,
+      otherHashes,
+    }),
+  }
 }

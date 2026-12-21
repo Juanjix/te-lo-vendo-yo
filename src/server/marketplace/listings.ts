@@ -9,6 +9,8 @@ import {
 import {
   CONDITION_LABELS,
   FUEL_LABELS,
+  MAINTENANCE_LABELS,
+  OPERATING_STATE_LABELS,
   TRANSMISSION_LABELS,
   type AssetKindCode,
 } from '@/domain/inventory/labels'
@@ -81,14 +83,15 @@ function toListing(row: ListingRow, media: readonly MediaRow[]): PublicListing |
     availability: row.availability,
     location: { city: row.location_city ?? '', department: row.location_department ?? '' },
     usage: machinery
-      ? { kind: 'hours', value: row.hours_used ?? 0 }
-      : { kind: 'mileage', value: row.mileage_km ?? 0 },
+      ? { kind: 'hours', value: row.hours_used }
+      : { kind: 'mileage', value: row.mileage_km },
     highlights: [],
     specs,
     description: row.description ?? '',
     condition: {
       general: row.condition ? CONDITION_LABELS[row.condition] : 'Sin informar',
-      maintenance: null,
+      operating: row.operating_state ? OPERATING_STATE_LABELS[row.operating_state] : null,
+      maintenance: row.maintenance ? MAINTENANCE_LABELS[row.maintenance] : null,
       knownDefects: (row.known_defects ?? '').split('\n').filter((line) => line.trim() !== ''),
     },
     media: media.flatMap((m, index) => {

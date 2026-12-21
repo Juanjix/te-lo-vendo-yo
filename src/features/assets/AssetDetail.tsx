@@ -31,7 +31,7 @@ export function AssetDetail({
 }) {
   const usage = formatUsage(asset.usage)
   const facts = [
-    ['Año', String(asset.year)],
+    ['Año', asset.year == null ? 'Sin completar' : String(asset.year)],
     [usage.label, usage.value],
     ['Ubicación', `${asset.location.city}, ${asset.location.department}`],
   ] as const
@@ -50,7 +50,8 @@ export function AssetDetail({
               {asset.title}
             </Title>
             <p className="text-ink-muted text-lg" data-testid="asset-brand">
-              {asset.brand} {asset.model} · {asset.year}
+              {asset.brand} {asset.model}
+              {asset.year == null ? null : ` · ${asset.year}`}
             </p>
           </div>
           {sectionAction?.('identity')}
@@ -97,6 +98,12 @@ export function AssetDetail({
                 <h3 className="text-ink-muted text-sm font-semibold">Estado general</h3>
                 <p data-testid="asset-condition">{asset.condition.general}</p>
               </div>
+              {asset.condition.operating ? (
+                <div>
+                  <h3 className="text-ink-muted text-sm font-semibold">Funcionamiento</h3>
+                  <p>{asset.condition.operating}</p>
+                </div>
+              ) : null}
               {asset.condition.maintenance ? (
                 <div>
                   <h3 className="text-ink-muted text-sm font-semibold">Mantenimiento</h3>
@@ -152,7 +159,7 @@ export function AssetDetail({
           className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-4"
         >
           <div className="bg-paper-raised flex flex-col gap-4 p-5">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-ink-muted text-sm">Precio publicado</p>
                 <p className="tabular text-2xl font-black" data-testid="asset-price">

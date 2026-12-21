@@ -12,7 +12,13 @@ export async function prepareImage(file: File): Promise<Blob> {
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
   } catch {
-    throw new Error('No pudimos abrir la foto. Usá JPG, PNG o WebP.')
+    // iPhone offers JPEG because of `accept`; a HEIC file sent some other way only opens in Safari.
+    const heic = /hei[cf]$/i.test(file.type) || /\.hei[cf]$/i.test(file.name)
+    throw new Error(
+      heic
+        ? 'Tu navegador no puede abrir fotos HEIC. Sacala desde acá con «Tomar foto», o guardala como JPG.'
+        : 'No pudimos abrir la foto. Usá JPG, PNG o WebP.',
+    )
   }
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height))
   if (scale === 1 && file.size <= ALREADY_LIGHT) {
@@ -31,23 +37,35 @@ export async function prepareImage(file: File): Promise<Blob> {
   return blob
 }
 
+/** The server answered: retrying the same file gives the same answer. */
+export class UploadRejected extends Error {}
+
+const UPLOAD_TIMEOUT_MS = 90_000
+
 /** XMLHttpRequest because fetch() still cannot report upload progress. */
-export function uploadPhoto(url: string, body: Blob, onProgress: (percent: number) => void) {
-  return new Promise<void>((resolve, reject) => {
+export function uploadPhoto<T = unknown>(
+  url: string,
+  body: Blob,
+  onProgress: (percent: number) => void,
+) {
+  return new Promise<T>((resolve, reject) => {
     const request = new XMLHttpRequest()
     request.open('POST', url)
+    request.timeout = UPLOAD_TIMEOUT_MS
     request.setRequestHeader('Content-Type', 'application/octet-stream')
     request.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100))
     }
     request.onerror = () => reject(new Error('Se cortó la conexión.'))
+    request.ontimeout = () => reject(new Error('La conexión está muy lenta.'))
     request.onload = () => {
-      if (request.status === 201) return resolve()
-      let message = 'No pudimos subir la foto.'
+      let answer: { message?: string } = {}
       try {
-        message = (JSON.parse(request.responseText) as { message?: string }).message ?? message
+        answer = JSON.parse(request.responseText) as { message?: string }
       } catch {}
-      reject(new Error(message))
+      if (request.status === 201) return resolve(answer as T)
+      const message = answer.message ?? 'No pudimos subir la foto.'
+      reject(request.status >= 500 ? new Error(message) : new UploadRejected(message))
     }
     request.send(body)
   })

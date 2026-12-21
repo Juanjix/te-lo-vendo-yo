@@ -33,19 +33,23 @@ export interface AssetPreview {
   readonly title: string
   readonly brand: string
   readonly model: string
-  readonly year: number
+  /** null only in the preview of an incomplete draft. */
+  readonly year: number | null
   readonly priceCop: number | null
   readonly availability: Availability
   readonly location: { readonly city: string; readonly department: string }
+  /** value null: the owner does not know it (RFC-005). Shown as such, never as zero. */
   readonly usage:
-    | { readonly kind: 'hours'; readonly value: number }
-    | { readonly kind: 'mileage'; readonly value: number }
+    | { readonly kind: 'hours'; readonly value: number | null }
+    | { readonly kind: 'mileage'; readonly value: number | null }
   readonly specs: readonly AssetSpec[]
   readonly description: string
   readonly media: readonly AssetMedia[]
   readonly condition: {
     readonly general: string
-    /** Not modelled in the database yet: null hides the block. */
+    /** Declared by the owner, not verified. */
+    readonly operating?: string | null
+    /** null hides the block: the owner did not answer. */
     readonly maintenance: string | null
     /** Known defects are shown openly: they build trust (RFC-002.1). Empty = owner reports none. */
     readonly knownDefects: readonly string[]

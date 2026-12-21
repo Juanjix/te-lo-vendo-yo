@@ -5,10 +5,15 @@ export function formatPrice(priceCop: number | null): string {
   return priceCop == null ? 'Precio a consultar' : `$ ${formatCop(priceCop)} COP`
 }
 
-export function formatUsage(usage: AssetPreview['usage']): { label: string; value: string } {
-  return usage.kind === 'hours'
-    ? { label: 'Horas de trabajo', value: `${formatCop(usage.value)} h` }
-    : { label: 'Kilometraje', value: `${formatCop(usage.value)} km` }
+export function formatUsage({ kind, value }: AssetPreview['usage']): {
+  label: string
+  value: string
+} {
+  const unit = kind === 'hours' ? 'h' : 'km'
+  return {
+    label: kind === 'hours' ? 'Horas de trabajo' : 'Kilometraje',
+    value: value == null ? 'Sin informar' : `${formatCop(value)} ${unit}`,
+  }
 }
 
 export function availabilityLabel(availability: Availability, kind: AssetKind): string {
