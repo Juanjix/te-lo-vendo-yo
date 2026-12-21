@@ -27,9 +27,6 @@ if (process.env.TLV_E2E_SUPABASE === '1') {
 }
 
 export default defineConfig({
-  // Against the local Supabase, a query of milliseconds can wait seconds when Docker is starved: the
-  // same checks, with more patience. Without a database, the default limits stay.
-  ...(process.env.TLV_E2E_SUPABASE ? { timeout: 90_000, expect: { timeout: 20_000 } } : {}),
   testDir: './tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

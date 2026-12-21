@@ -75,6 +75,11 @@ http
         path: url.pathname,
         status: upstream.statusCode,
       })
+      // What the database itself takes, without any rule: evidence when a test waits too long.
+      if (Date.now() - at > 1000 && !rule)
+        console.log(
+          `${new Date(at).toISOString()} slow ${Date.now() - at} ms ${request.method} ${url.pathname}`,
+        )
       if (log.length > 5000) log.splice(0, 1000)
       if (operation) {
         rule.armed = true

@@ -10,6 +10,7 @@ import { api, healthy, NO_STACK, publishedAsset, STAFF, staffSignIn } from './su
  */
 test.skip(NO_STACK, 'requiere el stack local de Supabase')
 test.use({ actionTimeout: 8_000 })
+test.setTimeout(60_000)
 
 type Api = Awaited<ReturnType<typeof api>>
 const PROXY = `http://127.0.0.1:${process.env.E2E_FAULT_PORT ?? 54398}`
@@ -110,7 +111,8 @@ test.describe('guardado, pero la pantalla todavía no', () => {
     await expect(notice(page)).toContainText('Actualizando los datos de la pantalla')
     // The old price is still there, and the notice says so instead of leaving it as the truth.
     await expect(page.getByTestId('final-price')).toContainText('300.000.000')
-    await expect(notice(page)).toContainText('todavía puede ser lo anterior')
+    // Eight seconds without the data: that is when the screen starts to say it.
+    await expect(notice(page)).toContainText('todavía puede ser lo anterior', { timeout: 12_000 })
     await healthy(page, 'actualizando')
     await notice(page).getByRole('button', { name: 'Ver los datos actuales' }).click()
     await expect(page.getByTestId('final-price')).toContainText('290.000.000')

@@ -12,6 +12,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   useTransition,
   type ReactNode,
 } from 'react'
@@ -48,7 +49,22 @@ const Context = createContext<Operations | null>(null)
  * this provider included: the error screen and the next panel take it from here.
  */
 let unsettled: (Notice & { readonly path: string }) | null = null
-export const unsettledNotice = (): string => unsettled?.text ?? ''
+const watchers = new Set<() => void>()
+function settle(value: typeof unsettled) {
+  unsettled = value
+  watchers.forEach((notify) => notify())
+}
+const watch = (notify: () => void) => {
+  watchers.add(notify)
+  return () => void watchers.delete(notify)
+}
+/** For the error screen: the page can break before or after the result is known. */
+export const useUnsettled = () =>
+  useSyncExternalStore(
+    watch,
+    () => unsettled?.text ?? '',
+    () => '',
+  )
 
 export function useOperations(): Operations {
   const operations = use(Context)
@@ -109,7 +125,7 @@ export function OperationFeedback({ children }: { children: ReactNode }) {
 
   // The page is on screen: from now on the notice lives here.
   useEffect(() => {
-    if (!busy) unsettled = null
+    if (!busy) settle(null)
   }, [busy])
 
   const update = () => {
@@ -138,7 +154,7 @@ export function OperationFeedback({ children }: { children: ReactNode }) {
       finish(result)
       if (!result.ok && !result.unconfirmed) return
       const kind = result.ok ? 'saved' : 'unconfirmed'
-      unsettled = { kind, text: result.message, path }
+      settle({ kind, text: result.message, path })
       setNotice({ kind, text: result.message })
       requestAnimationFrame(() => box.current?.focus())
       if (result.unconfirmed) update()

@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import type { NextRequest } from 'next/server'
 import { parseSupabaseEnv } from '@/config/supabase-env'
 import type { Database } from './database.types'
-import { timedFetch } from './timed-fetch'
+import { SUPABASE_OPTIONS } from './timed-fetch'
 
 /**
  * Refreshes the Supabase session cookies for staff routes (RFC-003 §9).
@@ -27,7 +27,7 @@ export async function refreshSupabaseSession(request: NextRequest): Promise<Pend
   }
   if (!env.configured) return pending
   const supabase = createServerClient<Database>(env.url, env.publishableKey, {
-    global: { fetch: timedFetch },
+    ...SUPABASE_OPTIONS,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (items) => {

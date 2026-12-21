@@ -1,13 +1,12 @@
 'use client'
 
-import { useState } from 'react'
-import { unsettledNotice } from '@/features/commerce/feedback'
+import { useUnsettled } from '@/features/commerce/feedback'
 import { Button } from '@/ui/Button'
 
 /** Everything of the staff area that the panel itself cannot catch. */
 export default function AdminError({ retry }: { retry: () => void }) {
   // What was already confirmed is said here too: the panel that showed it is gone.
-  const [last] = useState(unsettledNotice)
+  const last = useUnsettled()
   return (
     <div role="alert" className="flex max-w-text flex-col items-start gap-4">
       {last ? (

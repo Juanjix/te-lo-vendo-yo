@@ -4,7 +4,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { parseSupabaseEnv, type SupabaseEnv } from '@/config/supabase-env'
 import type { Database } from './database.types'
-import { timedFetch } from './timed-fetch'
+import { SUPABASE_OPTIONS } from './timed-fetch'
 
 /**
  * Typed Supabase clients for the server (RFC-003 §13). There is no browser client:
@@ -22,7 +22,7 @@ export async function createSessionClient(): Promise<TypedSupabaseClient | null>
   if (!env.configured) return null
   const cookieStore = await cookies()
   return createServerClient<Database>(env.url, env.publishableKey, {
-    global: { fetch: timedFetch },
+    ...SUPABASE_OPTIONS,
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (items) => {
@@ -41,7 +41,7 @@ export function createAnonymousClient(): TypedSupabaseClient | null {
   const env = supabaseEnv()
   if (!env.configured) return null
   return createClient<Database>(env.url, env.publishableKey, {
-    global: { fetch: timedFetch },
+    ...SUPABASE_OPTIONS,
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   })
 }
