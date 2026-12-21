@@ -18,6 +18,18 @@ export function arePrototypesEnabled(env: Env = process.env): boolean {
   return enabledOutsideDevelopment(env, 'TLV_ENABLE_PROTOTYPES')
 }
 
+/**
+ * Owner portal and inquiry form (RFC-005): they collect personal data, so in production they stay
+ * off until the legal texts are approved (D-LEG-02/03) and somebody turns them on explicitly.
+ */
+export function isOwnerPortalEnabled(env: Env = process.env): boolean {
+  return enabledOutsideDevelopment(env, 'TLV_ENABLE_OWNER_PORTAL')
+}
+
+export function areInquiriesEnabled(env: Env = process.env): boolean {
+  return enabledOutsideDevelopment(env, 'TLV_ENABLE_INQUIRIES')
+}
+
 /** Indexing is allowed only when explicitly set to "allow" (approved production). */
 export function isIndexingAllowed(env: Env = process.env): boolean {
   return env.TLV_INDEXING === 'allow'

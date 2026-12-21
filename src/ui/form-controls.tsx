@@ -1,4 +1,5 @@
 import type {
+  ComponentProps,
   InputHTMLAttributes,
   ReactNode,
   SelectHTMLAttributes,
@@ -12,7 +13,7 @@ const control =
   'aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg ' +
   'disabled:cursor-not-allowed disabled:bg-paper-sunken'
 
-export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cx(control, 'min-h-12', className)} {...props} />
 }
 
