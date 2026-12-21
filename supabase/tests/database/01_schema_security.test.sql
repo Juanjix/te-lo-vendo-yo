@@ -49,8 +49,8 @@ select is(
   (select array_agg(p.proname::text order by p.proname)::text
    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  '{open_features,record_public_signal,submit_listing_inquiry}',
-  'anon can execute only the inquiry, the intent signal and the list of open features'
+  '{open_features,record_public_signal,submit_listing_inquiry,submit_seller_request}',
+  'anon can execute only the two public forms, the intent signal and the list of open features'
 );
 
 select ok(
@@ -93,7 +93,7 @@ select is(
   (select array_agg(c.relname::text order by c.relname)::text
    from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname = 'public' and c.relkind = 'v'),
-  '{lead_inbox,moderation_queue,my_listings,public_listing_media,public_listings,staff_inventory}',
+  '{follow_up_agenda,lead_inbox,moderation_queue,my_listings,opportunity_board,public_listing_media,public_listings,sale_ledger,staff_inventory,team_notices}',
   'only the reviewed views exist'
 );
 

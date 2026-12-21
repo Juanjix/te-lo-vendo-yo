@@ -505,6 +505,240 @@ export type Database = {
           },
         ]
       }
+      commission_payments: {
+        Row: {
+          amount: number
+          commission_id: string
+          created_at: string
+          id: string
+          idempotency_key: string
+          paid_on: string
+          recorded_by: string | null
+          reference: string
+          reverses_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          commission_id: string
+          created_at?: string
+          id?: string
+          idempotency_key: string
+          paid_on: string
+          recorded_by?: string | null
+          reference: string
+          reverses_id?: string | null
+        }
+        Update: {
+          amount?: number
+          commission_id?: string
+          created_at?: string
+          id?: string
+          idempotency_key?: string
+          paid_on?: string
+          recorded_by?: string | null
+          reference?: string
+          reverses_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'commission_payments_commission_id_fkey'
+            columns: ['commission_id']
+            isOneToOne: false
+            referencedRelation: 'commissions'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'commission_payments_commission_id_fkey'
+            columns: ['commission_id']
+            isOneToOne: false
+            referencedRelation: 'sale_ledger'
+            referencedColumns: ['commission_id']
+          },
+          {
+            foreignKeyName: 'commission_payments_recorded_by_fkey'
+            columns: ['recorded_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'commission_payments_reverses_id_fkey'
+            columns: ['reverses_id']
+            isOneToOne: true
+            referencedRelation: 'commission_payments'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      commissions: {
+        Row: {
+          amount: number
+          authorization_id: string
+          base_amount: number | null
+          base_label: string | null
+          confirmed_at: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          method: Database['public']['Enums']['commission_method']
+          note: string | null
+          rate_bp: number | null
+          rounding: string
+          sale_id: string
+          set_on: string
+          status: Database['public']['Enums']['commission_status']
+          terms_source: string
+          void_reason: string | null
+          voided_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          authorization_id: string
+          base_amount?: number | null
+          base_label?: string | null
+          confirmed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          id?: string
+          method: Database['public']['Enums']['commission_method']
+          note?: string | null
+          rate_bp?: number | null
+          rounding?: string
+          sale_id: string
+          set_on: string
+          status: Database['public']['Enums']['commission_status']
+          terms_source: string
+          void_reason?: string | null
+          voided_at?: string | null
+        }
+        Update: {
+          amount?: number
+          authorization_id?: string
+          base_amount?: number | null
+          base_label?: string | null
+          confirmed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          method?: Database['public']['Enums']['commission_method']
+          note?: string | null
+          rate_bp?: number | null
+          rounding?: string
+          sale_id?: string
+          set_on?: string
+          status?: Database['public']['Enums']['commission_status']
+          terms_source?: string
+          void_reason?: string | null
+          voided_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'commissions_authorization_id_fkey'
+            columns: ['authorization_id']
+            isOneToOne: false
+            referencedRelation: 'commercial_authorizations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'commissions_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'commissions_sale_id_fkey'
+            columns: ['sale_id']
+            isOneToOne: false
+            referencedRelation: 'sale_ledger'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'commissions_sale_id_fkey'
+            columns: ['sale_id']
+            isOneToOne: false
+            referencedRelation: 'sales'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      follow_ups: {
+        Row: {
+          action: string
+          created_at: string
+          created_by: string | null
+          due_on: string
+          due_time: string | null
+          finished_at: string | null
+          finished_by: string | null
+          id: string
+          kind: Database['public']['Enums']['follow_up_kind']
+          opportunity_id: string
+          status: Database['public']['Enums']['follow_up_status']
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          created_by?: string | null
+          due_on: string
+          due_time?: string | null
+          finished_at?: string | null
+          finished_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['follow_up_kind']
+          opportunity_id: string
+          status?: Database['public']['Enums']['follow_up_status']
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          created_by?: string | null
+          due_on?: string
+          due_time?: string | null
+          finished_at?: string | null
+          finished_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['follow_up_kind']
+          opportunity_id?: string
+          status?: Database['public']['Enums']['follow_up_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'follow_ups_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'follow_ups_finished_by_fkey'
+            columns: ['finished_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'follow_ups_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'follow_ups_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       lead_notes: {
         Row: {
           author_id: string | null
@@ -565,6 +799,7 @@ export type Database = {
           interest: Database['public']['Enums']['lead_interest']
           message: string
           name: string
+          opportunity_id: string | null
           phone_e164: string
           reference_code: string
           revision_id: string
@@ -585,6 +820,7 @@ export type Database = {
           interest: Database['public']['Enums']['lead_interest']
           message?: string
           name: string
+          opportunity_id?: string | null
           phone_e164: string
           reference_code?: string
           revision_id: string
@@ -604,6 +840,7 @@ export type Database = {
           interest?: Database['public']['Enums']['lead_interest']
           message?: string
           name?: string
+          opportunity_id?: string | null
           phone_e164?: string
           reference_code?: string
           revision_id?: string
@@ -646,6 +883,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'leads_opportunity_fk'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'leads_opportunity_fk'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id', 'asset_id']
           },
           {
             foreignKeyName: 'leads_revision_id_asset_id_fkey'
@@ -836,6 +1087,277 @@ export type Database = {
           },
         ]
       }
+      notice_reads: {
+        Row: {
+          notice_key: string
+          read_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          notice_key: string
+          read_at?: string
+          user_id: string
+        }
+        Update: {
+          notice_key?: string
+          read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'notice_reads_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      offers: {
+        Row: {
+          amount: number
+          asset_id: string
+          created_at: string
+          currency: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          idempotency_key: string
+          note: string | null
+          offered_on: string
+          opportunity_id: string
+          recorded_by: string | null
+          side: Database['public']['Enums']['offer_side']
+          status: Database['public']['Enums']['offer_status']
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          asset_id: string
+          created_at?: string
+          currency: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          idempotency_key: string
+          note?: string | null
+          offered_on: string
+          opportunity_id: string
+          recorded_by?: string | null
+          side?: Database['public']['Enums']['offer_side']
+          status?: Database['public']['Enums']['offer_status']
+        }
+        Update: {
+          amount?: number
+          asset_id?: string
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          idempotency_key?: string
+          note?: string | null
+          offered_on?: string
+          opportunity_id?: string
+          recorded_by?: string | null
+          side?: Database['public']['Enums']['offer_side']
+          status?: Database['public']['Enums']['offer_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'offers_decided_by_fkey'
+            columns: ['decided_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'offers_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'offers_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'offers_recorded_by_fkey'
+            columns: ['recorded_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      opportunities: {
+        Row: {
+          asset_id: string
+          assigned_to: string | null
+          buyer_name: string
+          buyer_phone_e164: string
+          closed_at: string | null
+          contact_basis: string | null
+          contacted_at: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          lost_note: string | null
+          lost_reason: Database['public']['Enums']['lost_reason'] | null
+          reference_code: string
+          source: Database['public']['Enums']['opportunity_source']
+          stage: Database['public']['Enums']['opportunity_stage']
+          stage_changed_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          assigned_to?: string | null
+          buyer_name: string
+          buyer_phone_e164: string
+          closed_at?: string | null
+          contact_basis?: string | null
+          contacted_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lost_note?: string | null
+          lost_reason?: Database['public']['Enums']['lost_reason'] | null
+          reference_code?: string
+          source: Database['public']['Enums']['opportunity_source']
+          stage?: Database['public']['Enums']['opportunity_stage']
+          stage_changed_at?: string
+          updated_at?: string
+        }
+        Update: {
+          asset_id?: string
+          assigned_to?: string | null
+          buyer_name?: string
+          buyer_phone_e164?: string
+          closed_at?: string | null
+          contact_basis?: string | null
+          contacted_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lost_note?: string | null
+          lost_reason?: Database['public']['Enums']['lost_reason'] | null
+          reference_code?: string
+          source?: Database['public']['Enums']['opportunity_source']
+          stage?: Database['public']['Enums']['opportunity_stage']
+          stage_changed_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'assets'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_assigned_to_fkey'
+            columns: ['assigned_to']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunities_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      opportunity_activities: {
+        Row: {
+          actor_id: string | null
+          body: string | null
+          detail: string | null
+          id: number
+          kind: Database['public']['Enums']['activity_kind']
+          occurred_at: string
+          opportunity_id: string
+          origin: string
+          recorded_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          body?: string | null
+          detail?: string | null
+          id?: never
+          kind: Database['public']['Enums']['activity_kind']
+          occurred_at?: string
+          opportunity_id: string
+          origin: string
+          recorded_at?: string
+        }
+        Update: {
+          actor_id?: string | null
+          body?: string | null
+          detail?: string | null
+          id?: never
+          kind?: Database['public']['Enums']['activity_kind']
+          occurred_at?: string
+          opportunity_id?: string
+          origin?: string
+          recorded_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'opportunity_activities_actor_id_fkey'
+            columns: ['actor_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunity_activities_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunity_activities_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       photo_slots: {
         Row: {
           active: boolean
@@ -941,6 +1463,88 @@ export type Database = {
         }
         Relationships: []
       }
+      reservations: {
+        Row: {
+          asset_id: string
+          created_at: string
+          created_by: string | null
+          end_reason: string | null
+          ended_at: string | null
+          ended_by: string | null
+          expires_on: string | null
+          id: string
+          note: string | null
+          offer_id: string | null
+          opportunity_id: string
+          status: Database['public']['Enums']['reservation_status']
+        }
+        ComputedFields: never
+        Insert: {
+          asset_id: string
+          created_at?: string
+          created_by?: string | null
+          end_reason?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          expires_on?: string | null
+          id?: string
+          note?: string | null
+          offer_id?: string | null
+          opportunity_id: string
+          status?: Database['public']['Enums']['reservation_status']
+        }
+        Update: {
+          asset_id?: string
+          created_at?: string
+          created_by?: string | null
+          end_reason?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          expires_on?: string | null
+          id?: string
+          note?: string | null
+          offer_id?: string | null
+          opportunity_id?: string
+          status?: Database['public']['Enums']['reservation_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'reservations_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'reservations_ended_by_fkey'
+            columns: ['ended_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'reservations_offer_id_opportunity_id_fkey'
+            columns: ['offer_id', 'opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'offers'
+            referencedColumns: ['id', 'opportunity_id']
+          },
+          {
+            foreignKeyName: 'reservations_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'reservations_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id', 'asset_id']
+          },
+        ]
+      }
       revision_corrections: {
         Row: {
           asset_id: string
@@ -1040,6 +1644,261 @@ export type Database = {
           },
         ]
       }
+      sale_corrections: {
+        Row: {
+          corrected_at: string
+          corrected_by: string | null
+          id: number
+          previous_closed_on: string
+          previous_currency: string
+          previous_notes: string | null
+          previous_price: number
+          reason: string
+          sale_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          corrected_at?: string
+          corrected_by?: string | null
+          id?: never
+          previous_closed_on: string
+          previous_currency: string
+          previous_notes?: string | null
+          previous_price: number
+          reason: string
+          sale_id: string
+        }
+        Update: {
+          corrected_at?: string
+          corrected_by?: string | null
+          id?: never
+          previous_closed_on?: string
+          previous_currency?: string
+          previous_notes?: string | null
+          previous_price?: number
+          reason?: string
+          sale_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sale_corrections_corrected_by_fkey'
+            columns: ['corrected_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sale_corrections_sale_id_fkey'
+            columns: ['sale_id']
+            isOneToOne: false
+            referencedRelation: 'sale_ledger'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sale_corrections_sale_id_fkey'
+            columns: ['sale_id']
+            isOneToOne: false
+            referencedRelation: 'sales'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      sales: {
+        Row: {
+          annulled_at: string | null
+          annulled_by: string | null
+          annulment_reason: string | null
+          asset_id: string
+          authorization_id: string
+          closed_on: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          final_price: number
+          id: string
+          idempotency_key: string
+          notes: string | null
+          offer_id: string | null
+          opportunity_id: string
+          owner_id: string | null
+          reference_code: string
+          responsible_id: string | null
+          status: Database['public']['Enums']['sale_status']
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          annulled_at?: string | null
+          annulled_by?: string | null
+          annulment_reason?: string | null
+          asset_id: string
+          authorization_id: string
+          closed_on: string
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          final_price: number
+          id?: string
+          idempotency_key: string
+          notes?: string | null
+          offer_id?: string | null
+          opportunity_id: string
+          owner_id?: string | null
+          reference_code?: string
+          responsible_id?: string | null
+          status?: Database['public']['Enums']['sale_status']
+          updated_at?: string
+        }
+        Update: {
+          annulled_at?: string | null
+          annulled_by?: string | null
+          annulment_reason?: string | null
+          asset_id?: string
+          authorization_id?: string
+          closed_on?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          final_price?: number
+          id?: string
+          idempotency_key?: string
+          notes?: string | null
+          offer_id?: string | null
+          opportunity_id?: string
+          owner_id?: string | null
+          reference_code?: string
+          responsible_id?: string | null
+          status?: Database['public']['Enums']['sale_status']
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sales_annulled_by_fkey'
+            columns: ['annulled_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_authorization_id_fkey'
+            columns: ['authorization_id']
+            isOneToOne: false
+            referencedRelation: 'commercial_authorizations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_offer_id_opportunity_id_fkey'
+            columns: ['offer_id', 'opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'offers'
+            referencedColumns: ['id', 'opportunity_id']
+          },
+          {
+            foreignKeyName: 'sales_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'sales_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'sales_owner_id_fkey'
+            columns: ['owner_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_responsible_id_fkey'
+            columns: ['responsible_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      seller_requests: {
+        Row: {
+          city: string | null
+          consent_version: string
+          consented_at: string
+          contacted_at: string | null
+          contacted_by: string | null
+          created_at: string
+          description: string
+          id: string
+          idempotency_key: string
+          kind: Database['public']['Enums']['asset_kind']
+          name: string
+          phone_e164: string
+          reference_code: string
+          source_channel: string
+          status: Database['public']['Enums']['lead_status']
+          team_note: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string | null
+          consent_version: string
+          consented_at?: string
+          contacted_at?: string | null
+          contacted_by?: string | null
+          created_at?: string
+          description: string
+          id?: string
+          idempotency_key: string
+          kind: Database['public']['Enums']['asset_kind']
+          name: string
+          phone_e164: string
+          reference_code?: string
+          source_channel?: string
+          status?: Database['public']['Enums']['lead_status']
+          team_note?: string | null
+          updated_at?: string
+        }
+        Update: {
+          city?: string | null
+          consent_version?: string
+          consented_at?: string
+          contacted_at?: string | null
+          contacted_by?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          idempotency_key?: string
+          kind?: Database['public']['Enums']['asset_kind']
+          name?: string
+          phone_e164?: string
+          reference_code?: string
+          source_channel?: string
+          status?: Database['public']['Enums']['lead_status']
+          team_note?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'seller_requests_contacted_by_fkey'
+            columns: ['contacted_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       staff_members: {
         Row: {
           active: boolean
@@ -1111,11 +1970,56 @@ export type Database = {
       }
     }
     Views: {
+      follow_up_agenda: {
+        Row: {
+          action: string
+          asset_reference: string
+          asset_title: string | null
+          assigned_name: string | null
+          assigned_to: string | null
+          buyer_name: string
+          buyer_phone_e164: string
+          due_on: string
+          due_time: string | null
+          id: string
+          kind: Database['public']['Enums']['follow_up_kind']
+          opportunity_id: string
+          opportunity_reference: string
+          stage: Database['public']['Enums']['opportunity_stage']
+          status: Database['public']['Enums']['follow_up_status']
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: 'follow_ups_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'follow_ups_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunities_assigned_to_fkey'
+            columns: ['assigned_to']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       lead_inbox: {
         Row: {
           asset_id: string
           asset_reference: string
           asset_title: string
+          assigned_name: string | null
+          assigned_to: string | null
           availability: Database['public']['Enums']['asset_availability']
           consent_version: string
           consented_at: string
@@ -1128,8 +2032,13 @@ export type Database = {
           message: string
           name: string
           note_count: number | null
+          opportunity_id: string | null
+          opportunity_reference: string | null
+          opportunity_stage: Database['public']['Enums']['opportunity_stage'] | null
+          pending: boolean | null
           phone_e164: string
           reference_code: string
+          search_text: string | null
           slug: string | null
           source_channel: string
           status: Database['public']['Enums']['lead_status']
@@ -1163,6 +2072,27 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff_inventory'
             referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'leads_opportunity_fk'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'leads_opportunity_fk'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_assigned_to_fkey'
+            columns: ['assigned_to']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -1216,6 +2146,83 @@ export type Database = {
         }
         ComputedFields: never
         Relationships: []
+      }
+      opportunity_board: {
+        Row: {
+          asset_id: string
+          asset_reference: string
+          asset_title: string | null
+          assigned_name: string | null
+          assigned_to: string | null
+          availability: Database['public']['Enums']['asset_availability']
+          buyer_name: string
+          buyer_phone_e164: string
+          closed_at: string | null
+          contact_basis: string | null
+          contacted_at: string | null
+          created_at: string
+          id: string
+          kind: Database['public']['Enums']['asset_kind']
+          listing_status: Database['public']['Enums']['listing_status'] | null
+          lost_note: string | null
+          lost_reason: Database['public']['Enums']['lost_reason'] | null
+          next_action: string | null
+          next_due_on: string | null
+          next_due_time: string | null
+          next_id: string | null
+          next_kind: Database['public']['Enums']['follow_up_kind'] | null
+          offer_amount: number | null
+          offer_currency: string | null
+          offer_side: Database['public']['Enums']['offer_side'] | null
+          offer_status: Database['public']['Enums']['offer_status'] | null
+          reference_code: string
+          reservation_expires_on: string | null
+          reservation_id: string | null
+          search_text: string | null
+          slug: string | null
+          source: Database['public']['Enums']['opportunity_source']
+          stage: Database['public']['Enums']['opportunity_stage']
+          stage_changed_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'assets'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'moderation_queue'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'my_listings'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_asset_id_fkey'
+            columns: ['asset_id']
+            isOneToOne: false
+            referencedRelation: 'staff_inventory'
+            referencedColumns: ['asset_id']
+          },
+          {
+            foreignKeyName: 'opportunities_assigned_to_fkey'
+            columns: ['assigned_to']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
       }
       public_listing_media: {
         Row: {
@@ -1282,6 +2289,77 @@ export type Database = {
           },
         ]
       }
+      sale_ledger: {
+        Row: {
+          agreement_reference: string
+          annulled_at: string | null
+          annulment_reason: string | null
+          asset_id: string
+          asset_reference: string
+          asset_title: string | null
+          authorization_id: string
+          buyer_name: string
+          closed_on: string
+          commission_amount: number | null
+          commission_collected: number | null
+          commission_currency: string | null
+          commission_id: string | null
+          commission_status: Database['public']['Enums']['commission_status'] | null
+          corrections: number | null
+          created_at: string
+          currency: string
+          final_price: number
+          id: string
+          kind: Database['public']['Enums']['asset_kind']
+          notes: string | null
+          opportunity_id: string
+          opportunity_reference: string
+          owner_id: string | null
+          reference_code: string
+          responsible_id: string | null
+          responsible_name: string | null
+          source: Database['public']['Enums']['opportunity_source']
+          status: Database['public']['Enums']['sale_status']
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: 'sales_authorization_id_fkey'
+            columns: ['authorization_id']
+            isOneToOne: false
+            referencedRelation: 'commercial_authorizations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'sales_opportunity_id_asset_id_fkey'
+            columns: ['opportunity_id', 'asset_id']
+            isOneToOne: false
+            referencedRelation: 'opportunity_board'
+            referencedColumns: ['id', 'asset_id']
+          },
+          {
+            foreignKeyName: 'sales_owner_id_fkey'
+            columns: ['owner_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_responsible_id_fkey'
+            columns: ['responsible_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       staff_inventory: {
         Row: {
           asking_price_cop: number | null
@@ -1318,15 +2396,35 @@ export type Database = {
           },
         ]
       }
+      team_notices: {
+        Row: {
+          due_on: string | null
+          happened_at: string | null
+          key: string | null
+          kind: string | null
+          reference: string | null
+          target_id: string | null
+          title: string | null
+          unread: boolean | null
+          urgent: boolean | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       add_lead_note: { Args: { p_lead_id: string; p_note: string }; Returns: number }
+      annul_sale: { Args: { p_reason: string; p_sale_id: string }; Returns: undefined }
       approve_revision: {
         Args: { p_internal_note?: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
       arrange_managed_media: {
         Args: { p_media_ids: string[]; p_revision_id: string; p_slot_ids: string[] }
+        Returns: undefined
+      }
+      assign_opportunity: {
+        Args: { p_opportunity_id: string; p_user_id: string }
         Returns: undefined
       }
       attach_managed_media: {
@@ -1355,13 +2453,65 @@ export type Database = {
         }
         Returns: string
       }
+      cancel_follow_up: { Args: { p_follow_up_id: string }; Returns: undefined }
       clear_media_promotion: { Args: { p_media_id: string }; Returns: undefined }
+      close_opportunity: {
+        Args: {
+          p_note?: string
+          p_opportunity_id: string
+          p_reason: Database['public']['Enums']['lost_reason']
+        }
+        Returns: undefined
+      }
+      commercial_report: {
+        Args: { p_from: string; p_kind?: Database['public']['Enums']['asset_kind']; p_to: string }
+        Returns: Json
+      }
+      commercial_today: { Args: Record<PropertyKey, never>; Returns: Json }
+      complete_follow_up: {
+        Args: { p_follow_up_id: string; p_reached?: boolean; p_result?: string }
+        Returns: undefined
+      }
       complete_listing_step: { Args: { p_revision_id: string; p_step: string }; Returns: undefined }
+      confirm_commission: { Args: { p_commission_id: string }; Returns: undefined }
+      confirm_sale: {
+        Args: {
+          p_closed_on: string
+          p_currency: string
+          p_final_price: number
+          p_idempotency_key: string
+          p_notes: string
+          p_opportunity_id: string
+          p_withdraw_listing: boolean
+        }
+        Returns: string
+      }
+      correct_sale: {
+        Args: {
+          p_closed_on: string
+          p_currency: string
+          p_final_price: number
+          p_notes: string
+          p_reason: string
+          p_sale_id: string
+        }
+        Returns: undefined
+      }
       create_managed_asset: {
         Args: {
           p_category_code: string
           p_kind: Database['public']['Enums']['asset_kind']
           p_title: string
+        }
+        Returns: string
+      }
+      create_manual_opportunity: {
+        Args: {
+          p_asset_id: string
+          p_basis: string
+          p_name: string
+          p_phone: string
+          p_source: Database['public']['Enums']['opportunity_source']
         }
         Returns: string
       }
@@ -1375,8 +2525,22 @@ export type Database = {
         Returns: undefined
       }
       discard_owner_draft: { Args: { p_revision_id: string }; Returns: undefined }
+      end_reservation: {
+        Args: { p_reason: string; p_reservation_id: string }
+        Returns: Database['public']['Enums']['reservation_status']
+      }
+      extend_reservation: {
+        Args: { p_expires_on: string; p_reservation_id: string }
+        Returns: undefined
+      }
       mark_media_promoted: { Args: { p_media_id: string }; Returns: undefined }
+      mark_notices_read: { Args: { p_keys: string[] }; Returns: number }
+      move_opportunity: {
+        Args: { p_opportunity_id: string; p_to: Database['public']['Enums']['opportunity_stage'] }
+        Returns: undefined
+      }
       open_features: { Args: Record<PropertyKey, never>; Returns: string[] }
+      open_opportunity: { Args: { p_lead_id: string }; Returns: string }
       owner_contact: {
         Args: { p_asset_id: string }
         Returns: {
@@ -1388,8 +2552,54 @@ export type Database = {
       }
       owner_listing_missing: { Args: { p_revision_id: string }; Returns: string[] }
       publish_revision: { Args: { p_revision_id: string }; Returns: string }
+      record_activity: {
+        Args: {
+          p_body: string
+          p_kind: Database['public']['Enums']['activity_kind']
+          p_occurred_at?: string
+          p_opportunity_id: string
+          p_reached?: boolean
+        }
+        Returns: number
+      }
       record_commercial_authorization: {
         Args: { p_agreement_reference: string; p_asset_id: string; p_valid_until?: string }
+        Returns: string
+      }
+      record_commission: {
+        Args: {
+          p_amount: number
+          p_base_amount: number
+          p_currency: string
+          p_method: Database['public']['Enums']['commission_method']
+          p_note: string
+          p_rate_bp: number
+          p_sale_id: string
+          p_status: Database['public']['Enums']['commission_status']
+          p_terms_source: string
+        }
+        Returns: string
+      }
+      record_commission_payment: {
+        Args: {
+          p_amount: number
+          p_commission_id: string
+          p_idempotency_key: string
+          p_paid_on: string
+          p_reference: string
+        }
+        Returns: string
+      }
+      record_offer: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_idempotency_key: string
+          p_note: string
+          p_offered_on: string
+          p_opportunity_id: string
+          p_side: Database['public']['Enums']['offer_side']
+        }
         Returns: string
       }
       record_public_signal: { Args: { p_name: string; p_slug?: string }; Returns: undefined }
@@ -1397,6 +2607,7 @@ export type Database = {
         Args: { p_internal_note?: string; p_message_to_owner: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
+      reopen_opportunity: { Args: { p_note: string; p_opportunity_id: string }; Returns: undefined }
       request_listing_corrections: {
         Args: { p_internal_note?: string; p_items: Json; p_message?: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
@@ -1405,6 +2616,23 @@ export type Database = {
         Args: { p_internal_note?: string; p_message_to_owner: string; p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
+      reschedule_follow_up: {
+        Args: { p_due_on: string; p_due_time?: string; p_follow_up_id: string }
+        Returns: undefined
+      }
+      reserve_asset: {
+        Args: {
+          p_expires_on?: string
+          p_note?: string
+          p_offer_id?: string
+          p_opportunity_id: string
+        }
+        Returns: string
+      }
+      reverse_commission_payment: {
+        Args: { p_payment_id: string; p_reason: string }
+        Returns: string
+      }
       revoke_commercial_authorization: { Args: { p_asset_id: string }; Returns: undefined }
       save_managed_draft: {
         Args: { p_content: Json; p_expected_version: string; p_revision_id: string }
@@ -1412,6 +2640,16 @@ export type Database = {
       }
       save_owner_draft: {
         Args: { p_expected_version: string; p_patch: Json; p_revision_id: string }
+        Returns: string
+      }
+      schedule_follow_up: {
+        Args: {
+          p_action: string
+          p_due_on: string
+          p_due_time?: string
+          p_kind: Database['public']['Enums']['follow_up_kind']
+          p_opportunity_id: string
+        }
         Returns: string
       }
       set_asset_availability: {
@@ -1427,6 +2665,10 @@ export type Database = {
       }
       set_lead_status: {
         Args: { p_lead_id: string; p_status: Database['public']['Enums']['lead_status'] }
+        Returns: undefined
+      }
+      set_offer_status: {
+        Args: { p_offer_id: string; p_status: Database['public']['Enums']['offer_status'] }
         Returns: undefined
       }
       staff_session_state: { Args: Record<PropertyKey, never>; Returns: string }
@@ -1466,23 +2708,75 @@ export type Database = {
         Args: { p_revision_id: string }
         Returns: Database['public']['Enums']['revision_status']
       }
+      submit_seller_request: {
+        Args: {
+          p_city: string
+          p_client?: string
+          p_consent_version: string
+          p_description: string
+          p_idempotency_key: string
+          p_kind: Database['public']['Enums']['asset_kind']
+          p_name: string
+          p_phone: string
+        }
+        Returns: string
+      }
+      update_seller_request: {
+        Args: {
+          p_id: string
+          p_status: Database['public']['Enums']['lead_status']
+          p_team_note: string
+        }
+        Returns: undefined
+      }
+      void_commission: { Args: { p_commission_id: string; p_reason: string }; Returns: undefined }
       withdraw_listing: { Args: { p_asset_id: string }; Returns: undefined }
     }
     Enums: {
+      activity_kind:
+        | 'note'
+        | 'call'
+        | 'whatsapp'
+        | 'email'
+        | 'visit'
+        | 'offer'
+        | 'follow_up'
+        | 'stage_change'
+        | 'reservation'
+        | 'sale'
       asset_availability: 'available' | 'reserved' | 'sold' | 'withdrawn'
       asset_condition: 'excellent' | 'good' | 'fair' | 'needs_repair'
       asset_kind: 'machinery' | 'vehicle'
       authorization_status: 'active' | 'revoked'
+      commission_method: 'percentage' | 'fixed' | 'manual'
+      commission_status: 'estimated' | 'agreed' | 'confirmed' | 'void'
+      follow_up_kind: 'call' | 'whatsapp' | 'email' | 'visit' | 'other'
+      follow_up_status: 'pending' | 'done' | 'cancelled'
       fuel: 'gasoline' | 'diesel' | 'hybrid' | 'electric' | 'gas'
       lead_interest: 'information' | 'visit' | 'offer'
       lead_status: 'new' | 'contacted' | 'archived'
       listing_status: 'published' | 'paused' | 'withdrawn'
+      lost_reason:
+        | 'price'
+        | 'condition'
+        | 'financing'
+        | 'unresponsive'
+        | 'bought_elsewhere'
+        | 'other'
+        | 'asset_sold'
+        | 'asset_withdrawn'
       maintenance_records: 'complete' | 'partial' | 'none'
       media_status: 'pending' | 'approved' | 'rejected'
       moderation_action: 'submitted' | 'changes_requested' | 'approved' | 'rejected'
+      offer_side: 'buyer' | 'owner'
+      offer_status: 'received' | 'under_review' | 'accepted' | 'rejected' | 'withdrawn'
       operating_state: 'working' | 'working_with_issues' | 'not_working'
+      opportunity_source: 'inquiry' | 'whatsapp' | 'phone' | 'in_person' | 'referral' | 'other'
+      opportunity_stage: 'new' | 'contacted' | 'negotiating' | 'reserved' | 'won' | 'lost'
       price_visibility: 'shown' | 'on_request'
+      reservation_status: 'active' | 'cancelled' | 'expired' | 'fulfilled'
       revision_status: 'draft' | 'submitted' | 'changes_requested' | 'approved' | 'rejected'
+      sale_status: 'confirmed' | 'annulled'
       slot_visibility: 'public' | 'verification_only'
       transmission: 'manual' | 'automatic'
     }
@@ -1596,20 +2890,52 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      activity_kind: [
+        'note',
+        'call',
+        'whatsapp',
+        'email',
+        'visit',
+        'offer',
+        'follow_up',
+        'stage_change',
+        'reservation',
+        'sale',
+      ],
       asset_availability: ['available', 'reserved', 'sold', 'withdrawn'],
       asset_condition: ['excellent', 'good', 'fair', 'needs_repair'],
       asset_kind: ['machinery', 'vehicle'],
       authorization_status: ['active', 'revoked'],
+      commission_method: ['percentage', 'fixed', 'manual'],
+      commission_status: ['estimated', 'agreed', 'confirmed', 'void'],
+      follow_up_kind: ['call', 'whatsapp', 'email', 'visit', 'other'],
+      follow_up_status: ['pending', 'done', 'cancelled'],
       fuel: ['gasoline', 'diesel', 'hybrid', 'electric', 'gas'],
       lead_interest: ['information', 'visit', 'offer'],
       lead_status: ['new', 'contacted', 'archived'],
       listing_status: ['published', 'paused', 'withdrawn'],
+      lost_reason: [
+        'price',
+        'condition',
+        'financing',
+        'unresponsive',
+        'bought_elsewhere',
+        'other',
+        'asset_sold',
+        'asset_withdrawn',
+      ],
       maintenance_records: ['complete', 'partial', 'none'],
       media_status: ['pending', 'approved', 'rejected'],
       moderation_action: ['submitted', 'changes_requested', 'approved', 'rejected'],
+      offer_side: ['buyer', 'owner'],
+      offer_status: ['received', 'under_review', 'accepted', 'rejected', 'withdrawn'],
       operating_state: ['working', 'working_with_issues', 'not_working'],
+      opportunity_source: ['inquiry', 'whatsapp', 'phone', 'in_person', 'referral', 'other'],
+      opportunity_stage: ['new', 'contacted', 'negotiating', 'reserved', 'won', 'lost'],
       price_visibility: ['shown', 'on_request'],
+      reservation_status: ['active', 'cancelled', 'expired', 'fulfilled'],
       revision_status: ['draft', 'submitted', 'changes_requested', 'approved', 'rejected'],
+      sale_status: ['confirmed', 'annulled'],
       slot_visibility: ['public', 'verification_only'],
       transmission: ['manual', 'automatic'],
     },

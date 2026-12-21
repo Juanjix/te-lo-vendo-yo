@@ -69,7 +69,7 @@ select lives_ok($$ update public.profiles set display_name = display_name where 
 -- ------------------------------------------------ inquiries
 select tests.authenticate_as_anon();
 select matches(pg_temp.ask('+573001110001'), '^CON-', 'open: the inquiry is stored although the portal is closed');
-select is(public.open_features(), array['buyer_inquiries'], 'visitors can only see what is open');
+select is(public.open_features(), array['buyer_inquiries', 'seller_requests'], 'visitors can only see what is open');
 select tests.clear_authentication();
 select private.set_feature('buyer_inquiries', false, 'prueba sintética');
 select tests.authenticate_as_anon();
