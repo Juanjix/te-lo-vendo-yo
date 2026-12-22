@@ -21,6 +21,7 @@ import type { ActionState } from '@/features/inventory/actions'
 import { Button } from '@/ui/Button'
 import { cx } from '@/ui/cx'
 import { runCommerce } from './actions'
+import { forgetOperation, rememberOperation } from './recovery'
 
 /**
  * One commercial operation has two moments, and Next.js only announces the first one: the answer of
@@ -39,7 +40,13 @@ interface Operations {
   readonly slow: boolean
   readonly offline: boolean
   readonly box: React.RefObject<HTMLDivElement | null>
-  send(formId: string, form: FormData, finish: (result: ActionState) => void): void
+  /** With recover, the key is written down until an answer arrives (recovery.tsx). */
+  send(
+    formId: string,
+    form: FormData,
+    finish: (result: ActionState) => void,
+    recover?: boolean,
+  ): void
   update(): void
 }
 const Context = createContext<Operations | null>(null)
@@ -136,9 +143,11 @@ export function OperationFeedback({ children }: { children: ReactNode }) {
     })
   }
 
-  const send: Operations['send'] = (formId, form, finish) => {
+  const send: Operations['send'] = (formId, form, finish, recover = false) => {
     if (sending.current || busy) return
     sending.current = true
+    const key = String(form.get('key') ?? '')
+    if (recover) rememberOperation(key, String(form.get('do') ?? ''))
     setActive(formId)
     setNotice(null)
     setOffline(false)
@@ -149,6 +158,8 @@ export function OperationFeedback({ children }: { children: ReactNode }) {
       } finally {
         sending.current = false
       }
+      // Only an operation without an answer stays written down.
+      if (!result?.unconfirmed) forgetOperation(key)
       // Undefined while the router follows a redirect.
       if (!result) return
       finish(result)

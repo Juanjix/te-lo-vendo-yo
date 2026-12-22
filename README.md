@@ -2,7 +2,7 @@
 
 Plataforma de intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas de terceros en Colombia.
 
-**Estado:** RFC-006 (operación comercial). Los propietarios cargan sus activos en `/cuenta`; el equipo los revisa y publica en `/admin` con segundo factor; los compradores consultan desde la ficha, y el equipo lleva cada interesado hasta la venta y su comisión. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
+**Estado:** RFC-006.1 (captación de propietarios y servicio profesional), sobre RFC-006 (operación comercial). Los propietarios cargan sus activos en `/cuenta`; el equipo los revisa y publica en `/admin` con segundo factor; los compradores consultan desde la ficha, y el equipo lleva cada interesado hasta la venta y su comisión. Además capta propietarios, les prepara propuestas del servicio profesional y registra su contratación, su cobro y la vigencia de cada máquina. Verificado con el stack oficial de Supabase en local. **No está listo para producción**: ver «Limitaciones conocidas». Instrucciones para agentes de código: [`AGENTS.md`](AGENTS.md).
 
 ## Requisitos
 
@@ -132,7 +132,9 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 - Negocio: [modelo v2](docs/product/business-model-v2.md), [reglas comerciales](docs/product/commercial-rules.md), [decisiones pendientes](docs/product/pending-decisions.md), [impacto del cambio](docs/product/business-model-v2-impact.md)
 - [RFC-006 — Operación comercial](docs/rfcs/RFC-006-commercial-operations.md): [oportunidades](docs/architecture/commercial-pipeline.md), [ventas](docs/architecture/sales-management.md), [comisiones](docs/architecture/commission-management.md)
 - [Verificación](docs/quality/rfc-006-verification.md) y [runbook](docs/operations/rfc-006-deployment-runbook.md) de RFC-006
-- Lo que sigue: [hoja de ruta](docs/roadmap/implementation-roadmap.md), [propuesta de RFC-006.1](docs/rfcs/RFC-006.1-owner-acquisition-proposal.md) y [modelo del servicio](docs/architecture/service-domain-model.md)
+- [RFC-006.1 — Captación y servicio profesional](docs/rfcs/RFC-006.1-owner-acquisition.md): [captación](docs/architecture/owner-acquisition.md), [servicio](docs/architecture/service-management.md), [cobros](docs/architecture/service-payments.md)
+- [Verificación](docs/quality/rfc-006.1-verification.md) y [runbook](docs/operations/rfc-006.1-deployment-runbook.md) de RFC-006.1
+- Lo que sigue: [hoja de ruta](docs/roadmap/implementation-roadmap.md)
 - [RFC-005 — Smart Listing, portal y consultas](docs/rfcs/RFC-005-smart-listing-lead-management.md)
 - Arquitectura: [portal y segundo factor](docs/architecture/owner-portal.md), [Smart Listing](docs/architecture/smart-listing.md), [consultas](docs/architecture/lead-management.md)
 - [Verificación](docs/quality/rfc-005-verification.md) y [runbook](docs/operations/rfc-005-deployment-runbook.md) de RFC-005
@@ -150,11 +152,11 @@ docs/                RFC y documentación · evidence/ resultados de verificaci�
 
 ## Limitaciones conocidas
 
-- Las ocho migraciones de RFC-006 y las cinco de RFC-005 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar **antes** el segundo factor del equipo y pasar primero por [Staging](docs/operations/staging-setup.md), que todavía no existe: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
+- Las dos migraciones de RFC-006.1, las ocho de RFC-006 y las cinco de RFC-005 están **sin aplicar** en el proyecto alojado. Aplicarlas exige activar **antes** el segundo factor del equipo y pasar primero por [Staging](docs/operations/staging-setup.md), que todavía no existe: seguí el [runbook](docs/operations/rfc-005-deployment-runbook.md).
 - El portal, las consultas, las asesorías, las comisiones y los contactos cargados a mano están apagados en la base hasta aprobar los textos y condiciones que necesita cada uno.
 - No hay avisos por correo: las correcciones y las consultas se ven solo dentro de la plataforma.
 - La asesoría de `/vender` se guarda en la plataforma solo con su interruptor abierto; si no, abre WhatsApp cuando hay un número configurado.
-- Sin número de WhatsApp confirmado, no aparece ese botón. La plataforma registra comisiones, pero no cobra ni factura. La contratación del servicio profesional todavía no está.
+- Sin número de WhatsApp confirmado, no aparece ese botón. La plataforma registra comisiones, pero no cobra ni factura. La contratación del servicio profesional se registra a mano: no hay cobro en línea, contrato ni firma, y la agenda de producción es de RFC-006.2.
 
 ## Despliegue y material excluido
 

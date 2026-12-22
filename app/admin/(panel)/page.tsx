@@ -71,6 +71,24 @@ export default async function DashboardPage({
       ],
       ['/admin/ventas?estado=por-revisar', today.attribution, 'Ventas por atribuir'],
       ['/admin/asesorias', today.seller_requests, 'Pedidos de asesoría nuevos'],
+      [
+        '/admin/captacion?vista=por-contactar',
+        today.prospects_to_contact ?? 0,
+        'Propietarios por contactar',
+      ],
+      ['/admin/servicios', today.orders_unpaid ?? 0, 'Órdenes de servicio con saldo por cobrar'],
+      [
+        '/admin/servicios?vista=planificar',
+        today.ready_for_planning ?? 0,
+        'Órdenes cobradas listas para planificar',
+      ],
+      [
+        '/admin/servicios?vista=vencidos',
+        today.services_expired ?? 0,
+        'Servicios vencidos sin cerrar',
+        true,
+      ],
+      ['/admin/servicios?vista=por-vencer', today.services_expiring ?? 0, 'Servicios por vencer'],
       ['/admin/moderacion', work.review, 'Publicaciones de propietarios por revisar'],
       ['/admin/moderacion?estado=por-publicar', work.publish, 'Aprobadas que faltan publicar'],
     ] as const

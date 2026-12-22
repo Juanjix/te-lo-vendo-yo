@@ -1,19 +1,22 @@
 # Decisiones pendientes
 
-Al 21 de diciembre de 2026, después del modelo de negocio v2. El registro histórico completo está en [stakeholder-questions.md](../discovery/stakeholder-questions.md).
+Al 22 de diciembre de 2026, con RFC-006.1 implementado en local. La columna «Mientras tanto» dice cómo quedó la plataforma. El registro histórico completo está en [stakeholder-questions.md](../discovery/stakeholder-questions.md).
 
-## Necesarias para RFC-006.1
+## Del servicio profesional (RFC-006.1)
 
 | # | Pregunta para Mariano | Qué pasa mientras tanto |
 |---|---|---|
-| 1 | **¿Cuándo empiezan los 180 días?** ¿Con la firma, el pago, la producción o la publicación? | Se carga a mano; nada lo deduce |
-| 2 | ¿Se puede empezar a producir antes del pago? ¿Quién autoriza la excepción? | Se supone que no, y que la excepción lleva motivo y responsable |
-| 3 | ¿Cuánto cuestan 4 máquinas, 6, 10? | Propuesta a medida |
-| 4 | En un paquete, ¿las máquinas tienen que entrar juntas o se pueden sumar después? ¿Vence un cupo sin usar? | Cada máquina tiene su propio plazo desde que empieza |
-| 5 | ¿Qué parte de un paquete se considera prestada si se cancela a la mitad? | No se calcula |
-| 6 | ¿Cuál es la **zona habitual** y cuánto se cobra fuera? | El costo se carga a mano en la propuesta |
+| 1 | **¿Cuándo empiezan los 180 días?** ¿Con la firma, el pago, la producción o la publicación? | Se escribe a mano por máquina, solo con la orden cobrada completa; corregirla exige motivo |
+| 2 | ¿Se puede empezar a producir antes del pago? ¿Quién autoriza la excepción? | No se puede: ninguna máquina empieza con un cobro parcial. **No hay excepción** en la plataforma hasta que se decida quién la autoriza |
+| 3 | ¿Cuánto cuestan 4 máquinas, 6, 10? | Cotización especial: precio escrito y motivo. No hay precio inventado |
+| 4 | En un paquete, ¿las máquinas tienen que entrar juntas o se pueden sumar después? ¿Vence un cupo sin usar? | Cada máquina tiene su inicio y su plazo; los cupos no vencen |
+| 5 | ¿Qué parte de un paquete se considera prestada si se cancela a la mitad? | Una orden solo se cancela antes de que empiece una máquina; los cobros quedan registrados y no hay devolución automática |
+| 6 | ¿Cuál es la **zona habitual** y cuánto se cobra fuera? | Costo adicional escrito en la propuesta, con su detalle |
 | 7 | ¿El precio incluye IVA? ¿Quién factura? | No se menciona. Preguntar también al contador |
-| 8 | La renovación, ¿cuesta lo mismo? ¿Incluye producción nueva? | Registro nuevo, con el precio que se escriba |
+| 8 | La renovación, ¿cuesta lo mismo? ¿Incluye producción nueva? | Propuesta nueva enlazada, con el precio vigente del catálogo (o cotización especial). Sin renovación ni cobro automáticos |
+| 25 | ¿Con cuántos días de anticipación se avisa que vence un servicio? | 30, 15 y 5 días: valor técnico de partida, configurable en la base |
+| 26 | ¿Qué fecha de vigencia tienen los precios del catálogo? | Desde el 21 de diciembre de 2026, el día en que se confirmaron |
+| 27 | ¿Hay que unir prospectos duplicados? ¿Quién decide? | La ficha los muestra; no se unen |
 
 ## Comisión
 

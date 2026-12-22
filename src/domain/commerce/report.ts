@@ -47,6 +47,12 @@ export interface TodaySummary {
   readonly reservations: number
   readonly attribution: number
   readonly published: number
+  readonly prospects_to_contact: number
+  readonly orders_unpaid: number
+  readonly ready_for_planning: number
+  readonly services_expiring: number
+  readonly services_expired: number
+  readonly services_sold: number
 }
 
 /** Below this many cases a percentage says more than the data do. */

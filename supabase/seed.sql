@@ -51,6 +51,7 @@ select private.set_feature('buyer_inquiries', true, 'seed: synthetic local data'
 select private.set_feature('manual_contacts', true, 'seed: synthetic local data');
 select private.set_feature('seller_requests', true, 'seed: synthetic local data');
 select private.set_feature('commissions', true, 'seed: synthetic local data');
+select private.set_feature('owner_acquisition', true, 'seed: synthetic local data');
 
 -- Staff membership: privileged path only (not reachable through the API).
 select private.grant_staff('00000000-0000-4000-8000-0000000000a1', 'seed: synthetic local staff');

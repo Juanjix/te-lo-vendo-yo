@@ -15,6 +15,9 @@ const DAILY = [
 const REST = [
   { href: '/admin/ventas', label: 'Ventas' },
   { href: '/admin/asesorias', label: 'Asesorías' },
+  { href: '/admin/captacion', label: 'Captación' },
+  { href: '/admin/propuestas', label: 'Propuestas' },
+  { href: '/admin/servicios', label: 'Servicios' },
   { href: '/admin/inventario', label: 'Inventario' },
   { href: '/admin/moderacion', label: 'Revisión' },
   { href: '/admin/publicaciones', label: 'Publicaciones' },

@@ -8,6 +8,8 @@ import { PeriodFilter } from '@/features/commerce/PeriodFilter'
 import { LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
 import { commercialReport } from '@/server/commerce/queries'
+import { acquisitionReport } from '@/server/acquisition/queries'
+import { AcquisitionReportSection } from '@/features/acquisition/ReportSection'
 
 export const metadata: Metadata = { title: 'Reportes' }
 
@@ -21,10 +23,12 @@ export default async function ReportsPage({
   const session = await requireStaffSession('/admin/reportes')
   if (!session) return null
   const period = parsePeriod(await searchParams)
-  const [report, before] = await Promise.all([
+  const [report, before, acquisition] = await Promise.all([
     commercialReport(session.db, period, period.tipo),
     commercialReport(session.db, period.previous, period.tipo),
+    acquisitionReport(session.db, period),
   ])
+  const days = Math.round((Date.parse(period.to) - Date.parse(period.from)) / 86_400_000) + 1
   if (!report || !before) return <LoadError />
   const { inquiries, opportunities, sales, commissions } = report
   const lost = opportunities.lost_reasons.reduce((sum, r) => sum + r.count, 0)
@@ -176,6 +180,11 @@ export default async function ReportsPage({
           />
         </dl>
       </section>
+      {acquisition ? (
+        <AcquisitionReportSection report={acquisition} days={days} />
+      ) : (
+        <p className="text-sm">No se pudo leer el informe de captación y servicios.</p>
+      )}
     </div>
   )
 }

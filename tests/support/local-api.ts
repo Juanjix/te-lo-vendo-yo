@@ -6,8 +6,8 @@ export const KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? ''
 
 /** One token per account and process: verifying the same factor in parallel makes Auth fail. */
 const tokens = new Map<string, Promise<string>>()
-function tokenFor(email: string, secondFactor: boolean): Promise<string> {
-  const id = `${email} ${secondFactor}`
+function tokenFor(email: string, secondFactor: boolean, session: string): Promise<string> {
+  const id = `${email} ${secondFactor} ${session}`
   const open = async () => {
     for (let attempt = 1; ; attempt++)
       try {
@@ -21,8 +21,9 @@ function tokenFor(email: string, secondFactor: boolean): Promise<string> {
   return tokens.get(id)!
 }
 
-export async function api(email: string | null, secondFactor = email === STAFF) {
-  const token = email ? await tokenFor(email, secondFactor) : null
+/** `session` opens another independent sign-in of the same account: a second tab or device. */
+export async function api(email: string | null, secondFactor = email === STAFF, session = '') {
+  const token = email ? await tokenFor(email, secondFactor, session) : null
   return async (path: string, body?: unknown, method = body ? 'POST' : 'GET') => {
     const response = await fetch(`${API}/rest/v1/${path}`, {
       method,

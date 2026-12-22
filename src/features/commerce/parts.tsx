@@ -388,17 +388,31 @@ export function AgendaList({
               <Due date={row.due_on} time={row.due_time} now={now} />{' '}
               <strong>{FOLLOW_UP_KIND_LABELS[row.kind]}</strong>: {row.action}
             </p>
-            <p>
-              <Link
-                href={`/admin/oportunidades/${row.opportunity_id}`}
-                className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-              >
-                {row.buyer_name}
-              </Link>{' '}
-              <span className="text-ink-muted">
-                <span className="font-mono">{row.asset_reference}</span> {row.asset_title}
-              </span>
-            </p>
+            {row.prospect_id ? (
+              <p>
+                <Link
+                  href={`/admin/captacion/${row.prospect_id}`}
+                  className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                >
+                  {row.prospect_name}
+                </Link>{' '}
+                <span className="text-ink-muted">
+                  Propietario · <span className="font-mono">{row.prospect_reference}</span>
+                </span>
+              </p>
+            ) : (
+              <p>
+                <Link
+                  href={`/admin/oportunidades/${row.opportunity_id}`}
+                  className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                >
+                  {row.buyer_name}
+                </Link>{' '}
+                <span className="text-ink-muted">
+                  <span className="font-mono">{row.asset_reference}</span> {row.asset_title}
+                </span>
+              </p>
+            )}
             <FollowUpControls
               id={row.id}
               kind={row.kind}

@@ -14,7 +14,14 @@ if (!['127.0.0.1', 'localhost'].includes(url.hostname))
   throw new Error('Solo contra un Supabase local.')
 if (!key) throw new Error('Falta SUPABASE_PUBLISHABLE_KEY.')
 
-const ALL = ['owner_portal', 'buyer_inquiries', 'manual_contacts', 'seller_requests', 'commissions']
+const ALL = [
+  'owner_portal',
+  'buyer_inquiries',
+  'manual_contacts',
+  'seller_requests',
+  'commissions',
+  'owner_acquisition',
+]
 let failed = 0
 let total = 0
 function check(name, ok, detail = '') {
@@ -180,6 +187,54 @@ try {
         p_currency: 'COP',
         p_terms_source: 'Prueba',
         p_note: '',
+      },
+    }),
+  )
+  // RFC-006.1: owner acquisition.
+  closed(
+    'closed: prospect written by hand',
+    await call('/rest/v1/rpc/create_prospect', {
+      token: staff,
+      body: {
+        p_party_type: 'person',
+        p_name: 'Persona de Prueba',
+        p_phone: phone(),
+        p_source: 'direct',
+        p_basis: 'Llamó y lo pidió',
+        p_idempotency_key: randomUUID(),
+      },
+    }),
+  )
+  closed(
+    'closed: request converted into a prospect',
+    await call('/rest/v1/rpc/convert_seller_request', {
+      token: staff,
+      body: { p_request_id: randomUUID() },
+    }),
+  )
+  closed(
+    'closed: payment of a service',
+    await call('/rest/v1/rpc/record_service_payment', {
+      token: staff,
+      body: {
+        p_order_id: randomUUID(),
+        p_amount: 1000000,
+        p_paid_on: '2026-12-22',
+        p_method: 'Transferencia',
+        p_reference: '',
+        p_note: '',
+        p_idempotency_key: randomUUID(),
+      },
+    }),
+  )
+  closed(
+    'closed: acceptance of a proposal',
+    await call('/rest/v1/rpc/accept_proposal', {
+      token: staff,
+      body: {
+        p_proposal_id: randomUUID(),
+        p_contracted_on: '2026-12-22',
+        p_idempotency_key: randomUUID(),
       },
     }),
   )

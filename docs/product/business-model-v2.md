@@ -54,7 +54,7 @@ flowchart LR
   A[Prospecto] --> B[Contactado] --> C[Propuesta] --> D[Contrato] --> E[Pago] --> F[Producción] --> G[Publicada] --> H[Compradores] --> I[Venta]
 ```
 
-RFC-006 cubre de **Publicada** a **Venta**. El tramo anterior, que es la prioridad del negocio, es el alcance propuesto para [RFC-006.1](../rfcs/RFC-006.1-owner-acquisition-proposal.md).
+RFC-006 cubre de **Publicada** a **Venta**. [RFC-006.1](../rfcs/RFC-006.1-owner-acquisition.md) cubre de **Prospecto** a **Pago**, y deja la orden «lista para planificar». La producción es de RFC-006.2.
 
 ## 5. Qué hay que poder medir
 
@@ -64,8 +64,8 @@ RFC-006 cubre de **Publicada** a **Venta**. El tramo anterior, que es la priorid
 | Valor de las máquinas vendidas, separado de la comisión | Sí |
 | Comisión acordada, confirmada y cobrada | Sí |
 | Ventas por TE LO VENDO YO y por el propietario, por separado | Sí |
-| Prospectos, propuestas y contratos de propietarios | No: RFC-006.1 |
-| Servicio contratado y cobrado | No: RFC-006.1 |
+| Prospectos, propuestas y contratos de propietarios | Sí, desde RFC-006.1 (local) |
+| Servicio contratado y cobrado | Sí, desde RFC-006.1 (local), aparte de las comisiones |
 | Máquinas producidas y publicadas contra la capacidad | No: RFC-006.2 |
 
 **Capacidad objetivo:** 2 máquinas por día, 10 por semana, 40 por mes. Es una **meta**, no un resultado medido, y no puede aparecer como logro en ningún texto.

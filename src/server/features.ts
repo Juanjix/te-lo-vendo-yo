@@ -29,11 +29,12 @@ export async function areSellerRequestsOpen(): Promise<boolean> {
   return areSellerRequestsEnabled() && ((await openFeatures())?.includes('seller_requests') ?? true)
 }
 
-/** Switches that only the team sees: commissions and contacts written down by hand. */
+/** Switches that only the team sees: commissions, contacts written down by hand, acquisition. */
 export async function teamFeatures(db: TypedSupabaseClient) {
   const { data } = await db.rpc('open_features')
   return {
     commissions: data?.includes('commissions') ?? false,
     manualContacts: data?.includes('manual_contacts') ?? false,
+    acquisition: data?.includes('owner_acquisition') ?? false,
   }
 }

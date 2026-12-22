@@ -93,7 +93,7 @@ select is(
   (select array_agg(c.relname::text order by c.relname)::text
    from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname = 'public' and c.relkind = 'v'),
-  '{follow_up_agenda,lead_inbox,moderation_queue,my_listings,opportunity_board,public_listing_media,public_listings,sale_ledger,staff_inventory,team_notices}',
+  '{follow_up_agenda,lead_inbox,moderation_queue,my_listings,opportunity_board,prospect_board,public_listing_media,public_listings,sale_ledger,service_item_board,service_order_board,staff_inventory,team_notices}',
   'only the reviewed views exist'
 );
 

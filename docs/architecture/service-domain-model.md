@@ -1,6 +1,6 @@
 # Modelo de dominio del servicio
 
-**Estado:** propuesta para RFC-006.1. **Nada de lo marcado como «propuesta» existe en la base.** Reglas: [commercial-rules.md](../product/commercial-rules.md).
+**Estado:** documento de diseño previo a RFC-006.1, que ya está implementado en local. Lo que existe se describe en [owner-acquisition.md](owner-acquisition.md), [service-management.md](service-management.md) y [service-payments.md](service-payments.md); donde difieran, mandan esos. Reglas: [commercial-rules.md](../product/commercial-rules.md).
 
 ## 1. Qué existe y qué falta
 

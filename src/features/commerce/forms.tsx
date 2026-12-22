@@ -102,6 +102,7 @@ export function CommerceForm({
   submit,
   variant = 'secondary',
   confirm,
+  recover = false,
   children,
   className = 'flex flex-col gap-4',
 }: {
@@ -113,6 +114,8 @@ export function CommerceForm({
   variant?: ButtonVariant
   /** Question asked once before an operation that is hard to undo. */
   confirm?: string
+  /** Its answer can be checked after a reload if it gets lost (recovery.tsx). */
+  recover?: boolean
   children?: ReactNode
   className?: string
 }) {
@@ -144,25 +147,30 @@ export function CommerceForm({
     const form = new FormData(event.currentTarget)
     form.set('do', action)
     form.set('key', key.current)
-    operations.send(fieldId, form, (result) => {
-      setAsking(false)
-      if (result.ok || result.spentKey) key.current = ''
-      if (result.ok) {
-        setState({ ok: true, message: '' })
-        setRound((n) => n + 1)
-        close()
-        return
-      }
-      // Without an answer, what was typed and its key stay: sending it again records it once.
-      setState(result.unconfirmed ? { ok: true, message: '' } : result)
-      if (result.unconfirmed) return
-      requestAnimationFrame(() =>
-        (
-          element.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
-          element.current?.querySelector<HTMLElement>('[data-error]')
-        )?.focus(),
-      )
-    })
+    operations.send(
+      fieldId,
+      form,
+      (result) => {
+        setAsking(false)
+        if (result.ok || result.spentKey) key.current = ''
+        if (result.ok) {
+          setState({ ok: true, message: '' })
+          setRound((n) => n + 1)
+          close()
+          return
+        }
+        // Without an answer, what was typed and its key stay: sending it again records it once.
+        setState(result.unconfirmed ? { ok: true, message: '' } : result)
+        if (result.unconfirmed) return
+        requestAnimationFrame(() =>
+          (
+            element.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+            element.current?.querySelector<HTMLElement>('[data-error]')
+          )?.focus(),
+        )
+      },
+      recover,
+    )
   }
 
   return (

@@ -3,6 +3,7 @@ import { CommerceForm, Field, Panel } from '@/features/commerce/forms'
 import { dateTime, LoadError } from '@/features/inventory/parts'
 import { requireStaffSession } from '@/server/auth/staff'
 import { listSellerRequests } from '@/server/commerce/queries'
+import { teamFeatures } from '@/server/features'
 import { EmptyState } from '@/ui/EmptyState'
 import { TextLink } from '@/ui/TextLink'
 
@@ -16,7 +17,10 @@ export default async function SellerRequestsPage({
   const session = await requireStaffSession('/admin/asesorias')
   if (!session) return null
   const archived = (await searchParams).estado === 'archivadas'
-  const rows = await listSellerRequests(session.db, archived)
+  const [rows, features] = await Promise.all([
+    listSellerRequests(session.db, archived),
+    teamFeatures(session.db),
+  ])
   if (!rows) return <LoadError />
   return (
     <div className="flex max-w-3xl flex-col gap-8">
@@ -65,6 +69,19 @@ export default async function SellerRequestsPage({
                 >
                   {row.phone_e164}
                 </a>
+                {row.prospect_id ? (
+                  <TextLink href={`/admin/captacion/${row.prospect_id}`}>
+                    Se sigue en Captación
+                  </TextLink>
+                ) : features.acquisition && row.phone_e164 !== '+10000000000' ? (
+                  <CommerceForm
+                    action="acq-convert"
+                    id={row.id}
+                    submit="Pasar a captación"
+                    variant="primary"
+                    className="flex"
+                  />
+                ) : null}
                 {row.team_note ? (
                   <p className="border-line border-l-4 pl-3 text-sm whitespace-pre-line">
                     {row.team_note}

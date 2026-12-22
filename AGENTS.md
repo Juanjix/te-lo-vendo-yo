@@ -6,7 +6,7 @@ Fuente única de instrucciones para cualquier agente (Claude Code, Codex, Cursor
 
 TE LO VENDO YO: intermediación comercial de maquinaria pesada, equipos de construcción, carros y camionetas **de terceros** en Colombia (COP). No es una tienda en línea: no hay carrito ni pagos. La plataforma genera, registra y hace avanzar oportunidades comerciales.
 
-Estado: **RFC-006 (operación comercial: consultas, ventas y comisiones)** con el modelo de negocio v2, sin desplegar. RFC-006.1 está propuesto y no se empieza sin aprobación. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
+Estado: **RFC-006.1 (captación de propietarios y servicio profesional)** sobre RFC-006 (operación comercial), con el modelo de negocio v2, sin desplegar. RFC-006.2 no se empieza sin aprobación. Hay un proyecto Supabase alojado y un despliegue en Vercel: son entornos protegidos y no se tocan sin autorización. El desarrollo y todas las pruebas usan el Supabase local con datos sintéticos.
 
 ## Idioma
 
@@ -48,6 +48,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - El contenido de un propietario lo edita solo su dueño, mediante las funciones `*_owner_*`. El equipo pide correcciones; no reescribe.
 - `leads`, `lead_notes`, `opportunities` y `seller_requests` son datos personales: ni `anon` ni propietarios los leen, y no se proyectan en vistas públicas.
 - **Operación comercial (RFC-006):** toda función bloquea primero el activo y después la oportunidad. Los historiales solo crecen. Un choque se informa con `private.conflict('codigo')` (`TLV09`) y su texto va en `src/domain/commerce/`. El dinero es `numeric` y viaja como texto.
+- **Captación y servicio (RFC-006.1):** toda escritura respeta el interruptor `owner_acquisition` (solo del equipo, sin variable de entorno). Un prospecto pasa a cliente solo aceptando una propuesta; una máquina empieza solo con la orden cobrada completa; los cobros solo crecen y se corrigen con una reversión. Los precios del catálogo viven en `service_packages`, nunca en el código.
 - `pnpm db:test` necesita el seed limpio: corré `pnpm db:reset` si antes corriste las E2E.
 - La demo (`supabase/demo`, `scripts/demo`) es solo para la base local o Staging. Nunca producción.
 - El seed es sintético (`@tlv.test`, títulos `[Sintético]`): nunca datos reales.

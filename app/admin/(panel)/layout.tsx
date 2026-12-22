@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { OperationFeedback, OperationNotice } from '@/features/commerce/feedback'
+import { PendingOperations } from '@/features/commerce/recovery'
 import { AdminNav } from '@/features/inventory/AdminNav'
 import { createSessionClient } from '@/lib/supabase/server'
 import { getStaffAccess } from '@/server/auth/staff'
@@ -60,7 +61,7 @@ async function panel(children: React.ReactNode) {
   ])
   return (
     <div className="flex flex-col gap-10" data-testid="staff-area">
-      <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b">
+      <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b print:hidden">
         <AdminNav />
         <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4">
           <Link
@@ -89,7 +90,10 @@ async function panel(children: React.ReactNode) {
         </div>
       </div>
       <div>
-        <OperationNotice />
+        <div className="print:hidden">
+          <PendingOperations />
+          <OperationNotice />
+        </div>
         {children}
       </div>
     </div>

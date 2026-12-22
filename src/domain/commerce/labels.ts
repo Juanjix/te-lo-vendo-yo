@@ -187,6 +187,10 @@ export const NOTICE_LABELS: Readonly<Record<string, string>> = {
   listing_corrected: 'Volvió corregida',
   follow_up_today: 'Seguimiento para hoy',
   follow_up_overdue: 'Seguimiento vencido',
+  prospect_follow_up_today: 'Captación: seguimiento para hoy',
+  prospect_follow_up_overdue: 'Captación: seguimiento vencido',
+  service_expiring: 'Servicio por vencer',
+  service_expired: 'Servicio vencido',
   reservation_expiring: 'Reserva por vencer',
   reservation_expired: 'Reserva vencida',
   sale_registered: 'Venta registrada',
@@ -195,6 +199,8 @@ export const NOTICE_LABELS: Readonly<Record<string, string>> = {
 export function noticePath(kind: string, id: string): string {
   if (kind === 'lead_received') return `/admin/consultas/${id}`
   if (kind === 'seller_request') return '/admin/asesorias'
+  if (kind.startsWith('prospect_')) return `/admin/captacion/${id}`
+  if (kind.startsWith('service_')) return `/admin/servicios/${id}`
   if (kind.startsWith('listing_')) return `/admin/inventario/${id}`
   if (kind === 'sale_registered' || kind === 'commission_pending') return `/admin/ventas/${id}`
   return `/admin/oportunidades/${id}`
@@ -229,6 +235,32 @@ const CONFLICTS: Readonly<Record<string, string>> = {
   opportunity_closed: 'La oportunidad está cerrada.',
   payment_exceeds: 'El cobro supera lo que falta cobrar.',
   payment_reversed: 'Ese cobro ya estaba revertido.',
+  prospect_closed: 'El prospecto está cerrado. Reabrilo, con su motivo, para seguir.',
+  prospect_contracted: 'Ya es cliente: un cliente no se marca como perdido.',
+  do_not_contact:
+    'Pidió que no lo contacten. Si cambió de idea, desmarcalo en sus datos antes de anotar un contacto.',
+  no_package:
+    'No hay un paquete con precio para esa cantidad de máquinas. Usá un presupuesto a medida, con su motivo.',
+  proposal_not_draft: 'Solo se edita un borrador. Para cambiar una propuesta enviada, revisala.',
+  proposal_not_open: 'Esa propuesta ya está cerrada.',
+  proposal_not_sent: 'Primero marcá la propuesta como enviada.',
+  machines_missing: 'Falta identificar todas las máquinas de la propuesta.',
+  asset_in_service: 'Ese activo ya tiene un servicio en curso.',
+  already_renewed: 'Ese servicio ya tiene una renovación preparada o contratada.',
+  not_renewable: 'Solo se renueva un servicio que empezó y no terminó con una venta.',
+  order_cancelled: 'La orden está cancelada.',
+  order_started: 'La orden ya tiene máquinas en servicio: no se cancela.',
+  payment_duplicate: 'Ese comprobante ya está registrado en esta orden.',
+  payment_pending:
+    'Falta cobrar el servicio completo. El pago es anticipado: el servicio empieza cuando la orden está cobrada.',
+  service_ended: 'El servicio de esa máquina ya terminó.',
+  sale_other_asset: 'Esa venta es de otro activo. Vinculá primero el activo correcto a la máquina.',
+  attribution_mismatch:
+    'El motivo no coincide con la atribución de la venta. Revisá quién trajo al comprador.',
+  not_expired: 'Todavía no venció: se cierra por vencimiento desde su fecha de vencimiento.',
+  prospect_open:
+    'Esta persona ya tiene un prospecto abierto. Buscalo en Captación y seguí la conversación ahí.',
+  request_erased: 'Los datos de este pedido se borraron a pedido de la persona.',
   reservation_ended: 'Esa reserva ya había terminado.',
   sale_annulled: 'Esa venta está anulada.',
 }
@@ -244,9 +276,32 @@ const FIELD_ERRORS: Readonly<Record<string, readonly [string, string]>> = {
   currency: ['currency', 'Un porcentaje usa la misma moneda que la venta.'],
   due_on: ['date', 'Elegí una fecha desde hoy.'],
   exception: ['note', 'No es la condición vigente: explicá la excepción.'],
+  interest: ['interest', 'Contá qué quiere vender, en 3 letras como mínimo.'],
+  adjustment: [
+    'adjustment',
+    'Revisá el ajuste: en pesos enteros, y el total tiene que quedar mayor que cero.',
+  ],
+  adjustment_reason: ['adjustment_reason', 'Explicá el ajuste acordado.'],
+  base_price: ['base_price', 'Escribí el precio en pesos enteros: 3.300.000.'],
+  contracted_on: ['date', 'Elegí una fecha de hoy o anterior, desde que se envió la propuesta.'],
+  custom_reason: ['custom_reason', 'Explicá por qué es una cotización especial.'],
+  description: ['description', 'Describí la máquina.'],
+  details: ['details', 'Revisá los datos: alguno es demasiado corto o largo.'],
+  email: ['email', 'Revisá el correo.'],
+  extra_costs: ['extra_costs', 'Escribí el costo adicional en pesos enteros.'],
+  extra_costs_detail: ['extra_costs_detail', 'Explicá el costo adicional.'],
+  machine_count: ['machine_count', 'Escribí una cantidad de 1 a 999.'],
+  machines: ['machine_1', 'Describí cada máquina.'],
+  method: ['method', 'Indicá cómo pagó.'],
+  scope: ['scope', 'Describí el alcance del servicio.'],
+  source: ['source', 'Elegí cómo llegó.'],
+  starts_on: ['date', 'Elegí una fecha desde la contratación y de hasta 90 días adelante.'],
+  valid_until: ['valid_until', 'Elegí una fecha desde hoy, o dejala vacía.'],
+  name: ['name', 'Escribí el nombre.'],
   note: ['note', 'Contá el motivo.'],
   offered_on: ['date', 'Elegí una fecha de hoy o anterior.'],
   paid_on: ['date', 'Elegí una fecha de hoy o anterior.'],
+  phone: ['phone', 'Escribí un celular o fijo de Colombia, por ejemplo 300 123 4567.'],
   rate: ['rate', 'Escribí un porcentaje mayor que 0 y de hasta 100.'],
   reason: ['reason', 'Escribí el motivo, de 5 letras como mínimo.'],
   terms_source: ['terms_source', 'Indicá de dónde sale la condición.'],

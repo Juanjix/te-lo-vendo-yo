@@ -8,7 +8,6 @@ import { areSellerRequestsEnabled } from '@/config/flags'
 import { isDate } from '@/domain/commerce/dates'
 import {
   ATTRIBUTION_LABELS,
-  commerceError,
   MANUAL_LOST_REASONS,
   QUALIFICATION_LABELS,
   SOURCE_LABELS,
@@ -20,37 +19,31 @@ import { parseSellerRequest } from '@/domain/commerce/seller-request'
 import { sanitizeParagraphs } from '@/domain/inventory/draft-form'
 import { parseColombianPhone } from '@/domain/validation/phone'
 import { sanitizeText } from '@/domain/validation/text'
-import { classifyWorkflowError } from '@/domain/workflow/errors'
-import { isRejection, UNCONFIRMED_SAFE } from '@/domain/workflow/outcome'
 import type { ActionState } from '@/features/inventory/actions'
 import type { InquiryState } from '@/features/leads/actions'
 import { createAnonymousClient } from '@/lib/supabase/server'
+import { runAcquisition } from '@/features/acquisition/actions'
+import { operationResult } from '@/server/acquisition/queries'
 import { getStaffSession, staffDenial } from '@/server/auth/staff'
+import { type DbError, type Errors, failed, invalid } from '@/server/commerce/outcome'
 
 /**
  * Commercial operations (RFC-006). These actions read the form and translate the answer. Every rule
  * —who may, from which state, how much, whether it clashes with something else— is in the database
  * functions, which check it again whatever the browser sends.
  */
-type Errors = Record<string, string>
-const invalid = (errors: Errors): ActionState => ({
-  ok: false,
-  message: 'Revisá los datos marcados.',
-  errors,
-})
-
-type DbError = { code?: string | null; details?: string | null }
-/** No answer from the database is not a no: the page is read again, so the person can see. */
-function failed(error: DbError): ActionState {
-  if (isRejection(error))
-    return {
-      ok: false,
-      message: classifyWorkflowError(error).message,
-      ...commerceError(error),
-      ...(error.details === 'key_reused' ? { spentKey: true } : {}),
-    }
-  refresh()
-  return { ok: false, message: UNCONFIRMED_SAFE, unconfirmed: true }
+/**
+ * Whether an operation whose answer was lost was saved. Only the person who sent it gets «saved»: the
+ * database compares the key with the session, so a key copied from another tab or user says nothing.
+ */
+export async function checkOperation(
+  key: string,
+): Promise<{ readonly state: 'saved' | 'missing' | 'unknown'; readonly result?: string }> {
+  const session = await getStaffSession()
+  if (!session || typeof key !== 'string') return { state: 'unknown' }
+  const found = await operationResult(session.db, key)
+  if (found.kind === 'saved') return { state: 'saved', result: found.result }
+  return { state: found.kind }
 }
 
 export async function runCommerce(form: FormData): Promise<ActionState> {
@@ -106,6 +99,8 @@ export async function runCommerce(form: FormData): Promise<ActionState> {
     refresh()
     return { ok: true, message: done }
   }
+
+  if (intent.startsWith('acq-')) return runAcquisition(intent, form, db)
 
   switch (intent) {
     // ------------------------------------------------------------ opportunities

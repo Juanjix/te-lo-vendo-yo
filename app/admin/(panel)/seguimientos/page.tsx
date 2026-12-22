@@ -35,7 +35,8 @@ export default async function AgendaPage({
       <div className="flex max-w-text flex-col gap-2">
         <h1 className="font-poster text-3xl">Agenda</h1>
         <p className="text-ink-muted">
-          Lo que quedaste en hacer con cada interesado. Se programa desde su oportunidad.
+          Lo que quedaste en hacer con cada comprador y cada propietario. Se programa desde su
+          oportunidad o desde su ficha de captación.
         </p>
       </div>
       {team.length > 1 ? (

@@ -13,7 +13,7 @@ Definido el 21 de diciembre de 2026 a partir del [modelo v2](../product/business
 | RFC | Objetivo | Estado |
 |---|---|---|
 | **RFC-006** Operación con compradores | Consultas, oportunidades, agenda, ofertas, reservas, ventas, atribución, comisiones y reportes | Implementado en local. [Documento](../rfcs/RFC-006-commercial-operations.md) |
-| **RFC-006.1** Captación y contratación | Prospectos, planes y paquetes, propuestas, órdenes, pagos del servicio, 180 días | [Propuesta](../rfcs/RFC-006.1-owner-acquisition-proposal.md), sin empezar |
+| **RFC-006.1** Captación y contratación | Prospectos, planes y paquetes, propuestas, órdenes, pagos del servicio, 180 días | Implementado en local, sin desplegar. [Documento](../rfcs/RFC-006.1-owner-acquisition.md) |
 | **RFC-006.2** Gestión operativa | Producción por máquina, agenda de grabación, responsables, roles sin acceso al dinero, capacidad real contra la meta, presupuesto de pauta | Sin empezar |
 | **RFC-006.3** Experiencia comercial | Portada, `/vender` y condiciones públicas según el modelo v2; medición de captación | Sin empezar. Necesita la revisión legal |
 | **RFC-007** Preparación para producción | Staging, textos legales, correos, privacidad y retención, teléfonos reales, copias de seguridad, dominio, lanzamiento | Sin empezar |

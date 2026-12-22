@@ -17,13 +17,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <header className="border-ink bg-paper border-b-2">
         <div className="px-gutter max-w-page mx-auto flex h-16 items-center justify-between gap-4">
           <Logo />
-          <p className="text-sm font-semibold">Equipo interno</p>
+          <p className="text-sm font-semibold print:hidden">Equipo interno</p>
         </div>
       </header>
       <main
         id="contenido"
         tabIndex={-1}
-        className="px-gutter max-w-page mx-auto py-12 focus:outline-none"
+        className="px-gutter max-w-page mx-auto py-12 focus:outline-none print:py-6"
       >
         {children}
       </main>
