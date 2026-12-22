@@ -73,7 +73,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             <h2 id="cobro" className="text-xl">
               Cobro
             </h2>
-            <dl className="grid grid-cols-3 gap-3" data-testid="order-money">
+            <dl className="grid gap-2 sm:grid-cols-3 sm:gap-3" data-testid="order-money">
               {(
                 [
                   ['Contratado', o.amount],
@@ -81,7 +81,10 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                   ['Saldo', balance],
                 ] as const
               ).map(([label, value]) => (
-                <div key={label} className="bg-paper-raised flex flex-col gap-1 p-3">
+                <div
+                  key={label}
+                  className="bg-paper-raised flex items-baseline justify-between gap-3 p-3 sm:flex-col sm:justify-start sm:gap-1"
+                >
                   <dt className="text-ink-muted text-sm">{label}</dt>
                   <dd className="text-lg font-bold">
                     <Pesos amount={value} currency={o.currency} />
