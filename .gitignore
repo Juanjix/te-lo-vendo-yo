@@ -46,3 +46,7 @@ supabase/signing_keys.json
 
 # RFC-005.1 videos: about 70 MB, reproducible with `pnpm demo:video`; posters are tracked
 evidence/rfc-005.1/video/*.mp4
+
+# RFC-006.1 videos and their WhatsApp copies: reproducible with `pnpm demo:video`; thumbnails are tracked
+evidence/rfc-006.1/video/*.mp4
+evidence/rfc-006.1/video/whatsapp/

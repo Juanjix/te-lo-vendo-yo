@@ -50,18 +50,18 @@ export const PICKUP = {
 }
 const CORRECTION = 'No se leen las horas. Acercate y volvé a sacar la foto.'
 
-const main = (stage) => stage.page.locator('main')
-const button = (stage, name) =>
+export const main = (stage) => stage.page.locator('main')
+export const button = (stage, name) =>
   main(stage).getByRole('button', { name, exact: typeof name === 'string' })
-const visible = (locator) => locator.filter({ visible: true })
+export const visible = (locator) => locator.filter({ visible: true })
 const settled = async (stage) => {
   await visible(stage.page.getByTestId('save-state'))
     .and(stage.page.locator('[data-status="saved"]'))
     .waitFor()
 }
-const go = (stage, path) => stage.page.goto(`${BASE}${path}`)
+export const go = (stage, path) => stage.page.goto(`${BASE}${path}`)
 
-async function ownerSignIn(stage, next = '') {
+export async function ownerSignIn(stage, next = '') {
   const { owner } = accounts()
   const { page } = stage
   if (!page.url().includes('/cuenta/ingresar')) await go(stage, `/cuenta/ingresar${next}`)
@@ -70,7 +70,7 @@ async function ownerSignIn(stage, next = '') {
   await stage.tap(button(stage, 'Ingresar'), { after: 0 })
   await page.waitForURL((url) => !url.pathname.includes('ingresar'))
 }
-async function staffSignIn(stage) {
+export async function staffSignIn(stage) {
   const { staff, code } = accounts()
   const { page } = stage
   await go(stage, '/admin/ingresar')
@@ -90,7 +90,7 @@ async function staffSignIn(stage) {
   await stage.pause(1200)
 }
 
-async function pickPhoto(stage, slot, file, trigger) {
+export async function pickPhoto(stage, slot, file, trigger) {
   const { page } = stage
   const chooser = page.waitForEvent('filechooser')
   await stage.tap(trigger, { after: 0 })
@@ -100,20 +100,20 @@ async function pickPhoto(stage, slot, file, trigger) {
     .filter({ visible: true })
     .waitFor()
 }
-const goToSlot = async (stage, slot) => {
+export const goToSlot = async (stage, slot) => {
   const { page } = stage
   await stage.page.getByRole('button', { name: new RegExp(`^${slot}`) }).click()
   await page.locator('#slot-title', { hasText: slot }).waitFor()
 }
 
-async function startListing(stage, item) {
+export async function startListing(stage, item) {
   const { page } = stage
   await stage.tap(page.getByRole('radio', { name: item.category, exact: true }), { after: 700 })
   await stage.tap(button(stage, 'Empezar'), { after: 0 })
   await page.waitForURL(/publicaciones\/[0-9a-f-]{36}/)
   await page.getByLabel(/^Marca/).waitFor()
 }
-async function fillData(stage, item) {
+export async function fillData(stage, item) {
   const { page } = stage
   await stage.type(page.getByLabel(/^Marca/), item.brand, { delay: 90 })
   await stage.type(page.getByLabel(/^Modelo/), item.model, { delay: 70 })
@@ -127,7 +127,7 @@ async function fillData(stage, item) {
   await settled(stage)
   await stage.mark('saved', visible(page.getByTestId('save-state')))
 }
-async function fillState(stage, item) {
+export async function fillState(stage, item) {
   const { page } = stage
   await stage.tap(page.getByRole('radio', { name: 'Funciona, con detalles' }), { after: 200 })
   await stage.tap(page.getByRole('radio', { name: 'Bueno' }), { after: 200 })
@@ -135,7 +135,7 @@ async function fillState(stage, item) {
   await stage.type(page.getByLabel(/Defectos que conocés/), item.defects, { delay: 28 })
   await settled(stage)
 }
-async function fillPrice(stage, item) {
+export async function fillPrice(stage, item) {
   const { page } = stage
   await stage.type(page.getByLabel(/Precio que pedís/), item.price, { delay: 60 })
   await stage.tap(page.getByRole('checkbox', { name: /Mostrar el precio/ }), { after: 200 })
@@ -145,13 +145,13 @@ async function fillPrice(stage, item) {
   await settled(stage)
   await stage.pause(600)
 }
-async function submit(stage) {
+export async function submit(stage) {
   const { page } = stage
   await stage.tap(page.getByRole('checkbox', { name: /Soy el propietario/ }), { after: 300 })
   await stage.tap(button(stage, /^(Enviar a revisión|Volver a enviar)$/), { after: 0 })
   await page.getByTestId('submission-confirmation').waitFor()
 }
-const next = (stage) => stage.tap(button(stage, /^Continuar$/), { after: 900 })
+export const next = (stage) => stage.tap(button(stage, /^Continuar$/), { after: 900 })
 
 /** The vehicle of the demo: same path as any other listing, without filming. */
 export async function prepare(options) {
@@ -306,7 +306,7 @@ export async function sell(options) {
   await stage.close()
 }
 
-async function openInQueue(stage, item) {
+export async function openInQueue(stage, item) {
   const { page } = stage
   await go(stage, '/admin/moderacion?orden=recientes')
   const link = page.getByTestId('moderation-queue').getByRole('link', { name: item.title })
@@ -318,7 +318,7 @@ async function openInQueue(stage, item) {
   await page.getByTestId('workflow').waitFor()
   await stage.pause(900)
 }
-async function publish(stage) {
+export async function publish(stage) {
   const { page } = stage
   const panel = page.getByTestId('workflow')
   const step = async (name, result) => {

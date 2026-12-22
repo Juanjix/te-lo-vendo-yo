@@ -85,3 +85,19 @@ El cargador funciona igual, con cuentas propias. Se pasan por variables, nunca e
 - Comisiones, honorarios o plazos: están sin definir.
 - Que el sitio avisa por correo al equipo o a los propietarios: todavía no.
 - Que los textos de autorización son definitivos: falta la revisión legal.
+
+## RFC-006.1 · Captación, servicio y comisión
+
+Parte de la misma base de demo (`pnpm demo:reset` abre también el interruptor de captación) y de `pnpm demo prepare`. Las cifras y los nombres están en [evidence/rfc-006.1/video/demo-data.md](../../evidence/rfc-006.1/video/demo-data.md).
+
+```bash
+pnpm demo portfolio listing          # siete propietarios de fondo y una retroexcavadora publicada con su consulta
+pnpm demo acquire commission field   # lo que se ve en los videos (agregá --film grabacion para grabarlo)
+for v in business-experience-v2 propuesta-ingreso captacion-vertical; do pnpm demo:video grabacion videos $v; done
+```
+
+`portfolio` usa la sesión del equipo contra la API y necesita `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` de la base **local**: se niega con cualquier otra. Cada acto se corre una sola vez por base: un teléfono no se puede anotar dos veces (la app lo impide a propósito).
+
+**Qué se puede decir:** los paquetes de 1, 2, 3 y 5 máquinas y sus precios; el 4% sobre el precio final, solo si la venta se atribuye a TE LO VENDO YO; que los cobros se registran a mano.
+
+**Qué no decir:** que hay pagos en línea; que existe la agenda de producción (es RFC-006.2); que la orden y la venta del ejemplo están conectadas (son dos operaciones separadas); que el servicio es no reembolsable o que comienza en una fecha determinada (pendiente con el abogado y con Mariano); que los $ 12.000.000 son una ganancia.

@@ -87,6 +87,36 @@
       background: #14141438;
       border: solid #ffc400;
     }
+    .money-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 40px;
+      border-top: 2px solid #3a3e42;
+      padding: 24px 0 20px;
+    }
+    .money-row .label {
+      color: #f3f1ec;
+      font-weight: 550;
+    }
+    .money-row .note {
+      display: block;
+      color: #b5b0a6;
+      font-weight: 450;
+      margin-top: 6px;
+    }
+    .money-row .amount {
+      font-stretch: 64%;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .money-row.total {
+      border-top: 4px solid #ffc400;
+    }
+    .money-row.total .amount {
+      color: #ffc400;
+    }
     .logo {
       font-stretch: 64%;
       font-weight: 900;
@@ -125,6 +155,12 @@
       <span id="l1">TE LO</span><b id="l2">VENDO</b><span id="l3">YO</span>
     </div>
     <div id="foot" class="abs sub" style="text-align: center"></div>
+    <div id="money" class="abs">
+      <div id="m-eyebrow" class="eyebrow"></div>
+      <div id="m-title" class="title"></div>
+      <div id="m-rows"></div>
+      <div id="m-foot" class="sub"></div>
+    </div>
     <script>
       const $ = (id) => document.getElementById(id)
       const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -201,7 +237,8 @@
                 textAlign: 'left',
               },
         )
-        $('pill').textContent = 'Datos de demostración'
+        $('pill').textContent = f.badge ?? 'Datos de demostración'
+        style('pill', f.badge ? { color: '#e4e0d7', borderColor: '#8a8f94' } : {})
         style('pill', {
           fontSize: L.pill.size + 'px',
           padding: `${L.pill.size * 0.35}px ${L.pill.size * 0.9}px`,
@@ -284,6 +321,46 @@
               opacity: p.a,
             })
           }
+        }
+        // money card: each amount counts up to its exact value, then stays
+        const m = f.money
+        $('money').style.display = m ? '' : 'none'
+        if (m) {
+          const k = V ? 0.62 : 1
+          const leave = 1 - io((m.left < 0.4 ? 0.4 - m.left : 0) / 0.35)
+          style('money', {
+            left: S.w * 0.078 + 'px',
+            top: S.h * (V ? 0.12 : 0.075) + 'px',
+            width: S.w * 0.844 + 'px',
+            opacity: leave,
+          })
+          $('m-eyebrow').textContent = m.eyebrow ?? ''
+          $('m-title').textContent = m.title ?? ''
+          style('m-eyebrow', { fontSize: 40 * k + 'px', opacity: out(m.age / 0.45) })
+          style('m-title', {
+            fontSize: 112 * k + 'px',
+            margin: `${10 * k}px 0 ${44 * k}px`,
+            opacity: out((m.age - 0.08) / 0.45),
+            transform: `translateY(${(1 - out((m.age - 0.08) / 0.45)) * 30}px)`,
+          })
+          const pesos = (n) => '$ ' + Math.round(n).toLocaleString('es-CO') + ' COP'
+          $('m-rows').innerHTML = m.rows
+            .map((row, i) => {
+              const at = 0.9 + i * 1.5
+              const a = out((m.age - at + 0.25) / 0.45)
+              const run = out((m.age - at) / 1.1)
+              const value = run >= 1 ? row.amount : Math.round((row.amount * run) / 1e5) * 1e5
+              return `<div class="money-row${row.total ? ' total' : ''}" style="opacity:${a};transform:translateY(${(1 - a) * 24}px)">
+                <span class="label" style="font-size:${50 * k}px">${row.label}${row.note ? `<span class="note" style="font-size:${32 * k}px">${row.note}</span>` : ''}</span>
+                <span class="amount" style="font-size:${(row.total ? 124 : 100) * k}px">${pesos(value)}</span></div>`
+            })
+            .join('')
+          $('m-foot').textContent = m.foot
+          style('m-foot', {
+            fontSize: 30 * k + 'px',
+            marginTop: 34 * k + 'px',
+            opacity: out((m.age - (0.9 + m.rows.length * 1.5)) / 0.6),
+          })
         }
         // logo and closing
         const g = f.logo

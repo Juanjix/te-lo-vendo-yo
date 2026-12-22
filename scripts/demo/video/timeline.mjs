@@ -18,6 +18,13 @@ const LAYOUTS = {
       pill: { size: 24, right: 1010, y: 78 },
       screen: { x: 206, y: 440, w: 668, h: 1446, radius: 62, bezel: 16, touch: true },
     },
+    card: {
+      text: { x: 70, y: 720, w: 940 },
+      eyebrow: 40,
+      title: 124,
+      sub: 32,
+      pill: { size: 24, right: 1010, y: 78 },
+    },
   },
   horizontal: {
     size: [1920, 1080],
@@ -54,11 +61,12 @@ export function buildTimeline(board, film) {
   let text = { since: 0 }
   const scenes = board.scenes.map((raw) => {
     const s = { ...raw, start }
-    if (s.logo || s.card) {
+    if (s.logo || s.card || s.money) {
       s.seconds = s.fit
-      text = s.card
-        ? { eyebrow: s.eyebrow, title: s.title, sub: '', since: start }
-        : { since: start }
+      text =
+        s.card || s.money
+          ? { eyebrow: s.eyebrow, title: s.title, sub: '', since: start }
+          : { since: start }
     } else {
       s.meta = JSON.parse(readFileSync(`${film}/${s.clip}.json`, 'utf8'))
       s.from = momentOf(s, s.from) ?? 0.45
@@ -90,7 +98,15 @@ export function buildTimeline(board, film) {
     s.prev = scenes[i - 1]
     s.next = scenes[i + 1]
   })
-  return { size: layout.size, layout, scenes, seconds: start, frames: Math.round(start * FPS) }
+  return {
+    size: layout.size,
+    layout,
+    scenes,
+    seconds: start,
+    frames: Math.round(start * FPS),
+    /** RFC-006.1 onwards: the demo mark never leaves the screen, cards and logo included. */
+    badge: board.badge ?? null,
+  }
 }
 
 function momentOf(s, value) {
@@ -157,13 +173,16 @@ export function frameAt(timeline, index) {
   const s = timeline.scenes.findLast((x) => x.start <= time + 1e-6)
   const t = time - s.start
   const { layout } = timeline
+  const badge = timeline.badge
+  const always = badge ? 1 : 0
   if (s.logo)
     return {
       scene: s,
       state: {
+        badge,
         text: { age: 0, left: 0 },
         layout: layout.phone,
-        pill: 0,
+        pill: always,
         show: 0,
         device: 'none',
         logo: {
@@ -174,17 +193,26 @@ export function frameAt(timeline, index) {
         },
       },
     }
-  if (s.card) {
+  if (s.card || s.money) {
     const l = layout.card
     return {
       scene: s,
       state: {
-        text: { ...s.text, age: t, left: s.seconds - t },
+        badge,
+        text: s.money ? { age: 0, left: 0 } : { ...s.text, age: t, left: s.seconds - t },
         layout: l,
-        pill: 0,
+        pill: always,
         show: 0,
         device: 'none',
         logo: null,
+        money: s.money && {
+          eyebrow: s.eyebrow,
+          title: s.title,
+          rows: s.money,
+          foot: s.foot ?? '',
+          age: t,
+          left: s.seconds - t,
+        },
       },
     }
   }
@@ -201,12 +229,15 @@ export function frameAt(timeline, index) {
     scene: s,
     local: Math.round(t * FPS),
     state: {
+      badge,
       text: { ...s.text, age: time - s.text.since, left: shared ? 9 : s.seconds - t },
       layout: l,
       device: s.device,
       screen: l.screen,
       show: Math.min(same ? 1 : ease(t / 0.5), nextSame ? 1 : ease((s.seconds - t) / 0.35)),
-      pill: Math.min(same ? 1 : clamp(t / 0.5), nextSame ? 1 : clamp((s.seconds - t) / 0.3)),
+      pill: badge
+        ? 1
+        : Math.min(same ? 1 : clamp(t / 0.5), nextSame ? 1 : clamp((s.seconds - t) / 0.3)),
       push: same && !s.cut ? ease(t / PUSH) : 1,
       zoom: { ...px(camera), k: camera.k },
       ring: ring && {
@@ -221,12 +252,18 @@ export function frameAt(timeline, index) {
   }
 }
 
+/** When each line of a money card starts counting, in seconds from the start of the card. */
+export const MONEY_AT = (i) => 0.9 + i * 1.5
+
 /** Moments the soundtrack accompanies. */
 export function cues(timeline) {
   const list = []
   for (const s of timeline.scenes) {
     if (s.card) list.push({ t: s.start, type: 'scene' })
-    else if (s.logo) list.push({ t: s.start + 0.2, type: s.next ? 'logo' : 'end' })
+    else if (s.money) {
+      list.push({ t: s.start, type: 'scene' })
+      s.money.forEach((_, i) => list.push({ t: s.start + MONEY_AT(i) + 1.1, type: 'good' }))
+    } else if (s.logo) list.push({ t: s.start + 0.2, type: s.next ? 'logo' : 'end' })
     else {
       if (s.title !== undefined) list.push({ t: s.start, type: 'scene' })
       s.taps.forEach((e) => list.push({ t: s.start + e.t, type: 'tap' }))
