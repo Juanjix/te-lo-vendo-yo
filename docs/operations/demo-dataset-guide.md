@@ -62,7 +62,7 @@ node scripts/demo/seed-showcase.mjs
 node scripts/demo/verify-showcase.mjs
 ```
 
-`TLV_DEMO_URL` cambia la dirección de la app (por defecto `http://localhost:3000`). La carga usa Chrome para dos pasos que la app hace en el servidor: subir las fotos y publicar. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` elige el navegador.
+`TLV_DEMO_URL` cambia la dirección de la app (por defecto `http://localhost:3000`). La carga usa Chrome para dos pasos que la app hace en el servidor: subir las fotos y publicar. `PLAYWRIGHT_CHROMIUM_EXECUTABLE` elige el navegador: sirve cuando el navegador que Playwright espera no está descargado y ya hay otro en `~/Library/Caches/ms-playwright/` (por ejemplo, `chromium_headless_shell-<versión>/chrome-headless-shell-mac-arm64/chrome-headless-shell`).
 
 **Se puede repetir.** Cada paso lee primero lo que existe y solo hace lo que falta. Las operaciones con llave usan la misma llave en cada corrida. Una segunda corrida informa `Operaciones nuevas: 0`.
 
