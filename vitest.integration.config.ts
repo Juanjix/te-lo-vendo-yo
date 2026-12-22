@@ -15,6 +15,9 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/integration/**/*.test.ts'],
+    // The files share the seeded staff account: Auth deadlocks (40P01) when several workers
+    // challenge the same second factor at once. One file at a time.
+    fileParallelism: false,
     testTimeout: 30_000,
     hookTimeout: 30_000,
   },
