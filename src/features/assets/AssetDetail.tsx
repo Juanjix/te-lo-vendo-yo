@@ -56,6 +56,17 @@ export function AssetDetail({
           </div>
           {sectionAction?.('identity')}
         </div>
+        {/* Phones and tablets: the price right under the title (the side panel comes after the
+            description). Desktop shows it in the side panel only. */}
+        <p className="tabular text-2xl font-black lg:hidden">
+          {asset.priceCop == null ? (
+            <span className="text-xl font-bold">Precio a consultar</span>
+          ) : (
+            <>
+              $ {formatCop(asset.priceCop)} <span className="text-base font-bold">COP</span>
+            </>
+          )}
+        </p>
         {asset.highlights.length > 0 ? (
           <ul className="flex flex-wrap gap-2" aria-label="Lo más destacado">
             {asset.highlights.map((highlight) => (

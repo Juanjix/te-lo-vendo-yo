@@ -208,6 +208,13 @@
   .px-gutter {
     padding-inline: var(--space-gutter);
   }
+  /* Horizontal scrollers that reach the screen edges on phones and tablets. */
+  @media (width < 64rem) {
+    .bleed-gutter {
+      margin-inline: calc(var(--space-gutter) * -1);
+      padding-inline: var(--space-gutter);
+    }
+  }
   .py-section {
     padding-block: var(--space-section);
   }

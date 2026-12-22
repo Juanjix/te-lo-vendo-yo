@@ -12,7 +12,9 @@ import {
   PAGE_SIZE,
   searchListings,
 } from '@/server/marketplace/listings'
+import Link from 'next/link'
 import { ButtonLink } from '@/ui/Button'
+import { cx } from '@/ui/cx'
 import { Container } from '@/ui/Container'
 import { EmptyState } from '@/ui/EmptyState'
 import { Pagination } from '@/ui/Pagination'
@@ -55,7 +57,32 @@ export async function CatalogPage({
         <div className="lg:col-span-3">
           <CatalogFilters kind={kind} basePath={copy.base} filters={filters} facets={facets} />
         </div>
-        <section aria-labelledby="resultados" className="flex flex-col gap-8 lg:col-span-9">
+        <section aria-labelledby="resultados" className="flex min-w-0 flex-col gap-8 lg:col-span-9">
+          {facets.categories.length > 1 ? (
+            <nav aria-label="Categorías" className="bleed-gutter overflow-x-auto">
+              <ul className="flex gap-2 lg:flex-wrap">
+                {[{ code: '', label: 'Todas' }, ...facets.categories].map(({ code, label }) => {
+                  const current = filters.categoria === code
+                  return (
+                    <li key={code || 'todas'} className="shrink-0">
+                      <Link
+                        href={`${copy.base}${catalogQuery(filters, { categoria: code, pagina: 1 })}`}
+                        aria-current={current ? 'page' : undefined}
+                        className={cx(
+                          'transition-standard inline-flex transition-colors min-h-11 items-center border px-4 text-sm font-semibold whitespace-nowrap',
+                          current
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-line-strong hover:border-ink',
+                        )}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+          ) : null}
           <h2
             id="resultados"
             className="border-ink border-t-2 pt-4 text-xl"

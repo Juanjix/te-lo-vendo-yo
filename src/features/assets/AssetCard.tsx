@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Picture } from '@/ui/Picture'
 import { AssetStatus } from './AssetStatus'
-import { formatPrice, formatUsage } from './format'
+import { formatCop } from '@/domain/validation/money'
+import { formatUsage } from './format'
 import type { AssetPreview } from './types'
 
 /** Image-first card: the photograph carries the card; text is short and scannable. */
@@ -16,6 +17,11 @@ export function AssetCard({
 }) {
   const cover = asset.media[0]
   const usage = formatUsage(asset.usage)
+  const facts = [
+    ['Año', asset.year == null ? 'Sin completar' : String(asset.year)],
+    [asset.usage.kind === 'hours' ? 'Horas' : 'Kilómetros', usage.value],
+    ['Ciudad', asset.location.city],
+  ] as const
   return (
     <article className="group relative flex flex-col">
       <div className="bg-night-raised relative aspect-[4/3] overflow-hidden">
@@ -42,17 +48,38 @@ export function AssetCard({
         <div className="absolute top-3 right-3">
           <AssetStatus availability={asset.availability} kind={asset.kind} />
         </div>
+        {asset.media.length > 1 ? (
+          <p className="bg-night/80 text-on-night tabular absolute bottom-3 left-3 px-2 py-0.5 font-mono text-xs">
+            {asset.media.length} fotos
+          </p>
+        ) : null}
       </div>
-      <div className="flex flex-col gap-1.5 pt-4">
+      <div className="flex flex-col gap-3 pt-4">
         <h3 className="text-xl">
           <Link href={href} className="after:absolute after:inset-0 group-hover:underline">
             {asset.title}
           </Link>
         </h3>
-        <p className="text-ink-muted text-sm">
-          {asset.year} · {usage.value} · {asset.location.city}
+        <dl className="border-line grid grid-cols-3 border-y text-sm">
+          {facts.map(([label, value]) => (
+            <div
+              key={label}
+              className="border-line flex min-w-0 flex-col gap-0.5 border-r py-2 pr-2 last:border-r-0 [&:not(:first-child)]:pl-3"
+            >
+              <dt className="text-ink-muted text-xs">{label}</dt>
+              <dd className="tabular font-semibold break-words hyphens-auto">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="tabular text-xl font-black">
+          {asset.priceCop == null ? (
+            <span className="text-lg font-bold">Precio a consultar</span>
+          ) : (
+            <>
+              $ {formatCop(asset.priceCop)} <span className="text-sm font-bold">COP</span>
+            </>
+          )}
         </p>
-        <p className="tabular pt-1 text-lg font-bold">{formatPrice(asset.priceCop)}</p>
       </div>
     </article>
   )
