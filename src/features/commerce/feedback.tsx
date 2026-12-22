@@ -155,6 +155,10 @@ export function OperationFeedback({ children }: { children: ReactNode }) {
       let result: ActionState
       try {
         result = await ask(form)
+      } catch (redirect) {
+        // ask() only lets the redirect to the new record through: that is an answer, so the key goes.
+        forgetOperation(key)
+        throw redirect
       } finally {
         sending.current = false
       }

@@ -227,6 +227,10 @@ test('paquete de cinco máquinas: propuesta, aceptación, cobro anticipado y vig
   await expect(page).toHaveURL(/\/admin\/servicios\/[0-9a-f-]{36}$/)
   const order = new URL(page.url()).pathname.split('/').pop()!
   await expect(page.getByTestId('payment-status').first()).toHaveText('Sin cobrar')
+  // Nothing was lost on the way: after a reload, no notice of an operation without answer.
+  await page.reload()
+  await expect(page.getByTestId('item').first()).toBeVisible()
+  await expect(page.getByTestId('pending-operations')).toHaveCount(0)
   await expect(page.getByTestId('item')).toHaveCount(5)
   // Accepting is not collecting: no machine can start yet.
   await expect(page.getByRole('button', { name: 'Iniciar el servicio' })).toHaveCount(0)
