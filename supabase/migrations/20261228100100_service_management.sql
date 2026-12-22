@@ -1162,12 +1162,17 @@ with n as (
   where s.commission_status = 'confirmed' and s.commission_collected < s.commission_amount
   union all
   -- One notice per alert threshold passed, so «30 days» and «5 days» are read separately.
-  select 'service:' || i.id || ':' || case when i.validity = 'expired' then 'expired'
-      else (select min(d)::text from public.service_settings s, unnest(s.alert_days) d where d >= i.days_left) end,
-    case when i.validity = 'expired' then 'service_expired' else 'service_expiring' end,
-    i.order_id, i.order_reference, i.description, (i.expires_on - (select max(d) from public.service_settings s, unnest(s.alert_days) d))::timestamp at time zone 'America/Bogota',
-    i.validity = 'expired', i.expires_on
-  from public.service_item_board i where i.validity in ('expiring', 'expired')
+  -- Straight from the items, with the rule of service_item_board.validity: this view is read on every
+  -- page of the panel, and the board carries payments, photos and sales that a notice does not need.
+  select 'service:' || i.id || ':' || case when private.today() >= i.expires_on then 'expired'
+      else (select min(d)::text from public.service_settings s, unnest(s.alert_days) d where d >= i.expires_on - private.today()) end,
+    case when private.today() >= i.expires_on then 'service_expired' else 'service_expiring' end,
+    i.order_id, o.reference_code, i.description,
+    (i.expires_on - (select max(d) from public.service_settings s, unnest(s.alert_days) d))::timestamp at time zone 'America/Bogota',
+    private.today() >= i.expires_on, i.expires_on
+  from public.service_order_items i join public.service_orders o on o.id = i.order_id
+  where i.status = 'active'
+    and i.expires_on - private.today() <= (select max(d) from public.service_settings s, unnest(s.alert_days) d)
 )
 select n.*, (r.notice_key is null) as unread
 from n left join public.notice_reads r on r.notice_key = n.key and r.user_id = (select auth.uid())
