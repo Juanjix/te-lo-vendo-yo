@@ -18,6 +18,10 @@ Al 22 de diciembre de 2026, con RFC-006.1 implementado en local. La columna «Mi
 | 26 | ¿Qué fecha de vigencia tienen los precios del catálogo? | Desde el 21 de diciembre de 2026, el día en que se confirmaron |
 | 27 | ¿Hay que unir prospectos duplicados? ¿Quién decide? | La ficha los muestra; no se unen |
 
+## De la producción (RFC-006.2, en diseño)
+
+Las decisiones 28 a 47 están en [production-pending-decisions.md](production-pending-decisions.md). Las 1 y 2 vuelven a importar ahí.
+
 ## Comisión
 
 | # | Pregunta | Mientras tanto |
