@@ -505,7 +505,7 @@
     {
       "on": "c3",
       "kind": "whatsapp",
-      "action": "Mandar la ubicación del minicargador",
+      "action": "Mandar la ubicación del cargador",
       "days": 0,
       "time": "11:00"
     },

@@ -47,7 +47,7 @@
       "email": "redes@tlv.test",
       "source": "facebook_marketplace",
       "location": "Mosquera, Cundinamarca",
-      "machine_types": "Retroexcavadora, minicargador, miniexcavadora y excavadoras",
+      "machine_types": "Retroexcavadora, cargador, miniexcavadora y excavadoras",
       "modality": "service",
       "order": "ord4"
     },

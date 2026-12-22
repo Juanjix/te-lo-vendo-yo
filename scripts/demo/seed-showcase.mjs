@@ -264,7 +264,11 @@ async function ensureOrder(order) {
       did(`servicio iniciado: ${machineName(assetKey)}`)
     }
   }
-  return { order: row, items }
+  // Read again: the links made above are what a sale later looks for.
+  return {
+    order: row,
+    items: await db.read('service_order_items', `order_id=${eq(row.id)}&order=position.asc`),
+  }
 }
 
 async function ensureOwnersAndService() {
