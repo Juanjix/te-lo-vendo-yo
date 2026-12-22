@@ -1,0 +1,148 @@
+{
+  "note": "Propietarios ficticios. Teléfonos fijos 601 000 01NN: un número local colombiano nunca empieza por 0, así que ninguno puede ser de una persona. Correos @tlv.test.",
+  "owners": [
+    {
+      "key": "o01",
+      "party": "company",
+      "name": "Constructora Andina Demo S.A.S.",
+      "contact": "Laura Demo",
+      "phone": "+576010000101",
+      "email": "andina@tlv.test",
+      "source": "construction_company",
+      "location": "Bucaramanga, Santander",
+      "machine_types": "Excavadora, bulldozer y motoniveladora",
+      "modality": "service",
+      "order": "ord1"
+    },
+    {
+      "key": "o02",
+      "party": "company",
+      "name": "Agregados del Río Demo S.A.S.",
+      "contact": "Hernán Demo",
+      "phone": "+576010000102",
+      "source": "referral",
+      "location": "Neiva, Huila",
+      "machine_types": "Cargador, volqueta y excavadora",
+      "modality": "service",
+      "order": "ord2"
+    },
+    {
+      "key": "o03",
+      "party": "company",
+      "name": "Obras Civiles Demo Ltda.",
+      "contact": "Patricia Demo",
+      "phone": "+576010000103",
+      "source": "direct",
+      "location": "Pereira, Risaralda",
+      "machine_types": "Vibrocompactador y retroexcavadora",
+      "modality": "service",
+      "order": "ord3"
+    },
+    {
+      "key": "o04",
+      "party": "company",
+      "name": "Redes y Acueductos Demo S.A.S.",
+      "contact": "Camilo Demo",
+      "phone": "+576010000104",
+      "email": "redes@tlv.test",
+      "source": "facebook_marketplace",
+      "location": "Mosquera, Cundinamarca",
+      "machine_types": "Retroexcavadora, minicargador, miniexcavadora y excavadoras",
+      "modality": "service",
+      "order": "ord4"
+    },
+    {
+      "key": "o05",
+      "party": "person",
+      "name": "Jorge Demo Pardo",
+      "phone": "+576010000105",
+      "source": "tiktok",
+      "location": "Tunja, Boyacá",
+      "machine_types": "Retroexcavadora",
+      "modality": "service",
+      "order": "ord5"
+    },
+    {
+      "key": "o06",
+      "party": "person",
+      "name": "Martha Demo Rincón",
+      "phone": "+576010000106",
+      "source": "whatsapp",
+      "location": "Ibagué, Tolima",
+      "machine_types": "Minicargador",
+      "modality": "prospect",
+      "stage": "proposal_sent"
+    },
+    {
+      "key": "o07",
+      "party": "company",
+      "name": "Inversiones Altiplano Demo",
+      "contact": "Rodrigo Demo",
+      "phone": "+576010000107",
+      "source": "instagram",
+      "location": "Duitama, Boyacá",
+      "machine_types": "Excavadoras",
+      "modality": "prospect",
+      "stage": "proposal_sent"
+    },
+    {
+      "key": "o08",
+      "party": "company",
+      "name": "Minería del Norte Demo S.A.S.",
+      "contact": "Sandra Demo",
+      "phone": "+576010000108",
+      "source": "construction_company",
+      "location": "Valledupar, Cesar",
+      "machine_types": "Volquetas y cargador",
+      "modality": "prospect",
+      "stage": "interested"
+    },
+    {
+      "key": "o09",
+      "party": "person",
+      "name": "Álvaro Demo Cárdenas",
+      "phone": "+576010000109",
+      "source": "web",
+      "location": "Montería, Córdoba",
+      "machine_types": "Bulldozer",
+      "modality": "prospect",
+      "stage": "contacted"
+    },
+    {
+      "key": "o10",
+      "party": "person",
+      "name": "Familia Demo Ospina",
+      "contact": "Beatriz Demo",
+      "phone": "+576010000110",
+      "source": "referral",
+      "location": "Rionegro, Antioquia",
+      "machine_types": "Vehículos: camioneta y SUV",
+      "modality": "vehicles",
+      "stage": "contacted"
+    },
+    {
+      "key": "o11",
+      "party": "company",
+      "name": "Supervisión de Obras Demo S.A.S.",
+      "contact": "Andrés Demo",
+      "phone": "+576010000111",
+      "source": "direct",
+      "location": "Villavicencio, Meta",
+      "machine_types": "Vehículos: cuatro camionetas de flota",
+      "modality": "vehicles",
+      "stage": "contacted"
+    },
+    {
+      "key": "o12",
+      "party": "company",
+      "name": "Rentadora Demo del Valle S.A.S.",
+      "contact": "Diana Demo",
+      "phone": "+576010000112",
+      "source": "instagram",
+      "location": "Cali, Valle del Cauca",
+      "machine_types": "Vehículos: cuatro de flota de alquiler",
+      "modality": "vehicles",
+      "stage": "contacted"
+    }
+  ]
+}

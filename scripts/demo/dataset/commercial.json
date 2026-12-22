@@ -1,0 +1,580 @@
+{
+  "note": "Operación comercial ficticia. Las fechas se calculan desde el día de la carga (offset en días). Los precios del servicio no se escriben aquí: salen del catálogo de la base (service_packages). La comisión sale de commission_terms.",
+  "prospects": [
+    {
+      "key": "p01",
+      "party": "person",
+      "name": "Fabio Demo Restrepo",
+      "phone": "+576010000121",
+      "source": "facebook_marketplace",
+      "location": "Manizales, Caldas",
+      "machine_types": "Retroexcavadora",
+      "machine_count": 1,
+      "stage": "new"
+    },
+    {
+      "key": "p02",
+      "party": "company",
+      "name": "Transportes Sabana Demo",
+      "phone": "+576010000122",
+      "source": "facebook_marketplace",
+      "location": "Mosquera, Cundinamarca",
+      "machine_types": "Volquetas",
+      "machine_count": 2,
+      "stage": "new"
+    },
+    {
+      "key": "p03",
+      "party": "person",
+      "name": "Luz Demo Herrera",
+      "phone": "+576010000123",
+      "source": "web",
+      "location": "Cartagena, Bolívar",
+      "machine_types": "Cargador frontal",
+      "machine_count": 1,
+      "stage": "new"
+    },
+    {
+      "key": "p04",
+      "party": "company",
+      "name": "Vías del Sur Demo S.A.S.",
+      "phone": "+576010000124",
+      "source": "construction_company",
+      "location": "Pasto, Nariño",
+      "machine_types": "Motoniveladora y vibrocompactador",
+      "machine_count": 2,
+      "stage": "contacted"
+    },
+    {
+      "key": "p05",
+      "party": "person",
+      "name": "Ernesto Demo Mejía",
+      "phone": "+576010000125",
+      "source": "tiktok",
+      "location": "Sincelejo, Sucre",
+      "machine_types": "Excavadora",
+      "machine_count": 1,
+      "stage": "contacted"
+    },
+    {
+      "key": "p06",
+      "party": "company",
+      "name": "Canteras Demo del Tolima",
+      "phone": "+576010000126",
+      "source": "referral",
+      "location": "Ibagué, Tolima",
+      "machine_types": "Cargador y volqueta",
+      "machine_count": 2,
+      "stage": "interested"
+    },
+    {
+      "key": "p07",
+      "party": "company",
+      "name": "Equipos Demo del Caribe",
+      "phone": "+576010000127",
+      "source": "referral",
+      "location": "Barranquilla, Atlántico",
+      "machine_types": "Grúa y montacargas",
+      "machine_count": 2,
+      "stage": "lost",
+      "lost": "sells_alone"
+    },
+    {
+      "key": "p08",
+      "party": "person",
+      "name": "Ricardo Demo Salazar",
+      "phone": "+576010000128",
+      "source": "instagram",
+      "location": "Armenia, Quindío",
+      "machine_types": "Miniexcavadora",
+      "machine_count": 1,
+      "stage": "lost",
+      "lost": "price",
+      "rejected_proposal": true
+    }
+  ],
+  "orders": [
+    {
+      "key": "ord1",
+      "owner": "o01",
+      "items": ["m01", "m02", "m03"],
+      "payments": [0.5, 0.5],
+      "method": "transferencia"
+    },
+    {
+      "key": "ord2",
+      "owner": "o02",
+      "items": ["m04", "m05", "h01"],
+      "payments": [1],
+      "method": "transferencia"
+    },
+    {
+      "key": "ord3",
+      "owner": "o03",
+      "items": ["m06", "h02"],
+      "payments": [1],
+      "method": "consignación"
+    },
+    {
+      "key": "ord4",
+      "owner": "o04",
+      "items": [
+        "m07",
+        "m08",
+        "m09",
+        "m10",
+        "Volqueta sencilla (pendiente de la visita de producción)"
+      ],
+      "payments": [0.6, 0.4],
+      "method": "transferencia"
+    },
+    {
+      "key": "ord5",
+      "owner": "o05",
+      "items": ["Retroexcavadora John Deere (pendiente del saldo)"],
+      "payments": [0.4],
+      "method": "transferencia"
+    }
+  ],
+  "open_proposals": [
+    { "key": "pr6", "owner": "o06", "machines": ["Minicargador"] },
+    {
+      "key": "pr7",
+      "owner": "o07",
+      "machines": ["Excavadora de oruga 20 t", "Excavadora de oruga 30 t"]
+    },
+    { "key": "pr8", "owner": "p08", "machines": ["Miniexcavadora"], "close": "rejected" }
+  ],
+  "buyers": [
+    { "key": "b01", "name": "Gustavo Demo Arango", "phone": "+576010000131" },
+    { "key": "b02", "name": "Movitierras Demo S.A.S.", "phone": "+576010000132" },
+    { "key": "b03", "name": "Claudia Demo Vélez", "phone": "+576010000133" },
+    { "key": "b04", "name": "Acueductos Rurales Demo", "phone": "+576010000134" },
+    { "key": "b05", "name": "Mauricio Demo Quintero", "phone": "+576010000135" },
+    { "key": "b06", "name": "Excavaciones Demo Boyacá", "phone": "+576010000136" },
+    { "key": "b07", "name": "Pavimentos Demo S.A.S.", "phone": "+576010000137" },
+    { "key": "b08", "name": "Natalia Demo Correa", "phone": "+576010000138" },
+    { "key": "b09", "name": "Diego Demo Castaño", "phone": "+576010000139" },
+    { "key": "b10", "name": "Hacienda Demo La Esperanza", "phone": "+576010000140" },
+    { "key": "b11", "name": "Oscar Demo Peña", "phone": "+576010000141" },
+    { "key": "b12", "name": "Valentina Demo Ríos", "phone": "+576010000142" },
+    { "key": "b13", "name": "Urbanizadora Demo Sabana", "phone": "+576010000143" },
+    { "key": "b14", "name": "Julián Demo Torres", "phone": "+576010000144" },
+    { "key": "b15", "name": "Transportes Demo Llano", "phone": "+576010000145" }
+  ],
+  "inquiries": [
+    {
+      "key": "q01",
+      "buyer": "b01",
+      "asset": "m01",
+      "interest": "offer",
+      "message": "¿Aceptan una oferta? La necesitamos para una obra en enero."
+    },
+    {
+      "key": "q02",
+      "buyer": "b02",
+      "asset": "m04",
+      "interest": "visit",
+      "message": "Queremos verlo trabajar antes de ofertar."
+    },
+    {
+      "key": "q03",
+      "buyer": "b03",
+      "asset": "v01",
+      "interest": "offer",
+      "message": "Pago de contado si el precio baja un poco."
+    },
+    {
+      "key": "q04",
+      "buyer": "b04",
+      "asset": "m07",
+      "interest": "information",
+      "message": "¿Tiene los registros de mantenimiento?"
+    },
+    {
+      "key": "q05",
+      "buyer": "b05",
+      "asset": "v03",
+      "interest": "offer",
+      "message": "¿La reciben como parte de pago?"
+    },
+    {
+      "key": "q06",
+      "buyer": "b06",
+      "asset": "m10",
+      "interest": "visit",
+      "message": "Podemos ir a Duitama esta semana."
+    },
+    {
+      "key": "q07",
+      "buyer": "b07",
+      "asset": "m02",
+      "interest": "information",
+      "message": "¿Cuántas horas tiene el tren de rodaje?"
+    },
+    {
+      "key": "q08",
+      "buyer": "b08",
+      "asset": "v02",
+      "interest": "information",
+      "message": "¿Tiene los papeles al día?"
+    },
+    {
+      "key": "q09",
+      "buyer": "b11",
+      "asset": "m03",
+      "interest": "information",
+      "message": "¿Cuál es el precio final?"
+    },
+    {
+      "key": "q10",
+      "buyer": "b12",
+      "asset": "v07",
+      "interest": "visit",
+      "message": "¿Se puede ver en Cali el sábado?"
+    },
+    {
+      "key": "q11",
+      "buyer": "b13",
+      "asset": "m09",
+      "interest": "information",
+      "message": "¿Incluye el martillo hidráulico?"
+    },
+    {
+      "key": "q12",
+      "buyer": "b14",
+      "asset": "v08",
+      "interest": "offer",
+      "message": "Ofrezco 40 millones."
+    },
+    {
+      "key": "q13",
+      "buyer": "b15",
+      "asset": "m05",
+      "interest": "information",
+      "message": "¿Hay financiación?"
+    },
+    {
+      "key": "q14",
+      "buyer": "b01",
+      "asset": "m02",
+      "interest": "information",
+      "message": "¿Tiene desgarrador?"
+    },
+    {
+      "key": "q15",
+      "buyer": "b02",
+      "asset": "m05",
+      "interest": "information",
+      "message": "¿Cuántos kilómetros tiene?"
+    },
+    {
+      "key": "q16",
+      "buyer": "b03",
+      "asset": "v06",
+      "interest": "information",
+      "message": "¿Es automática?"
+    },
+    {
+      "key": "q17",
+      "buyer": "b04",
+      "asset": "m08",
+      "interest": "visit",
+      "message": "¿Dónde se puede ver?"
+    },
+    {
+      "key": "q18",
+      "buyer": "b05",
+      "asset": "v05",
+      "interest": "information",
+      "message": "¿Tiene mantenimiento en concesionario?"
+    },
+    {
+      "key": "q19",
+      "buyer": "b06",
+      "asset": "m01",
+      "interest": "information",
+      "message": "¿Cuántas horas tiene?"
+    },
+    {
+      "key": "q20",
+      "buyer": "b07",
+      "asset": "m06",
+      "interest": "visit",
+      "message": "Queremos probarlo en Pereira."
+    },
+    {
+      "key": "q21",
+      "buyer": "b08",
+      "asset": "v09",
+      "interest": "information",
+      "message": "¿Cuál es el precio?"
+    },
+    {
+      "key": "q22",
+      "buyer": "b09",
+      "asset": "v10",
+      "interest": "information",
+      "message": "¿Se puede negociar?"
+    },
+    {
+      "key": "q23",
+      "buyer": "b10",
+      "asset": "v04",
+      "interest": "information",
+      "message": "¿Qué diagnóstico tiene el testigo?"
+    },
+    {
+      "key": "q24",
+      "buyer": "b11",
+      "asset": "m04",
+      "interest": "information",
+      "message": "¿Tiene llantas nuevas?"
+    },
+    {
+      "key": "q25",
+      "buyer": "b12",
+      "asset": "v08",
+      "interest": "information",
+      "message": "¿Es mecánico?"
+    },
+    {
+      "key": "q26",
+      "buyer": "b13",
+      "asset": "m07",
+      "interest": "offer",
+      "message": "¿Aceptan 185 millones?"
+    },
+    {
+      "key": "q27",
+      "buyer": "b14",
+      "asset": "v01",
+      "interest": "information",
+      "message": "¿Tiene llantas nuevas?"
+    },
+    {
+      "key": "q28",
+      "buyer": "b15",
+      "asset": "m10",
+      "interest": "information",
+      "message": "¿Funciona el martillo?"
+    },
+    {
+      "key": "q29",
+      "buyer": "b09",
+      "asset": "m08",
+      "interest": "information",
+      "message": "¿Tiene cabina cerrada?"
+    },
+    {
+      "key": "q30",
+      "buyer": "b10",
+      "asset": "v06",
+      "interest": "visit",
+      "message": "Me interesa verla en Villavicencio."
+    }
+  ],
+  "inbox": { "contacted": ["q14", "q15", "q16", "q18", "q21"], "archived": ["q25", "q27"] },
+  "opportunities": [
+    {
+      "key": "n1",
+      "from": "q01",
+      "stage": "negotiating",
+      "offers": [
+        { "side": "buyer", "pct": 0.93 },
+        { "side": "owner", "pct": 0.97 }
+      ]
+    },
+    {
+      "key": "n2",
+      "from": "q02",
+      "stage": "negotiating",
+      "offers": [{ "side": "buyer", "pct": 0.92 }]
+    },
+    {
+      "key": "n3",
+      "from": "q03",
+      "stage": "reserved",
+      "offers": [{ "side": "buyer", "pct": 0.95, "accept": true }],
+      "reserve_days": 7
+    },
+    {
+      "key": "n4",
+      "from": "q04",
+      "stage": "negotiating",
+      "offers": [{ "side": "buyer", "pct": 0.9 }]
+    },
+    {
+      "key": "n5",
+      "from": "q05",
+      "stage": "negotiating",
+      "offers": [{ "side": "buyer", "pct": 0.94 }]
+    },
+    {
+      "key": "n6",
+      "from": "q06",
+      "stage": "negotiating",
+      "offers": [
+        { "side": "buyer", "pct": 0.88, "reject": true },
+        { "side": "buyer", "pct": 0.93 }
+      ]
+    },
+    { "key": "c1", "from": "q07", "stage": "contacted" },
+    { "key": "c2", "from": "q08", "stage": "contacted" },
+    {
+      "key": "c3",
+      "manual": {
+        "asset": "m08",
+        "buyer": "b09",
+        "source": "whatsapp",
+        "basis": "Escribió por WhatsApp y pidió que lo llamemos"
+      },
+      "stage": "contacted"
+    },
+    {
+      "key": "c4",
+      "manual": {
+        "asset": "v06",
+        "buyer": "b10",
+        "source": "phone",
+        "basis": "Llamó a la línea y pidió información"
+      },
+      "stage": "contacted"
+    },
+    { "key": "w1", "from": "q09", "stage": "new" },
+    { "key": "w2", "from": "q10", "stage": "new" },
+    { "key": "w3", "from": "q11", "stage": "new" },
+    {
+      "key": "l1",
+      "from": "q12",
+      "stage": "lost",
+      "lost": "price",
+      "note": "La oferta quedó muy por debajo del precio."
+    },
+    {
+      "key": "l2",
+      "from": "q13",
+      "stage": "lost",
+      "lost": "financing",
+      "note": "No consiguió el crédito."
+    }
+  ],
+  "follow_ups": [
+    {
+      "on": "n1",
+      "kind": "call",
+      "action": "Confirmar si acepta la contraoferta",
+      "days": 0,
+      "time": "10:00"
+    },
+    {
+      "on": "n2",
+      "kind": "visit",
+      "action": "Visita para ver el cargador trabajando",
+      "days": 2,
+      "time": "09:00"
+    },
+    {
+      "on": "n3",
+      "kind": "call",
+      "action": "Confirmar la fecha del pago antes de que venza la reserva",
+      "days": 3
+    },
+    {
+      "on": "n4",
+      "kind": "whatsapp",
+      "action": "Enviar los registros de mantenimiento",
+      "days": 0
+    },
+    {
+      "on": "n5",
+      "kind": "call",
+      "action": "Responder si se recibe la camioneta como parte de pago",
+      "days": 1,
+      "time": "15:00"
+    },
+    {
+      "on": "n6",
+      "kind": "visit",
+      "action": "Recibir al comprador en Duitama",
+      "days": 4,
+      "time": "08:30"
+    },
+    { "on": "c1", "kind": "email", "action": "Enviar el informe del tren de rodaje", "days": 1 },
+    { "on": "c2", "kind": "call", "action": "Llamar para saber si sigue interesada", "days": 5 },
+    {
+      "on": "c3",
+      "kind": "whatsapp",
+      "action": "Mandar la ubicación del minicargador",
+      "days": 0,
+      "time": "11:00"
+    },
+    { "on": "c4", "kind": "call", "action": "Agendar la visita en Villavicencio", "days": 2 },
+    {
+      "prospect": "o06",
+      "kind": "call",
+      "action": "Preguntar si revisó la propuesta",
+      "days": 1,
+      "time": "16:00"
+    },
+    {
+      "prospect": "o07",
+      "kind": "whatsapp",
+      "action": "Resolver dudas sobre el paquete de dos máquinas",
+      "days": 3
+    },
+    {
+      "prospect": "o08",
+      "kind": "visit",
+      "action": "Visita para conocer las volquetas",
+      "days": 6,
+      "time": "09:00"
+    },
+    {
+      "prospect": "p04",
+      "kind": "call",
+      "action": "Segunda llamada: confirmar cuántas máquinas son",
+      "days": 2
+    },
+    {
+      "prospect": "o05",
+      "kind": "call",
+      "action": "Recordar el saldo pendiente de la orden",
+      "days": 0,
+      "time": "14:00"
+    }
+  ],
+  "sales": [
+    {
+      "key": "s1",
+      "asset": "h01",
+      "buyer": "b02",
+      "source": "referral",
+      "price_pct": 0.96,
+      "days_ago": 0,
+      "attribution": "tlv",
+      "reason": "El comprador llegó por la gestión del equipo.",
+      "commission": true
+    },
+    {
+      "key": "s2",
+      "asset": "h02",
+      "buyer": "b08",
+      "source": "phone",
+      "price_pct": 0.95,
+      "days_ago": 0,
+      "attribution": "owner",
+      "reason": "El comprador era un contacto del propietario."
+    },
+    {
+      "key": "s3",
+      "asset": "h03",
+      "buyer": "b10",
+      "source": "in_person",
+      "price_pct": 0.97,
+      "days_ago": 35,
+      "attribution": "pending",
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,895 @@
+{
+  "note": "Fotos del dataset de demostración. Todas de Wikimedia Commons, con licencia libre, de la misma unidad en cada galería. Se descargan y preparan con scripts/demo/showcase/fetch-media.mjs; no están en Git.",
+  "photos": [
+    {
+      "id": "m01-1",
+      "asset": "m01",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_36.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_36.jpg/1920px-9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_36.jpg",
+      "title": "9075General Aguinaldo Magallanes Nasugbu Road East West Road 36.jpg",
+      "author": "Judgefloro",
+      "license": "CC0",
+      "taken": "2019-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m01-2",
+      "asset": "m01",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_37.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_37.jpg/1920px-9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_37.jpg",
+      "title": "9075General Aguinaldo Magallanes Nasugbu Road East West Road 37.jpg",
+      "author": "Judgefloro",
+      "license": "CC0",
+      "taken": "2019-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m01-3",
+      "asset": "m01",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_38.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_38.jpg/1920px-9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_38.jpg",
+      "title": "9075General Aguinaldo Magallanes Nasugbu Road East West Road 38.jpg",
+      "author": "Judgefloro",
+      "license": "CC0",
+      "taken": "2019-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m01-4",
+      "asset": "m01",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_39.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_39.jpg/1920px-9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_39.jpg",
+      "title": "9075General Aguinaldo Magallanes Nasugbu Road East West Road 39.jpg",
+      "author": "Judgefloro",
+      "license": "CC0",
+      "taken": "2019-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m01-5",
+      "asset": "m01",
+      "order": 5,
+      "source": "https://commons.wikimedia.org/wiki/File:9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_35.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_35.jpg/1920px-9075General_Aguinaldo_Magallanes_Nasugbu_Road_East_West_Road_35.jpg",
+      "title": "9075General Aguinaldo Magallanes Nasugbu Road East West Road 35.jpg",
+      "author": "Judgefloro",
+      "license": "CC0",
+      "taken": "2019-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m04-1",
+      "asset": "m04",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:Komatsu_WA380-7_8329.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Komatsu_WA380-7_8329.jpg/1920px-Komatsu_WA380-7_8329.jpg",
+      "title": "Komatsu WA380-7 8329.jpg",
+      "author": "NobbiP",
+      "license": "CC BY-SA 3.0",
+      "taken": "2021-04-26",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: cabina vacía; se dejó fuera la foto de la placa de fabricación (número de serie)"
+    },
+    {
+      "id": "m04-2",
+      "asset": "m04",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:Komatsu_WA380-7_8323.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Komatsu_WA380-7_8323.jpg/1920px-Komatsu_WA380-7_8323.jpg",
+      "title": "Komatsu WA380-7 8323.jpg",
+      "author": "NobbiP",
+      "license": "CC BY-SA 3.0",
+      "taken": "2021-04-26",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m04-3",
+      "asset": "m04",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:Komatsu_WA380-7_8331.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Komatsu_WA380-7_8331.jpg/1920px-Komatsu_WA380-7_8331.jpg",
+      "title": "Komatsu WA380-7 8331.jpg",
+      "author": "NobbiP",
+      "license": "CC BY-SA 3.0",
+      "taken": "2021-04-26",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m04-4",
+      "asset": "m04",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:Komatsu_WA380-7_8326.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Komatsu_WA380-7_8326.jpg/1920px-Komatsu_WA380-7_8326.jpg",
+      "title": "Komatsu WA380-7 8326.jpg",
+      "author": "NobbiP",
+      "license": "CC BY-SA 3.0",
+      "taken": "2021-04-26",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m04-5",
+      "asset": "m04",
+      "order": 5,
+      "source": "https://commons.wikimedia.org/wiki/File:Komatsu_WA380-7_8342.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Komatsu_WA380-7_8342.jpg/1920px-Komatsu_WA380-7_8342.jpg",
+      "title": "Komatsu WA380-7 8342.jpg",
+      "author": "NobbiP",
+      "license": "CC BY-SA 3.0",
+      "taken": "2021-04-26",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m07-1",
+      "asset": "m07",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_(4).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_%284%29.jpg/1920px-2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_%284%29.jpg",
+      "title": "2012-07-07 Backhoe loader JCB 3CX in Gatchina (4).jpg",
+      "author": "Artem Topchiy (Art-top)",
+      "license": "CC BY-SA 3.0",
+      "taken": "2012-07-07",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.465,
+          "top": 0.38,
+          "width": 0.09,
+          "height": 0.13
+        }
+      ],
+      "changes": "desenfoque de privacidad (operador en la cabina); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Operador desenfocado"
+    },
+    {
+      "id": "m07-2",
+      "asset": "m07",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_(1).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_%281%29.jpg/1920px-2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_%281%29.jpg",
+      "title": "2012-07-07 Backhoe loader JCB 3CX in Gatchina (1).jpg",
+      "author": "Artem Topchiy (Art-top)",
+      "license": "CC BY-SA 3.0",
+      "taken": "2012-07-07",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.2,
+          "top": 0.46,
+          "width": 0.045,
+          "height": 0.15
+        },
+        {
+          "left": 0.415,
+          "top": 0.32,
+          "width": 0.07,
+          "height": 0.18
+        },
+        {
+          "left": 0.755,
+          "top": 0.57,
+          "width": 0.055,
+          "height": 0.13
+        }
+      ],
+      "changes": "desenfoque de privacidad (operador y dos personas); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Operador y dos personas desenfocados; se dejaron fuera dos tomas casi idénticas"
+    },
+    {
+      "id": "m07-3",
+      "asset": "m07",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_(5).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_%285%29.jpg/1920px-2012-07-07_Backhoe_loader_JCB_3CX_in_Gatchina_%285%29.jpg",
+      "title": "2012-07-07 Backhoe loader JCB 3CX in Gatchina (5).jpg",
+      "author": "Artem Topchiy (Art-top)",
+      "license": "CC BY-SA 3.0",
+      "taken": "2012-07-07",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.01,
+          "top": 0.46,
+          "width": 0.04,
+          "height": 0.12
+        },
+        {
+          "left": 0.46,
+          "top": 0.36,
+          "width": 0.07,
+          "height": 0.1
+        }
+      ],
+      "changes": "desenfoque de privacidad (operador y una persona al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Operador y peatón desenfocados; la camioneta del fondo no muestra placa"
+    },
+    {
+      "id": "m02-1",
+      "asset": "m02",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:Caterpillar_D6_bulldozer_VA1.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Caterpillar_D6_bulldozer_VA1.jpg/1920px-Caterpillar_D6_bulldozer_VA1.jpg",
+      "title": "Caterpillar D6 bulldozer VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "taken": "2022-09-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin personas; los tractores del fondo no muestran placas"
+    },
+    {
+      "id": "m02-2",
+      "asset": "m02",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:Caterpillar_D6_bulldozer_VA5.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Caterpillar_D6_bulldozer_VA5.jpg/1920px-Caterpillar_D6_bulldozer_VA5.jpg",
+      "title": "Caterpillar D6 bulldozer VA5.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "taken": "2022-09-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m02-3",
+      "asset": "m02",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:Caterpillar_D6_bulldozer_VA4.jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Caterpillar_D6_bulldozer_VA4.jpeg/1920px-Caterpillar_D6_bulldozer_VA4.jpeg",
+      "title": "Caterpillar D6 bulldozer VA4.jpeg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "taken": "2022-09-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m02-4",
+      "asset": "m02",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:Caterpillar_D6_bulldozer_VA2.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Caterpillar_D6_bulldozer_VA2.jpg/1920px-Caterpillar_D6_bulldozer_VA2.jpg",
+      "title": "Caterpillar D6 bulldozer VA2.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "taken": "2022-09-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m02-5",
+      "asset": "m02",
+      "order": 5,
+      "source": "https://commons.wikimedia.org/wiki/File:Caterpillar_D6_bulldozer_engine_VA1.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Caterpillar_D6_bulldozer_engine_VA1.jpg/1920px-Caterpillar_D6_bulldozer_engine_VA1.jpg",
+      "title": "Caterpillar D6 bulldozer engine VA1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0",
+      "taken": "2022-09-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m09-1",
+      "asset": "m09",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:Motorschip_IJZEREN_HEIN_ENI_02004645_(21-07-2019)._(d.j.b)._03.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Motorschip_IJZEREN_HEIN_ENI_02004645_%2821-07-2019%29._%28d.j.b%29._03.jpg/1920px-Motorschip_IJZEREN_HEIN_ENI_02004645_%2821-07-2019%29._%28d.j.b%29._03.jpg",
+      "title": "Motorschip IJZEREN HEIN ENI 02004645 (21-07-2019). (d.j.b). 03.jpg",
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-21",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: cabina vacía, sin personas"
+    },
+    {
+      "id": "m09-2",
+      "asset": "m09",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_(21-07-2019)._(d.j.b)._01.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_%2821-07-2019%29._%28d.j.b%29._01.jpg/1920px-Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_%2821-07-2019%29._%28d.j.b%29._01.jpg",
+      "title": "Kubota - KX080-3 Minigraver 8 ton rupsgraafmachine (21-07-2019). (d.j.b). 01.jpg",
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-21",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m09-3",
+      "asset": "m09",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_(21-07-2019)._(d.j.b)._04.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_%2821-07-2019%29._%28d.j.b%29._04.jpg/1920px-Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_%2821-07-2019%29._%28d.j.b%29._04.jpg",
+      "title": "Kubota - KX080-3 Minigraver 8 ton rupsgraafmachine (21-07-2019). (d.j.b). 04.jpg",
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-21",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m09-4",
+      "asset": "m09",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_(21-07-2019)._(d.j.b)._02.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_%2821-07-2019%29._%28d.j.b%29._02.jpg/1920px-Kubota_-_KX080-3_Minigraver_8_ton_rupsgraafmachine_%2821-07-2019%29._%28d.j.b%29._02.jpg",
+      "title": "Kubota - KX080-3 Minigraver 8 ton rupsgraafmachine (21-07-2019). (d.j.b). 02.jpg",
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-21",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "m06-1",
+      "asset": "m06",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:0805San_Ildefonso-San_Miguel_Bypass_Road_01.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/0805San_Ildefonso-San_Miguel_Bypass_Road_01.jpg/1920px-0805San_Ildefonso-San_Miguel_Bypass_Road_01.jpg",
+      "title": "0805San Ildefonso-San Miguel Bypass Road 01.jpg",
+      "author": "JFVelasquez Floro",
+      "license": "CC0",
+      "taken": "2021-05-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.82,
+          "top": 0.55,
+          "width": 0.05,
+          "height": 0.08
+        },
+        {
+          "left": 0.31,
+          "top": 0.6,
+          "width": 0.08,
+          "height": 0.08
+        }
+      ],
+      "changes": "desenfoque de privacidad (placa y logo de la empresa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa y logo desenfocados; cabina vacía"
+    },
+    {
+      "id": "m06-2",
+      "asset": "m06",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:0805San_Ildefonso-San_Miguel_Bypass_Road_07.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/0805San_Ildefonso-San_Miguel_Bypass_Road_07.jpg/1920px-0805San_Ildefonso-San_Miguel_Bypass_Road_07.jpg",
+      "title": "0805San Ildefonso-San Miguel Bypass Road 07.jpg",
+      "author": "JFVelasquez Floro",
+      "license": "CC0",
+      "taken": "2021-05-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.62,
+          "top": 0.6,
+          "width": 0.09,
+          "height": 0.09
+        },
+        {
+          "left": 0.2,
+          "top": 0.59,
+          "width": 0.06,
+          "height": 0.08
+        }
+      ],
+      "changes": "desenfoque de privacidad (placa y logo de la empresa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa y logo desenfocados"
+    },
+    {
+      "id": "m06-3",
+      "asset": "m06",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:0819San_Ildefonso-San_Rafael_bypass_road_01.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/0819San_Ildefonso-San_Rafael_bypass_road_01.jpg/1920px-0819San_Ildefonso-San_Rafael_bypass_road_01.jpg",
+      "title": "0819San Ildefonso-San Rafael bypass road 01.jpg",
+      "author": "JFVelasquez Floro",
+      "license": "CC0",
+      "taken": "2021-05-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.46,
+          "top": 0.66,
+          "width": 0.15,
+          "height": 0.12
+        }
+      ],
+      "changes": "desenfoque de privacidad (logo de la empresa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Logo de la empresa desenfocado"
+    },
+    {
+      "id": "m06-4",
+      "asset": "m06",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:0805San_Ildefonso-San_Miguel_Bypass_Road_14.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/0805San_Ildefonso-San_Miguel_Bypass_Road_14.jpg/1920px-0805San_Ildefonso-San_Miguel_Bypass_Road_14.jpg",
+      "title": "0805San Ildefonso-San Miguel Bypass Road 14.jpg",
+      "author": "JFVelasquez Floro",
+      "license": "CC0",
+      "taken": "2021-05-02",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v06-1",
+      "asset": "v06",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Fortuner_2.7_SRZ_4x4_(8).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/2019_Toyota_Fortuner_2.7_SRZ_4x4_%288%29.jpg/1920px-2019_Toyota_Fortuner_2.7_SRZ_4x4_%288%29.jpg",
+      "title": "2019 Toyota Fortuner 2.7 SRZ 4x4 (8).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-12-25",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: vitrina de concesionario, sin personas ni placas (la placa delantera es de exhibición)"
+    },
+    {
+      "id": "v06-2",
+      "asset": "v06",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Fortuner_2.7_SRZ_4x4_(15).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/2019_Toyota_Fortuner_2.7_SRZ_4x4_%2815%29.jpg/1920px-2019_Toyota_Fortuner_2.7_SRZ_4x4_%2815%29.jpg",
+      "title": "2019 Toyota Fortuner 2.7 SRZ 4x4 (15).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-12-25",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v06-3",
+      "asset": "v06",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Fortuner_2.7_SRZ_4x4_(2).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/2019_Toyota_Fortuner_2.7_SRZ_4x4_%282%29.jpg/1920px-2019_Toyota_Fortuner_2.7_SRZ_4x4_%282%29.jpg",
+      "title": "2019 Toyota Fortuner 2.7 SRZ 4x4 (2).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-12-25",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v06-4",
+      "asset": "v06",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Fortuner_2.7_SRZ_4x4_(73).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/2019_Toyota_Fortuner_2.7_SRZ_4x4_%2873%29.jpg/1920px-2019_Toyota_Fortuner_2.7_SRZ_4x4_%2873%29.jpg",
+      "title": "2019 Toyota Fortuner 2.7 SRZ 4x4 (73).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-12-25",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v06-5",
+      "asset": "v06",
+      "order": 5,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Fortuner_2.7_SRZ_4x4_(54).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/2019_Toyota_Fortuner_2.7_SRZ_4x4_%2854%29.jpg/1920px-2019_Toyota_Fortuner_2.7_SRZ_4x4_%2854%29.jpg",
+      "title": "2019 Toyota Fortuner 2.7 SRZ 4x4 (54).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-12-25",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v02-1",
+      "asset": "v02",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_(38).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2838%29.jpg/1920px-2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2838%29.jpg",
+      "title": "2019 Mazda CX-5 2.5 Skyactiv-G GLS (38).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-12",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.06,
+          "top": 0.36,
+          "width": 0.11,
+          "height": 0.1
+        }
+      ],
+      "changes": "desenfoque de privacidad (placa provisional); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa provisional desenfocada"
+    },
+    {
+      "id": "v02-2",
+      "asset": "v02",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_(48).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2848%29.jpg/1920px-2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2848%29.jpg",
+      "title": "2019 Mazda CX-5 2.5 Skyactiv-G GLS (48).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-12",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v02-3",
+      "asset": "v02",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_(1).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%281%29.jpg/1920px-2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%281%29.jpg",
+      "title": "2019 Mazda CX-5 2.5 Skyactiv-G GLS (1).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-12",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.27,
+          "top": 0.12,
+          "width": 0.08,
+          "height": 0.16
+        },
+        {
+          "left": 0.81,
+          "top": 0.08,
+          "width": 0.1,
+          "height": 0.3
+        }
+      ],
+      "changes": "desenfoque de privacidad (dos personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Dos personas al fondo desenfocadas"
+    },
+    {
+      "id": "v02-4",
+      "asset": "v02",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_(32).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2832%29.jpg/1920px-2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2832%29.jpg",
+      "title": "2019 Mazda CX-5 2.5 Skyactiv-G GLS (32).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-12",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v02-5",
+      "asset": "v02",
+      "order": 5,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_(17).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2817%29.jpg/1920px-2019_Mazda_CX-5_2.5_Skyactiv-G_GLS_%2817%29.jpg",
+      "title": "2019 Mazda CX-5 2.5 Skyactiv-G GLS (17).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-07-12",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v07-1",
+      "asset": "v07",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Renault_Duster_Intens_4x4_1.3_Turbo_(Colombia)_front_view_01.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/2022_Renault_Duster_Intens_4x4_1.3_Turbo_%28Colombia%29_front_view_01.png",
+      "title": "2022 Renault Duster Intens 4x4 1.3 Turbo (Colombia) front view 01.png",
+      "author": "Autosdeprimera",
+      "license": "CC BY 3.0",
+      "taken": "2021-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: concesionario, sin personas ni placas; se dejó fuera una toma casi idéntica"
+    },
+    {
+      "id": "v07-2",
+      "asset": "v07",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Renault_Duster_Intens_4x4_1.3_Turbo_(Colombia)_rear_view.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/6/6a/2022_Renault_Duster_Intens_4x4_1.3_Turbo_%28Colombia%29_rear_view.png",
+      "title": "2022 Renault Duster Intens 4x4 1.3 Turbo (Colombia) rear view.png",
+      "author": "Autosdeprimera",
+      "license": "CC BY 3.0",
+      "taken": "2021-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v07-3",
+      "asset": "v07",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Renault_Duster_Intens_4x4_1.3_Turbo_(Colombia)_interior.png",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/b4/2022_Renault_Duster_Intens_4x4_1.3_Turbo_%28Colombia%29_interior.png",
+      "title": "2022 Renault Duster Intens 4x4 1.3 Turbo (Colombia) interior.png",
+      "author": "Autosdeprimera",
+      "license": "CC BY 3.0",
+      "taken": "2021-04-10",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v10-1",
+      "asset": "v10",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Sportage_2.0_EX_(1).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/2019_Kia_Sportage_2.0_EX_%281%29.jpg/1920px-2019_Kia_Sportage_2.0_EX_%281%29.jpg",
+      "title": "2019 Kia Sportage 2.0 EX (1).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-09-20",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: exhibición, la placa delantera es de exhibición; sin personas reconocibles"
+    },
+    {
+      "id": "v10-2",
+      "asset": "v10",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Sportage_2.0_EX_(3).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/2019_Kia_Sportage_2.0_EX_%283%29.jpg/1920px-2019_Kia_Sportage_2.0_EX_%283%29.jpg",
+      "title": "2019 Kia Sportage 2.0 EX (3).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-09-20",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v10-3",
+      "asset": "v10",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Sportage_2.0_EX_(12).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/2019_Kia_Sportage_2.0_EX_%2812%29.jpg/1920px-2019_Kia_Sportage_2.0_EX_%2812%29.jpg",
+      "title": "2019 Kia Sportage 2.0 EX (12).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-09-20",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v10-4",
+      "asset": "v10",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:2019_Kia_Sportage_2.0_EX_(16).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/2019_Kia_Sportage_2.0_EX_%2816%29.jpg/1920px-2019_Kia_Sportage_2.0_EX_%2816%29.jpg",
+      "title": "2019 Kia Sportage 2.0 EX (16).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-09-20",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+    },
+    {
+      "id": "v04-1",
+      "asset": "v04",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_Single_Cab_(33796987).jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Volkswagen_Amarok_Single_Cab_%2833796987%29.jpeg/1920px-Volkswagen_Amarok_Single_Cab_%2833796987%29.jpeg",
+      "title": "Volkswagen Amarok Single Cab (33796987).jpeg",
+      "author": "Shawn Jooste",
+      "license": "CC BY 3.0",
+      "taken": "4 Septembe",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: de lado, sin placa visible ni personas"
+    },
+    {
+      "id": "v04-2",
+      "asset": "v04",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_(33797007).jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Volkswagen_Amarok_%2833797007%29.jpeg/1920px-Volkswagen_Amarok_%2833797007%29.jpeg",
+      "title": "Volkswagen Amarok (33797007).jpeg",
+      "author": "Shawn Jooste",
+      "license": "CC BY 3.0",
+      "taken": "4 Septembe",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.56,
+          "top": 0.55,
+          "width": 0.12,
+          "height": 0.1
+        }
+      ],
+      "changes": "desenfoque de privacidad (placa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa desenfocada"
+    },
+    {
+      "id": "v04-3",
+      "asset": "v04",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_Single_Cab_(33796991).jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Volkswagen_Amarok_Single_Cab_%2833796991%29.jpeg/1920px-Volkswagen_Amarok_Single_Cab_%2833796991%29.jpeg",
+      "title": "Volkswagen Amarok Single Cab (33796991).jpeg",
+      "author": "Shawn Jooste",
+      "license": "CC BY 3.0",
+      "taken": "4 Septembe",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.79,
+          "top": 0.6,
+          "width": 0.13,
+          "height": 0.1
+        }
+      ],
+      "changes": "desenfoque de privacidad (placa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa desenfocada"
+    },
+    {
+      "id": "v04-4",
+      "asset": "v04",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_Single_Cab_(33796995).jpeg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Volkswagen_Amarok_Single_Cab_%2833796995%29.jpeg/1920px-Volkswagen_Amarok_Single_Cab_%2833796995%29.jpeg",
+      "title": "Volkswagen Amarok Single Cab (33796995).jpeg",
+      "author": "Shawn Jooste",
+      "license": "CC BY 3.0",
+      "taken": "4 Septembe",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.28,
+          "top": 0.65,
+          "width": 0.11,
+          "height": 0.1
+        }
+      ],
+      "changes": "desenfoque de privacidad (placa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa desenfocada"
+    },
+    {
+      "id": "v05-1",
+      "asset": "v05",
+      "order": 1,
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Navara_2.5_VL_Plus_(100).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/2018_Nissan_Navara_2.5_VL_Plus_%28100%29.jpg/1920px-2018_Nissan_Navara_2.5_VL_Plus_%28100%29.jpg",
+      "title": "2018 Nissan Navara 2.5 VL Plus (100).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-01-11",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.05,
+          "top": 0.22,
+          "width": 0.12,
+          "height": 0.36
+        }
+      ],
+      "changes": "desenfoque de privacidad (una persona); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Persona desenfocada"
+    },
+    {
+      "id": "v05-2",
+      "asset": "v05",
+      "order": 2,
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Navara_2.5_VL_Plus_(102).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/2018_Nissan_Navara_2.5_VL_Plus_%28102%29.jpg/1920px-2018_Nissan_Navara_2.5_VL_Plus_%28102%29.jpg",
+      "title": "2018 Nissan Navara 2.5 VL Plus (102).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-01-11",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.58,
+          "top": 0.22,
+          "width": 0.1,
+          "height": 0.14
+        },
+        {
+          "left": 0.93,
+          "top": 0.2,
+          "width": 0.07,
+          "height": 0.18
+        }
+      ],
+      "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas desenfocadas"
+    },
+    {
+      "id": "v05-3",
+      "asset": "v05",
+      "order": 3,
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Navara_2.5_VL_Plus_(101).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/2018_Nissan_Navara_2.5_VL_Plus_%28101%29.jpg/1920px-2018_Nissan_Navara_2.5_VL_Plus_%28101%29.jpg",
+      "title": "2018 Nissan Navara 2.5 VL Plus (101).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-01-11",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.13,
+          "top": 0,
+          "width": 0.16,
+          "height": 0.14
+        }
+      ],
+      "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas desenfocadas"
+    },
+    {
+      "id": "v05-4",
+      "asset": "v05",
+      "order": 4,
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Navara_2.5_VL_Plus_(106).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/2018_Nissan_Navara_2.5_VL_Plus_%28106%29.jpg/1920px-2018_Nissan_Navara_2.5_VL_Plus_%28106%29.jpg",
+      "title": "2018 Nissan Navara 2.5 VL Plus (106).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-01-11",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "blur": [
+        {
+          "left": 0.12,
+          "top": 0.02,
+          "width": 0.1,
+          "height": 0.15
+        }
+      ],
+      "changes": "desenfoque de privacidad (una persona al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Persona desenfocada"
+    },
+    {
+      "id": "v05-5",
+      "asset": "v05",
+      "order": 5,
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Nissan_Navara_2.5_VL_Plus_(112).jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/2018_Nissan_Navara_2.5_VL_Plus_%28112%29.jpg/1920px-2018_Nissan_Navara_2.5_VL_Plus_%28112%29.jpg",
+      "title": "2018 Nissan Navara 2.5 VL Plus (112).jpg",
+      "author": "Bindydad123",
+      "license": "CC BY-SA 4.0",
+      "taken": "2019-01-11",
+      "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
+      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Revisada a ojo: interior, sin personas"
+    }
+  ]
+}

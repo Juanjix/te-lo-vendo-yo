@@ -13,6 +13,9 @@ next-env.d.ts
 /playwright/.cache/
 /coverage/
 
+# fotos del dataset de demostración: se preparan con scripts/demo/showcase/fetch-media.mjs
+/.demo-media/
+
 # entorno y secretos (nunca se versionan)
 .env
 .env.*
