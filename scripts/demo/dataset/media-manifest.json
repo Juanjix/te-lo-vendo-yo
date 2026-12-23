@@ -210,20 +210,20 @@
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
       "blur": [
         {
-          "left": 0.01,
-          "top": 0.46,
-          "width": 0.04,
-          "height": 0.12
-        },
-        {
-          "left": 0.46,
+          "left": 0.4255,
           "top": 0.36,
-          "width": 0.07,
+          "width": 0.0745,
           "height": 0.1
         }
       ],
-      "changes": "desenfoque de privacidad (operador y una persona al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Operador y peatón desenfocados; la camioneta del fondo no muestra placa"
+      "changes": "recortada (sin la persona al fondo); desenfoque de privacidad (operador); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Operador desenfocado; el peatón quedó fuera del recorte; la camioneta del fondo no muestra placa",
+      "crop": {
+        "left": 0.06,
+        "top": 0,
+        "width": 0.94,
+        "height": 1
+      }
     },
     {
       "id": "m02-1",
@@ -844,16 +844,14 @@
       "license": "CC BY-SA 4.0",
       "taken": "2019-01-11",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
-      "blur": [
-        {
-          "left": 0.13,
-          "top": 0,
-          "width": 0.16,
-          "height": 0.14
-        }
-      ],
-      "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Personas desenfocadas"
+      "changes": "recortada (sin las personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas del fondo recortadas",
+      "crop": {
+        "left": 0,
+        "top": 0.15,
+        "width": 1,
+        "height": 0.85
+      }
     },
     {
       "id": "v05-4",
@@ -1281,27 +1279,21 @@
       "taken": "2019-07-19",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
       "crop": {
-        "left": 0,
+        "left": 0.0624,
         "top": 0,
-        "width": 0.78,
+        "width": 0.7176,
         "height": 1
       },
       "blur": [
         {
-          "left": 0.22,
+          "left": 0.1522,
           "top": 0,
-          "width": 0.17,
+          "width": 0.1848,
           "height": 0.07
-        },
-        {
-          "left": 0,
-          "top": 0.03,
-          "width": 0.07,
-          "height": 0.12
         }
       ],
-      "changes": "recortada; desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Aviso de precio recortado; personas del fondo desenfocadas"
+      "changes": "recortada (sin el aviso de precio ni dos personas al fondo); desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Aviso de precio recortado; personas del fondo desenfocadas o fuera del recorte"
     },
     {
       "id": "v03-2",
@@ -1520,20 +1512,20 @@
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
       "blur": [
         {
-          "left": 0.36,
+          "left": 0.4235,
           "top": 0,
-          "width": 0.28,
+          "width": 0.3294,
           "height": 0.13
-        },
-        {
-          "left": 0.86,
-          "top": 0,
-          "width": 0.14,
-          "height": 0.21
         }
       ],
-      "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Personas del fondo desenfocadas"
+      "changes": "recortada (sin una persona al fondo); desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas del fondo desenfocadas o fuera del recorte",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 0.85,
+        "height": 1
+      }
     },
     {
       "id": "v09-4",

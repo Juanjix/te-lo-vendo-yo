@@ -38,6 +38,50 @@ const box = (r, w, h) => ({
   height: Math.max(1, Math.round(r.height * h)),
 })
 
+/**
+ * Blurs one region with a soft edge. The region itself is covered completely (mask at 99.9 % or
+ * more), with the same strength as before; only a margin OUTSIDE it fades into the photo, so no
+ * hard rectangle shows and nothing that was hidden becomes legible.
+ */
+async function softBlur(buffer, region, width, height) {
+  const r = box(region, width, height)
+  const pad = Math.min(80, Math.max(10, Math.round(Math.min(r.width, r.height) * 0.45)))
+  const left = Math.max(0, r.left - pad)
+  const top = Math.max(0, r.top - pad)
+  const e = {
+    left,
+    top,
+    width: Math.min(width, r.left + r.width + pad) - left,
+    height: Math.min(height, r.top + r.height + pad) - top,
+  }
+  const patch = await sharp(buffer)
+    .extract(e)
+    .blur(Math.max(12, r.width / 6))
+    .removeAlpha()
+    .toBuffer()
+  // Opaque shape 0.6 pad larger than the region, blurred with sigma pad / 5: three sigmas of
+  // margin inside the shape keep the region fully covered; it fades out before the margin ends.
+  const grow = Math.round(pad * 0.6)
+  const shape = {
+    x: r.left - e.left - grow,
+    y: r.top - e.top - grow,
+    w: r.width + 2 * grow,
+    h: r.height + 2 * grow,
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${e.width}" height="${e.height}">
+    <rect width="100%" height="100%" fill="#000"/>
+    <rect x="${shape.x}" y="${shape.y}" width="${shape.w}" height="${shape.h}" fill="#fff"/>
+  </svg>`
+  const mask = await sharp(Buffer.from(svg))
+    .blur(Math.max(0.5, pad / 5))
+    .extractChannel(0)
+    .toBuffer()
+  const soft = await sharp(patch).joinChannel(mask).png().toBuffer()
+  return sharp(buffer)
+    .composite([{ input: soft, left: e.left, top: e.top }])
+    .toBuffer()
+}
+
 const manifest = load('media-manifest')
 let made = 0
 for (const photo of manifest.photos) {
@@ -56,16 +100,7 @@ for (const photo of manifest.photos) {
       .toBuffer()
   }
   const { width, height } = await sharp(buffer).metadata()
-  for (const region of photo.blur ?? []) {
-    const r = box(region, width, height)
-    const patch = await sharp(buffer)
-      .extract(r)
-      .blur(Math.max(12, r.width / 6))
-      .toBuffer()
-    buffer = await sharp(buffer)
-      .composite([{ input: patch, left: r.left, top: r.top }])
-      .toBuffer()
-  }
+  for (const region of photo.blur ?? []) buffer = await softBlur(buffer, region, width, height)
   // No withMetadata(): sharp writes no EXIF, GPS, XMP or IPTC.
   const result = await sharp(buffer)
     .resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true })
