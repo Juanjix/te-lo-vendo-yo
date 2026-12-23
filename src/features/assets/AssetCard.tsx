@@ -10,18 +10,21 @@ export function AssetCard({
   asset,
   href,
   sizes = '(min-width: 1024px) 33vw, 100vw',
+  titleAs: Title = 'h3',
 }: {
   asset: AssetPreview
   href: string
   sizes?: string
+  /** h4 when the card sits under a group heading. */
+  titleAs?: 'h3' | 'h4'
 }) {
   const cover = asset.media[0]
   const usage = formatUsage(asset.usage)
   const facts = [
     ['Año', asset.year == null ? 'Sin completar' : String(asset.year)],
     [asset.usage.kind === 'hours' ? 'Horas' : 'Kilómetros', usage.value],
-    ['Ciudad', asset.location.city],
   ] as const
+  const place = [asset.location.city, asset.location.department].filter(Boolean).join(', ')
   return (
     <article className="group relative flex flex-col">
       <div className="bg-night-raised relative aspect-[4/3] overflow-hidden">
@@ -55,21 +58,28 @@ export function AssetCard({
         ) : null}
       </div>
       <div className="flex flex-col gap-3 pt-4">
-        <h3 className="text-xl">
+        <Title className="text-xl">
           <Link href={href} className="after:absolute after:inset-0 group-hover:underline">
             {asset.title}
           </Link>
-        </h3>
-        <dl className="border-line grid grid-cols-3 border-y text-sm">
+        </Title>
+        {/* Two short figures side by side; the place gets a full line so a city name never splits. */}
+        <dl className="border-line grid grid-cols-2 border-y text-sm">
           {facts.map(([label, value]) => (
             <div
               key={label}
-              className="border-line flex min-w-0 flex-col gap-0.5 border-r py-2 pr-2 last:border-r-0 [&:not(:first-child)]:pl-3"
+              className="border-line flex min-w-0 flex-col gap-0.5 border-r py-2 pr-3 even:border-r-0 even:pl-3"
             >
               <dt className="text-ink-muted text-xs">{label}</dt>
-              <dd className="tabular font-semibold break-words hyphens-auto">{value}</dd>
+              <dd className="tabular font-semibold">{value}</dd>
             </div>
           ))}
+          {place ? (
+            <div className="border-line col-span-2 flex flex-wrap items-baseline gap-x-2 border-t py-2">
+              <dt className="text-ink-muted text-xs">Ubicación</dt>
+              <dd className="font-semibold">{place}</dd>
+            </div>
+          ) : null}
         </dl>
         <p className="tabular text-xl font-black">
           {asset.priceCop == null ? (

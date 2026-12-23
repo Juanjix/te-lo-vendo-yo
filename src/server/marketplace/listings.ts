@@ -215,16 +215,27 @@ export const getListing = cache(
   },
 )
 
-export async function featuredListings(limit = 4): Promise<Loaded<readonly PublicListing[]>> {
+/**
+ * The home page shows the catalogue, not a feed: the latest available listings of EACH kind, so
+ * one kind never pushes the other out. Reserved listings stay in the catalogues, not here.
+ */
+export async function homeShowcase(
+  perKind = 3,
+): Promise<Loaded<Readonly<Record<AssetKindCode, readonly PublicListing[]>>>> {
   const db = anonymousClient()
   if (!db) return { ok: false }
-  const { data, error } = await db
-    .from('public_listings')
-    .select('*')
-    .in('availability', ['available', 'reserved'])
-    .order('last_published_at', { ascending: false })
-    .limit(limit)
-  return error ? { ok: false } : { ok: true, data: await withMedia(db, data) }
+  const latest = (kind: AssetKindCode) =>
+    db
+      .from('public_listings')
+      .select('*')
+      .eq('kind', kind)
+      .eq('availability', 'available')
+      .order('last_published_at', { ascending: false })
+      .limit(perKind)
+  const [machinery, vehicle] = await Promise.all([latest('machinery'), latest('vehicle')])
+  if (machinery.error || vehicle.error) return { ok: false }
+  const [m, v] = await Promise.all([withMedia(db, machinery.data), withMedia(db, vehicle.data)])
+  return { ok: true, data: { machinery: m, vehicle: v } }
 }
 
 export async function listingUrls(): Promise<readonly { path: string; updated: string }[]> {

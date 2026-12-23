@@ -214,7 +214,7 @@ export function HomePage() {
               <RevealText
                 id="hf-publicados"
                 className="font-poster text-display measure-heading"
-                lines={['Lo último publicado.']}
+                lines={['Explorá nuestro catálogo.']}
               />
               <p className="text-ink-muted max-w-text">
                 Cada ficha muestra el estado real del activo, también sus defectos.
