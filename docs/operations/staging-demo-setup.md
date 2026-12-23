@@ -95,3 +95,61 @@ Para el paso 1 necesito una sesión de Supabase CLI con acceso a esa organizaci�
 | E | Cuentas, `grant_staff`, interruptores | «Autorizo publicar la rama `demo`» y quién corre la carga |
 
 Nada de esto toca producción ni su base.
+
+## Anexo — Comandos preparados (sin ejecutar)
+
+Preparados el 23/12/2026 para cuando exista el *ref* de Staging. **No se corrió ninguno.** Ninguno usa la carpeta del repositorio como destino, ni toca producción.
+
+### D. Migraciones
+
+```bash
+REF=<ref de Staging>                       # el que pasa Juanjo, copiado del panel
+[ "$REF" = bzggkesckrblfwgtwidt ] && { echo 'Es PRODUCCIÓN: no seguir'; exit 1; }
+COMMIT=$(git rev-parse HEAD)               # el commit revisado, anotado en el informe
+W=$(mktemp -d)/staging && mkdir -p "$W/supabase/migrations"
+git show "$COMMIT:supabase/config.jsonc" > "$W/supabase/config.jsonc"
+for f in $(git ls-tree --name-only "$COMMIT" supabase/migrations/); do
+  git show "$COMMIT:$f" > "$W/$f"
+done
+perl -pi -e 's/\r\n/\n/' "$W"/supabase/migrations/*.sql   # LF, como en Git
+ls "$W/supabase/migrations" | wc -l                        # 26
+supabase link --project-ref "$REF" --workdir "$W"          # la contraseña la escribe Juanjo
+supabase db push --dry-run --workdir "$W"                  # 26 migraciones, ningún seed
+# Solo con el segundo «sí»:
+supabase db push --workdir "$W"
+supabase migration list --workdir "$W"                     # 26 de 26, local y remoto
+```
+
+**Prohibido en este destino:** `db reset`, `--include-seed`, `--include-all`, `config push`, `migration repair`.
+
+### Verificaciones después de migrar
+
+- `supabase migration list`: las 26, sin diferencias.
+- En el *SQL editor*, solo lectura: `select count(*) from public.assets;` da 0 (Staging nuevo, sin seed). También `select feature, enabled from private.feature_switches;` (todos apagados hasta el paso E.3).
+- La app de la rama `demo` abre `/`, `/maquinaria` y `/admin/ingresar` sin error de base.
+
+### E.5. Carga del dataset
+
+Se corre en la terminal de quien carga. Las claves no pasan por el chat:
+
+```bash
+export TLV_DEMO_URL=https://<url fija de la preview demo>
+export SUPABASE_URL=https://$REF.supabase.co
+export SUPABASE_PUBLISHABLE_KEY=<clave publicable de Staging>
+export TLV_DEMO_STAGING_PROJECT=$REF
+export TLV_SHOWCASE_CONFIRM=cargar-demo-en-$REF
+export TLV_DEMO_STAFF_EMAIL=<cuenta del equipo de Staging>
+read -rs TLV_DEMO_STAFF_PASSWORD && export TLV_DEMO_STAFF_PASSWORD
+read -rs TLV_DEMO_STAFF_TOTP_SECRET && export TLV_DEMO_STAFF_TOTP_SECRET
+node scripts/demo/showcase/fetch-media.mjs   # 83 fotos; no descarga lo que ya está
+node scripts/demo/seed-showcase.mjs          # primera corrida: ~329 operaciones
+node scripts/demo/verify-showcase.mjs        # «Todo en orden.», 22 comprobaciones
+node scripts/demo/seed-showcase.mjs          # segunda corrida: «Operaciones nuevas: 0»
+```
+
+Las tres protecciones de [demo-dataset-guide.md](demo-dataset-guide.md) §4 se comprueban antes de escribir. Si la app nombra otra base, o falta la confirmación, la carga se detiene.
+
+**Bloqueo conocido:** si la *preview* tiene la protección de despliegues de Vercel, el navegador de la carga ve la pantalla de acceso y no puede subir las fotos ni publicar. Hay dos salidas, que se deciden antes del paso E.5:
+
+- correr la carga con la protección desactivada unos minutos;
+- agregar a los scripts el encabezado de *Protection Bypass for Automation*. Es un cambio de código pequeño, todavía no hecho.

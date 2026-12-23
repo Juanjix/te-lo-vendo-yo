@@ -55,14 +55,34 @@ Todo en orden.
 - 83 fotos preparadas por `fetch-media.mjs`. Las 52 ya verificadas no se volvieron a descargar ni procesar.
 - Se leyeron las 83 con `sharp`: **ninguna** tiene EXIF, XMP ni IPTC.
 - Las 31 nuevas se revisaron a ojo con una cuadrícula. Se desenfocaron operadores, placas, personas al fondo, logos de empresas y la etiqueta comercial de un concesionario, y se recortó un aviso de precio. El detalle de cada una está en `media-manifest.json` y en [media-sources.md](media-sources.md).
+- **23/12/2026:** desenfoques con borde suave, cinco recortes naturales y una segunda revisión a mayor tamaño, que encontró y corrigió logos y nombres de empresas, personas pequeñas al fondo y una placa. Hoy: 39 fotos con desenfoque y 6 recortadas. Ver [../visual-review/README.md](../visual-review/README.md).
 
 ## Capturas
 
 Doce en [screenshots/](screenshots/), una por pantalla a 390, 768, 1440 o 1920 px. Seis públicas (inicio, catálogos, detalles) y seis del equipo con segundo factor (inventario, captación, servicios, oportunidades, seguimientos, ventas).
 
+## Carga desde una base vacía y limpieza real (23/12/2026)
+
+Base local **descartable** (`tlv-fresh`, puertos 564xx), separada de la base de demo preparada, que no se tocó.
+
+| Paso | Resultado |
+| --- | --- |
+| Primera carga desde cero (con `c41254b`) | 329 operaciones, sin errores |
+| `verify-showcase.mjs` | «Todo en orden.», 22 de 22. Servicios `{"active":10,"waiting":2,"ended":2}`: los dos de máquinas vendidas quedan cerrados **en la primera corrida** |
+| Segunda carga | `Operaciones nuevas: 0` |
+| Limpieza real (`--yes`) | 97 pasos hechos, 0 rechazados por la base |
+| Después de limpiar | 0 publicaciones para un visitante; la ficha retirada da 404; 20 activos archivados; las 3 ventas y los 7 pagos se conservan (los historiales solo crecen) |
+| Segunda limpieza | 0 pasos |
+| Comprobación después de limpiar | Falla, como se espera, en las 3 comprobaciones de publicaciones visibles |
+| Base vaciada y nueva carga con las fotos definitivas | 329 operaciones; 22 de 22; 83 fotos públicas; segunda corrida con 0 operaciones |
+
+Otros datos de esta corrida:
+
+- **Ventas:** las tres siguen diferenciadas. Una atribuida al equipo, con comisión de 400 pb, o sea 10.000.000 COP, leída de `commission_terms`; una del propietario; una pendiente.
+- **Ingresos por servicios:** 11.800.000 COP contratados, 11.200.000 cobrados y 600.000 de saldo. Coinciden con el catálogo de la base y con los pagos de la orden parcial.
+
 ## Lo que esta verificación no cubre
 
-- Una carga desde una base vacía con la corrección de `c41254b`.
-- La limpieza ejecutada de verdad.
+- La limpieza en Staging: solo se probó en la base local descartable.
 - Staging: no existe todavía.
 - Las suites del proyecto (typecheck, lint, pruebas, build) se reportan aparte, en el informe de la fase.
