@@ -306,8 +306,22 @@
       "license": "CC BY-SA 4.0",
       "taken": "2019-07-21",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
-      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Revisada a ojo: cabina vacía, sin personas"
+      "changes": "desenfoque de privacidad (nombre de la empresa y número de unidad); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Nombre de la empresa y número de unidad desenfocados",
+      "blur": [
+        {
+          "left": 0.815,
+          "top": 0.413,
+          "width": 0.095,
+          "height": 0.09
+        },
+        {
+          "left": 0.722,
+          "top": 0.445,
+          "width": 0.034,
+          "height": 0.036
+        }
+      ]
     },
     {
       "id": "m09-2",
@@ -348,8 +362,14 @@
       "license": "CC BY-SA 4.0",
       "taken": "2019-07-21",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
-      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+      "changes": "recortada (sin el logo de la empresa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Logo de la empresa fuera del recorte",
+      "crop": {
+        "left": 0.345,
+        "top": 0,
+        "width": 0.655,
+        "height": 1
+      }
     },
     {
       "id": "m06-1",
@@ -530,10 +550,16 @@
           "top": 0.36,
           "width": 0.11,
           "height": 0.1
+        },
+        {
+          "left": 0.035,
+          "top": 0.198,
+          "width": 0.034,
+          "height": 0.05
         }
       ],
-      "changes": "desenfoque de privacidad (placa provisional); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Placa provisional desenfocada"
+      "changes": "desenfoque de privacidad (placa provisional y una persona al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Placa provisional y persona del fondo desenfocadas"
     },
     {
       "id": "v02-2",
@@ -546,8 +572,16 @@
       "license": "CC BY-SA 4.0",
       "taken": "2019-07-12",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
-      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+      "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas del fondo desenfocadas",
+      "blur": [
+        {
+          "left": 0.688,
+          "top": 0.25,
+          "width": 0.044,
+          "height": 0.068
+        }
+      ]
     },
     {
       "id": "v02-3",
@@ -658,8 +692,22 @@
       "license": "CC BY-SA 4.0",
       "taken": "2019-09-20",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
-      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Revisada a ojo: exhibición, la placa delantera es de exhibición; sin personas reconocibles"
+      "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Exhibición, la placa delantera es de exhibición; personas del fondo desenfocadas",
+      "blur": [
+        {
+          "left": 0.172,
+          "top": 0.198,
+          "width": 0.027,
+          "height": 0.075
+        },
+        {
+          "left": 0,
+          "top": 0.14,
+          "width": 0.035,
+          "height": 0.095
+        }
+      ]
     },
     {
       "id": "v10-2",
@@ -700,8 +748,34 @@
       "license": "CC BY-SA 4.0",
       "taken": "2019-09-20",
       "permission": "Licencia libre de Wikimedia Commons; uso comercial permitido con las condiciones de la licencia",
-      "changes": "reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Revisada a ojo: sin placas, caras ni números de serie legibles"
+      "changes": "desenfoque de privacidad (personas y placa de un carro al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas y placa del carro del fondo desenfocadas",
+      "blur": [
+        {
+          "left": 0.925,
+          "top": 0.195,
+          "width": 0.04,
+          "height": 0.06
+        },
+        {
+          "left": 0.855,
+          "top": 0.238,
+          "width": 0.036,
+          "height": 0.04
+        },
+        {
+          "left": 0.965,
+          "top": 0.225,
+          "width": 0.035,
+          "height": 0.06
+        },
+        {
+          "left": 0.893,
+          "top": 0.318,
+          "width": 0.042,
+          "height": 0.022
+        }
+      ]
     },
     {
       "id": "v04-1",
@@ -800,10 +874,34 @@
           "top": 0.22,
           "width": 0.12,
           "height": 0.36
+        },
+        {
+          "left": 0.19,
+          "top": 0.262,
+          "width": 0.032,
+          "height": 0.078
+        },
+        {
+          "left": 0.25,
+          "top": 0.298,
+          "width": 0.04,
+          "height": 0.04
+        },
+        {
+          "left": 0,
+          "top": 0.258,
+          "width": 0.032,
+          "height": 0.07
+        },
+        {
+          "left": 0.398,
+          "top": 0.265,
+          "width": 0.025,
+          "height": 0.065
         }
       ],
-      "changes": "desenfoque de privacidad (una persona); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Persona desenfocada"
+      "changes": "desenfoque de privacidad (personas); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Personas desenfocadas"
     },
     {
       "id": "v05-2",
@@ -828,6 +926,12 @@
           "top": 0.2,
           "width": 0.07,
           "height": 0.18
+        },
+        {
+          "left": 0,
+          "top": 0.265,
+          "width": 0.046,
+          "height": 0.075
         }
       ],
       "changes": "desenfoque de privacidad (personas al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
@@ -1014,6 +1118,12 @@
           "top": 0.35,
           "width": 0.17,
           "height": 0.08
+        },
+        {
+          "left": 0.198,
+          "top": 0.395,
+          "width": 0.12,
+          "height": 0.06
         }
       ],
       "changes": "desenfoque de privacidad (logo de la empresa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
@@ -1036,6 +1146,12 @@
           "top": 0.385,
           "width": 0.13,
           "height": 0.06
+        },
+        {
+          "left": 0.36,
+          "top": 0.362,
+          "width": 0.162,
+          "height": 0.094
         }
       ],
       "changes": "desenfoque de privacidad (logo de la empresa); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
@@ -1064,10 +1180,16 @@
           "top": 0.31,
           "width": 0.07,
           "height": 0.1
+        },
+        {
+          "left": 0.148,
+          "top": 0.3,
+          "width": 0.03,
+          "height": 0.03
         }
       ],
-      "changes": "desenfoque de privacidad (logo de otra empresa y un carro al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
-      "privacy": "Logo y carro del fondo desenfocados"
+      "changes": "desenfoque de privacidad (logos de empresas y un carro al fondo); reescalada a 1920 px como máximo; reescrita sin metadatos (EXIF, GPS); convertida a WebP por la app",
+      "privacy": "Logos de empresas y carro del fondo desenfocados"
     },
     {
       "id": "m10-1",
