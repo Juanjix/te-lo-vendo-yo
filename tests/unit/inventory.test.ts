@@ -118,6 +118,15 @@ describe('catalogue filters in the URL', () => {
     })
     expect(inventoryQuery(filters)).toBe('?version=borrador&pagina=3')
   })
+
+  it('the kind filter accepts only its two values', () => {
+    expect(parseInventoryFilters({ tipo: 'vehiculos' }).tipo).toBe('vehiculos')
+    expect(parseInventoryFilters({ tipo: 'machinery' }).tipo).toBe('')
+    expect(parseInventoryFilters({ tipo: 'toString' }).tipo).toBe('')
+    expect(inventoryQuery(parseInventoryFilters({ tipo: 'maquinaria', pagina: '2' }))).toBe(
+      '?tipo=maquinaria&pagina=2',
+    )
+  })
 })
 
 describe('contact and photos', () => {

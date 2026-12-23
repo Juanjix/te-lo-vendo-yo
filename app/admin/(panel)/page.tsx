@@ -1,15 +1,18 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { PROSPECT_STAGE_LABELS } from '@/domain/acquisition/labels'
 import { parsePeriod } from '@/domain/commerce/dates'
 import { OPEN_STAGES, STAGE_LABELS } from '@/domain/commerce/labels'
 import { STAGE_PARAM } from '@/domain/commerce/queries'
 import { change } from '@/domain/commerce/report'
 import { parseInventoryFilters } from '@/domain/inventory/inventory-query'
+import { formatCop } from '@/domain/validation/money'
 import { Figure } from '@/features/commerce/figures'
 import { MoneyLines } from '@/features/commerce/parts'
 import { PeriodFilter } from '@/features/commerce/PeriodFilter'
 import { InventoryTable } from '@/features/inventory/InventoryTable'
 import { ActivityList, LoadError } from '@/features/inventory/parts'
+import { acquisitionReport } from '@/server/acquisition/queries'
 import { requireStaffSession } from '@/server/auth/staff'
 import { commercialReport, commercialToday } from '@/server/commerce/queries'
 import { teamFeatures } from '@/server/features'
@@ -36,7 +39,7 @@ export default async function DashboardPage({
   if (!session) return null
   const { db } = session
   const period = parsePeriod(await searchParams)
-  const [summary, pending, activity, photosClean, work, today, report, before, features] =
+  const [summary, pending, activity, photosClean, work, today, report, before, features, owners] =
     await Promise.all([
       inventorySummary(db),
       listInventory(db, parseInventoryFilters({ version: 'en-revision' })),
@@ -48,8 +51,9 @@ export default async function DashboardPage({
       commercialReport(db, period, period.tipo),
       commercialReport(db, period.previous, period.tipo),
       teamFeatures(db),
+      acquisitionReport(db, period),
     ])
-  if (!summary || !pending || !activity || !work || !today || !report || !before)
+  if (!summary || !pending || !activity || !work || !today || !report || !before || !owners)
     return <LoadError />
 
   const tasks = (
@@ -95,20 +99,31 @@ export default async function DashboardPage({
   ).filter(([, count]) => count > 0)
   const inventory = [
     ['Activos', summary.total, ''],
-    ['Borradores', summary.drafts, '?version=borrador'],
-    ['En revisión', summary.pending, '?version=en-revision'],
     ['Publicados', summary.published, '?publicacion=publicada'],
     ['Reservados', summary.reserved, '?disponibilidad=reservado'],
     ['Vendidos', summary.sold, '?disponibilidad=vendido'],
+    ['En revisión', summary.pending, '?version=en-revision'],
+    ['Borradores', summary.drafts, '?version=borrador'],
   ] as const
+  const prospects = owners.acquisition.now
+  const services = owners.services
   const reportHref = `/admin/reportes?${new URLSearchParams({
     periodo: period.key,
     ...(period.key === 'fechas' ? { desde: period.from, hasta: period.to } : {}),
     ...(period.tipo ? { tipo: period.tipo } : {}),
   })}`
 
+  const pesos = (value: number) =>
+    value ? (
+      <>
+        $ {formatCop(value)} <span className="text-sm font-bold">COP</span>
+      </>
+    ) : (
+      '—'
+    )
+
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-poster text-3xl">Panel</h1>
         <div className="flex flex-wrap gap-2">
@@ -127,26 +142,35 @@ export default async function DashboardPage({
         </p>
       )}
 
-      <section aria-labelledby="hacer" className="flex flex-col gap-3" data-testid="pending-work">
+      <section aria-labelledby="hacer" className="flex flex-col gap-4" data-testid="pending-work">
         <h2 id="hacer" className="text-2xl">
           Para hacer hoy
         </h2>
         {tasks.length ? (
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {tasks.map(([href, count, label, urgent]) => (
-              <li key={label}>
-                <Link
-                  href={href}
-                  className={cx(
-                    'bg-paper-raised hover:border-ink flex h-full min-h-14 items-center gap-3 border-l-4 px-4 py-2',
-                    urgent ? 'border-danger' : 'border-signal',
-                  )}
-                >
-                  <span className="tabular min-w-8 text-2xl font-black">{count}</span>
-                  <span className="text-sm font-semibold">{label}</span>
-                </Link>
-              </li>
-            ))}
+          <ul className="border-ink grid border-t-2 md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
+            {[...tasks]
+              .sort((a, b) => Number(Boolean(b[3])) - Number(Boolean(a[3])))
+              .map(([href, count, label, urgent]) => (
+                <li key={label} className="border-line border-b">
+                  <Link
+                    href={href}
+                    className="group hover:bg-paper-raised flex min-h-14 items-center gap-4 py-2 pr-2"
+                  >
+                    <span
+                      className={cx(
+                        'tabular min-w-10 border-l-4 pl-3 text-2xl font-black',
+                        urgent ? 'border-danger' : 'border-signal',
+                      )}
+                    >
+                      {count}
+                    </span>
+                    <span className="text-sm font-semibold group-hover:underline">{label}</span>
+                    {urgent ? (
+                      <span className="text-danger ml-auto text-xs font-semibold">Urgente</span>
+                    ) : null}
+                  </Link>
+                </li>
+              ))}
           </ul>
         ) : (
           <p className="text-ink-muted" data-testid="nothing-pending">
@@ -155,87 +179,167 @@ export default async function DashboardPage({
         )}
       </section>
 
-      <section aria-labelledby="abiertas" className="flex flex-col gap-3">
-        <h2 id="abiertas" className="text-2xl">
-          Oportunidades abiertas
+      <section aria-labelledby="estado" className="flex flex-col gap-4">
+        <h2 id="estado" className="text-2xl">
+          Estado actual
         </h2>
-        <ul
-          className="border-ink grid grid-cols-2 border-y-2 sm:grid-cols-4"
-          data-testid="open-pipeline"
-        >
-          {OPEN_STAGES.map((stage) => (
-            <li key={stage}>
-              <Link
-                href={`/admin/oportunidades?etapa=${STAGE_PARAM[stage]}`}
-                className="hover:bg-paper-raised flex flex-col py-4 pr-3"
-              >
-                <span className="tabular text-2xl font-black">
-                  {report.opportunities.now[stage] ?? 0}
-                </span>
-                <span className="text-ink-muted text-sm underline underline-offset-4">
-                  {STAGE_LABELS[stage]}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {period.tipo ? (
-          <p className="text-ink-muted text-sm">
-            Solo {period.tipo === 'maquinaria' ? 'maquinaria' : 'carros y camionetas'}, según el
-            filtro de abajo.
-          </p>
-        ) : null}
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
+          <Ledger
+            title="Inventario"
+            href="/admin/inventario"
+            testId="summary"
+            rows={inventory.map(([label, value, query]) => [
+              label,
+              value ?? 0,
+              `/admin/inventario${query}`,
+            ])}
+          />
+          <Ledger
+            title="Propietarios"
+            href="/admin/captacion"
+            rows={[
+              [
+                PROSPECT_STAGE_LABELS.new,
+                prospects.new ?? 0,
+                '/admin/captacion?vista=por-contactar',
+              ],
+              [PROSPECT_STAGE_LABELS.contacted, prospects.contacted ?? 0, '/admin/captacion'],
+              [PROSPECT_STAGE_LABELS.interested, prospects.interested ?? 0, '/admin/captacion'],
+              [
+                PROSPECT_STAGE_LABELS.proposal_sent,
+                prospects.proposal_sent ?? 0,
+                '/admin/captacion',
+              ],
+              ['Clientes', prospects.contracted ?? 0, '/admin/captacion?vista=clientes'],
+              [
+                'Seguimientos pendientes',
+                owners.acquisition.follow_ups_pending,
+                '/admin/seguimientos',
+              ],
+            ]}
+          />
+          <Ledger
+            title="Propuestas y servicios"
+            href="/admin/servicios"
+            rows={[
+              ['Propuestas sin respuesta', owners.proposals.open, '/admin/propuestas'],
+              ['Órdenes con saldo', services.unpaid + services.partial, '/admin/servicios'],
+              ['Máquinas esperando inicio', services.waiting, '/admin/servicios?vista=planificar'],
+              ['Máquinas vigentes', services.in_force, '/admin/servicios?vista=vigentes'],
+              ['Por vencer', services.expiring, '/admin/servicios?vista=por-vencer'],
+              ['Vencidas sin cerrar', services.expired, '/admin/servicios?vista=vencidos'],
+            ]}
+          />
+          <Ledger
+            title="Oportunidades abiertas"
+            href="/admin/oportunidades"
+            testId="open-pipeline"
+            rows={OPEN_STAGES.map((stage) => [
+              STAGE_LABELS[stage],
+              report.opportunities.now[stage] ?? 0,
+              `/admin/oportunidades?etapa=${STAGE_PARAM[stage]}`,
+            ])}
+            note={
+              period.tipo
+                ? `Solo ${period.tipo === 'maquinaria' ? 'maquinaria' : 'carros y camionetas'}, según el filtro de abajo.`
+                : undefined
+            }
+          />
+        </div>
       </section>
 
-      <section aria-labelledby="resultados" className="flex flex-col gap-4">
+      <section aria-labelledby="resultados" className="flex flex-col gap-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 id="resultados" className="text-2xl">
-            Cómo viene el negocio
+            Resultados del período
           </h2>
           <TextLink href={reportHref}>Ver el reporte completo</TextLink>
         </div>
         <PeriodFilter period={period} />
-        <dl
-          className="border-ink grid grid-cols-2 gap-x-4 border-t-2 lg:grid-cols-4"
-          data-testid="business"
-        >
-          <Figure
-            label="Consultas recibidas"
-            value={report.inquiries.total}
-            note={change(report.inquiries.total, before.inquiries.total)}
-          />
-          <Figure
-            label="Oportunidades nuevas"
-            value={report.opportunities.opened}
-            note={change(report.opportunities.opened, before.opportunities.opened)}
-          />
-          <Figure
-            label="Ventas del equipo"
-            value={report.sales.total}
-            note={change(report.sales.total, before.sales.total)}
-            href="/admin/ventas"
-          />
-          <Figure
-            label="Importe vendido"
-            value={<MoneyLines lines={report.sales.by_currency} />}
-            note="Valor de las máquinas, no ingresos propios."
-          />
-          <Figure
-            label="Comisiones acordadas"
-            value={<MoneyLines lines={report.commissions.agreed} />}
-            note="Pactadas en el período, cobradas o no."
-          />
-          <Figure
-            label="Comisiones por cobrar"
-            value={<MoneyLines lines={report.commissions.pending_now} />}
-            note="A hoy, de todas las ventas."
-          />
-          <Figure
-            label="Comisiones cobradas"
-            value={<MoneyLines lines={report.commissions.collected} />}
-            note="Dinero que ya entró en el período."
-          />
-        </dl>
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <h3 className="text-lg font-bold">Ingresos por servicios</h3>
+            <p className="text-ink-muted text-sm">
+              Ingreso propio: lo que pagan los propietarios por el servicio profesional.
+              {period.tipo === 'vehiculos'
+                ? ' El servicio es de maquinaria: no cambia con el filtro de tipo.'
+                : ''}
+            </p>
+            <dl
+              className="border-ink grid grid-cols-1 border-t-2 sm:grid-cols-3"
+              data-testid="income"
+            >
+              <Figure
+                label="Cobrado"
+                value={pesos(owners.income.collected)}
+                note="Pagos registrados en el período."
+              />
+              <Figure
+                label="Contratado"
+                value={pesos(owners.income.contracted)}
+                note="Órdenes del período, cobradas o no."
+              />
+              <Figure
+                label="Saldo por cobrar"
+                value={pesos(owners.income.pending_now)}
+                note="A hoy, de todas las órdenes."
+                href="/admin/servicios"
+              />
+            </dl>
+          </div>
+          <div className="flex flex-col gap-2">
+            <h3 className="text-lg font-bold">Comisiones por ventas</h3>
+            <p className="text-ink-muted text-sm">
+              Solo de ventas atribuidas al equipo, con la tasa acordada en cada una.
+            </p>
+            <dl className="border-ink grid grid-cols-1 border-t-2 sm:grid-cols-3">
+              <Figure
+                label="Cobradas"
+                value={<MoneyLines lines={report.commissions.collected} />}
+                note="Dinero que ya entró en el período."
+              />
+              <Figure
+                label="Acordadas"
+                value={<MoneyLines lines={report.commissions.agreed} />}
+                note="Pactadas en el período, cobradas o no."
+              />
+              <Figure
+                label="Por cobrar"
+                value={<MoneyLines lines={report.commissions.pending_now} />}
+                note="A hoy, de todas las ventas."
+              />
+            </dl>
+          </div>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="text-lg font-bold">Actividad comercial</h3>
+          <dl
+            className="border-ink grid grid-cols-2 gap-x-4 border-t-2 lg:grid-cols-4"
+            data-testid="business"
+          >
+            <Figure
+              label="Consultas recibidas"
+              value={report.inquiries.total}
+              note={change(report.inquiries.total, before.inquiries.total)}
+            />
+            <Figure
+              label="Oportunidades nuevas"
+              value={report.opportunities.opened}
+              note={change(report.opportunities.opened, before.opportunities.opened)}
+            />
+            <Figure
+              label="Ventas del equipo"
+              value={report.sales.total}
+              note={change(report.sales.total, before.sales.total)}
+              href="/admin/ventas"
+            />
+            <Figure
+              label="Importe vendido"
+              value={<MoneyLines lines={report.sales.by_currency} />}
+              note="Valor de las máquinas, no ingresos propios."
+            />
+          </dl>
+        </div>
       </section>
 
       {summary.total === 0 ? (
@@ -245,47 +349,62 @@ export default async function DashboardPage({
           description="Cargá el primer activo: se guarda como borrador y nadie lo ve hasta que lo apruebes, registres la autorización y lo publiques."
           action={<ButtonLink href="/admin/inventario/nuevo">Cargar el primer activo</ButtonLink>}
         />
-      ) : (
-        <>
-          <section aria-labelledby="inventario" className="flex flex-col gap-3">
-            <h2 id="inventario" className="text-2xl">
-              Inventario
-            </h2>
-            <ul
-              className="border-ink grid grid-cols-3 border-y-2 lg:grid-cols-6"
-              data-testid="summary"
-            >
-              {inventory.map(([label, value, query]) => (
-                <li key={label}>
-                  <Link
-                    href={`/admin/inventario${query}`}
-                    className="hover:bg-paper-raised flex flex-col py-4 pr-3"
-                  >
-                    <span className="tabular text-2xl font-black">{value}</span>
-                    <span className="text-ink-muted text-sm underline underline-offset-4">
-                      {label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          {pending.rows.length ? (
-            <section aria-labelledby="pendientes" className="flex flex-col gap-3">
-              <h2 id="pendientes" className="text-2xl">
-                Esperan tu decisión
-              </h2>
-              <InventoryTable rows={pending.rows} caption="Versiones en revisión" />
-            </section>
-          ) : null}
-        </>
-      )}
+      ) : pending.rows.length ? (
+        <section aria-labelledby="pendientes" className="flex flex-col gap-3">
+          <h2 id="pendientes" className="text-2xl">
+            Esperan tu decisión
+          </h2>
+          <InventoryTable rows={pending.rows} caption="Versiones en revisión" />
+        </section>
+      ) : null}
       <section aria-labelledby="actividad" className="flex max-w-3xl flex-col gap-3">
         <h2 id="actividad" className="text-2xl">
           Actividad reciente
         </h2>
         <ActivityList events={activity} />
       </section>
+    </div>
+  )
+}
+
+/** One area of the business: its name, then each count on a ruled line that opens its list. */
+function Ledger({
+  title,
+  href,
+  rows,
+  testId,
+  note,
+}: {
+  title: string
+  href: string
+  rows: readonly (readonly [string, number, string])[]
+  testId?: string
+  note?: string
+}) {
+  return (
+    <div className="flex flex-col">
+      <h3 className="border-ink border-b-2 pb-2 text-lg font-bold">
+        <Link href={href} className="hover:underline">
+          {title}
+        </Link>
+      </h3>
+      <ul data-testid={testId}>
+        {rows.map(([label, value, to]) => (
+          <li key={label} className="border-line border-b">
+            <Link
+              href={to}
+              className={cx(
+                'group hover:bg-paper-raised flex min-h-11 items-baseline justify-between gap-3 py-2',
+                value === 0 && 'text-ink-muted',
+              )}
+            >
+              <span className="text-sm group-hover:underline">{label}</span>
+              <span className="tabular text-xl font-black">{value}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {note ? <p className="text-ink-muted pt-2 text-sm">{note}</p> : null}
     </div>
   )
 }

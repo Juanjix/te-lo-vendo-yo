@@ -61,9 +61,9 @@ async function panel(children: React.ReactNode) {
   ])
   return (
     <div className="flex flex-col gap-10" data-testid="staff-area">
-      <div className="border-line -mt-8 flex flex-wrap items-center justify-between gap-x-6 border-b print:hidden">
-        <AdminNav />
-        <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4">
+      <div className="border-line -mt-8 flex flex-col border-b print:hidden">
+        {/* The account on its own line: the navigation keeps the whole width for its groups. */}
+        <div className="border-line flex flex-wrap items-center justify-end gap-x-3 border-b sm:gap-x-4">
           <Link
             href="/admin/notificaciones"
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-4"
@@ -88,6 +88,7 @@ async function panel(children: React.ReactNode) {
           </Link>
           <SignOut />
         </div>
+        <AdminNav />
       </div>
       <div>
         <div className="print:hidden">

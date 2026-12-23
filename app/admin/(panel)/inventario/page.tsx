@@ -5,6 +5,7 @@ import type { SearchParams } from '@/domain/inventory/catalog-query'
 import {
   AVAILABILITY_FILTERS,
   inventoryQuery,
+  KIND_FILTERS,
   parseInventoryFilters,
   PUBLICATION_FILTERS,
   VERSION_FILTERS,
@@ -18,6 +19,7 @@ import { EmptyState } from '@/ui/EmptyState'
 import { FormField } from '@/ui/FormField'
 import { Input, Select } from '@/ui/form-controls'
 import { Pagination } from '@/ui/Pagination'
+import { cx } from '@/ui/cx'
 
 export const metadata: Metadata = { title: 'Inventario' }
 
@@ -58,6 +60,29 @@ export default async function InventoryPage({
         <h1 className="font-poster text-3xl">Inventario</h1>
         <ButtonLink href="/admin/inventario/nuevo">Cargar un activo</ButtonLink>
       </div>
+      <nav aria-label="Tipo de activo">
+        <ul className="flex flex-wrap gap-2">
+          {([['', 'Todo'], ...Object.entries(KIND_FILTERS)] as const).map(([value, label]) => {
+            const current = filters.tipo === value
+            return (
+              <li key={value || 'todo'}>
+                <Link
+                  href={`/admin/inventario${inventoryQuery({ ...filters, tipo: value as typeof filters.tipo, pagina: 1 })}`}
+                  aria-current={current ? 'page' : undefined}
+                  className={cx(
+                    'transition-standard inline-flex min-h-11 items-center border px-4 text-sm font-semibold whitespace-nowrap transition-colors',
+                    current
+                      ? 'border-ink bg-ink text-paper'
+                      : 'border-line-strong hover:border-ink',
+                  )}
+                >
+                  {label}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
       <Form
         action="/admin/inventario"
         role="search"
@@ -65,6 +90,7 @@ export default async function InventoryPage({
         key={JSON.stringify(filters)}
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:items-end"
       >
+        {filters.tipo ? <input type="hidden" name="tipo" value={filters.tipo} /> : null}
         <div className="sm:col-span-2">
           <FormField id="f-q" label="Buscar" optionalLabel="referencia, título, marca, ciudad">
             <Input name="q" type="search" defaultValue={filters.q} maxLength={80} />
@@ -102,7 +128,7 @@ export default async function InventoryPage({
       </Form>
       {result.rows.length ? (
         <>
-          <InventoryTable rows={result.rows} caption="Inventario" />
+          <InventoryTable rows={result.rows} caption="Inventario" extras={result.extras} />
           <Pagination
             page={filters.pagina}
             pages={Math.ceil(result.total / INVENTORY_PAGE_SIZE)}

@@ -3,6 +3,10 @@ import { integerInRange } from '../validation/integers'
 import { sanitizeText } from '../validation/text'
 import type { SearchParams } from './catalog-query'
 
+export const KIND_FILTERS = {
+  maquinaria: 'Maquinaria',
+  vehiculos: 'Carros y camionetas',
+} as const
 export const VERSION_FILTERS = {
   borrador: 'Borrador o con correcciones',
   'en-revision': 'En revisión',
@@ -23,6 +27,7 @@ export const AVAILABILITY_FILTERS = {
 
 export interface InventoryFilters {
   readonly q: string
+  readonly tipo: keyof typeof KIND_FILTERS | ''
   readonly categoria: string
   readonly version: keyof typeof VERSION_FILTERS | ''
   readonly publicacion: keyof typeof PUBLICATION_FILTERS | ''
@@ -42,6 +47,7 @@ export function parseInventoryFilters(params: SearchParams): InventoryFilters {
   const categoria = text('categoria')
   return {
     q: text('q'),
+    tipo: option('tipo', KIND_FILTERS),
     categoria: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(categoria) ? categoria : '',
     version: option('version', VERSION_FILTERS),
     publicacion: option('publicacion', PUBLICATION_FILTERS),

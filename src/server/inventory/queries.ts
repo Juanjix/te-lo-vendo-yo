@@ -11,6 +11,7 @@ export const INVENTORY_PAGE_SIZE = 20
 export async function listInventory(db: TypedSupabaseClient, f: InventoryFilters) {
   let query = db.from('staff_inventory').select('*', { count: 'exact' })
   for (const term of searchTerms(f.q)) query = query.like('search_text', `%${term}%`)
+  if (f.tipo) query = query.eq('kind', f.tipo === 'maquinaria' ? 'machinery' : 'vehicle')
   if (f.categoria) query = query.eq('category_code', f.categoria)
   if (f.version === 'borrador') query = query.in('revision_status', ['draft', 'changes_requested'])
   if (f.version === 'en-revision') query = query.eq('revision_status', 'submitted')
@@ -29,7 +30,61 @@ export async function listInventory(db: TypedSupabaseClient, f: InventoryFilters
     .order('asset_id')
     .range(from, from + INVENTORY_PAGE_SIZE - 1)
   if (error && error.code !== 'PGRST103') return null
-  return { rows: data ?? [], total: count ?? 0 }
+  const rows = data ?? []
+  return { rows, total: count ?? 0, extras: await inventoryExtras(db, rows) }
+}
+
+export interface InventoryExtras {
+  readonly place: string | null
+  /** First photo of the latest version, through the private preview route. */
+  readonly photo: string | null
+  /** The owner who hired the service for this machine, from its service order. */
+  readonly client: { readonly name: string; readonly id: string } | null
+}
+
+/**
+ * What the list shows besides the inventory view: place, cover photo and the client. Secondary:
+ * if it fails, the list is still shown without it.
+ */
+async function inventoryExtras(
+  db: TypedSupabaseClient,
+  rows: readonly { asset_id: string; latest_revision_id: string }[],
+): Promise<ReadonlyMap<string, InventoryExtras>> {
+  if (rows.length === 0) return new Map()
+  const [revisions, items] = await Promise.all([
+    db
+      .from('asset_revisions')
+      .select(
+        'id, asset_id, location_city, location_department, revision_media(media_id, position)',
+      )
+      .in(
+        'id',
+        rows.map((r) => r.latest_revision_id),
+      ),
+    db
+      .from('service_item_board')
+      .select('asset_id, client_name, prospect_id, position, order_reference')
+      .in(
+        'asset_id',
+        rows.map((r) => r.asset_id),
+      ),
+  ])
+  const clients = new Map<string, { name: string; id: string }>()
+  for (const item of items.data ?? [])
+    if (item.asset_id) clients.set(item.asset_id, { name: item.client_name, id: item.prospect_id })
+  return new Map(
+    (revisions.data ?? []).map((r) => {
+      const cover = [...r.revision_media].sort((a, b) => a.position - b.position)[0]
+      return [
+        r.asset_id,
+        {
+          place: [r.location_city, r.location_department].filter(Boolean).join(', ') || null,
+          photo: cover ? `/admin/fotos/${cover.media_id}` : null,
+          client: clients.get(r.asset_id) ?? null,
+        },
+      ]
+    }),
+  )
 }
 export type InventoryRow = NonNullable<Awaited<ReturnType<typeof listInventory>>>['rows'][number]
 
