@@ -94,3 +94,17 @@ Las banderas de Vercel (`TLV_ENABLE_*`) son la **segunda llave**: ver [deploymen
 - **Vercel por dentro** (variables, rama de producción, SHA activo, protección): no hay CLI ni sesión. La lista está en [deployment-status.md](deployment-status.md) §5.
 - **Configuración de Auth del proyecto alojado** (registro abierto, TOTP, URL del sitio): solo en el *dashboard* de Supabase.
 - **Datos de producción**: no se leyeron. El catálogo público está vacío; si hay cuentas o borradores, no se sabe.
+
+## 6. Actualización del 29/12/2026 (solo lectura)
+
+| Control | Resultado |
+| --- | --- |
+| Rama local | `rfc-006.1-owner-acquisition` @ `6f2558f`, limpia, 0 adelante y 0 atrás de `origin` |
+| GitHub | Juanjo publicó la rama el 29/12 (`7025e99` → `6f2558f`). `main` y `rfc-004-inventory-marketplace` siguen en `dcc816f`. Sin PR de la rama, así que sin CI |
+| Vercel, *preview* | Construyó `6f2558f` el 29/12 a las 18:54 UTC (*status* `success`). Su URL y sus variables solo se ven con sesión de Vercel: **no se pudo comprobar a qué base apunta** |
+| Vercel, producción | `te-lo-vendo-yo.vercel.app` 200; CSP con `bzggkesckrblfwgtwidt` y sin `unsafe-*`; `/cuenta` y `/admin/captacion` 404 (banderas apagadas) |
+| Supabase, producción | `ACTIVE_HEALTHY`; `migration list --remote`: 11 de 26, última `20261221120000`, ninguna solo remota. Sin cambios desde el 22/12 |
+| Supabase, Staging | Sigue sin existir |
+| Despliegues anteriores | Las *previews* de `7025e99` y `6f2558f` conservan las variables con que se construyeron. Si el paso 0 no se hizo antes del 29/12, **R-1 está activo** en las dos |
+
+R-1 pasa de «riesgo antes del *push*» a «revisar ya»: la rama se publicó. El procedimiento de la demo en línea está en [online-demo-procedure.md](online-demo-procedure.md).
