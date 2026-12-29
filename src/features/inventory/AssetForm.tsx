@@ -1,7 +1,12 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import { CONDITION_LABELS, FUEL_LABELS, TRANSMISSION_LABELS } from '@/domain/inventory/labels'
+import {
+  CONDITION_LABELS,
+  DRIVETRAIN_LABELS,
+  FUEL_LABELS,
+  TRANSMISSION_LABELS,
+} from '@/domain/inventory/labels'
 import { COLOMBIAN_DEPARTMENTS } from '@/domain/smart-listing/categories'
 import { Button } from '@/ui/Button'
 import { FormField } from '@/ui/FormField'
@@ -124,6 +129,22 @@ export function AssetForm({
             <FormField id="attachments" label="Implementos incluidos" error={error('attachments')}>
               <Input name="attachments" defaultValue={v.attachments} maxLength={500} />
             </FormField>
+            <FormField
+              id="engine_model"
+              label="Modelo del motor"
+              error={error('engine_model')}
+              hint="Solo si está verificado en la placa o la ficha del fabricante"
+            >
+              <Input name="engine_model" defaultValue={v.engine_model} maxLength={60} />
+            </FormField>
+            <FormField
+              id="net_power_kw"
+              label="Potencia neta (kW)"
+              error={error('net_power_kw')}
+              hint="De la ficha del fabricante. Si no se sabe, dejalo vacío"
+            >
+              <Input name="net_power_kw" defaultValue={v.net_power_kw} inputMode="numeric" />
+            </FormField>
           </>
         ) : (
           <>
@@ -145,6 +166,22 @@ export function AssetForm({
               <Select name="fuel" defaultValue={v.fuel}>
                 <Options labels={FUEL_LABELS} empty="Elegí uno" />
               </Select>
+            </FormField>
+            <FormField id="drivetrain" label="Tracción" error={error('drivetrain')}>
+              <Select name="drivetrain" defaultValue={v.drivetrain}>
+                <Options labels={DRIVETRAIN_LABELS} empty="Sin informar" />
+              </Select>
+            </FormField>
+            <FormField
+              id="engine_cc"
+              label="Cilindrada (cm³)"
+              error={error('engine_cc')}
+              hint="Si no se sabe, dejalo vacío"
+            >
+              <Input name="engine_cc" defaultValue={v.engine_cc} inputMode="numeric" />
+            </FormField>
+            <FormField id="color" label="Color" error={error('color')}>
+              <Input name="color" defaultValue={v.color} maxLength={40} />
             </FormField>
           </>
         )}

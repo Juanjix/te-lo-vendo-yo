@@ -27,8 +27,8 @@ export function CorrectionsForm({
   const next = useRef(1)
   const other: readonly OwnerField[] =
     kind === 'machinery'
-      ? ['mileage_km', 'transmission', 'fuel']
-      : ['hours_used', 'operating_weight_kg', 'attachments']
+      ? ['mileage_km', 'transmission', 'fuel', 'drivetrain', 'engine_cc', 'color']
+      : ['hours_used', 'operating_weight_kg', 'attachments', 'engine_model', 'net_power_kw']
   const fields = Object.entries(FIELD_TARGETS).filter(([k]) => !other.includes(k as OwnerField))
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5" data-testid="corrections-form">

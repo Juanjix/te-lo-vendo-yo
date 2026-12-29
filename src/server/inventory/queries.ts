@@ -138,7 +138,7 @@ export async function loadAsset(db: TypedSupabaseClient, id: string) {
       db
         .from('asset_revisions')
         .select(
-          '*, machinery_specs(hours_used, operating_weight_kg, attachments), vehicle_specs(mileage_km, transmission, fuel, documents_up_to_date), revision_media(media_id, slot_id, position)',
+          '*, machinery_specs(hours_used, operating_weight_kg, attachments, engine_model, net_power_kw), vehicle_specs(mileage_km, transmission, fuel, documents_up_to_date, drivetrain, engine_cc, color), revision_media(media_id, slot_id, position)',
         )
         .eq('asset_id', id)
         .order('revision_number', { ascending: false }),

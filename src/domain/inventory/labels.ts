@@ -35,6 +35,13 @@ export const FUEL_LABELS = {
 } as const
 export type FuelCode = keyof typeof FUEL_LABELS
 
+export const DRIVETRAIN_LABELS = {
+  '4x2': '4x2',
+  '4x4': '4x4',
+  awd: 'Tracción integral (AWD)',
+} as const
+export type DrivetrainCode = keyof typeof DRIVETRAIN_LABELS
+
 export const KIND_LABELS = { machinery: 'Maquinaria', vehicle: 'Vehículo' } as const
 
 export const AVAILABILITY_LABELS = {

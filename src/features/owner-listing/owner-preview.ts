@@ -1,6 +1,7 @@
 import { suggestTitle, type OwnerValues } from '@/domain/listing/owner-draft'
 import {
   CONDITION_LABELS,
+  DRIVETRAIN_LABELS,
   FUEL_LABELS,
   MAINTENANCE_LABELS,
   OPERATING_STATE_LABELS,
@@ -15,6 +16,8 @@ const digits = (value: string) => {
   return only ? Number(only) : null
 }
 const labelOf = (labels: Readonly<Record<string, string>>, value: string) => labels[value] ?? null
+/** Optional data: without an answer there is no row (never «Sin completar»). */
+const optional = (label: string, value: string) => (value ? [{ label, value }] : [])
 
 export const ownerPhotoUrl = (id: string, large = false) =>
   `/cuenta/fotos/${id}${large ? '?t=g' : ''}`
@@ -60,6 +63,8 @@ export function ownerPreview(input: {
             ...(v.attachments.trim()
               ? [{ label: 'Implementos', value: v.attachments.trim() }]
               : []),
+            ...optional('Motor', v.engine_model.trim()),
+            ...optional('Potencia neta', v.net_power_kw.trim() && `${v.net_power_kw.trim()} kW`),
           ]
         : [
             {
@@ -67,6 +72,9 @@ export function ownerPreview(input: {
               value: labelOf(TRANSMISSION_LABELS, v.transmission) ?? PENDING,
             },
             { label: 'Combustible', value: labelOf(FUEL_LABELS, v.fuel) ?? PENDING },
+            ...optional('Tracción', labelOf(DRIVETRAIN_LABELS, v.drivetrain) ?? ''),
+            ...optional('Cilindrada', v.engine_cc.trim() && `${v.engine_cc.trim()} cm³`),
+            ...optional('Color', v.color.trim()),
           ]),
     ],
     description: v.description,

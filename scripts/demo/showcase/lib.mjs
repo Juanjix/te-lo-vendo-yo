@@ -170,11 +170,17 @@ export function draftContent(asset) {
     content.usage_unknown = asset.hours_used == null
     content.operating_weight_kg = asset.operating_weight_kg ?? null
     content.attachments = asset.attachments ?? ''
+    // Optional technical data: only what the dataset verified; missing stays empty.
+    content.engine_model = asset.engine_model ?? ''
+    content.net_power_kw = asset.net_power_kw ?? null
   } else {
     content.mileage_km = asset.mileage_km
     content.transmission = asset.transmission
     content.fuel = asset.fuel
     content.documents_up_to_date = asset.documents_up_to_date
+    content.drivetrain = asset.drivetrain ?? null
+    content.engine_cc = asset.engine_cc ?? null
+    content.color = asset.color ?? ''
   }
   return content
 }

@@ -1042,23 +1042,29 @@ export type Database = {
       machinery_specs: {
         Row: {
           attachments: string
+          engine_model: string | null
           hours_used: number | null
           kind: Database['public']['Enums']['asset_kind']
+          net_power_kw: number | null
           operating_weight_kg: number | null
           revision_id: string
         }
         ComputedFields: never
         Insert: {
           attachments?: string
+          engine_model?: string | null
           hours_used?: number | null
           kind?: Database['public']['Enums']['asset_kind']
+          net_power_kw?: number | null
           operating_weight_kg?: number | null
           revision_id: string
         }
         Update: {
           attachments?: string
+          engine_model?: string | null
           hours_used?: number | null
           kind?: Database['public']['Enums']['asset_kind']
+          net_power_kw?: number | null
           operating_weight_kg?: number | null
           revision_id?: string
         }
@@ -2966,7 +2972,10 @@ export type Database = {
       }
       vehicle_specs: {
         Row: {
+          color: string | null
           documents_up_to_date: boolean | null
+          drivetrain: Database['public']['Enums']['drivetrain'] | null
+          engine_cc: number | null
           fuel: Database['public']['Enums']['fuel'] | null
           kind: Database['public']['Enums']['asset_kind']
           mileage_km: number | null
@@ -2975,7 +2984,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          color?: string | null
           documents_up_to_date?: boolean | null
+          drivetrain?: Database['public']['Enums']['drivetrain'] | null
+          engine_cc?: number | null
           fuel?: Database['public']['Enums']['fuel'] | null
           kind?: Database['public']['Enums']['asset_kind']
           mileage_km?: number | null
@@ -2983,7 +2995,10 @@ export type Database = {
           transmission?: Database['public']['Enums']['transmission'] | null
         }
         Update: {
+          color?: string | null
           documents_up_to_date?: boolean | null
+          drivetrain?: Database['public']['Enums']['drivetrain'] | null
+          engine_cc?: number | null
           fuel?: Database['public']['Enums']['fuel'] | null
           kind?: Database['public']['Enums']['asset_kind']
           mileage_km?: number | null
@@ -3350,9 +3365,13 @@ export type Database = {
           brand: string
           category_code: string
           category_label: string
+          color: string | null
           condition: Database['public']['Enums']['asset_condition'] | null
           currency: string
           description: string
+          drivetrain: Database['public']['Enums']['drivetrain'] | null
+          engine_cc: number | null
+          engine_model: string | null
           first_published_at: string
           fuel: Database['public']['Enums']['fuel'] | null
           hours_used: number | null
@@ -3364,6 +3383,7 @@ export type Database = {
           maintenance: Database['public']['Enums']['maintenance_records'] | null
           mileage_km: number | null
           model: string
+          net_power_kw: number | null
           operating_state: Database['public']['Enums']['operating_state'] | null
           operating_weight_kg: number | null
           price_cop: number | null
@@ -4247,6 +4267,7 @@ export type Database = {
       buyer_qualification: 'unreviewed' | 'qualified' | 'not_qualified'
       commission_method: 'percentage' | 'fixed' | 'manual'
       commission_status: 'estimated' | 'agreed' | 'confirmed' | 'void'
+      drivetrain: '4x2' | '4x4' | 'awd'
       follow_up_kind: 'call' | 'whatsapp' | 'email' | 'visit' | 'other'
       follow_up_status: 'pending' | 'done' | 'cancelled'
       fuel: 'gasoline' | 'diesel' | 'hybrid' | 'electric' | 'gas'
@@ -4441,6 +4462,7 @@ export const Constants = {
       buyer_qualification: ['unreviewed', 'qualified', 'not_qualified'],
       commission_method: ['percentage', 'fixed', 'manual'],
       commission_status: ['estimated', 'agreed', 'confirmed', 'void'],
+      drivetrain: ['4x2', '4x4', 'awd'],
       follow_up_kind: ['call', 'whatsapp', 'email', 'visit', 'other'],
       follow_up_status: ['pending', 'done', 'cancelled'],
       fuel: ['gasoline', 'diesel', 'hybrid', 'electric', 'gas'],

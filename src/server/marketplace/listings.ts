@@ -8,6 +8,7 @@ import {
 } from '@/domain/inventory/catalog-query'
 import {
   CONDITION_LABELS,
+  DRIVETRAIN_LABELS,
   FUEL_LABELS,
   MAINTENANCE_LABELS,
   OPERATING_STATE_LABELS,
@@ -67,6 +68,20 @@ function toListing(row: ListingRow, media: readonly MediaRow[]): PublicListing |
     machinery
       ? { label: 'Implementos', value: row.attachments }
       : { label: 'Combustible', value: row.fuel && FUEL_LABELS[row.fuel] },
+    // Optional technical data: shown only when the owner or the team reported it.
+    ...(machinery
+      ? [
+          { label: 'Motor', value: row.engine_model },
+          {
+            label: 'Potencia neta',
+            value: row.net_power_kw && `${formatCop(row.net_power_kw)} kW`,
+          },
+        ]
+      : [
+          { label: 'Tracción', value: row.drivetrain && DRIVETRAIN_LABELS[row.drivetrain] },
+          { label: 'Cilindrada', value: row.engine_cc && `${formatCop(row.engine_cc)} cm³` },
+          { label: 'Color', value: row.color },
+        ]),
   ].flatMap((s) => (s.value ? [{ label: s.label, value: s.value }] : []))
 
   return {

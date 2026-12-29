@@ -22,6 +22,7 @@ import {
 import { ownerListingState, type ListingFacts } from '@/domain/listing/owner-state'
 import { assessPhoto, differenceHash, hashDistance, isDuplicate } from '@/domain/media/quality'
 import { photoSlotsFor } from '@/domain/smart-listing/photo-slots'
+import { ownerPreview } from '@/features/owner-listing/owner-preview'
 
 const EMPTY = Object.fromEntries(OWNER_FIELDS.map((f) => [f, ''])) as OwnerValues
 const NOW = new Date('2026-12-21T12:00:00Z')
@@ -259,5 +260,85 @@ describe('avisos automáticos sobre una foto', () => {
     expect(hashDistance(hash, hash)).toBe(0)
     expect(isDuplicate(hash, [hash])).toBe(true)
     expect(isDuplicate(hash, [null, '0000000000000000'])).toBe(false)
+  })
+})
+
+describe('ficha técnica opcional (tracción, cilindrada, color, motor, potencia)', () => {
+  it('guarda los datos técnicos del vehículo y deja vacío lo que no se sabe', () => {
+    const { patch, errors } = parseOwnerPatch(
+      'vehicle',
+      { drivetrain: '4x4', engine_cc: '2.393', color: ' Plata ' },
+      NOW,
+    )
+    expect(errors).toEqual({})
+    expect(patch).toEqual({ drivetrain: '4x4', engine_cc: 2393, color: 'Plata' })
+    expect(
+      parseOwnerPatch('vehicle', { drivetrain: '', engine_cc: '', color: '' }, NOW).patch,
+    ).toEqual({ drivetrain: null, engine_cc: null, color: '' })
+  })
+  it('rechaza valores fuera de la lista o del rango, sin perder el resto', () => {
+    const { patch, errors } = parseOwnerPatch(
+      'vehicle',
+      { drivetrain: '6x6', engine_cc: '10', color: 'Rojo' },
+      NOW,
+    )
+    expect(Object.keys(errors).sort()).toEqual(['drivetrain', 'engine_cc'])
+    expect(patch).toEqual({ color: 'Rojo' })
+    expect(Object.keys(parseOwnerPatch('machinery', { net_power_kw: '0' }, NOW).errors)).toEqual([
+      'net_power_kw',
+    ])
+    expect(
+      parseOwnerPatch('machinery', { engine_model: 'x'.repeat(61) }, NOW).errors,
+    ).toHaveProperty('engine_model')
+  })
+  it('guarda motor y potencia de la máquina', () => {
+    expect(
+      parseOwnerPatch('machinery', { engine_model: 'Cat C4.4', net_power_kw: '109' }, NOW).patch,
+    ).toEqual({ engine_model: 'Cat C4.4', net_power_kw: 109 })
+  })
+  it('nunca cruza los campos técnicos entre categorías', () => {
+    expect(
+      parseOwnerPatch('machinery', { drivetrain: '4x4', engine_cc: '2000', color: 'Azul' }, NOW)
+        .patch,
+    ).toEqual({})
+    expect(
+      parseOwnerPatch('vehicle', { engine_model: 'X', net_power_kw: '100' }, NOW).patch,
+    ).toEqual({})
+    expect(changedValues('machinery', { ...machine, color: 'Azul' }, machine)).toEqual({})
+  })
+  it('no los inventa en la descripción sugerida', () => {
+    const text = suggestDescription('machinery', { ...machine, engine_model: 'Cat C4.4' })
+    expect(text).not.toContain('C4.4')
+    expect(text).not.toMatch(/kW|cm³|tracción/i)
+  })
+})
+
+describe('vista previa del propietario: datos técnicos opcionales', () => {
+  const preview = (values: OwnerValues, kind: 'machinery' | 'vehicle') =>
+    ownerPreview({
+      kind,
+      reference: 'TLV-0001',
+      categoryLabel: 'X',
+      values,
+      photos: [],
+      slots: [],
+    }).specs.map((s) => `${s.label}: ${s.value}`)
+  it('sin dato no hay fila (ni «Sin completar»)', () => {
+    const rows = preview(machine, 'machinery')
+    expect(rows.some((r) => /Motor|Potencia/.test(r))).toBe(false)
+  })
+  it('muestra lo informado con su unidad', () => {
+    expect(
+      preview({ ...machine, engine_model: 'Cat C4.4', net_power_kw: '109' }, 'machinery'),
+    ).toEqual(expect.arrayContaining(['Motor: Cat C4.4', 'Potencia neta: 109 kW']))
+    const car = { ...EMPTY, drivetrain: 'awd', engine_cc: '1.998', color: 'Blanco' }
+    const rows = preview(car, 'vehicle')
+    expect(rows).toEqual(
+      expect.arrayContaining([
+        'Tracción: Tracción integral (AWD)',
+        'Cilindrada: 1.998 cm³',
+        'Color: Blanco',
+      ]),
+    )
   })
 })

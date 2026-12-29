@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import {
   CONDITION_LABELS,
+  DRIVETRAIN_LABELS,
   FUEL_LABELS,
   MAINTENANCE_LABELS,
   OPERATING_STATE_LABELS,
@@ -225,6 +226,21 @@ export function DataStep({
             hint="Por ejemplo: balde de 1 m³ y martillo."
             maxLength={300}
           />
+          <Text
+            draft={draft}
+            field="engine_model"
+            label="Modelo del motor"
+            hint="Solo si lo leíste en la placa del motor o en el manual. Si no, dejalo vacío."
+            maxLength={60}
+          />
+          <Text
+            draft={draft}
+            field="net_power_kw"
+            label="Potencia neta en kW"
+            hint="De la ficha del fabricante. Si no la sabés, dejala vacía."
+            numeric
+            maxLength={5}
+          />
         </>
       ) : (
         <>
@@ -242,6 +258,16 @@ export function DataStep({
             label="¿Tiene los papeles al día?"
             options={{ yes: 'Sí', no: 'No' }}
           />
+          <Options draft={draft} field="drivetrain" label="Tracción" options={DRIVETRAIN_LABELS} />
+          <Text
+            draft={draft}
+            field="engine_cc"
+            label="Cilindrada en cm³"
+            hint="Está en la tarjeta de propiedad. Si no la sabés, dejala vacía."
+            numeric
+            maxLength={6}
+          />
+          <Text draft={draft} field="color" label="Color" maxLength={40} />
         </>
       )}
     </div>

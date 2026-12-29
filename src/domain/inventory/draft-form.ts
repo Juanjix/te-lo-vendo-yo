@@ -9,10 +9,12 @@ import { parseCopAmount, V5_LISTING_PRICE_RANGE } from '../validation/money'
 import { sanitizeText } from '../validation/text'
 import {
   CONDITION_LABELS,
+  DRIVETRAIN_LABELS,
   FUEL_LABELS,
   TRANSMISSION_LABELS,
   type AssetKindCode,
   type ConditionCode,
+  type DrivetrainCode,
   type FuelCode,
   type TransmissionCode,
 } from './labels'
@@ -35,10 +37,15 @@ export interface DraftContent {
   hours_used?: number | null
   operating_weight_kg?: number | null
   attachments?: string
+  engine_model?: string
+  net_power_kw?: number | null
   mileage_km?: number | null
   transmission?: TransmissionCode | null
   fuel?: FuelCode | null
   documents_up_to_date?: boolean | null
+  drivetrain?: DrivetrainCode | null
+  engine_cc?: number | null
+  color?: string
   serial_or_vin: string | null
   plate: string | null
   private_address: string | null
@@ -140,6 +147,13 @@ export function parseAssetDraft(
       'Escribí el peso en kilos, entre 100 y 1.000.000.',
     )
     content.attachments = text('attachments', 500, 'Implementos')
+    content.engine_model = text('engine_model', 60, 'Modelo del motor')
+    content.net_power_kw = integer(
+      'net_power_kw',
+      1,
+      2000,
+      'Escribí la potencia neta en kW, entre 1 y 2000.',
+    )
   } else {
     content.mileage_km = integer(
       'mileage_km',
@@ -151,6 +165,14 @@ export function parseAssetDraft(
     content.fuel = choice('fuel', FUEL_LABELS)
     content.documents_up_to_date =
       raw.documents_up_to_date === 'yes' ? true : raw.documents_up_to_date === 'no' ? false : null
+    content.drivetrain = choice('drivetrain', DRIVETRAIN_LABELS)
+    content.engine_cc = integer(
+      'engine_cc',
+      50,
+      20_000,
+      'Escribí la cilindrada en centímetros cúbicos, entre 50 y 20.000.',
+    )
+    content.color = text('color', 40, 'Color')
   }
 
   return Object.keys(errors).length > 0 ? { ok: false, errors } : { ok: true, content }

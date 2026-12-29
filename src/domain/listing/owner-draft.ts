@@ -24,8 +24,13 @@ export const OWNER_FIELDS = [
   'transmission',
   'fuel',
   'documents_up_to_date',
+  'drivetrain',
+  'engine_cc',
+  'color',
   'operating_weight_kg',
   'attachments',
+  'engine_model',
+  'net_power_kw',
   'operating_state',
   'condition',
   'usage_unknown',
@@ -51,8 +56,16 @@ const GROUPS: readonly (readonly OwnerField[])[] = [
 ]
 
 const FIELDS_OF_KIND: Record<AssetKindCode, readonly OwnerField[]> = {
-  machinery: ['hours_used', 'operating_weight_kg', 'attachments'],
-  vehicle: ['mileage_km', 'transmission', 'fuel', 'documents_up_to_date'],
+  machinery: ['hours_used', 'operating_weight_kg', 'attachments', 'engine_model', 'net_power_kw'],
+  vehicle: [
+    'mileage_km',
+    'transmission',
+    'fuel',
+    'documents_up_to_date',
+    'drivetrain',
+    'engine_cc',
+    'color',
+  ],
 }
 const otherKind = (kind: AssetKindCode): AssetKindCode =>
   kind === 'machinery' ? 'vehicle' : 'machinery'

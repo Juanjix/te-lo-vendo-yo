@@ -61,7 +61,7 @@ export async function loadMyListing(db: TypedSupabaseClient, userId: string, id:
       db
         .from('asset_revisions')
         .select(
-          '*, machinery_specs(hours_used, operating_weight_kg, attachments), vehicle_specs(mileage_km, transmission, fuel, documents_up_to_date), revision_media(slot_id, position, asset_media(id, width, height, quality_flags)), revision_corrections(id, target_kind, target, message, resolved_at, created_at)',
+          '*, machinery_specs(hours_used, operating_weight_kg, attachments, engine_model, net_power_kw), vehicle_specs(mileage_km, transmission, fuel, documents_up_to_date, drivetrain, engine_cc, color), revision_media(slot_id, position, asset_media(id, width, height, quality_flags)), revision_corrections(id, target_kind, target, message, resolved_at, created_at)',
         )
         .eq('asset_id', id)
         .order('revision_number', { ascending: false })
@@ -120,6 +120,11 @@ export async function loadMyListing(db: TypedSupabaseClient, userId: string, id:
     documents_up_to_date: docs == null ? '' : docs ? 'yes' : 'no',
     operating_weight_kg: number(m?.operating_weight_kg),
     attachments: text(m?.attachments),
+    engine_model: text(m?.engine_model),
+    net_power_kw: number(m?.net_power_kw),
+    drivetrain: text(v?.drivetrain),
+    engine_cc: number(v?.engine_cc),
+    color: text(v?.color),
     operating_state: text(r.operating_state),
     condition: text(r.condition),
     usage_unknown: yes(r.usage_unknown),
