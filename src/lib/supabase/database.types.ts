@@ -39,6 +39,7 @@ export type Database = {
           mime_type: string
           object_path: string
           perceptual_hash: string | null
+          public_max_width: number | null
           public_object_path: string | null
           quality_flags: string[]
           status: Database['public']['Enums']['media_status']
@@ -56,6 +57,7 @@ export type Database = {
           mime_type: string
           object_path: string
           perceptual_hash?: string | null
+          public_max_width?: number | null
           public_object_path?: string | null
           quality_flags?: string[]
           status?: Database['public']['Enums']['media_status']
@@ -72,6 +74,7 @@ export type Database = {
           mime_type?: string
           object_path?: string
           perceptual_hash?: string | null
+          public_max_width?: number | null
           public_object_path?: string | null
           quality_flags?: string[]
           status?: Database['public']['Enums']['media_status']
@@ -3341,6 +3344,7 @@ export type Database = {
           height: number | null
           mime_type: string
           position: number
+          public_max_width: number | null
           public_object_path: string | null
           slot_id: string | null
           slot_title: string | null

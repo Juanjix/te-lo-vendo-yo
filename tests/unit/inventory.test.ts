@@ -9,7 +9,7 @@ import {
 import { parseAssetDraft, sanitizeParagraphs } from '@/domain/inventory/draft-form'
 import { inventoryQuery, parseInventoryFilters } from '@/domain/inventory/inventory-query'
 import { missingFieldErrors } from '@/domain/inventory/labels'
-import { publicPhotoUrls } from '@/domain/inventory/public-media'
+import { publicPhotoUrls, publicWidthsFor } from '@/domain/inventory/public-media'
 import { classifyWorkflowError } from '@/domain/workflow/errors'
 
 const NOW = new Date('2026-12-20T12:00:00Z')
@@ -146,6 +146,23 @@ describe('contact and photos', () => {
     expect(publicPhotoUrls('https://x.co', 'a/m/1600.webp', 800).srcSet).toMatch(
       /480\.webp 480w, .*960\.webp 800w$/,
     )
+  })
+
+  it('offers 2400 only when the database recorded it', () => {
+    const recorded = publicPhotoUrls('https://x.co', 'a/m/1600.webp', 2400, 2400)
+    expect(recorded.srcSet).toMatch(/1600\.webp 1600w, .*2400\.webp 2400w$/)
+    expect(recorded.large).toMatch(/2400\.webp$/)
+    const older = publicPhotoUrls('https://x.co', 'a/m/1600.webp', 2400, 1600)
+    expect(older.srcSet).not.toContain('2400')
+    expect(older.large).toMatch(/1600\.webp$/)
+    expect(publicPhotoUrls('https://x.co', 'a/m/1600.webp', 2000, 2400).srcSet).toMatch(
+      /2400\.webp 2000w$/,
+    )
+  })
+
+  it('prepares 2400 only from a master wider than 1600', () => {
+    expect(publicWidthsFor(1600)).toEqual([480, 960, 1600])
+    expect(publicWidthsFor(1601)).toEqual([480, 960, 1600, 2400])
   })
 
   it('has a message for every new workflow error', () => {

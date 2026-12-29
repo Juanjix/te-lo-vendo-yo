@@ -1,6 +1,6 @@
 import 'server-only'
 import sharp from 'sharp'
-import { PUBLIC_WIDTHS } from '@/domain/inventory/public-media'
+import { publicWidthsFor, WIDE_WIDTH } from '@/domain/inventory/public-media'
 import { assessPhoto, differenceHash, type QualityFlag } from '@/domain/media/quality'
 
 /**
@@ -51,12 +51,12 @@ export async function processPhoto(input: Buffer): Promise<ProcessedPhoto> {
 /** Decodes the master once: that is most of the cost, and Vercel gives one vCPU per publication. */
 export async function publicVariants(master: Buffer): Promise<{ width: number; data: Buffer }[]> {
   const { data, info } = await sharp(master, DECODE)
-    .resize({ width: Math.max(...PUBLIC_WIDTHS), withoutEnlargement: true })
+    .resize({ width: WIDE_WIDTH, withoutEnlargement: true })
     .raw()
     .toBuffer({ resolveWithObject: true })
   const raw = { width: info.width, height: info.height, channels: info.channels }
   return Promise.all(
-    PUBLIC_WIDTHS.map(async (width) => ({
+    publicWidthsFor(info.width).map(async (width) => ({
       width,
       data: await sharp(data, { raw })
         .resize({ width, withoutEnlargement: true })

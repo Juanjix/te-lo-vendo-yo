@@ -111,7 +111,7 @@ function toListing(row: ListingRow, media: readonly MediaRow[]): PublicListing |
     },
     media: media.flatMap((m, index) => {
       if (!m.public_object_path || !m.width || !m.height) return []
-      const urls = publicPhotoUrls(origin, m.public_object_path, m.width)
+      const urls = publicPhotoUrls(origin, m.public_object_path, m.width, m.public_max_width)
       const caption = m.slot_title ?? `Foto ${index + 1}`
       return [
         {

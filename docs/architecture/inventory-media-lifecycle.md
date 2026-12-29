@@ -37,7 +37,7 @@ La regla vive en la base (RLS, RPC y políticas de Storage). La interfaz solo la
 | Subir | `POST /admin/inventario/[id]/fotos` | Sesión → mismo origen → máximo 4 MB → decodificar y recodificar a WebP. Se ignoran el nombre y el MIME; se eliminan EXIF y GPS. Mínimo 600 × 400, máximo 2400 px. |
 | Original privado | `asset-drafts/staff/{activo}/{versión}/photos/{uuid}.webp` | Sin acceso anónimo. El staff lo ve por `/admin/fotos/[id]`, que valida la sesión en cada pedido. |
 | Ordenar y clasificar | RPC `arrange_managed_media` | La primera es la portada. Las tomas internas (placa, documentos) no se publican nunca. |
-| Promover | al publicar | Genera `listing-media/{activo}/{foto}/{480,960,1600}.webp`. La política de Storage solo acepta variantes de fotos de una versión aprobada y autorizada. |
+| Promover | al publicar | Genera `listing-media/{activo}/{foto}/{480,960,1600}.webp` y, si la foto maestra mide más de 1600 px de ancho, también `2400.webp` (migración `20261229110000`). Las tres primeras son obligatorias; la de 2400 queda registrada en `asset_media.public_max_width` y la página solo la ofrece si existe. La política de Storage solo acepta variantes de fotos de una versión aprobada y autorizada. **Orden de despliegue:** la migración antes que la aplicación. |
 | Limpiar | al publicar (salga bien o mal), al retirar y al abrir el panel | Se borran las públicas que ninguna publicación usa. |
 
 - **Sin clave privilegiada:** todo corre con la sesión del staff que ingresó.

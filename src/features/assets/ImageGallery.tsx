@@ -183,6 +183,8 @@ export function ImageGallery({
           <div className="relative grid min-h-0 flex-1 place-items-center px-4 pb-4">
             <Picture
               src={current.large ?? current.src}
+              {...(current.srcSet ? { srcSet: current.srcSet } : {})}
+              sizes="100vw"
               alt={current.alt}
               width={current.width}
               height={current.height}
