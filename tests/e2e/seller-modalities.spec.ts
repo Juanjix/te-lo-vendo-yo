@@ -40,6 +40,9 @@ test.describe('Vender: dos modalidades', () => {
   test('el pedido de asesoría marca lo que falta y no dice que llegó si no se guardó', async ({
     page,
   }) => {
+    // Written for the suite without a database (the save must fail). With the real stack the
+    // request is stored, which owner-acquisition.spec.ts covers.
+    test.skip(process.env.TLV_E2E_SUPABASE === '1', 'escrita para el modo sin base de datos')
     await page.goto('/vender/asesoria')
     await page.getByRole('button', { name: 'Pedir que me llamen' }).click()
     await expect(page.getByRole('alert').first()).toContainText('Revisá los datos marcados')
