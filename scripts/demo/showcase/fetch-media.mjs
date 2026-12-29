@@ -4,7 +4,7 @@
  *   node scripts/demo/showcase/fetch-media.mjs [--out .demo-media/showcase]
  *
  * Reads scripts/demo/dataset/media-manifest.json: every photo is a licensed Wikimedia Commons file,
- * downloaded once at 1920 px. Then, on this computer: the privacy crop and blurs the manifest lists
+ * downloaded once at 2560 px (or its original size, if smaller). Then, on this computer: the privacy crop and blurs the manifest lists
  * (plates, faces, serial plates), and a re-encode that keeps no EXIF, GPS or other metadata. The app
  * re-encodes again to WebP when the photo is uploaded. Nothing here is stored in Git.
  */
@@ -22,10 +22,10 @@ mkdirSync(out, { recursive: true })
 mkdirSync(originals, { recursive: true })
 
 async function download(url) {
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const response = await fetch(url, { headers: { 'User-Agent': UA } })
     if (response.ok) return Buffer.from(await response.arrayBuffer())
-    await sleep(8000 * (attempt + 1))
+    await sleep(30000 * (attempt + 1)) // 429 from Commons: back off
   }
   throw new Error(`No se pudo descargar ${url}`)
 }
@@ -83,12 +83,17 @@ async function softBlur(buffer, region, width, height) {
 }
 
 const manifest = load('media-manifest')
+const hash = (value) => createHash('sha1').update(value).digest('hex').slice(0, 10)
+// What each prepared file was made from: a changed source, crop or blur prepares it again.
+const keysFile = `${out}/.keys.json`
+const keys = existsSync(keysFile) ? JSON.parse(readFileSync(keysFile, 'utf8')) : {}
 let made = 0
 for (const photo of manifest.photos) {
   const file = `${out}/${photo.id}.jpg`
-  if (existsSync(file)) continue
-  // Originals are kept once in .demo-media/originals: a second preparation downloads nothing.
-  const cached = `${originals}/${photo.id}.jpg`
+  const key = hash(JSON.stringify([photo.download, photo.crop ?? null, photo.blur ?? []]))
+  if (existsSync(file) && keys[photo.id] === key) continue
+  // Originals are kept once per source URL in .demo-media/originals: preparing again downloads nothing.
+  const cached = `${originals}/${photo.id}-${hash(photo.download)}.jpg`
   const fetched = !existsSync(cached)
   const original = fetched ? await download(photo.download) : readFileSync(cached)
   if (fetched) writeFileSync(cached, original)
@@ -107,9 +112,11 @@ for (const photo of manifest.photos) {
     .jpeg({ quality: 86, mozjpeg: true })
     .toBuffer()
   writeFileSync(file, result)
+  keys[photo.id] = key
+  writeFileSync(keysFile, JSON.stringify(keys, null, 2))
   made++
   console.log(`· ${photo.id} (${Math.round(result.length / 1024)} KB)`)
-  if (fetched) await sleep(2500)
+  if (fetched) await sleep(5000)
 }
 const digest = createHash('sha1').update(JSON.stringify(manifest.photos)).digest('hex').slice(0, 8)
 console.log(`Listo: ${made} fotos nuevas en ${out} (manifiesto ${digest}).`)

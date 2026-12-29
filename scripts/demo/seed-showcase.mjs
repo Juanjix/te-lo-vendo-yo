@@ -106,7 +106,9 @@ async function ensureAsset(asset, stage) {
 
 async function uploadPhotos(asset, assetId, revision, stage) {
   const photos = photosOf(asset.key)
-  if (photos.length < 3) throw new Error(`${asset.title}: el manifiesto tiene menos de 3 fotos.`)
+  // The target is 3 to 5 views of the same unit. Free-licensed sets of left-hand-drive units often have
+  // only front and rear (Product Experience V1, milestone 2), so 2 is the floor; never a single photo.
+  if (photos.length < 2) throw new Error(`${asset.title}: el manifiesto tiene menos de 2 fotos.`)
   const present = await db.read('revision_media', `revision_id=${eq(revision)}&select=media_id`)
   for (const photo of photos.slice(present.length)) {
     const file = `${PHOTOS}/${photo.id}.jpg`
