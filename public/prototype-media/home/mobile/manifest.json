@@ -3,161 +3,161 @@
  "lighting": "studio",
  "samples": 28,
  "quality": 72,
- "width": 720,
- "height": 900,
+ "width": 1080,
+ "height": 1350,
  "sourceFrames": 97,
  "frames": [
   {
    "file": "frame-0000.webp",
    "sourceFrame": 0,
-   "bytes": 16118,
-   "sha256": "678d48ef9546a8c0"
+   "bytes": 26742,
+   "sha256": "da52e1237153c85d"
   },
   {
    "file": "frame-0004.webp",
    "sourceFrame": 4,
-   "bytes": 16140,
-   "sha256": "eb9d363c353f855e"
+   "bytes": 26848,
+   "sha256": "af3e795e668f8ac8"
   },
   {
    "file": "frame-0008.webp",
    "sourceFrame": 8,
-   "bytes": 16410,
-   "sha256": "dae51a2bcc2c6f21"
+   "bytes": 26914,
+   "sha256": "52dd83162ab187f0"
   },
   {
    "file": "frame-0012.webp",
    "sourceFrame": 12,
-   "bytes": 16110,
-   "sha256": "989151681fc6ab00"
+   "bytes": 26918,
+   "sha256": "13637f4db84d95d5"
   },
   {
    "file": "frame-0016.webp",
    "sourceFrame": 16,
-   "bytes": 15988,
-   "sha256": "d193a642efe4e87f"
+   "bytes": 26636,
+   "sha256": "80945fa214292b63"
   },
   {
    "file": "frame-0020.webp",
    "sourceFrame": 20,
-   "bytes": 14182,
-   "sha256": "4ca4cf766fe1899c"
+   "bytes": 23898,
+   "sha256": "b92d644469d6e36a"
   },
   {
    "file": "frame-0024.webp",
    "sourceFrame": 24,
-   "bytes": 11288,
-   "sha256": "9483e3de4ad375e6"
+   "bytes": 19014,
+   "sha256": "003e024980cbbbfd"
   },
   {
    "file": "frame-0028.webp",
    "sourceFrame": 28,
-   "bytes": 9212,
-   "sha256": "71b76ecc96493e96"
+   "bytes": 15426,
+   "sha256": "1cb5d25e8a3a9280"
   },
   {
    "file": "frame-0032.webp",
    "sourceFrame": 32,
-   "bytes": 8480,
-   "sha256": "40ef7c156bd92d78"
+   "bytes": 14352,
+   "sha256": "0569e8413cf9c73c"
   },
   {
    "file": "frame-0036.webp",
    "sourceFrame": 36,
-   "bytes": 8384,
-   "sha256": "f524dd8ae1ec0b1a"
+   "bytes": 14150,
+   "sha256": "418204821c83e822"
   },
   {
    "file": "frame-0040.webp",
    "sourceFrame": 40,
-   "bytes": 8628,
-   "sha256": "f4fd6a28e510b579"
+   "bytes": 14482,
+   "sha256": "1e46a8394d0a3850"
   },
   {
    "file": "frame-0044.webp",
    "sourceFrame": 44,
-   "bytes": 9514,
-   "sha256": "97b1523b503b18d7"
+   "bytes": 16162,
+   "sha256": "00cb3da09ca67f30"
   },
   {
    "file": "frame-0048.webp",
    "sourceFrame": 48,
-   "bytes": 9978,
-   "sha256": "8ef4764c8e5d1126"
+   "bytes": 16626,
+   "sha256": "cd07f1b9ef6fccc8"
   },
   {
    "file": "frame-0052.webp",
    "sourceFrame": 52,
-   "bytes": 10202,
-   "sha256": "0ecee4c41342af86"
+   "bytes": 17100,
+   "sha256": "ff25e2973598ea6d"
   },
   {
    "file": "frame-0056.webp",
    "sourceFrame": 56,
-   "bytes": 10474,
-   "sha256": "b38d7d1fe560041b"
+   "bytes": 17008,
+   "sha256": "37c7fa34c3196a52"
   },
   {
    "file": "frame-0060.webp",
    "sourceFrame": 60,
-   "bytes": 10302,
-   "sha256": "c61b29b790305457"
+   "bytes": 17016,
+   "sha256": "5efcc557073ba2a2"
   },
   {
    "file": "frame-0064.webp",
    "sourceFrame": 64,
-   "bytes": 9078,
-   "sha256": "91551747eeac94bf"
+   "bytes": 15202,
+   "sha256": "31b76fa63549f7b0"
   },
   {
    "file": "frame-0068.webp",
    "sourceFrame": 68,
-   "bytes": 8678,
-   "sha256": "ce97da5104f4fdd8"
+   "bytes": 14586,
+   "sha256": "52eee4b28b541185"
   },
   {
    "file": "frame-0072.webp",
    "sourceFrame": 72,
-   "bytes": 10360,
-   "sha256": "fa1a7d44b34fb946"
+   "bytes": 17302,
+   "sha256": "73ef4204ab0292f8"
   },
   {
    "file": "frame-0076.webp",
    "sourceFrame": 76,
-   "bytes": 13122,
-   "sha256": "e0518475f24150a6"
+   "bytes": 22126,
+   "sha256": "bc18c697ad830e99"
   },
   {
    "file": "frame-0080.webp",
    "sourceFrame": 80,
-   "bytes": 13744,
-   "sha256": "5b471344e2cc9dc8"
+   "bytes": 22618,
+   "sha256": "2440cb6d86afdc77"
   },
   {
    "file": "frame-0084.webp",
    "sourceFrame": 84,
-   "bytes": 13258,
-   "sha256": "f5951222dead0d9f"
+   "bytes": 22102,
+   "sha256": "dd017605d9faddf0"
   },
   {
    "file": "frame-0088.webp",
    "sourceFrame": 88,
-   "bytes": 12860,
-   "sha256": "4e67d1b1c6571100"
+   "bytes": 21462,
+   "sha256": "a03a33674cb2c1ab"
   },
   {
    "file": "frame-0092.webp",
    "sourceFrame": 92,
-   "bytes": 12986,
-   "sha256": "f24d68604eb93db7"
+   "bytes": 21258,
+   "sha256": "a7ecfe7c63de08ab"
   },
   {
    "file": "frame-0096.webp",
    "sourceFrame": 96,
-   "bytes": 12702,
-   "sha256": "358e5668c587b403"
+   "bytes": 21534,
+   "sha256": "678920250c972ab2"
   }
  ],
- "totalBytes": 298198,
- "renderSeconds": 391
+ "totalBytes": 497482,
+ "renderSeconds": 774
 }

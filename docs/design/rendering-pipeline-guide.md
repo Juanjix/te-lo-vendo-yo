@@ -68,6 +68,27 @@ $PY scripts/model-pickup.py --out v4/vehicle-mobile --width 1080 --height 675 --
 
 La variante de 1280 se obtiene reduciendo la de 2560 (no se renderiza aparte). El presupuesto de memoria de las pruebas no cambia: `wide` guarda 6 cuadros decodificados (88 MB) y móvil 4 (23 MB). `pickVariant` (`src/features/assembly-3d/config/sequence.ts`) decide qué variante recibe cada pantalla.
 
+Para instalar los renders en `public/prototype-media` (copia los de 2560 y móvil, reduce a 1280, arma los pósteres y reescribe cada `manifest.json` con pesos y huellas reales):
+
+```bash
+node scripts/install-home-renders.mjs <carpeta-de-renders>
+```
+
+### Medición antes y después (30/12/2026)
+
+`node scripts/measure-assembly.mjs <url> hito-2`: build de producción local, Chromium sin interfaz y una corrida por caso. Los datos completos están en `evidence/product-experience-v1/perf/home-{before,after}.json`. «Cuadros» es lo que baja una visita que recorre la página entera.
+
+| Pantalla | Red / CPU | LCP antes → después | CLS | Cuadros antes → después | Scroll p95 |
+|---|---|---|---|---|---|
+| 1440 × 900 @1x | sin límite | 300 → 280 ms | 0 → 0 | 979 → 941 KB (1280) | 16,7 ms |
+| 1440 × 900 @2x | sin límite | 260 → 164 ms | 0 → 0 | 979 → 1940 KB (2560 en el hero) | 16,7 ms |
+| 1920 × 1080 @1x | sin límite | 144 → 156 ms | 0 → 0 | 979 → 1940 KB (2560 en el hero) | 16,8 ms |
+| 390 × 844 @3x | sin límite | 212 → 168 ms | 0 → 0 | 378 → 631 KB (1080) | 16,7 ms |
+| 390 × 844 @3x | 4G lenta, CPU ×4 | 824 → 1004 ms | 0 → 0 | 330 → 534 KB | 16,7 ms |
+| 1440 × 900 @1x | 4G rápida, CPU ×4 | 324 → 408 ms | 0 → 0 | 690 → 663 KB | 16,8 ms |
+
+La camioneta usa el ancho de su recuadro (la mitad de la pantalla en escritorio), así que en estas pantallas sigue recibiendo la variante de 1280. El LCP en móvil con 4G lenta sube unos 180 ms por el póster de 1080 px (16 → 28 KB), y sigue lejos de 2,5 s. Son corridas únicas en una máquina local: sirven para comparar, no son datos de campo.
+
 ## 4. Publicar
 
 Copiar los WebP, los pósters y `manifest.json` a `public/prototype-media/home/{desktop,mobile}/` y `public/prototype-media/home/poster-*.webp`. Si cambia la cantidad de cuadros, actualizar `HOME_SEQUENCES` en `src/features/assembly-3d/config/sequence.ts` (las pruebas unitarias verifican el presupuesto de memoria). `scripts/generate-prototype-media.mjs` ya no borra estas carpetas.

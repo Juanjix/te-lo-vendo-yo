@@ -1,0 +1,152 @@
+{
+ "subject": "generic double-cab pickup (original, procedural)",
+ "width": 2560,
+ "height": 1440,
+ "frames": [
+  {
+   "file": "frame-0000.webp",
+   "yaw": -40,
+   "bytes": 29654,
+   "sha256": "be4d322a1bd4845e"
+  },
+  {
+   "file": "frame-0001.webp",
+   "yaw": -36.52,
+   "bytes": 29168,
+   "sha256": "1f84693b25f36809"
+  },
+  {
+   "file": "frame-0002.webp",
+   "yaw": -33.04,
+   "bytes": 29600,
+   "sha256": "7950ea58f0ff2427"
+  },
+  {
+   "file": "frame-0003.webp",
+   "yaw": -29.57,
+   "bytes": 29134,
+   "sha256": "1b9452811bec60d4"
+  },
+  {
+   "file": "frame-0004.webp",
+   "yaw": -26.09,
+   "bytes": 29392,
+   "sha256": "94cb73d664265109"
+  },
+  {
+   "file": "frame-0005.webp",
+   "yaw": -22.61,
+   "bytes": 29532,
+   "sha256": "6b3cb8e8a49588b9"
+  },
+  {
+   "file": "frame-0006.webp",
+   "yaw": -19.13,
+   "bytes": 28982,
+   "sha256": "4b9a3f03e569a606"
+  },
+  {
+   "file": "frame-0007.webp",
+   "yaw": -15.65,
+   "bytes": 28406,
+   "sha256": "3475d24f3be0c120"
+  },
+  {
+   "file": "frame-0008.webp",
+   "yaw": -12.17,
+   "bytes": 27824,
+   "sha256": "c64c8fefc8416fda"
+  },
+  {
+   "file": "frame-0009.webp",
+   "yaw": -8.7,
+   "bytes": 27798,
+   "sha256": "80aa656e4512fb9b"
+  },
+  {
+   "file": "frame-0010.webp",
+   "yaw": -5.22,
+   "bytes": 27960,
+   "sha256": "6d587372c881c2f0"
+  },
+  {
+   "file": "frame-0011.webp",
+   "yaw": -1.74,
+   "bytes": 27714,
+   "sha256": "99086a07e15d52e8"
+  },
+  {
+   "file": "frame-0012.webp",
+   "yaw": 1.74,
+   "bytes": 28074,
+   "sha256": "2f819172456b5d0a"
+  },
+  {
+   "file": "frame-0013.webp",
+   "yaw": 5.22,
+   "bytes": 27888,
+   "sha256": "beab2b2bf4566c83"
+  },
+  {
+   "file": "frame-0014.webp",
+   "yaw": 8.7,
+   "bytes": 28442,
+   "sha256": "22d1a675eef25798"
+  },
+  {
+   "file": "frame-0015.webp",
+   "yaw": 12.17,
+   "bytes": 28990,
+   "sha256": "20c9a152ead1fde1"
+  },
+  {
+   "file": "frame-0016.webp",
+   "yaw": 15.65,
+   "bytes": 29964,
+   "sha256": "f44270481e5e29a8"
+  },
+  {
+   "file": "frame-0017.webp",
+   "yaw": 19.13,
+   "bytes": 30294,
+   "sha256": "2515e3ab1d3328e0"
+  },
+  {
+   "file": "frame-0018.webp",
+   "yaw": 22.61,
+   "bytes": 30402,
+   "sha256": "41225bd8e27f8eb1"
+  },
+  {
+   "file": "frame-0019.webp",
+   "yaw": 26.09,
+   "bytes": 29972,
+   "sha256": "22d6acf1dd530fa3"
+  },
+  {
+   "file": "frame-0020.webp",
+   "yaw": 29.57,
+   "bytes": 29530,
+   "sha256": "b50c9a473382410e"
+  },
+  {
+   "file": "frame-0021.webp",
+   "yaw": 33.04,
+   "bytes": 29246,
+   "sha256": "32babac9a32c52ed"
+  },
+  {
+   "file": "frame-0022.webp",
+   "yaw": 36.52,
+   "bytes": 28548,
+   "sha256": "a6b7c806b6f51254"
+  },
+  {
+   "file": "frame-0023.webp",
+   "yaw": 40,
+   "bytes": 28158,
+   "sha256": "63b59c8f04640c14"
+  }
+ ],
+ "totalBytes": 694672
+}

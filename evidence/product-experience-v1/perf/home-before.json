@@ -1,0 +1,384 @@
+{
+  "measuredAt": "2026-12-30T16:27:33.704Z",
+  "base": "http://localhost:3511",
+  "note": "headless Chromium, software WebGL (llvmpipe), local server",
+  "runs": [
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "network": "none",
+      "viewport": "1440x900@1x",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 30,
+        "end": 1698
+      },
+      "transferKB": {
+        "jsKB": 202.1,
+        "lazyJsKB": 0,
+        "imagesKB": 707.5,
+        "sequenceFramesKB": 689.7,
+        "totalKB": 1471.9,
+        "sets": {
+          "home/desktop": 689.7
+        }
+      },
+      "afterScrollKB": {
+        "totalKB": 1471.9,
+        "sets": {
+          "home/desktop": 689.7,
+          "vehicle/desktop": 289
+        }
+      },
+      "load": {
+        "loadEventMs": 1114,
+        "lcpMs": 300,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5.7,
+      "webgl": null,
+      "sequence": {
+        "variant": "/prototype-media/home/desktop",
+        "loaded": 49,
+        "total": 49,
+        "failed": 0,
+        "bytes": 676454,
+        "decoded": 24,
+        "decodedMB": 88.5,
+        "firstFrameMs": 47,
+        "allLoadedMs": 158,
+        "keyframesOnly": false,
+        "decoder": "createImageBitmap",
+        "cacheSize": 24
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "network": "none",
+      "viewport": "1440x900@2x",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 30,
+        "end": 1698
+      },
+      "transferKB": {
+        "jsKB": 202.1,
+        "lazyJsKB": 0,
+        "imagesKB": 707.5,
+        "sequenceFramesKB": 689.7,
+        "totalKB": 1873.1,
+        "sets": {
+          "home/desktop": 689.7
+        }
+      },
+      "afterScrollKB": {
+        "totalKB": 1873.1,
+        "sets": {
+          "home/desktop": 689.7,
+          "vehicle/desktop": 289
+        }
+      },
+      "load": {
+        "loadEventMs": 705,
+        "lcpMs": 260,
+        "longTasks": 1,
+        "longTaskMs": 50,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5.7,
+      "webgl": null,
+      "sequence": {
+        "variant": "/prototype-media/home/desktop",
+        "loaded": 49,
+        "total": 49,
+        "failed": 0,
+        "bytes": 676454,
+        "decoded": 24,
+        "decodedMB": 88.5,
+        "firstFrameMs": 80,
+        "allLoadedMs": 378,
+        "keyframesOnly": false,
+        "decoder": "createImageBitmap",
+        "cacheSize": 24
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "network": "none",
+      "viewport": "1920x1080@1x",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 30,
+        "end": 2058
+      },
+      "transferKB": {
+        "jsKB": 197.8,
+        "lazyJsKB": 4.3,
+        "imagesKB": 707.5,
+        "sequenceFramesKB": 689.7,
+        "totalKB": 1874,
+        "sets": {
+          "home/desktop": 689.7
+        }
+      },
+      "afterScrollKB": {
+        "totalKB": 1874,
+        "sets": {
+          "home/desktop": 689.7,
+          "vehicle/desktop": 289
+        }
+      },
+      "load": {
+        "loadEventMs": 300,
+        "lcpMs": 144,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5.6,
+      "webgl": null,
+      "sequence": {
+        "variant": "/prototype-media/home/desktop",
+        "loaded": 49,
+        "total": 49,
+        "failed": 0,
+        "bytes": 676454,
+        "decoded": 24,
+        "decodedMB": 88.5,
+        "firstFrameMs": 29,
+        "allLoadedMs": 119,
+        "keyframesOnly": false,
+        "decoder": "createImageBitmap",
+        "cacheSize": 24
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 1,
+      "network": "none",
+      "viewport": "390x844@3x",
+      "section": {
+        "motion": "stepped",
+        "status": "live",
+        "start": 0,
+        "end": 9025
+      },
+      "transferKB": {
+        "jsKB": 197.8,
+        "lazyJsKB": 0,
+        "imagesKB": 323.7,
+        "sequenceFramesKB": 306.1,
+        "totalKB": 2153.8,
+        "sets": {
+          "home/mobile": 306.1
+        }
+      },
+      "afterScrollKB": {
+        "totalKB": 2153.8,
+        "sets": {
+          "home/mobile": 306.1,
+          "vehicle/mobile": 71.9
+        }
+      },
+      "load": {
+        "loadEventMs": 361,
+        "lcpMs": 212,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5.8,
+      "webgl": null,
+      "sequence": {
+        "variant": "/prototype-media/home/mobile",
+        "loaded": 25,
+        "total": 25,
+        "failed": 0,
+        "bytes": 298198,
+        "decoded": 8,
+        "decodedMB": 20.7,
+        "firstFrameMs": 22,
+        "allLoadedMs": 45,
+        "keyframesOnly": false,
+        "decoder": "createImageBitmap",
+        "cacheSize": 8
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 4,
+      "network": "slow-4g",
+      "viewport": "390x844@3x",
+      "section": {
+        "motion": "stepped",
+        "status": "live",
+        "start": 0,
+        "end": 9257
+      },
+      "transferKB": {
+        "jsKB": 195.2,
+        "lazyJsKB": 2.7,
+        "imagesKB": 323.7,
+        "sequenceFramesKB": 306.1,
+        "totalKB": 654.4,
+        "sets": {
+          "home/mobile": 306.1
+        }
+      },
+      "afterScrollKB": {
+        "totalKB": 654.4,
+        "sets": {
+          "home/mobile": 306.1,
+          "vehicle/mobile": 23.7
+        }
+      },
+      "load": {
+        "loadEventMs": 1801,
+        "lcpMs": 824,
+        "longTasks": 3,
+        "longTaskMs": 236,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5,
+      "webgl": null,
+      "sequence": {
+        "variant": "/prototype-media/home/mobile",
+        "loaded": 25,
+        "total": 25,
+        "failed": 0,
+        "bytes": 298198,
+        "decoded": 8,
+        "decodedMB": 20.7,
+        "firstFrameMs": 370,
+        "allLoadedMs": 1931,
+        "keyframesOnly": false,
+        "decoder": "createImageBitmap",
+        "cacheSize": 8
+      }
+    },
+    {
+      "path": "/",
+      "cpuThrottle": 4,
+      "network": "fast-4g",
+      "viewport": "1440x900@1x",
+      "section": {
+        "motion": "pinned",
+        "status": "live",
+        "start": 30,
+        "end": 1698
+      },
+      "transferKB": {
+        "jsKB": 195.2,
+        "lazyJsKB": 7,
+        "imagesKB": 707.5,
+        "sequenceFramesKB": 689.7,
+        "totalKB": 1021.8,
+        "sets": {
+          "home/desktop": 689.7
+        }
+      },
+      "afterScrollKB": {
+        "totalKB": 1021.8,
+        "sets": {
+          "home/desktop": 689.7
+        }
+      },
+      "load": {
+        "loadEventMs": 507,
+        "lcpMs": 324,
+        "longTasks": 4,
+        "longTaskMs": 281,
+        "liveMs": null,
+        "clsAfterLoad": 0
+      },
+      "scroll": {
+        "frames": 480,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "over50msPct": 0,
+        "longTasks": 0,
+        "longTaskMs": 0
+      },
+      "clsTotal": 0,
+      "heapMB": 5,
+      "webgl": null,
+      "sequence": {
+        "variant": "/prototype-media/home/desktop",
+        "loaded": 49,
+        "total": 49,
+        "failed": 0,
+        "bytes": 676454,
+        "decoded": 24,
+        "decodedMB": 88.5,
+        "firstFrameMs": 98,
+        "allLoadedMs": 1155,
+        "keyframesOnly": false,
+        "decoder": "createImageBitmap",
+        "cacheSize": 24
+      }
+    }
+  ]
+}

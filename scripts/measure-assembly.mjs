@@ -25,8 +25,12 @@ const NETWORKS = {
   },
 }
 
-async function measure(path, { cpu = 1, width = 1440, height = 900, net = null } = {}) {
-  const context = await browser.newContext({ viewport: { width, height } })
+async function measure(
+  path,
+  { cpu = 1, width = 1440, height = 900, net = null, dpr = 1, fullPage = false } = {},
+) {
+  console.error(`· ${path} ${width}x${height}@${dpr}x cpu${cpu} ${net ?? 'sin límite'}`)
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dpr })
   const page = await context.newPage()
   const cdp = await context.newCDPSession(page)
   await cdp.send('Network.enable')
@@ -73,8 +77,18 @@ async function measure(path, { cpu = 1, width = 1440, height = 900, net = null }
     jsKB: sum(js.filter((r) => r.at <= loadAt)),
     lazyJsKB: sum(js.filter((r) => r.at > loadAt)),
   }
+  const bySet = (list) => {
+    const frames = list.filter((r) => /\/frame-\d+\.webp/.test(r.url))
+    const sets = new Set(frames.map((r) => /prototype-media\/(\w+\/\w+)\//.exec(r.url)?.[1]))
+    return Object.fromEntries(
+      [...sets]
+        .filter(Boolean)
+        .map((set) => [set, sum(frames.filter((r) => r.url.includes(`/${set}/`)))]),
+    )
+  }
   const images = finished.filter((r) => r.type === 'Image' || /\.webp|\.svg|\.png/.test(r.url))
-  const fetched = finished.filter((r) => r.type === 'Fetch' && /frame-/.test(r.url))
+  // Every sequence frame, whether the player fetched it or an <img> loaded it.
+  const fetched = finished.filter((r) => /\/frame-\d+\.webp/.test(r.url))
   const lcp = await page.evaluate(
     () =>
       new Promise((res) => {
@@ -123,6 +137,16 @@ async function measure(path, { cpu = 1, width = 1440, height = 900, net = null }
     section ?? { start: 0, end: 2000 },
   )
   await page.waitForTimeout(1000)
+  if (fullPage) {
+    // The rest of the page (vehicle turntable included), so its frames count in the transfer.
+    await page.evaluate(async () => {
+      for (let y = scrollY; y < document.body.scrollHeight; y += innerHeight / 2) {
+        window.scrollTo(0, y)
+        await new Promise((r) => setTimeout(r, 250))
+      }
+    })
+    await page.waitForTimeout(3000)
+  }
   const sorted = frames.slice(1).sort((a, b) => a - b)
   const pct = (q) => Math.round(sorted[Math.floor(q * (sorted.length - 1))] * 10) / 10
   const after = await page.evaluate(() => ({
@@ -138,14 +162,17 @@ async function measure(path, { cpu = 1, width = 1440, height = 900, net = null }
     path,
     cpuThrottle: cpu,
     network: net ?? 'none',
-    viewport: `${width}x${height}`,
+    viewport: `${width}x${height}@${dpr}x`,
     section,
     transferKB: {
       ...initial,
       imagesKB: sum(images),
       sequenceFramesKB: sum(fetched),
       totalKB: sum(finished),
+      sets: bySet(fetched),
     },
+    // After the scroll (and the whole page, with fullPage): what a full visit downloads.
+    afterScrollKB: { totalKB: sum(finished), sets: bySet(finished) },
     load: {
       loadEventMs: loadAt - t0,
       lcpMs: lcp,
@@ -172,7 +199,16 @@ async function measure(path, { cpu = 1, width = 1440, height = 900, net = null }
 
 const runs = []
 const mode = process.argv[3] ?? 'rfc-002.2'
-if (mode === 'rfc-003') {
+if (mode === 'hito-2') {
+  // Product Experience V1, milestone 2: which frame set each screen gets, and what it costs.
+  const full = { fullPage: true }
+  runs.push(await measure('/', { ...full }))
+  runs.push(await measure('/', { ...full, dpr: 2 }))
+  runs.push(await measure('/', { ...full, width: 1920, height: 1080 }))
+  runs.push(await measure('/', { ...full, width: 390, height: 844, dpr: 3 }))
+  runs.push(await measure('/', { width: 390, height: 844, dpr: 3, cpu: 4, net: 'slow-4g' }))
+  runs.push(await measure('/', { width: 1440, height: 900, cpu: 4, net: 'fast-4g' }))
+} else if (mode === 'rfc-003') {
   // `/` is the integrated homepage. Slow 4G runs are repeated to show variance.
   runs.push(await measure('/'))
   runs.push(await measure('/', { width: 390, height: 844 }))
