@@ -117,7 +117,7 @@ Lo autorizó Juanjo («Creá el Staging, la producción no se toca»). Producci�
 |---|---|
 | Proyecto | `te-lo-vendo-yo-staging`, *ref* `mvvxgvqwxlpuksrvbhnu` |
 | Organización y región | La misma de producción, `us-east-2`, tamaño por defecto |
-| Estado | **28 de 28 migraciones** (30/12, autorizadas por Juanjo), sin datos de negocio; una cuenta de equipo sintética |
+| Estado | **28 de 28 migraciones** (30/12, autorizadas por Juanjo), **dataset de demostración cargado** (20 publicaciones), una cuenta de equipo sintética, interruptores encendidos solo aquí |
 | Carpeta de trabajo | `.demo-media/staging` (ignorada por Git), vinculada solo a Staging, con copia de `supabase/migrations` y `supabase/templates` |
 | Contraseña de la base | Fuera del repositorio, en el perfil del usuario (modo 600). No se imprime ni se documenta |
 
@@ -151,5 +151,22 @@ La configuración de Auth de `supabase/config.jsonc` no se subió (no se usa `co
 | `staff_session_state()` con `aal1` y con `aal2` | `needs-second-factor` y `staff` |
 | `commercial_today()` con `aal1` y con `aal2` | 403 y 200 |
 | `staff_inventory` sin sesión | 401 |
+
+### Interruptores y demo (30/12, autorizados por Juanjo)
+
+Los seis interruptores se encendieron **solo en Staging** con `private.set_feature` (motivo «staging: demo autorizada por Juanjo 30/12/2026»). Producción sigue con todo apagado.
+
+La demo se cargó desde una copia local de la app (`next start --port 3520`, con las variables de Staging y sin `TLV_ALLOW_LOCAL_SUPABASE`; la CSP nombra solo `mvvxgvqwxlpuksrvbhnu`):
+
+```bash
+TLV_DEMO_URL=http://localhost:3520 TLV_DEMO_STAGING_PROJECT=mvvxgvqwxlpuksrvbhnu \
+TLV_SHOWCASE_CONFIRM=cargar-demo-en-mvvxgvqwxlpuksrvbhnu node scripts/demo/seed-showcase.mjs
+```
+
+- La primera corrida hizo 47 operaciones y se cortó: la octava publicación no confirmó en 60 s, sin error en la app. La segunda continuó sola, con 282 operaciones: 329 en total, igual que en local.
+- `verify-showcase`: **20 de 22**. Las dos que fallan son la desviación ya conocida (7 vehículos con 2 fotos en lugar de 3 a 5).
+- Hay 62 fotos públicas en `listing-media` con su variante de 2400 px (comprobada: 200, 385 KB). La ficha muestra los datos técnicos.
+- `scripts/demo/target.mjs` ahora lee las variables de cada cuenta solo cuando se usan, porque la carga entra únicamente como equipo y Staging no tiene cuenta propietaria.
+- Retiro: `cleanup-showcase.mjs` con las mismas variables (sin `--yes` solo lista). Los historiales quedan, como en cualquier base compartida.
 
 Pendiente, cada paso con autorización: conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.

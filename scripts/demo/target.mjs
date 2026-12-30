@@ -29,14 +29,19 @@ const value = (name, localValue) => {
   if (!found) throw new Error(`Falta la variable ${name}.`)
   return found
 }
+/** Read when used: the showcase load signs in only as the team, so Staging needs no owner account. */
 export const accounts = () => ({
-  owner: {
-    email: value('TLV_DEMO_OWNER_EMAIL', 'propietaria.demo@tlv.test'),
-    password: value('TLV_DEMO_OWNER_PASSWORD', PASSWORD),
+  get owner() {
+    return {
+      email: value('TLV_DEMO_OWNER_EMAIL', 'propietaria.demo@tlv.test'),
+      password: value('TLV_DEMO_OWNER_PASSWORD', PASSWORD),
+    }
   },
-  staff: {
-    email: value('TLV_DEMO_STAFF_EMAIL', 'equipo.demo@tlv.test'),
-    password: value('TLV_DEMO_STAFF_PASSWORD', PASSWORD),
+  get staff() {
+    return {
+      email: value('TLV_DEMO_STAFF_EMAIL', 'equipo.demo@tlv.test'),
+      password: value('TLV_DEMO_STAFF_PASSWORD', PASSWORD),
+    }
   },
   code: () => (local ? totp() : totp(value('TLV_DEMO_STAFF_TOTP_SECRET'))),
 })
