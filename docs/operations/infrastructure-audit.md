@@ -169,4 +169,12 @@ TLV_SHOWCASE_CONFIRM=cargar-demo-en-mvvxgvqwxlpuksrvbhnu node scripts/demo/seed-
 - `scripts/demo/target.mjs` ahora lee las variables de cada cuenta solo cuando se usan, porque la carga entra únicamente como equipo y Staging no tiene cuenta propietaria.
 - Retiro: `cleanup-showcase.mjs` con las mismas variables (sin `--yes` solo lista). Los historiales quedan, como en cualquier base compartida.
 
-Pendiente, cada paso con autorización: conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.
+### Preview de Vercel contra Staging (30/12, autorizada por Juanjo)
+
+- **R-1 descartado.** Antes de cambiar nada, `vercel env ls` (CLI con `npx`, sin agregarla al proyecto) mostró que las cinco variables existentes son solo de Production y Preview no tenía ninguna. La CSP de una preview anterior (leída con `vercel curl`) no nombraba ninguna base de Supabase. Las previews nunca usaron producción.
+- Se agregaron `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` de Staging, marcadas como sensibles, **solo** para Preview de la rama `rfc-006.1-owner-acquisition`. Las variables de Production no cambiaron.
+- El proyecto de Vercel se vinculó desde `.demo-media/staging` (ignorada por Git), no desde la raíz del repositorio.
+- *Push* de la rama (`01526a1..b8b76d2`). La preview de `b8b76d2` está lista. Su CSP nombra `mvvxgvqwxlpuksrvbhnu`, el catálogo y las fichas muestran la demo con fotos de Staging, y no hay ninguna referencia a producción.
+- Las previews tienen la protección de Vercel (inicio de sesión del equipo de Vercel). Para mostrarla a alguien de fuera hace falta un enlace para compartir desde el panel.
+- En la preview, las banderas `TLV_ENABLE_*` no están definidas, así que portal, consultas y asesorías siguen cerrados ahí aunque los interruptores de Staging estén encendidos (dos llaves).
+- Con el *push* no corrió ningún flujo de GitHub Actions (solo Vercel). Las E2E por CI siguen pendientes.
