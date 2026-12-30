@@ -47,7 +47,7 @@
 |---|---|---|---|
 | `te-lo-vendo-yo` | `bzggkesckrblfwgtwidt` | `ACTIVE_HEALTHY`, `us-east-2`, Postgres 17.12 | **Producción**; vinculado en `supabase/.temp` |
 | Otros 3 proyectos de la cuenta | — | 2 inactivos, 1 activo | Ajenos a este repositorio |
-| Staging | — | **No existe** | — |
+| Staging | `mvvxgvqwxlpuksrvbhnu` | Creado el 30/12, vacío (ver §7) | — |
 
 La carpeta `supabase/.temp` quedó vinculada a producción el 18/12 y fija las versiones del servidor remoto (por ejemplo, PostgREST v17.1). Por eso `supabase start` falla en esta carpeta («imagen no encontrada»): las pruebas locales usan una copia sin `.temp`. **Riesgo:** cualquier comando con `--remote` o `--linked` desde la carpeta del repositorio apunta a producción.
 
@@ -108,3 +108,23 @@ Las banderas de Vercel (`TLV_ENABLE_*`) son la **segunda llave**: ver [deploymen
 | Despliegues anteriores | Las *previews* de `7025e99` y `6f2558f` conservan las variables con que se construyeron. Si el paso 0 no se hizo antes del 29/12, **R-1 está activo** en las dos |
 
 R-1 pasa de «riesgo antes del *push*» a «revisar ya»: la rama se publicó. El procedimiento de la demo en línea está en [online-demo-procedure.md](online-demo-procedure.md).
+
+## 7. Staging creado (30/12/2026)
+
+Lo autorizó Juanjo («Creá el Staging, la producción no se toca»). Producción no se tocó.
+
+| Dato | Valor |
+|---|---|
+| Proyecto | `te-lo-vendo-yo-staging`, *ref* `mvvxgvqwxlpuksrvbhnu` |
+| Organización y región | La misma de producción, `us-east-2`, tamaño por defecto |
+| Estado | Activo y vacío: 0 de 28 migraciones, sin datos, sin cuenta de equipo |
+| Carpeta de trabajo | `.demo-media/staging` (ignorada por Git), vinculada solo a Staging, con copia de `supabase/migrations` y `supabase/templates` |
+| Contraseña de la base | Fuera del repositorio, en el perfil del usuario (modo 600). No se imprime ni se documenta |
+
+Precauciones aprendidas al crearlo:
+
+- La CLI 3.6 apunta por defecto a la pila **local** (`127.0.0.1:54322`, que en esta máquina es de otro proyecto). Todo comando remoto lleva `--remote` y se revisa la línea `Target:` antes de seguir.
+- La etiqueta «production» que muestra la CLI es la clasificación de Supabase, no la nuestra.
+- R-4 sigue: `supabase/.temp` de la carpeta del repositorio está vinculado a producción desde el 18/12. Nunca correr `supabase db push` desde la raíz.
+
+Pendiente, cada paso con autorización: aplicar las 28 migraciones a Staging, crear la cuenta de equipo con segundo factor, conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.
