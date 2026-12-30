@@ -36,7 +36,7 @@ Los archivos están en `scripts/demo/dataset/`: `machinery.json`, `vehicles.json
 
 Son archivos de Wikimedia Commons con licencia libre (CC BY, CC BY-SA, CC0 o dominio público), de la **misma unidad** en cada galería: misma persona autora, mismo día y misma máquina, comprobados a ojo. El detalle de cada foto (fuente, autor, licencia, cambios) está en `media-manifest.json` y en `evidence/rfc-006.2A/demo-dataset/media-sources.md`.
 
-- **No están en Git.** `fetch-media.mjs` las descarga una vez a 1920 px en `.demo-media/showcase/`, carpeta ignorada.
+- **No están en Git.** `fetch-media.mjs` las descarga una vez en 2560 px (o en su tamaño original, si es menor) y las deja en `.demo-media/showcase/` a 2400 px como máximo; la carpeta está ignorada. Si cambia la fuente, el recorte o un desenfoque, la foto se prepara de nuevo.
 - **Privacidad:** el manifiesto lista recortes y desenfoques de placas, caras y placas de serie. Se aplican en tu computador antes de subirlas.
 - **Sin metadatos:** se reescriben sin EXIF ni GPS. La app vuelve a codificarlas a WebP al subirlas.
 - **Sin enlaces externos:** las fotos se guardan en el almacenamiento de la propia base, como cualquier publicación.
