@@ -117,7 +117,7 @@ Lo autorizó Juanjo («Creá el Staging, la producción no se toca»). Producci�
 |---|---|
 | Proyecto | `te-lo-vendo-yo-staging`, *ref* `mvvxgvqwxlpuksrvbhnu` |
 | Organización y región | La misma de producción, `us-east-2`, tamaño por defecto |
-| Estado | **28 de 28 migraciones** (30/12, autorizadas por Juanjo), sin datos, sin cuenta de equipo |
+| Estado | **28 de 28 migraciones** (30/12, autorizadas por Juanjo), sin datos de negocio; una cuenta de equipo sintética |
 | Carpeta de trabajo | `.demo-media/staging` (ignorada por Git), vinculada solo a Staging, con copia de `supabase/migrations` y `supabase/templates` |
 | Contraseña de la base | Fuera del repositorio, en el perfil del usuario (modo 600). No se imprime ni se documenta |
 
@@ -140,4 +140,16 @@ Migraciones aplicadas con `supabase db push --workdir .demo-media/staging --remo
 
 La configuración de Auth de `supabase/config.jsonc` no se subió (no se usa `config push`). La URL del sitio y las redirecciones de Staging se fijan en el panel cuando exista la *preview*.
 
-Pendiente, cada paso con autorización: crear la cuenta de equipo con segundo factor, conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.
+### Cuenta de equipo (30/12, autorizada por Juanjo)
+
+`staff@tlv.test` («Equipo Staging»), creada como en `supabase/demo/accounts.sql`: usuario confirmado en la base (no se envió ningún correo), membresía con `private.grant_staff()` y un factor TOTP verificado. La contraseña y el secreto TOTP se generaron al azar y están fuera del repositorio, en el perfil del usuario (modo 600), con los nombres de variable que espera la carga de la demo (`TLV_DEMO_STAFF_*`). No se encendió ningún interruptor.
+
+| Comprobación (API real de Staging) | Resultado |
+|---|---|
+| Ingreso con contraseña | 200, `aal1` |
+| Segundo factor | 200, `aal2` |
+| `staff_session_state()` con `aal1` y con `aal2` | `needs-second-factor` y `staff` |
+| `commercial_today()` con `aal1` y con `aal2` | 403 y 200 |
+| `staff_inventory` sin sesión | 401 |
+
+Pendiente, cada paso con autorización: conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.
