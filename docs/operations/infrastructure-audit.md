@@ -47,7 +47,7 @@
 |---|---|---|---|
 | `te-lo-vendo-yo` | `bzggkesckrblfwgtwidt` | `ACTIVE_HEALTHY`, `us-east-2`, Postgres 17.12 | **Producción**; vinculado en `supabase/.temp` |
 | Otros 3 proyectos de la cuenta | — | 2 inactivos, 1 activo | Ajenos a este repositorio |
-| Staging | `mvvxgvqwxlpuksrvbhnu` | Creado el 30/12, vacío (ver §7) | — |
+| Staging | `mvvxgvqwxlpuksrvbhnu` | Creado el 30/12; 28 de 28 migraciones, sin datos (ver §7) | — |
 
 La carpeta `supabase/.temp` quedó vinculada a producción el 18/12 y fija las versiones del servidor remoto (por ejemplo, PostgREST v17.1). Por eso `supabase start` falla en esta carpeta («imagen no encontrada»): las pruebas locales usan una copia sin `.temp`. **Riesgo:** cualquier comando con `--remote` o `--linked` desde la carpeta del repositorio apunta a producción.
 
@@ -117,7 +117,7 @@ Lo autorizó Juanjo («Creá el Staging, la producción no se toca»). Producci�
 |---|---|
 | Proyecto | `te-lo-vendo-yo-staging`, *ref* `mvvxgvqwxlpuksrvbhnu` |
 | Organización y región | La misma de producción, `us-east-2`, tamaño por defecto |
-| Estado | Activo y vacío: 0 de 28 migraciones, sin datos, sin cuenta de equipo |
+| Estado | **28 de 28 migraciones** (30/12, autorizadas por Juanjo), sin datos, sin cuenta de equipo |
 | Carpeta de trabajo | `.demo-media/staging` (ignorada por Git), vinculada solo a Staging, con copia de `supabase/migrations` y `supabase/templates` |
 | Contraseña de la base | Fuera del repositorio, en el perfil del usuario (modo 600). No se imprime ni se documenta |
 
@@ -127,4 +127,17 @@ Precauciones aprendidas al crearlo:
 - La etiqueta «production» que muestra la CLI es la clasificación de Supabase, no la nuestra.
 - R-4 sigue: `supabase/.temp` de la carpeta del repositorio está vinculado a producción desde el 18/12. Nunca correr `supabase db push` desde la raíz.
 
-Pendiente, cada paso con autorización: aplicar las 28 migraciones a Staging, crear la cuenta de equipo con segundo factor, conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.
+Migraciones aplicadas con `supabase db push --workdir .demo-media/staging --remote=mvvxgvqwxlpuksrvbhnu`, sin `--include-seed`, `--include-all` ni `--include-roles`, después de una simulación (`--dry-run`) que mostró el mismo destino. Verificación de solo lectura (`default_transaction_read_only`):
+
+| Comprobación | Resultado |
+|---|---|
+| Historial de migraciones | 28 |
+| Tablas de `public` sin RLS | 0 |
+| Funciones `SECURITY DEFINER` sin `search_path` | 0 |
+| Buckets | `asset-drafts`, `asset-documents`, `listing-media` (público) |
+| Interruptores | Los seis apagados |
+| Filas en `assets`, `listings` y `auth.users` | 0, 0 y 0 |
+
+La configuración de Auth de `supabase/config.jsonc` no se subió (no se usa `config push`). La URL del sitio y las redirecciones de Staging se fijan en el panel cuando exista la *preview*.
+
+Pendiente, cada paso con autorización: crear la cuenta de equipo con segundo factor, conectar una *preview* de Vercel a Staging (requiere *push* o despliegue) y cargar la demo.
