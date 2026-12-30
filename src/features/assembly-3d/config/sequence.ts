@@ -11,7 +11,7 @@ export interface SequenceVariant {
   readonly id: string
   /** Folder that holds `<folder>/frame-NNNN.webp`. */
   readonly base: string
-  readonly folder: 'desktop' | 'mobile'
+  readonly folder: 'desktop' | 'mobile' | 'wide'
   readonly count: number
   /** Source frames between consecutive files (file names use the source frame number). */
   readonly step: number
@@ -62,7 +62,11 @@ export const SEQUENCES = {
   }),
 } as const
 
-/** RFC-002.3 homepage candidate: re-rendered with the refined pipeline (v3). */
+/**
+ * Homepage sequence. Rendered at 2560 × 1440 and 1080 × 1350 (Product Experience V1, milestone 2);
+ * the 1280 × 720 set is the 2560 render downscaled. `wide` is only chosen for screens that would
+ * otherwise stretch the 1280 frames (see pickVariant); its cache keeps the 100 MB budget.
+ */
 export const HOME_SEQUENCES = {
   desktop: variant({
     base: '/prototype-media/home',
@@ -77,19 +81,42 @@ export const HOME_SEQUENCES = {
     anchorY: 1,
     zoom: 0.85,
   }),
+  wide: variant({
+    base: '/prototype-media/home',
+    folder: 'wide',
+    count: 49,
+    step: 2,
+    width: 2560,
+    height: 1440,
+    keyframeEvery: 8,
+    cacheSize: 6,
+    offsetX: 0.07,
+    anchorY: 1,
+    zoom: 0.85,
+  }),
   mobile: variant({
     base: '/prototype-media/home',
     folder: 'mobile',
     count: 25,
     step: 4,
-    width: 720,
-    height: 900,
+    width: 1080,
+    height: 1350,
     keyframeEvery: 4,
-    cacheSize: 8,
+    cacheSize: 4,
     offsetX: 0,
     anchorY: 0.78,
   }),
 } as const
+
+/** Pixels the player would draw (it caps the device pixel ratio at 1.5, like SequencePlayer). */
+export function pickVariant(
+  sets: { desktop: SequenceVariant; wide?: SequenceVariant },
+  screen: { width: number; pixelRatio: number; memoryGb?: number },
+): SequenceVariant {
+  const pixels = screen.width * Math.min(screen.pixelRatio || 1, 1.5)
+  const lowMemory = screen.memoryGb !== undefined && screen.memoryGb <= 4
+  return sets.wide && pixels > sets.desktop.width * 1.25 && !lowMemory ? sets.wide : sets.desktop
+}
 
 /** Vehicle turntable (scroll-driven rotation), RFC-002.3. Not tied to the assembly timeline. */
 export const VEHICLE_SEQUENCES = {
@@ -105,13 +132,25 @@ export const VEHICLE_SEQUENCES = {
     offsetX: 0,
     anchorY: 0.55,
   }),
+  wide: variant({
+    base: '/prototype-media/vehicle',
+    folder: 'wide',
+    count: 24,
+    step: 1,
+    width: 2560,
+    height: 1440,
+    keyframeEvery: 4,
+    cacheSize: 6,
+    offsetX: 0,
+    anchorY: 0.55,
+  }),
   mobile: variant({
     base: '/prototype-media/vehicle',
     folder: 'mobile',
     count: 12,
     step: 1,
-    width: 640,
-    height: 400,
+    width: 1080,
+    height: 675,
     keyframeEvery: 3,
     cacheSize: 6,
     offsetX: 0,
@@ -157,13 +196,23 @@ export const POSTERS = {
 
 const H = '/prototype-media/home'
 export const HOME_POSTERS = {
-  desktop: { src: `${H}/poster-desktop.webp`, width: 1280, height: 720 },
-  mobile: { src: `${H}/poster-mobile.webp`, width: 720, height: 900 },
+  desktop: {
+    src: `${H}/poster-desktop.webp`,
+    srcSet: `${H}/poster-desktop.webp 1280w, ${H}/poster-wide.webp 2560w`,
+    width: 1280,
+    height: 720,
+  },
+  mobile: { src: `${H}/poster-mobile.webp`, width: 1080, height: 1350 },
   final: { src: `${H}/final-desktop.webp`, width: 1280, height: 720 },
 } as const
 
 const V = '/prototype-media/vehicle'
 export const VEHICLE_POSTERS = {
-  desktop: { src: `${V}/poster-desktop.webp`, width: 1280, height: 720 },
-  mobile: { src: `${V}/poster-mobile.webp`, width: 640, height: 400 },
+  desktop: {
+    src: `${V}/poster-desktop.webp`,
+    srcSet: `${V}/poster-desktop.webp 1280w, ${V}/poster-wide.webp 2560w`,
+    width: 1280,
+    height: 720,
+  },
+  mobile: { src: `${V}/poster-mobile.webp`, width: 1080, height: 675 },
 } as const

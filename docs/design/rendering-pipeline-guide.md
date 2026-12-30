@@ -5,7 +5,8 @@
 ## 1. Preparar el entorno (una vez)
 
 ```bash
-python3 -m venv ~/bpy-venv
+# Python 3.13 (en macOS: brew install python@3.13; no reemplaza el python3 del sistema)
+/opt/homebrew/opt/python@3.13/bin/python3.13 -m venv ~/bpy-venv
 ~/bpy-venv/bin/pip install bpy==5.3.1      # ≈ 430 MB; requiere Python 3.13
 ```
 
@@ -48,6 +49,24 @@ $PY scripts/render-sequence.py --model maquina.blend --choreography assembly.glb
 | `--posters` | Escribe `poster.webp` (primer cuadro) y `final.webp` (último) |
 
 Salida: `frame-NNNN.webp` (NNNN = cuadro fuente, el nombre que espera el reproductor), `manifest.json` con dimensiones, cuadros, bytes, hash y segundos de render.
+
+## 3 bis. Tamaños del home (Product Experience V1, hito 2)
+
+| Secuencia | Archivos | Tamaño | Quién la recibe |
+|---|---|---|---|
+| Hero, `home/wide` | 49 cuadros | 2560 × 1440 | Pantallas donde ancho × densidad (máx. 1,5) supera 1600 px, salvo equipos con ≤ 4 GB |
+| Hero, `home/desktop` | 49 cuadros | 1280 × 720 (el render de 2560 reducido) | El resto de escritorio y tableta |
+| Hero, `home/mobile` | 25 cuadros | 1080 × 1350 | Teléfonos |
+| Camioneta, `vehicle/wide` · `desktop` · `mobile` | 24 · 24 · 12 | 2560 × 1440 · 1280 × 720 · 1080 × 675 | Igual, con el ancho del recuadro |
+
+```bash
+$PY scripts/render-sequence.py --model assembly.glb --look look.json --variant desktop --width 2560 --height 1440 --samples 32 --posters --out v4/desktop
+$PY scripts/render-sequence.py --model assembly.glb --look look.json --variant mobile --width 1080 --height 1350 --samples 28 --posters --out v4/mobile
+$PY scripts/model-pickup.py --out v4/vehicle-wide --width 2560 --height 1440 --frames 24
+$PY scripts/model-pickup.py --out v4/vehicle-mobile --width 1080 --height 675 --frames 12
+```
+
+La variante de 1280 se obtiene reduciendo la de 2560 (no se renderiza aparte). El presupuesto de memoria de las pruebas no cambia: `wide` guarda 6 cuadros decodificados (88 MB) y móvil 4 (23 MB). `pickVariant` (`src/features/assembly-3d/config/sequence.ts`) decide qué variante recibe cada pantalla.
 
 ## 4. Publicar
 

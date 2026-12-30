@@ -12,6 +12,8 @@ export interface SceneCopy {
 
 export interface PosterImage {
   src: string
+  /** Width descriptors (`… 1280w, … 2560w`): the browser picks by viewport and pixel ratio. */
+  srcSet?: string
   width: number
   height: number
   alt: string
@@ -82,6 +84,7 @@ export function CinemaMarkup({
               ) : null}
               <img
                 src={poster.src}
+                {...(poster.srcSet ? { srcSet: poster.srcSet, sizes: '100vw' } : {})}
                 width={poster.width}
                 height={poster.height}
                 alt={poster.alt}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { PARTS_3D } from '@/features/assembly-3d/config/parts'
 import {
+  pickVariant,
   HOME_SEQUENCES,
   SEQUENCES,
   VEHICLE_SEQUENCES,
@@ -91,12 +92,35 @@ describe('RFC-002.2 image sequence', () => {
     const mb = (v: { width: number; height: number; cacheSize: number }) =>
       (v.width * v.height * 4 * v.cacheSize) / 1e6
     expect(mb(HOME_SEQUENCES.desktop)).toBeLessThanOrEqual(100)
+    expect(mb(HOME_SEQUENCES.wide)).toBeLessThanOrEqual(100)
     expect(mb(HOME_SEQUENCES.mobile)).toBeLessThanOrEqual(25)
     expect(mb(VEHICLE_SEQUENCES.mobile)).toBeLessThanOrEqual(25)
+    expect(mb(VEHICLE_SEQUENCES.wide)).toBeLessThanOrEqual(100)
     expect(frameUrl(VEHICLE_SEQUENCES.desktop, 5)).toBe(
       '/prototype-media/vehicle/desktop/frame-0005.webp',
     )
     expect(frameIndexAtProgress(VEHICLE_SEQUENCES.desktop, 1)).toBe(23)
     expect(frameUrl(HOME_SEQUENCES.mobile, 24)).toBe('/prototype-media/home/mobile/frame-0096.webp')
+  })
+})
+
+describe('homepage sequence: which frames each screen gets', () => {
+  const pick = (width: number, pixelRatio: number, memoryGb?: number) =>
+    pickVariant(HOME_SEQUENCES, { width, pixelRatio, ...(memoryGb ? { memoryGb } : {}) }).folder
+  it('keeps 1280 frames where they are not stretched', () => {
+    expect(pick(1280, 1)).toBe('desktop')
+    expect(pick(1440, 1)).toBe('desktop')
+  })
+  it('uses 2560 frames on wide or dense screens', () => {
+    expect(pick(1920, 1)).toBe('wide')
+    expect(pick(1440, 2)).toBe('wide')
+  })
+  it('never on devices that report little memory', () => {
+    expect(pick(1920, 2, 4)).toBe('desktop')
+  })
+  it('without a wide set, always the desktop one', () => {
+    expect(
+      pickVariant({ desktop: HOME_SEQUENCES.desktop }, { width: 3000, pixelRatio: 2 }).folder,
+    ).toBe('desktop')
   })
 })

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { SEQUENCES, type SequenceVariant } from '../config/sequence'
+import { pickVariant, SEQUENCES, type SequenceVariant } from '../config/sequence'
 import type { SequencePlayer } from '../engine/SequencePlayer'
 import { CinemaMarkup, type PosterImage, type SceneCopy } from './CinemaMarkup'
 import { useCinemaTimeline } from './useCinemaTimeline'
@@ -32,7 +32,7 @@ export function SequenceExperience({
   backdrop?: ReactNode
   scope?: string
   /** Frame sets (defaults to the RFC-002.2 renders). */
-  sequences?: { desktop: SequenceVariant; mobile: SequenceVariant }
+  sequences?: { desktop: SequenceVariant; mobile: SequenceVariant; wide?: SequenceVariant }
   /** Per-scene copy overrides (same scene ids and timing). */
   scenes?: readonly SceneCopy[]
   /** Shorter desktop travel (2 screens instead of 4). */
@@ -53,7 +53,15 @@ export function SequenceExperience({
     void import('../engine/SequencePlayer')
       .then(({ SequencePlayer }) => {
         if (!canvas.current) return
-        const set = variant === 'stepped' ? sequences.mobile : sequences.desktop
+        const memory = (navigator as { deviceMemory?: number }).deviceMemory
+        const set =
+          variant === 'stepped'
+            ? sequences.mobile
+            : pickVariant(sequences, {
+                width: window.innerWidth,
+                pixelRatio: window.devicePixelRatio,
+                ...(memory === undefined ? {} : { memoryGb: memory }),
+              })
         player.current = new SequencePlayer(canvas.current, set, {
           onFirstFrame: () => setStatus('live'),
           onError: () => setStatus('fallback'),

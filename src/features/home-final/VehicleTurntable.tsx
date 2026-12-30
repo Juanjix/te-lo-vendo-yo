@@ -2,7 +2,11 @@
 
 import { useRef, useState } from 'react'
 import { ScrollTrigger, gsap, useGSAP } from '@/lib/motion/gsap'
-import { VEHICLE_POSTERS, VEHICLE_SEQUENCES } from '@/features/assembly-3d/config/sequence'
+import {
+  pickVariant,
+  VEHICLE_POSTERS,
+  VEHICLE_SEQUENCES,
+} from '@/features/assembly-3d/config/sequence'
 import type { SequencePlayer } from '@/features/assembly-3d/engine/SequencePlayer'
 
 /**
@@ -36,9 +40,17 @@ export function VehicleTurntable({ className }: { className?: string }) {
               ({ SequencePlayer }) => {
                 if (!canvas.current || player.current) return
                 const small = window.matchMedia('(max-width: 767.98px)').matches
+                const memory = (navigator as { deviceMemory?: number }).deviceMemory
                 player.current = new SequencePlayer(
                   canvas.current,
-                  small ? VEHICLE_SEQUENCES.mobile : VEHICLE_SEQUENCES.desktop,
+                  small
+                    ? VEHICLE_SEQUENCES.mobile
+                    : pickVariant(VEHICLE_SEQUENCES, {
+                        // The turntable is a box inside the page: its own width decides.
+                        width: canvas.current.clientWidth,
+                        pixelRatio: window.devicePixelRatio,
+                        ...(memory === undefined ? {} : { memoryGb: memory }),
+                      }),
                   {
                     onFirstFrame: () => setLive(true),
                   },
@@ -71,13 +83,15 @@ export function VehicleTurntable({ className }: { className?: string }) {
         <source
           media="(max-width: 767.98px)"
           srcSet={VEHICLE_POSTERS.mobile.src}
-          width={640}
-          height={400}
+          width={VEHICLE_POSTERS.mobile.width}
+          height={VEHICLE_POSTERS.mobile.height}
         />
         <img
           src={VEHICLE_POSTERS.desktop.src}
-          width={1280}
-          height={720}
+          srcSet={VEHICLE_POSTERS.desktop.srcSet}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          width={VEHICLE_POSTERS.desktop.width}
+          height={VEHICLE_POSTERS.desktop.height}
           alt="Render conceptual de una camioneta doble cabina en un estudio oscuro"
           loading="lazy"
           decoding="async"
