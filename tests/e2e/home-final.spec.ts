@@ -158,7 +158,9 @@ test.describe('Portada integrada (candidata RFC-002.3, en `/` desde RFC-003)', (
   test('si no llega ningún cuadro, queda el póster y la página sigue funcionando', async ({
     page,
   }) => {
-    await page.route(/prototype-media\/home\/(desktop|mobile)\/frame-/, (r) => r.abort('failed'))
+    await page.route(/prototype-media\/home\/(desktop|wide|mobile)\/frame-/, (r) =>
+      r.abort('failed'),
+    )
     await page.goto(ROUTE)
     await page.waitForTimeout(2500)
     await expect(cinema(page)).not.toHaveAttribute('data-status', 'live')
@@ -171,7 +173,7 @@ test.describe('Portada integrada (candidata RFC-002.3, en `/` desde RFC-003)', (
     page,
   }, testInfo) => {
     test.skip(isMobile(testInfo), 'solo escritorio')
-    await page.route(/home\/desktop\/frame-00(4|5|6)\d\.webp$/, (r) =>
+    await page.route(/home\/(desktop|wide)\/frame-00(4|5|6)\d\.webp$/, (r) =>
       r.abort('internetdisconnected'),
     )
     await page.goto(ROUTE)
