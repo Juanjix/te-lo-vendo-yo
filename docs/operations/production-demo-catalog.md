@@ -17,14 +17,15 @@ Excepción a la regla «la demo nunca va a producción» (AGENTS.md), autorizada
 
 ## Carga
 
-Requiere una cuenta del equipo de producción con segundo factor. Sus datos se leen de variables de entorno (`TLV_DEMO_STAFF_EMAIL`, `TLV_DEMO_STAFF_PASSWORD`, `TLV_DEMO_STAFF_TOTP_SECRET`) de un archivo fuera del repositorio; nunca se escriben en Git ni en informes.
+Requiere una persona del equipo con segundo factor en producción. Con `--manual-sign-in` el script abre un navegador visible en `/admin/ingresar`; la persona escribe ahí su correo, contraseña y código, y el script usa esa sesión solo en memoria (verifica `aal2`). No recibe ni guarda contraseñas ni claves TOTP.
 
 ```bash
 export TLV_DEMO_URL=https://te-lo-vendo-yo.vercel.app
 export TLV_SHOWCASE_PRODUCTION=solo-catalogo-demo-en-<ref de producción>
-export SUPABASE_URL=… SUPABASE_PUBLISHABLE_KEY=…   # los de producción
-node scripts/demo/seed-showcase.mjs --production-catalog --only assets --dry-run   # solo lista
-node scripts/demo/seed-showcase.mjs --production-catalog --only assets             # carga
+export SUPABASE_URL=… SUPABASE_PUBLISHABLE_KEY=…   # los públicos de producción
+export TLV_SHOWCASE_GO_FILE=/ruta/temporal/go     # opcional: lista, espera «cargar» en ese archivo y carga
+node scripts/demo/seed-showcase.mjs --production-catalog --only assets --dry-run --manual-sign-in
+node scripts/demo/showcase/verify-production.mjs   # verificación como visitante, solo lectura
 ```
 
 Controles: la app tiene que ser la URL oficial, su política de seguridad y `SUPABASE_URL` tienen que nombrar el mismo proyecto de producción, y la confirmación tiene que coincidir. Sin `--production-catalog`, todos los scripts de la demo siguen rechazando producción. Es idempotente: una segunda corrida no crea nada.

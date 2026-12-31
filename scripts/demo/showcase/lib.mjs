@@ -110,9 +110,15 @@ export class ApiError extends Error {
 }
 
 /** Database access with the team's session (`team`) or as an anonymous visitor (`visitor`). */
-export async function connect(target) {
-  const token = await staffToken(target)
-  const call = (bearer) => async (fn, body) => {
+/**
+ * `tokenSource`, when given, returns the team's current access token (a session a person opened by
+ * hand in the browser, see sessionToken); otherwise the script signs in with the account variables.
+ */
+export async function connect(target, tokenSource) {
+  const fixed = tokenSource ? null : await staffToken(target)
+  const current = async () => fixed ?? (await tokenSource())
+  const call = (staff) => async (fn, body) => {
+    const bearer = staff ? await current() : null
     const response = await fetch(`${target.url}/rest/v1/rpc/${fn}`, {
       method: 'POST',
       headers: {
@@ -128,18 +134,49 @@ export async function connect(target) {
   }
   const read = async (table, query) => {
     const response = await fetch(`${target.url}/rest/v1/${table}?${query}`, {
-      headers: { apikey: target.key, authorization: `Bearer ${token}` },
+      headers: { apikey: target.key, authorization: `Bearer ${await current()}` },
     })
     const data = await response.json().catch(() => null)
     if (!response.ok) throw new ApiError(table, data)
     return data
   }
   return {
-    rpc: call(token),
-    visitor: call(null),
+    rpc: call(true),
+    visitor: call(false),
     read,
     one: async (table, query) => (await read(table, `${query}&limit=2`))[0] ?? null,
   }
+}
+
+/**
+ * The access token of the session a person opened by hand in this browser context: read from the
+ * app's session cookie in memory, never written anywhere. It must carry the second factor (aal2).
+ * Close to expiring, a page of the panel is opened so the app's proxy refreshes the cookie.
+ */
+export async function sessionToken(context, base) {
+  const read = async () => {
+    const parts = (await context.cookies(base))
+      .filter((c) => /^sb-[a-z0-9]+-auth-token(\.\d+)?$/.test(c.name))
+      .sort((a, b) => Number(a.name.split('.')[1] ?? 0) - Number(b.name.split('.')[1] ?? 0))
+    if (!parts.length) throw new Error('No hay sesión del equipo en el navegador.')
+    const raw = parts.map((c) => c.value).join('')
+    const json = raw.startsWith('base64-')
+      ? Buffer.from(raw.slice(7), 'base64url').toString('utf8')
+      : decodeURIComponent(raw)
+    const token = JSON.parse(json).access_token
+    const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8'))
+    if (claims.aal !== 'aal2') throw new Error('La sesión no tiene el segundo factor (aal2).')
+    return { token, exp: claims.exp }
+  }
+  let session = await read()
+  if (session.exp - Date.now() / 1000 < 300) {
+    const page = await context.newPage()
+    await page.goto(`${base}/admin/inventario`)
+    await page.close()
+    session = await read()
+    if (session.exp - Date.now() / 1000 < 60) throw new Error('La sesión del equipo venció.')
+  }
+  return session.token
 }
 
 export const eq = (value) => `eq.${encodeURIComponent(value)}`

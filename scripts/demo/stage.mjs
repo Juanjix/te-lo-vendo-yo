@@ -16,8 +16,10 @@ const SHOTS = [
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export const opened = []
-export async function openStage(device, { film, shots, pace = film ? 1 : 0 }) {
+export async function openStage(device, { film, shots, pace = film ? 1 : 0, headed = false }) {
   const browser = await chromium.launch({
+    // Headed: a person signs in by hand in this window (production catalog load).
+    headless: !headed,
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE }
       : {}),

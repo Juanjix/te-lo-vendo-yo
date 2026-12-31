@@ -19,6 +19,11 @@
  * Only the 20 listed assets with their photos, through the team's screens and functions: no owners,
  * prospects, proposals, orders, payments, offers, reservations, sales or commissions, and none of
  * the historical (sold) assets. --dry-run reads and lists, and writes nothing.
+ *
+ * --manual-sign-in opens a visible browser where a person of the team signs in by hand (password
+ * and code typed by them); the script then uses that session in memory: no password or TOTP key is
+ * given to it or stored. With --dry-run and TLV_SHOWCASE_GO_FILE, it lists, then waits until that
+ * file holds «cargar» and loads in the same session.
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { INQUIRY_CONSENT } from '../../src/config/consents.ts'
@@ -33,6 +38,7 @@ import {
   load,
   photosOf,
   plus,
+  sessionToken,
   today,
 } from './showcase/lib.mjs'
 import { DESKTOP, openStage } from './stage.mjs'
@@ -60,7 +66,24 @@ const target = await guardTarget({ productionCatalog: PRODUCTION_CATALOG })
 if (target.production && (ONLY !== 'assets' || KEYS.length))
   throw new Error('En producción solo se carga el catálogo completo: --only assets, sin --keys.')
 if (DRY_RUN && !target.production) throw new Error('--dry-run es para la carga en producción.')
-const db = await connect(target)
+const MANUAL = args.includes('--manual-sign-in')
+const GO_FILE = process.env.TLV_SHOWCASE_GO_FILE
+let manualStage = null
+if (MANUAL) {
+  manualStage = await openStage({ ...DESKTOP, scale: 1 }, { pace: 0, headed: true })
+  manualStage.page.on('close', () => console.log('La ventana del navegador se cerró.'))
+  await manualStage.page.goto(`${BASE}/admin/ingresar`)
+  console.log(
+    'Ingresá con tu cuenta del equipo en la ventana del navegador: correo, contraseña y código. Espero hasta 20 minutos.',
+  )
+  await manualStage.page.getByTestId('staff-area').waitFor({ timeout: 20 * 60_000 })
+  await sessionToken(manualStage.page.context(), BASE)
+  console.log('Sesión del equipo con segundo factor: lista.')
+}
+const db = await connect(
+  target,
+  manualStage ? () => sessionToken(manualStage.page.context(), BASE) : undefined,
+)
 // Historical assets exist only to be sold in the commercial week: never in production.
 const assets = datasetAssets().filter((a) => !target.production || a.listed)
 const byKey = Object.fromEntries(assets.map((a) => [a.key, a]))
@@ -600,13 +623,20 @@ if (DRY_RUN) {
     `(simulación) ${assets.length} publicaciones de demostración; ${others.length} activos que no son de demostración (no se tocan).`,
   )
   if (missingPhotos) throw new Error(`Faltan ${missingPhotos} fotos en ${PHOTOS}.`)
-  process.exit(0)
+  if (!GO_FILE || !manualStage) process.exit(0)
+  console.log(`(simulación) Espero «cargar» en ${GO_FILE} para cargar.`)
+  const deadline = Date.now() + 30 * 60_000
+  while (!(existsSync(GO_FILE) && readFileSync(GO_FILE, 'utf8').trim() === 'cargar')) {
+    if (Date.now() > deadline) throw new Error('Sin confirmación: no se carga nada.')
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+  }
+  console.log('Confirmado: carga del catálogo.')
 }
 
 if (ONLY !== 'commerce') {
-  const stage = await openStage(DESKTOP, { pace: 0 })
+  const stage = manualStage ?? (await openStage(DESKTOP, { pace: 0 }))
   try {
-    await staffSignIn(stage)
+    if (!manualStage) await staffSignIn(stage)
     for (const asset of assets.filter((a) => !KEYS.length || KEYS.includes(a.key)))
       await ensureAsset(asset, stage)
   } finally {
