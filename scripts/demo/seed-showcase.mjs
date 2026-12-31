@@ -9,6 +9,17 @@
  * Idempotent: every step first reads what exists and only does what is missing, and every operation
  * that takes a key gets the same key on every run. Running it twice changes nothing the second time.
  */
+/*
+ * Production, catalog only (RFC «Production Deployment & Demo Catalog Migration», 2026-12-31):
+ *
+ *   TLV_DEMO_URL=https://te-lo-vendo-yo.vercel.app \
+ *   TLV_SHOWCASE_PRODUCTION=solo-catalogo-demo-en-<ref> \
+ *   node scripts/demo/seed-showcase.mjs --production-catalog --only assets [--dry-run]
+ *
+ * Only the 20 listed assets with their photos, through the team's screens and functions: no owners,
+ * prospects, proposals, orders, payments, offers, reservations, sales or commissions, and none of
+ * the historical (sold) assets. --dry-run reads and lists, and writes nothing.
+ */
 import { existsSync, readFileSync } from 'node:fs'
 import { INQUIRY_CONSENT } from '../../src/config/consents.ts'
 import { staffSignIn } from './flows.mjs'
@@ -43,9 +54,15 @@ const did = (what) => {
   log(what)
 }
 
-const target = await guardTarget()
+const PRODUCTION_CATALOG = args.includes('--production-catalog')
+const DRY_RUN = args.includes('--dry-run')
+const target = await guardTarget({ productionCatalog: PRODUCTION_CATALOG })
+if (target.production && (ONLY !== 'assets' || KEYS.length))
+  throw new Error('En producción solo se carga el catálogo completo: --only assets, sin --keys.')
+if (DRY_RUN && !target.production) throw new Error('--dry-run es para la carga en producción.')
 const db = await connect(target)
-const assets = datasetAssets()
+// Historical assets exist only to be sold in the commercial week: never in production.
+const assets = datasetAssets().filter((a) => !target.production || a.listed)
 const byKey = Object.fromEntries(assets.map((a) => [a.key, a]))
 const owners = Object.fromEntries(load('owners').owners.map((o) => [o.key, o]))
 const commercial = load('commercial')
@@ -561,6 +578,30 @@ async function ensureSale(s, orders) {
 }
 
 // ------------------------------------------------------------------ run
+
+if (DRY_RUN) {
+  let missingPhotos = 0
+  for (const asset of assets) {
+    const row = await inventoryOf(asset)
+    const photos = photosOf(asset.key)
+    const absent = photos.filter((p) => !existsSync(`${PHOTOS}/${p.id}.jpg`)).length
+    missingPhotos += absent
+    const state = !row
+      ? 'se crea'
+      : row.published_revision_id
+        ? 'ya publicado: no se toca'
+        : `existe (${row.revision_status}): se completa`
+    console.log(
+      `(simulación) ${asset.key} ${asset.title}: ${state}; ${photos.length} fotos${absent ? `, faltan ${absent}` : ''}`,
+    )
+  }
+  const others = await db.read('staff_inventory', 'title=not.like.Demo%20%C2%B7*&select=asset_id')
+  console.log(
+    `(simulación) ${assets.length} publicaciones de demostración; ${others.length} activos que no son de demostración (no se tocan).`,
+  )
+  if (missingPhotos) throw new Error(`Faltan ${missingPhotos} fotos en ${PHOTOS}.`)
+  process.exit(0)
+}
 
 if (ONLY !== 'commerce') {
   const stage = await openStage(DESKTOP, { pace: 0 })

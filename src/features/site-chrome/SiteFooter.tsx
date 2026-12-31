@@ -39,6 +39,11 @@ export function SiteFooter() {
                 Tratamiento de datos (en revisión legal)
               </Link>
             </li>
+            <li>
+              <Link href="/creditos" className="inline-flex min-h-11 items-center hover:underline">
+                Créditos de las fotos de ejemplo
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

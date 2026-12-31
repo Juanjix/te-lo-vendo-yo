@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import type { AssetKindCode } from '@/domain/inventory/labels'
 import { AssetDetail } from '@/features/assets/AssetDetail'
 import { MobileContactBar } from '@/features/assets/ContactCta'
+import { demoCreditsFor } from '@/features/demo/demo-listing'
+import { DemoListingNotice } from '@/features/demo/DemoListingNotice'
 import { getListing, listingPath, type PublicListing } from '@/server/marketplace/listings'
 import { ButtonLink } from '@/ui/Button'
 import { Container } from '@/ui/Container'
@@ -29,6 +31,7 @@ export async function listingMetadata(kind: AssetKindCode, slug: string): Promis
     title,
     description,
     alternates: { canonical: url },
+    ...(asset.isExample ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: 'website',
       locale: 'es_CO',
@@ -100,14 +103,17 @@ export async function ListingPage({ kind, slug }: { kind: AssetKindCode; slug: s
   const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
     <>
-      <script
-        type="application/ld+json"
-        nonce={nonce}
-        // `<` is escaped so listing text can never close the script element.
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData(asset)).replace(/</g, '\\u003c'),
-        }}
-      />
+      {/* A demonstration listing is not an offer: no product data for search engines. */}
+      {asset.isExample ? null : (
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          // `<` is escaped so listing text can never close the script element.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData(asset)).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <Container className="flex flex-col gap-6 py-6 lg:py-10">
         <nav aria-label="Ruta" className="text-sm">
           <Link
@@ -119,11 +125,23 @@ export async function ListingPage({ kind, slug }: { kind: AssetKindCode; slug: s
         </nav>
         <AssetDetail
           asset={asset}
-          badge={null}
-          aside={<InquiryPanel asset={asset} catalogHref={catalog.href} />}
+          badge={
+            asset.isExample ? (
+              <span className="bg-signal text-ink px-2.5 py-1 text-xs font-semibold">
+                Ficha de ejemplo
+              </span>
+            ) : null
+          }
+          aside={
+            asset.isExample ? (
+              <DemoListingNotice credits={demoCreditsFor(asset.title)} />
+            ) : (
+              <InquiryPanel asset={asset} catalogHref={catalog.href} />
+            )
+          }
         />
       </Container>
-      {asset.availability !== 'sold' ? (
+      {asset.availability !== 'sold' && !asset.isExample ? (
         <MobileContactBar asset={asset} targetId="consultar" />
       ) : null}
     </>

@@ -1,6 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
 import type { AssetPreview } from '@/features/assets/types'
+import { isDemoTitle } from '@/features/demo/demo-listing'
 import {
   CATALOG_AVAILABILITY,
   searchTerms,
@@ -85,7 +86,7 @@ function toListing(row: ListingRow, media: readonly MediaRow[]): PublicListing |
   ].flatMap((s) => (s.value ? [{ label: s.label, value: s.value }] : []))
 
   return {
-    isExample: false,
+    isExample: isDemoTitle(title),
     slug: row.slug,
     lastPublishedAt: row.last_published_at ?? '',
     kind: row.kind,

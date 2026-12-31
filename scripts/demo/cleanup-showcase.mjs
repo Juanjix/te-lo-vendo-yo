@@ -13,7 +13,11 @@
 import { ApiError, connect, guardTarget } from './showcase/lib.mjs'
 
 const doIt = process.argv.includes('--yes')
-const target = await guardTarget()
+// Production holds only the demonstration catalog: --production-catalog withdraws it (RFC «Production
+// Deployment & Demo Catalog Migration»). The same double confirmation as the load is required.
+const target = await guardTarget({
+  productionCatalog: process.argv.includes('--production-catalog'),
+})
 const db = await connect(target)
 const DEMO_PHONES = 'like.%2B5760100001*'
 const NOTE = 'Limpieza del dataset de demostración.'

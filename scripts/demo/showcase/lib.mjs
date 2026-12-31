@@ -32,13 +32,20 @@ export function keyFor(name) {
  *  2. SUPABASE_URL must be that same database, and never the production project;
  *  3. outside this computer, TLV_DEMO_STAGING_PROJECT and TLV_SHOWCASE_CONFIRM must name it.
  * NODE_ENV is not trusted for any of this.
+ *
+ * The only way into production is `productionCatalog`, which the caller passes when the operator
+ * asked for the catalog-only load (--production-catalog). Then the app must be the official URL,
+ * its policy and SUPABASE_URL must both name the production project, and TLV_SHOWCASE_PRODUCTION
+ * must confirm it (see ../target.mjs). The result says `production: true`, and the caller must
+ * restrict itself to the catalog.
  */
-export async function guardTarget() {
+export async function guardTarget({ productionCatalog = false } = {}) {
   const url = process.env.SUPABASE_URL
   const key = process.env.SUPABASE_PUBLISHABLE_KEY
   if (!url || !key) throw new Error('Faltan SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY.')
-  if (url.includes(PRODUCTION_PROJECT)) throw new Error('SUPABASE_URL es PRODUCCIÓN. No se carga.')
-  await assertDemoTarget()
+  if (url.includes(PRODUCTION_PROJECT) && !productionCatalog)
+    throw new Error('SUPABASE_URL es PRODUCCIÓN. No se carga.')
+  const where = await assertDemoTarget({ productionCatalog })
   const policy = (await fetch(`${BASE}/`, { redirect: 'manual' })).headers.get(
     'content-security-policy',
   )
@@ -49,13 +56,17 @@ export async function guardTarget() {
   const local = LOCAL_HOSTS.includes(database.hostname)
   if (!local) {
     const ref = database.hostname.split('.')[0]
-    if (ref === PRODUCTION_PROJECT) throw new Error('Es PRODUCCIÓN. No se carga.')
+    if (ref === PRODUCTION_PROJECT) {
+      if (where !== 'production') throw new Error('Es PRODUCCIÓN. No se carga.')
+      return { url, key, local, production: true }
+    }
+    if (where === 'production') throw new Error('La app es producción y SUPABASE_URL no.')
     if (process.env.TLV_DEMO_STAGING_PROJECT !== ref)
       throw new Error(`Para Staging, nombrá el proyecto: TLV_DEMO_STAGING_PROJECT=${ref}.`)
     if (process.env.TLV_SHOWCASE_CONFIRM !== `cargar-demo-en-${ref}`)
       throw new Error(`Confirmá el destino: TLV_SHOWCASE_CONFIRM=cargar-demo-en-${ref}.`)
   }
-  return { url, key, local }
+  return { url, key, local, production: false }
 }
 
 /** The team member's session through the real Auth API, raised to aal2 with the second factor. */

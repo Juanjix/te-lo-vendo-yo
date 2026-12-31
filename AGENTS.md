@@ -50,7 +50,7 @@ Una tarea no está terminada si alguno de esos comandos falla.
 - **Operación comercial (RFC-006):** toda función bloquea primero el activo y después la oportunidad. Los historiales solo crecen. Un choque se informa con `private.conflict('codigo')` (`TLV09`) y su texto va en `src/domain/commerce/`. El dinero es `numeric` y viaja como texto.
 - **Captación y servicio (RFC-006.1):** toda escritura respeta el interruptor `owner_acquisition` (solo del equipo, sin variable de entorno). Un prospecto pasa a cliente solo aceptando una propuesta; una máquina empieza solo con la orden cobrada completa; los cobros solo crecen y se corrigen con una reversión. Los precios del catálogo viven en `service_packages`, nunca en el código.
 - `pnpm db:test` necesita el seed limpio: corré `pnpm db:reset` si antes corriste las E2E.
-- La demo (`supabase/demo`, `scripts/demo`) es solo para la base local o Staging. Nunca producción.
+- La demo (`supabase/demo`, `scripts/demo`) es solo para la base local o Staging. Nunca producción. Única excepción, autorizada por escrito (RFC «Production Deployment & Demo Catalog Migration», 2026-12-31): el catálogo de demostración, solo publicaciones y fotos, con `seed-showcase.mjs --production-catalog --only assets` y su doble confirmación. Ver `docs/operations/production-demo-catalog.md`.
 - El seed es sintético (`@tlv.test`, títulos `[Sintético]`): nunca datos reales.
 
 ## Reglas de negocio que no se pueden romper
