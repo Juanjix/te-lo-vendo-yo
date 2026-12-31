@@ -180,7 +180,8 @@ export function ImageGallery({
               Cerrar
             </button>
           </div>
-          <div className="relative grid min-h-0 flex-1 place-items-center px-4 pb-4">
+          {/* grid-rows-1 is minmax(0, 1fr): the row takes the remaining height, so max-h-full caps the photo to the screen. */}
+          <div className="relative grid min-h-0 flex-1 grid-rows-1 place-items-center px-4 pb-4">
             <Picture
               src={current.large ?? current.src}
               {...(current.srcSet ? { srcSet: current.srcSet } : {})}
